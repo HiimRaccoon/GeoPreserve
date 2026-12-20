@@ -1,0 +1,11 @@
+# Local connection details and agent configuration
+/ssh_uit.md
+/.agents/
+/.codex/
+/.aws/
+
+# Local environment
+.env
+.env.*
+.venv/
+__pycache__/
