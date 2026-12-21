@@ -110,14 +110,22 @@ def smoke_scoring(models, cfg, rgb):
     import json
     import os
     from pathlib import Path
+    from geocera.artifacts import open_artifact, read_records
+    from geocera.data.ui_mask import Layout, ui_pixels
     from geocera.models.streetclip import StreetCLIP
 
     labels = json.loads(Path(os.environ["GEOCERA_SHARED_LABELS"]).read_text())
+    layout_ref = open_artifact(Path(os.environ["GEOCERA_SHARED_UI_LAYOUT"]), "ui_layout")
+    layout_record, = read_records(layout_ref)
+    height, width = rgb.shape[:2]
+    excluded = ui_pixels(Layout.from_record(layout_record), width, height).locked
     model = StreetCLIP(models, cfg, labels)
     mask = np.zeros(rgb.shape[:2], dtype=bool)
     mask[20:80, 40:200] = True
+    mask &= ~excluded
     desc = [{"region_id": "fixture", "semantic_label": "road", "too_small": False}]
-    cosine, records = collect_cosines(model, rgb, desc, [mask], "fixture", cfg["root_seed"], cfg["evidence"], 4)
+    cosine, records = collect_cosines(model, rgb, desc, [mask], "fixture", cfg["root_seed"], cfg["evidence"],
+                                      4, excluded)
     score = derive_evidence(cosine, records, 0, {"confuser_id": 1, "weak_flag": False}, cfg["evidence"])
     return {"classes": cosine.shape[1], "controls": len(records[0]["controls"]),
-            "regional_rows": len(score["regions"]), "score": score}
+            "regional_rows": len(score["regions"]), "ui_layout_sha256": layout_ref.sha256, "score": score}

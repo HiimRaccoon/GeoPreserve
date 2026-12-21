@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
 
+from geocera import shared_report
 from geocera.shared_report import summarize_cost, validate_raw_regions
 
 
@@ -39,3 +40,32 @@ def test_raw_regions_require_matching_config_and_native_mask_areas():
     values["masks"][0, 0] = 0
     with pytest.raises(ValueError, match="area"):
         validate_raw_regions(metadata, values, (6, 8), {"current"}, 124)
+
+
+def test_permission_disagreement_counts_regions_once_and_uses_final_permissions():
+    same = {"B1": "inpaint", "B2": "light_only", "B3": "light_only"}
+    different = {"B1": "inpaint", "B2": "light_only", "B3": "keep"}
+    reverse = {"B1": "inpaint", "B2": "keep", "B3": "light_only"}
+    regions = [
+        ("Tail", "road", {"A": same, "B": different, "C": different, "D": same}),
+        ("Tail", "road", {condition: same for condition in "ABCD"}),
+        ("Tail", "tree", {"A": reverse, "B": same, "C": same, "D": same}),
+        ("Medium", "road", {"A": different, "B": same, "C": different, "D": different}),
+    ]
+    stats = shared_report.summarize_permission_disagreements(regions)
+    assert stats["overall"] == {"different": 3, "regions": 4, "rate": .75}
+    tail, medium = (stats["by_group"][group] for group in ("Tail", "Medium"))
+    assert tail["any_condition"] == {"different": 2, "regions": 3, "rate": 2 / 3}
+    assert tail["by_condition"]["B"]["total"] == {"different": 1, "regions": 3, "rate": 1 / 3}
+    assert tail["by_condition"]["B"]["by_label"]["road"] == {"different": 1, "regions": 2, "rate": .5}
+    assert tail["by_condition"]["B"]["by_label"]["tree"] == {"different": 0, "regions": 1, "rate": 0.0}
+    assert medium["by_condition"]["D"]["by_label"]["road"] == {"different": 1, "regions": 1, "rate": 1.0}
+    assert medium["by_condition"]["D"]["by_label"]["tree"] == {"different": 0, "regions": 0, "rate": None}
+
+
+def test_permission_disagreement_is_na_without_any_regions():
+    stats = shared_report.summarize_permission_disagreements([])
+    empty = {"different": 0, "regions": 0, "rate": None}
+    assert stats["overall"] == empty
+    assert set(stats["by_group"]) == {"Tail", "Medium"}
+    assert stats["by_group"]["Tail"]["by_condition"]["A"]["total"] == empty

@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import random
 
@@ -5,9 +6,13 @@ import numpy as np
 import pytest
 
 from geocera.config import load_config
+from geocera.artifacts import commit_artifact
+from geocera.data.ui_mask import Layout, ui_pixels
 from geocera.evidence.controls import control_positions, shifted_mask, mask_iou
 from geocera.evidence.regions import scoring_regions, permission_ceiling
-from geocera.evidence.scoring import calibrate, derive_evidence, blurred_reference
+from geocera.evidence.scoring import calibrate, derive_evidence, blurred_reference, smoke_scoring
+from geocera.models import streetclip
+from geocera.records import ArtifactMeta
 from geocera.shared import stage_identity
 
 CFG = load_config(Path("configs/base.json")).scientific["evidence"]
@@ -29,6 +34,45 @@ def test_gaussian_variant_uses_rgb_source_and_masks_only_selected_pixels():
     blur = blurred_reference(rgb, CFG)
     assert 0 < int(blur[6, 6, 0]) < 255
     assert rgb[6, 6, 0] == 255
+
+
+@pytest.mark.parametrize(("width", "height", "first_legal_offset"),
+                         [(1536, 662, [83, 553]), (1030, 703, [478, 411])])
+def test_smoke_samples_from_ui_excluded_control_population(
+        width, height, first_legal_offset, tmp_path, monkeypatch):
+    layout = Layout.read(Path("configs/ui-masking.json"))
+    layout_path = tmp_path / "ui-layout.jsonl"
+    commit_artifact(layout_path, [layout.record()], ArtifactMeta("ui_layout", "test", "test", {}))
+    labels_path = tmp_path / "labels.json"
+    labels_path.write_text(json.dumps([{"class_id": i, "prompt_name": str(i)} for i in range(124)]))
+    monkeypatch.setenv("GEOCERA_SHARED_LABELS", str(labels_path))
+    monkeypatch.setenv("GEOCERA_SHARED_UI_LAYOUT", str(layout_path))
+    rgb = np.broadcast_to(np.arange(width, dtype=np.uint8)[None, :, None], (height, width, 3)).copy()
+    locked = ui_pixels(layout, width, height).locked
+    rgb[locked] = 128
+    seen = []
+
+    class FixedCosines:
+        def __init__(self, models, cfg, labels):
+            self.classes = len(labels)
+
+        def __call__(self, images):
+            seen.extend(image[locked].copy() for image in images)
+            return np.zeros((len(images), self.classes), dtype=np.float32)
+
+    monkeypatch.setattr(streetclip, "StreetCLIP", FixedCosines)
+    cfg = load_config(Path("configs/base.json")).scientific
+    result = smoke_scoring(None, cfg, rgb)
+    region, = result["score"]["regions"]
+    controls = [control["offset"] for control in region["controls"]]
+    assert len(controls) == 8
+    mask = np.zeros((height, width), dtype=bool)
+    mask[20:80, 40:200] = True
+    assert not any(np.any(shifted_mask(mask, offset) & locked) for offset in controls)
+    # A deterministic sample from the full frame can miss UI by chance at 1536×662.
+    assert controls[0] == first_legal_offset
+    assert len(seen) == 10
+    assert all(np.array_equal(pixels, rgb[locked]) for pixels in seen)
 
 
 def test_region_grid_subtracts_protection_and_lower_semantic_overlap():

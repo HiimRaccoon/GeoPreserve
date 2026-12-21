@@ -82,6 +82,11 @@ def test_P07_P08_artifact_audit_checks_coverage_locks_and_report(tmp_path):
     stats = json.loads((out / report["path"]).read_bytes())
     assert stats["masks_by_tier"] == {"T2": 1}
     assert stats["variants"] == 2
+    disagreement = stats["permission_disagreement_b2_b3"]
+    assert disagreement["overall"] == {"different": 0, "regions": 1, "rate": 0.0}
+    assert disagreement["by_group"]["Tail"]["by_condition"]["D"]["by_label"]["road"] == {
+        "different": 0, "regions": 1, "rate": 0.0,
+    }
     (out / raw["path"]).write_bytes(b"corrupt")
     with pytest.raises(ValueError, match="checksum"):
         audit_shared(args)

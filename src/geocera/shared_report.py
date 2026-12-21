@@ -121,8 +121,52 @@ def _model_provenance(args, stage, fingerprint, scientific, locked_models, depen
     return verified
 
 
+def summarize_permission_disagreements(regions):
+    """Compare effective B2 and B3 permissions across the four requested conditions."""
+    region_counts, any_different = Counter(), Counter()
+    totals, differences = Counter(), Counter()
+    labels = set()
+    for group, label, permissions in regions:
+        labels.add(label)
+        region_counts[group] += 1
+        changed = False
+        for condition in "ABCD":
+            methods = permissions[condition]
+            different = methods["B2"] != methods["B3"]
+            key = (group, condition, label)
+            totals[key] += 1
+            differences[key] += different
+            changed |= different
+        any_different[group] += changed
+
+    def rate(different, total):
+        return {"different": different, "regions": total, "rate": different / total if total else None}
+
+    by_group = {}
+    for group in ("Tail", "Medium"):
+        by_condition = {}
+        for condition in "ABCD":
+            by_label = {
+                label: rate(differences[group, condition, label], totals[group, condition, label])
+                for label in sorted(labels)
+            }
+            by_condition[condition] = {
+                "total": rate(sum(row["different"] for row in by_label.values()), region_counts[group]),
+                "by_label": by_label,
+            }
+        by_group[group] = {
+            "any_condition": rate(any_different[group], region_counts[group]),
+            "by_condition": by_condition,
+        }
+    return {"overall": rate(sum(any_different.values()), sum(region_counts.values())), "by_group": by_group}
+
+
 def audit_shared(args):
     inputs = locked_inputs(args.stage0, require_ui=args.require_slurm)
+    summary = open_artifact(args.stage0 / "class-summary.jsonl", "class_summary")
+    if summary.sha256 != inputs.hashes["class-summary"]:
+        raise ValueError("Permission diagnostics require the locked pre-augmentation class groups")
+    groups = {row["class_id"]: row["group"] for row in read_records(summary)}
     cfg = load_config(args.config).scientific
     lock = read_index(args.model_lock)
     wanted = {"segment": inputs.sources, "depth": inputs.sources, "embed-train": inputs.train,
@@ -147,6 +191,7 @@ def audit_shared(args):
     flags = Counter()
     caps = Counter()
     effective = Counter()
+    permissions = []
     severity = {method: {"I": [], "u": []} for method in ("B2","B3")}
     variants = 0
     raw_configs = {row["raw_config"] for row in stage_jobs["score"].values()}
@@ -192,7 +237,9 @@ def audit_shared(args):
         flags["any_caution"] += bool(score["flags"]["caution_reasons"])
         flags["all_scores_uninformative"] += score["flags"]["all_scores_uninformative"]
         for region in score["regions"]:
-            effective[region["semantic_label"]] += 1
+            label = region["semantic_label"]
+            effective[label] += 1
+            permissions.append((groups[source["class_id"]], label, region["permissions"]))
             for method in ("B2","B3"):
                 severity[method]["I"].append(region[method]["I"])
                 if region[method]["u"] is not None:
@@ -211,6 +258,7 @@ def audit_shared(args):
                                  "nonpositive_margin", "weak_confuser")},
               "regional_restriction_rates": {method: caps[f"{method}:reduces_B1"] / region_total
                                              if region_total else None for method in ("B2", "B3")},
+              "permission_disagreement_b2_b3": summarize_permission_disagreements(permissions),
               "score_distribution": {method: {key: distribution(value) for key, value in series.items()}
                                      for method, series in severity.items()},
               "confusers": table["rows"], "weak_confusers": sum(row["weak_flag"] for row in table["rows"]),
