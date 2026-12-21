@@ -10,6 +10,10 @@ Khi bắt đầu implementation, xác minh Python 3.12 thật và môi trường
 
 Task code chỉ hoàn tất khi file/interface và kiểm tra đạt; task vận hành chỉ hoàn tất khi có job/artifact/status thật. Khi cần người dùng duyệt, ghi blocked cùng đường dẫn gói duyệt, tiếp tục phần code độc lập nếu có. Không tự điền review/selection/budget decision. Sau mỗi package kiểm tra diff/phạm vi; chỉ commit nếu repo đã tồn tại và có quyền Git, không tự tạo repo như điều kiện bắt buộc.
 
+## Quy tắc hoàn tất từng package
+
+Ở bước viết test, thêm ca CLI của package vào `tests/integration/test_cli_packages.py` và ca cache cụ thể theo bảng trong [plan](plan.md). Ở bước triển khai, tích hợp lệnh qua `src/geopreserve/cli.py`. Với thư viện dùng chung, dùng lệnh gọi thư viện. Tại bước xác minh, chạy cả test của package và `python -m pytest tests/integration/test_cli_packages.py -k Pxx -q` với ID thực của package trong tên test. Phải có ca thành công và đầu vào lỗi, kiểm mã thoát, nội dung artifact và nhánh được dùng lại. P18 chạy lại toàn bộ cùng kiểm thử end-to-end.
+
 ## P01 — Cấu hình, artifact, RNG và CLI
 
 Prerequisite: chưa có. Independent acceptance: artifact không bị nhận nhầm khi ghi dở, cùng input cho cùng fingerprint/seed, CLI core chạy không cần GPU.
@@ -28,23 +32,23 @@ Prerequisite: T004. Independent acceptance: mỗi attempt có time/status/VRAM r
 - [ ] T007 [P02] Implement `measure_stage`, `CostRecorder` và cost schema trong `src/geopreserve/telemetry.py`, `src/geopreserve/records.py`; ghi phase/stage/method/candidate/job/attempt/input hashes và allocated/reserved VRAM có missing reason.
 - [ ] T008 [P02] Chạy lại `tests/unit/test_telemetry.py`; xác minh synchronize quanh GPU compute, failure event không mất, peaks 2/3 GiB gộp max3, không tự thay NA bằng 0.
 
-## P03 — Inventory và near-duplicate đề xuất/chờ xác nhận
+## P03 — Inventory ảnh độc lập
 
-Prerequisite: T008. Independent acceptance: xuất gợi ý và UI thật, không tự union một cạnh pending/reject.
+Prerequisite: T008. Nghiệm thu khi kiểm kê giữ đủ ảnh và label, không có bước phát hiện, gộp nhóm hoặc chờ duyệt gần trùng. Người dùng đã xác nhận dataset độc lập ngày 21/12/2026.
 
-- [ ] T009 [P03] Viết fixtures EXIF/RGB, Unicode/space paths, symlink thoát root, ảnh lỗi/label conflict, DCT/Hamming candidates và A–B confirm/B–C pending/reject trong `tests/unit/test_inventory.py`, `tests/unit/test_near_duplicates.py`, `tests/integration/test_near_review.py`.
-- [ ] T010 [P03] Chạy `python -m pytest tests/unit/test_inventory.py tests/unit/test_near_duplicates.py tests/integration/test_near_review.py -q`; xác nhận fail theo các interface P03.
-- [ ] T011 [P03] Tạo `src/geopreserve/data/{inventory,near_duplicates,duplicates}.py`, `src/geopreserve/review/near.py`; implement inventory labels khai báo rõ, pHash64/BK-tree hoặc block search, score/config candidate provenance, UI HTML ảnh gốc/cặp/nhóm/cạnh, import quyết định/review_complete và union chỉ exact+confirmed.
-- [ ] T012 [P03] Chạy lại `python -m pytest tests/unit/test_inventory.py tests/unit/test_near_duplicates.py tests/integration/test_near_review.py -q`; xác minh inventory/candidate hash cũ bị từ chối, pending mặc định, group edit/pair decision không kéo thành viên chưa xác nhận, cross-label conflict báo rõ và HTML escape đúng.
+- [ ] T009 [P03] Viết fixtures EXIF/RGB, Unicode/space paths, symlink thoát root, ảnh lỗi, ID lặp, label không hợp lệ và hash cache trong `tests/unit/test_inventory.py`, `tests/integration/test_inventory_cli.py`.
+- [ ] T010 [P03] Chạy `python -m pytest tests/unit/test_inventory.py tests/integration/test_inventory_cli.py -q`, xác nhận fail vì thiếu hành vi inventory theo P03.
+- [ ] T011 [P03] Tạo `src/geopreserve/data/inventory.py`, implement kiểm kê ảnh và label tường minh, ghi hash toàn vẹn và xác nhận dataset độc lập vào metadata. Tích hợp CLI inventory, không cần detector hoặc quyết định gần trùng.
+- [ ] T012 [P03] Chạy lại hai test file P03, kiểm đầy đủ bản ghi, lỗi theo file, stale hash bị từ chối, cache ảnh không đổi được tái dùng và CLI trả mã thoát đúng.
 
 ## P04 — Split lock, ngân sách và slot chung
 
-Prerequisite: T012. Independent acceptance: nhóm không giao split, ngân sách và condition/noise plan đúng và tái lập.
+Prerequisite: T012. Independent acceptance: ảnh không giao split, ngân sách và condition/noise plan đúng và tái lập.
 
-- [ ] T013 [P04] Viết cases m=1/2/3/14/15, group nhiều ảnh, exact/confirmed leakage và budget0/4/44/16/0, q/r medium, 4 mã tail trong `tests/unit/test_split_slots.py`.
+- [ ] T013 [P04] Viết cases m=1/2/3/14/15 ảnh, ID gán nhiều split và budget0/4/44/16/0, q/r medium, 4 mã tail trong `tests/unit/test_split_slots.py`.
 - [ ] T014 [P04] Chạy `python -m pytest tests/unit/test_split_slots.py -q`; xác nhận thiếu split/slot interfaces theo P04.
-- [ ] T015 [P04] Implement `make_split/build_slots/lock_split` trong `src/geopreserve/data/{split,slots}.py`; một RNG CPython3.12 seed42, label IDs/ngân sách tính từ manifest, chặn near review chưa complete, schema lock có candidate/review hashes.
-- [ ] T016 [P04] Chạy lại `tests/unit/test_split_slots.py`; so golden manifest lặp lại/shard đảo thứ tự, no ID/hash/group leakage và N_c khác n_c/number of groups đúng spec.
+- [ ] T015 [P04] Implement `make_split/build_slots/lock_split` trong `src/geopreserve/data/{split,slots}.py`; một RNG CPython3.12 seed42, label IDs/ngân sách tính từ manifest, mỗi ảnh là đơn vị độc lập, schema lock có inventory/split hashes và xác nhận dataset độc lập.
+- [ ] T016 [P04] Chạy lại `tests/unit/test_split_slots.py`; so golden manifest lặp lại/shard đảo thứ tự, không giao ID giữa các split và N_c khác n_c đúng spec.
 
 ## P05 — Preflight, Slurm và submit registry
 
@@ -59,18 +63,18 @@ Prerequisite: T008; có thể làm độc lập P03/P04 sau nền tảng, không
 
 Prerequisite: T020. Independent acceptance: các processor đúng fit/padding/normalize và từng model thật load đúng revision trên GPU.
 
-- [ ] T021 [P06] Viết preprocessing/letterbox tests trong `tests/unit/test_preprocess.py` và explicit GPU load checks trong `tests/gpu/test_model_load.py`; GPU không có phải báo skip/block, không pass giả.
+- [ ] T021 [P06] Viết preprocessing/letterbox tests trong `tests/unit/test_preprocess.py` và explicit GPU load checks trong `tests/gpu/test_model_load.py`; GPU không có phải báo skip/block, không pass giả. Thêm `tests/gpu/test_diffusion_feasibility.py` với mask/depth fixture, kiểm trực tiếp đầu vào hai model và ảnh đầu ra theo GEN-08.
 - [ ] T022 [P06] Chạy `python -m pytest tests/unit/test_preprocess.py -q` trước implementation; kiểm tra GPU-test configuration từ chối tuyên bố smoke đã pass khi chưa có log/device record.
-- [ ] T023 [P06] Implement `src/geopreserve/models/{registry,preprocess}.py` và `scripts/uit_setup.sh`; khi được giao triển khai, đọc nguồn chính thức để chọn version, pin model revisions/caches và ghi metadata môi trường; không thay model nếu quyền truy cập/API bị chặn.
-- [ ] T024 [P06] Chạy `tests/unit/test_preprocess.py`, submit `tests/gpu/test_model_load.py` trên UIT sau preflight; lưu actual environment export/checksums/job IDs trong `docs/runbooks/uit.md`, chỉ khóa dependency sau load/inference thật.
+- [ ] T023 [P06] Implement `src/geopreserve/models/{registry,preprocess}.py` và `scripts/uit_setup.sh`; khi được giao triển khai, đọc nguồn chính thức để chọn version, pin model revisions/caches và ghi metadata môi trường; không thay model nếu quyền truy cập/API bị chặn. Tạo phần load SD1.5 Inpainting + ControlNet Depth dùng chung với P10 ở `src/geopreserve/models/diffusion.py`.
+- [ ] T024 [P06] Chạy `tests/unit/test_preprocess.py`, submit `tests/gpu/test_model_load.py` trên UIT sau preflight; lưu actual environment export/checksums/job IDs trong `docs/runbooks/uit.md`, chỉ khóa dependency sau load/inference thật. Chạy thêm `python -m pytest tests/gpu/test_diffusion_feasibility.py -q` trong job UIT. Kiểm U-Net 9 và ControlNet 4 kênh, FP16/FP32, TF32 tắt, cả hai độ phân giải gốc, DPM-Solver++ A–D, peak VRAM và runtime. Lưu log, job ID, profile và PNG trước khi kết luận đạt.
 
 ## P07 — Segmentation, depth và prototype train
 
 Prerequisite: T016/T024. Independent acceptance: model adapter đúng masks/depth/embedding và artifact dùng chung có lineage/cost rõ.
 
-- [ ] T025 [P07] Viết tests T1 empty→box/dilation, non-T1 empty giữ thận trọng, normalized prototype/top5/tie/weak confuser trong `tests/unit/test_shared_artifacts.py`; chuẩn bị real inference checks trong `tests/gpu/test_shared_models.py`.
+- [ ] T025 [P07] Viết tests T1 empty→box/dilation, non-T1 empty giữ thận trọng, normalized prototype/top5/tie/weak confuser trong `tests/unit/test_shared_artifacts.py`. Kiểm cấu hình GroundingDINO Base/Swin-B, box/text 0,35/0,25, resize giữ tỷ lệ 800/max1333, NMS cùng nhãn IoU0,50 và box XYXY tọa độ gốc. Kiểm cache Tiny/ngưỡng cũ bị từ chối, embedding/depth độc lập vẫn dùng lại. Chuẩn bị kiểm tra pretrained/frozen/FP32/CUDA thực tế trong `tests/gpu/test_shared_models.py`.
 - [ ] T026 [P07] Chạy `python -m pytest tests/unit/test_shared_artifacts.py -q`; xác nhận fail theo P07.
-- [ ] T027 [P07] Implement `src/geopreserve/models/{segmentation,depth,embedding}.py`; detector/SAM theo prompts/thresholds gốc, depth theo original coordinates, DINO chỉ train thật gồm head/singleton, prototypes và confusers từ shard merge đúng thứ tự; đo cost qua P02.
+- [ ] T027 [P07] Implement `src/geopreserve/models/{segmentation,depth,embedding}.py` và cấu hình detector trong `configs/base.json`. Dùng `IDEA-Research/grounding-dino-base`, Swin-B pretrained/frozen, FP32 trên CUDA, resize giữ tỷ lệ 800/max1333, ngưỡng box/text 0,35/0,25, class-aware NMS IoU0,50, box XYXY gốc và cache theo revision/config/input hash. Giữ prompts, SAM 2.1 và biên T1 theo kiến trúc. Depth theo original coordinates, DINO chỉ train thật gồm head/singleton, prototypes/confusers merge đúng thứ tự. Đo cost qua P02.
 - [ ] T028 [P07] Chạy lại unit và GPU smoke P07 ở hai kích thước nguồn; lưu masks/shapes/normalization/VRAM/runtime trong `docs/runbooks/verification.md`, kiểm tra cache hit không nhân lại compute shared artifacts.
 
 ## P08 — Region evidence B2/B3 và cờ chung
@@ -98,7 +102,7 @@ Prerequisite: T024/T036. Independent acceptance: inpaint9 + ControlNet4 chạy t
 - [ ] T037 [P10] Viết shape/pad/edit0-keep1/token≤77/active steps30-32-35-40 checks trong `tests/unit/test_diffusion_inputs.py` và real pipeline checks trong `tests/gpu/test_diffusion.py`.
 - [ ] T038 [P10] Chạy `python -m pytest tests/unit/test_diffusion_inputs.py -q` trước adapter; xác nhận assertion shape/scheduler có thể bắt resize/truncate sai, không chỉ dùng mock trả shape mong muốn.
 - [ ] T039 [P10] Implement `src/geopreserve/models/diffusion.py`; VAE/reference/masked image path đúng, FloatRGB sRGB [0,1], metadata resolved scheduler/steps, FP16/FP32 đúng spec, original-size pad/crop; dùng telemetry/model revision P02/P06.
-- [ ] T040 [P10] Chạy unit và GPU smoke ở1536×662/1030×703; lưu model tensor-channel/dtype, ảnh gốc-size, peak allocated/reserved VRAM và time trong `docs/runbooks/verification.md`; nếu không vừa VRAM chọn profile khác hoặc báo blocker, không resize.
+- [ ] T040 [P10] Chạy unit và GPU smoke ở1536×662/1030×703; lưu model tensor-channel/dtype, ảnh gốc-size, peak allocated/reserved VRAM và time trong `docs/runbooks/verification.md`; nếu không vừa VRAM chọn profile khác hoặc báo blocker, không resize. Chạy đầy đủ từ depth P07 và mask/route P09 đến PNG ghép, kiểm K sau đọc lại dù P06 đã đạt.
 
 ## P11 — Runner, kiểm tra kỹ thuật và resume generation
 
@@ -129,6 +133,8 @@ Prerequisite: T028/T048. Independent acceptance: Stage4 read-only, matched diagn
 
 ## P14 — Classifier, sampler, F1 và LR
 
+T053–T056 áp dụng miền seed classifier [1, 2408], gồm cả hai đầu. Implementation dùng `random.Random(42).sample(range(1, 2409), 3)` và lưu danh sách dùng chung. Trong `tests/unit/test_sampler_schedule.py`, kiểm ba số nguyên khác nhau, đúng miền, tái lập cùng root và sampling population đúng hai biên. Giữ nguyên seed split và quy tắc seed con sinh ảnh.
+
 Prerequisite: T016/T048. Independent acceptance: train configuration/schedule và124-class support-aware F1 đúng.
 
 - [ ] T053 [P14] Viết confusion124/support/unsupported prediction/group NA/mean semantics trong `tests/unit/test_classification.py`; seed/head init/order/N129-batch128/warmup-cosine trong `tests/unit/test_sampler_schedule.py`.
@@ -149,10 +155,10 @@ Prerequisite: T020/T056. Independent acceptance: interrupted/continuous state t�
 
 Prerequisite: T048/T052/T060. Independent acceptance: candidate so trên giao riêng từng đợt, một seed chung, chỉ một nhóm thay đổi và không reuse F1 sai manifest.
 
-- [ ] T061 [P16] Viết cases same-count/different-slots, empty/lost group intersection, candidate approval trước giao, fixed pilot seed, group sequential/baseline update và stale baseline-run reuse trong `tests/unit/test_pilot.py`, `tests/integration/test_pilot_rounds.py`.
+- [ ] T061 [P16] Viết cases same-count/different-slots, empty/lost group intersection, candidate approval trước giao, fixed pilot seed, group sequential/baseline update và stale baseline-run reuse trong `tests/unit/test_pilot.py`, `tests/integration/test_pilot_rounds.py`. Thử thiếu xác nhận, đổi hash, candidate ngoài danh sách, hai job tranh ngân sách, retry vượt trần và chưa có người chọn khi năm chỉ số đánh đổi.
 - [ ] T062 [P16] Chạy `python -m pytest tests/unit/test_pilot.py tests/integration/test_pilot_rounds.py -q`; xác nhận fail theo P16.
-- [ ] T063 [P16] Implement `src/geopreserve/experiments/{pilot,locks}.py`; round/baseline/candidate manifest, generic matching P12, comparison lock trước train, approval denominators và requested/kept/matched counts, evidence→feasibility→diffusion schedule không Cartesian Product, user selection mỗi đợt và experiment lock chung ablation.
-- [ ] T064 [P16] Chạy lại `python -m pytest tests/unit/test_pilot.py tests/integration/test_pilot_rounds.py -q`; baseline đổi matched-manifest phải train lại trong pilot nếu không có run cùng hash/config/seed, không so F1 trực tiếp khác đợt; pilot1seed/main3seed, Tail/Medium candidate preference không đổi checkpoint-Macro, không sử dụng Test.
+- [ ] T063 [P16] Implement `src/geopreserve/experiments/{pilot,locks}.py`; round/baseline/candidate manifest, generic matching P12, comparison lock trước train, approval denominators và requested/kept/matched counts, evidence→feasibility→diffusion schedule không Cartesian Product, user selection mỗi đợt và experiment lock chung ablation. Tạo dự toán và khóa xác nhận theo P16. Nối kiểm tra ngân sách với `src/geopreserve/uit/registry.py` và `src/geopreserve/uit/slurm.py` trước mỗi lần submit pilot.
+- [ ] T064 [P16] Chạy lại `python -m pytest tests/unit/test_pilot.py tests/integration/test_pilot_rounds.py -q`; baseline đổi matched-manifest phải train lại trong pilot nếu không có run cùng hash/config/seed, không so F1 trực tiếp khác đợt; pilot1seed/main3seed, Tail/Medium candidate preference không đổi checkpoint-Macro, không sử dụng Test. Kiểm trường hợp dừng sớm, từ chối submit sai kế hoạch và chặn chuyển đợt khi thiếu lựa chọn người dùng.
 
 ## P17 — Matrix, báo cáo paper và computational cost
 
@@ -168,8 +174,8 @@ Prerequisite: T008/T020/T052/T060/T064. Independent acceptance: matrix15/18 gi�
 Prerequisite: T004–T068 theo package dependencies. Independent acceptance: workflow chạy được từ CLI, human gates đúng và mọi số đo có artifact/job thật.
 
 - [ ] T069 [P18] Viết CLI workflow fixture trong `tests/integration/test_cli_workflow.py`, real GPU subset trong `tests/gpu/test_end_to_end.py`; test sai source split/hash/schema fail trước compute và human gate không có decision thì không submit nhánh phụ thuộc.
-- [ ] T070 [P18] Chạy `python -m pytest tests/integration/test_cli_workflow.py -q`; xác nhận fail do các command chưa wired hoặc thiếu contract, không coi skip GPU là đạt end-to-end.
-- [ ] T071 [P18] Wire toàn bộ command theo P18 vào `src/geopreserve/cli.py`, tạo `scripts/uit_worker.sh` và cập nhật `uit/{worker,slurm}.py`; đảm bảo shard/run/resume/dry-run, signal statuses và cost-report dùng chung implementation.
+- [ ] T070 [P18] Chạy `python -m pytest tests/integration/test_cli_workflow.py -q` để kiểm tra chuyển giao artifact giữa các lệnh đã tích hợp. Phân biệt lỗi hợp đồng liên stage với GPU test bị bỏ qua.
+- [ ] T071 [P18] Hoàn thiện luồng end-to-end qua `scripts/uit_worker.sh` và `src/geopreserve/uit/{worker,slurm}.py`. Kiểm shard, resume, trạng thái dừng, các mốc duyệt và báo cáo chi phí dùng chung CLI đã tích hợp ở P01–P17.
 - [ ] T072 [P18] Chạy `python -m pytest tests/unit tests/integration -q`, rồi GPU end-to-end+resume trên UIT sau preflight; ghi lệnh/log/job IDs và limitations thật vào `docs/runbooks/{uit,experiments,verification}.md`, không đánh dấu hoàn tất nếu test liên quan còn fail/block.
 
 ## Vận hành dữ liệu thật sau khi được giao triển khai
@@ -178,9 +184,9 @@ Prerequisite: code cần thiết đã kiểm chứng; không thực hiện trong
 
 - [ ] T073 [OPS] Chạy preflight thật qua alias UIT theo `ssh_uit.md`, xác minh layout ảnh/label, association/QoS/disk và project root riêng; ghi kết quả quan sát trong `docs/runbooks/uit.md` và `artifacts/preflight/`, không sửa dataset gốc.
 - [ ] T074 [OPS] Tạo môi trường/cache riêng, load/smoke model và đo hardware/time/VRAM, pin dependency/model revisions sau pass; ghi actual environment lock và profile đã đo trong `locks/`, `docs/runbooks/uit.md`; giữ artifact smoke tách khỏi pilot/main.
-- [ ] T075 [OPS] Nộp inventory+near-proposal job thật, xuất `reviews/near/` cho người dùng xác nhận; import đúng revision/candidate set, xử lý label conflicts theo quyết định người dùng rồi khóa inventory/groups/split/slots trong `locks/`, `artifacts/splits/`.
-- [ ] T076 [OPS] Chạy shared artifacts train-only vào `artifacts/shared/`; lập pilot schedule/round đầu và candidate list hữu hạn với values/nguồn/seed/budget cụ thể trong `locks/pilot/`, khóa trước khi sinh ảnh và không tự mở rộng Cartesian Product.
-- [ ] T077 [OPS] Chạy lần lượt từng nhóm pilot, xuất ảnh tại `reviews/pilot/` chờ người dùng duyệt toàn đợt; khóa giao/approval reports rồi chạy classifier cùng seed trên giao, xuất metric/F1/cost tại `reports/pilot/`; nhận lựa chọn người dùng và chuyển baseline đúng hash tới final experiment lock.
+- [ ] T075 [OPS] Nộp inventory thật, kiểm kết quả file/label, chia trực tiếp ảnh độc lập theo lớp và khóa inventory/split/slots trong `locks/`, `artifacts/splits/` theo xác nhận người dùng ngày 21/12/2026. Không có job phát hiện/gộp hay mốc duyệt ảnh trùng trước split.
+- [ ] T076 [OPS] Sau khi có số đo smoke UIT và shared artifacts train-only, xuất `reports/pilot/budget.csv` cho toàn pilot và từng đợt theo mục 03.2. Ghi các candidate và giá trị cụ thể, ảnh sinh, lượt classifier kể cả baseline, GPU-hours theo profile, dự phòng, trần tổng và tiêu chí dừng. Trình người dùng thống nhất đánh đổi Tail F1, Medium F1, Macro-F1, approval rate và cost. Chờ xác nhận cả hai nội dung rồi lưu phiên bản đã duyệt trong `locks/pilot/` trước job pilot đầu tiên.
+- [ ] T077 [OPS] Kiểm hash kế hoạch đã duyệt, danh sách và trần còn lại trước mỗi job kể cả retry. Dừng theo tiêu chí đã khóa, không tự mở rộng danh sách hoặc chọn candidate. Chạy lần lượt từng nhóm pilot, xuất ảnh tại `reviews/pilot/` chờ người dùng duyệt toàn đợt; khóa giao/approval reports rồi chạy classifier cùng seed trên giao, xuất metric/F1/cost tại `reports/pilot/`; nhận lựa chọn người dùng và chuyển baseline đúng hash tới final experiment lock.
 - [ ] T078 [OPS] Theo experiment lock, tự submit/follow/resume pools B1/B2/B3/T vào `artifacts/main/`; xuất `reviews/main/`, import người dùng duyệt, trình thiếu budget nếu có và khóa RQ1/RQ2 vào `manifests/main/`; không tự sinh bù hoặc thêm condition-matched train.
 - [ ] T079 [OPS] Chạy Stage4, matched condition/gain diagnostics và matrix15/18 chính thức ba seed theo locked manifests; theo dõi continuation đến complete, chọn best từng run và evaluate Test cuối đúng một evaluation hoàn chỉnh; lưu trong `runs/`, `reports/main/` và job registry `slurm/`.
 - [ ] T080 [OPS] Bàn giao code/config/checkpoint/ảnh/review/manifest/provenance, bảng4F1/6metric/paired deltas và cost-stage/gen-time/peak-VRAM/GPU-hours theo MIG, pilot/main/tổng thực chi tại `reports/`; ghi mọi pending/failed/NA/missing thay vì điền số giả hoặc tuyên bố hoàn tất khi job còn chạy.
@@ -210,14 +216,14 @@ Prerequisite: code cần thiết đã kiểm chứng; không thực hiện trong
 
 Sau P02, P03/P04 và P05/P06 có thể tiến hành độc lập vì file/đầu ra khác nhau. Sau P12, P13 và P14/P15 có thể phát triển độc lập trước hợp tại P16. Registry/CLI/schema có shared files thì giữ sửa tuần tự. Song song job Slurm chỉ khi dependency/artifact lock và giới hạn association cho phép; bảng này không chỉ định spawn subagent.
 
-Đợt bàn giao đầu tiên có ích là P01–P05 với inventory/candidate và UI near-review thật; không gọi đó là toàn bộ code thí nghiệm hoàn tất. Người dùng chưa xác nhận gần trùng chỉ chặn compute phụ thuộc split thật, không chặn viết/kiểm thử các module bằng fixture.
+Đợt bàn giao đầu tiên có ích là P01–P05 với inventory và split ảnh độc lập thật; không gọi đó là toàn bộ code thí nghiệm hoàn tất. Dùng split lock đã xác minh làm đầu vào các stage tiếp theo.
 
 ## Truy vết specs → task
 
 | Yêu cầu / nhóm kiểm chứng | Package và task sở hữu |
 |---|---|
 | Schema/canonical hashes/atomic locks/RNG | P01: T001–T004 |
-| DATA-01, DATA-02, DATA-07, đề xuất near-duplicate và manual-only grouping | P03: T009–T012; vận hành T075 |
+| DATA-01, DATA-02, inventory ảnh độc lập | P03: T009–T012, vận hành T075 |
 | DATA-03–06, split/budget/slots | P04: T013–T016 |
 | UIT-01, submit lost response/dry-run | P05: T017–T020 |
 | Model/preprocessing/shared artifacts, SCORE-01 | P06/P07: T021–T028 |
@@ -234,6 +240,9 @@ Sau P02, P03/P04 và P05/P06 có thể tiến hành độc lập vì file/đầu
 | LOCK-01, fair ablation/main3seeds | P01/P16/P17: T001–T004, T061–T068 |
 | CLS-04, matrix15/18/báo cáo mean/SD/deltas | P17: T065–T068 |
 | COST-01, COST-02, stage time/gen mean/peak VRAM/GPU-hours | P02: T005–T008; P17: T065–T068; đo mọi package và T073–T080 |
+| CLI-01, LOCK-02 | T001–T072 theo bảng CLI và cache từng package trong plan |
+| GEN-08, kiểm chứng sớm và tích hợp đầy đủ | T021–T024, T037–T040 |
+| PILOT-03, PILOT-04, duyệt ngân sách, tiêu chí và từng lựa chọn | T061–T064, T076–T077 |
 | End-to-end, runbooks, bàn giao thật | P18: T069–T072; OPS: T073–T080 |
 
 Tổng cộng **80 task**: 18 package × 4 bước =72 task code/verification, cộng8 task vận hành thật. Chưa task nào được đánh dấu hoàn tất chỉ từ việc viết các tài liệu này.

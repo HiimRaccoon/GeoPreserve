@@ -52,7 +52,7 @@ flowchart TD
 
 ### II.1. Kiểm kê UIT
 
-49.997 ảnh JPG gốc, 124 lớp. Mốc đối chiếu gồm 39.978 train, 5.007 validation và 5.012 test. **Số liệu khi chạy lấy từ manifest mới** sau kiểm tra trùng lặp. Không điều chỉnh seed hay chuyển ảnh thủ công để khớp bảng.
+49.997 ảnh JPG gốc, 124 lớp. Mốc đối chiếu gồm 39.978 train, 5.007 validation và 5.012 test. **Số liệu khi chạy lấy từ manifest mới** sau kiểm kê ảnh và nhãn. Không điều chỉnh seed hay chuyển ảnh thủ công để khớp bảng.
 
 | Nhóm theo số ảnh train thật $n_c$ | Lớp | Ảnh gốc | Train thật | Bổ sung dự kiến | Train sau bổ sung |
 |---|---:|---:|---:|---:|---:|
@@ -78,10 +78,10 @@ Theo kiểm kê UIT, 27 trong 40 lớp tail đủ điều kiện sinh, với 216
 ### II.2. Split phân tầng theo quốc gia
 
 - Đọc RGB đúng hướng EXIF. Khóa ID, nhãn, kích thước, đường dẫn tương đối và SHA-256 của kích thước cùng pixel RGB. Giữ ID lớp 0–123 nếu có, nếu thiếu thì đánh số theo tên UTF-8 tăng dần.
-- Gộp ảnh trùng pixel và các nhóm gần trùng đã xác nhận theo thành phần liên thông. ID nhóm là ID ảnh nhỏ nhất theo thứ tự chuỗi. Một nhóm chỉ thuộc một lớp và một tập. Dừng nếu xung đột nhãn. Ảnh độc lập tạo nhóm riêng.
-- Duyệt lớp theo ID tăng dần. Trong từng lớp, sắp ID nhóm theo chuỗi rồi xáo trộn bằng cùng một bộ sinh Mersenne Twister của CPython 3.12, khởi tạo **một lần với seed 42**. Phân bổ theo thứ tự train, validation, test.
+- Người dùng xác nhận ngày 21/12/2026 rằng dataset gốc không có ảnh trùng và mỗi ảnh độc lập. Chia trực tiếp từng ảnh, bỏ phát hiện, gộp nhóm và duyệt ảnh trùng trước split. Hash pixel được giữ để kiểm tra toàn vẹn và truy vết.
+- Duyệt lớp theo ID tăng dần. Trong từng lớp, sắp ID ảnh theo chuỗi rồi xáo trộn bằng cùng một bộ sinh Mersenne Twister của CPython 3.12, khởi tạo **một lần với seed 42**. Phân bổ theo thứ tự train, validation, test.
 
-Với $m$ nhóm độc lập trong lớp, mục tiêu 80/10/10 có quy tắc riêng cho lớp hiếm.
+Với $m$ ảnh độc lập trong lớp, mục tiêu 80/10/10 có quy tắc riêng cho lớp hiếm.
 
 $$
 h=\max\left(1,\left\lfloor\frac{m+5}{10}\right\rfloor\right),\qquad
@@ -93,7 +93,7 @@ h=\max\left(1,\left\lfloor\frac{m+5}{10}\right\rfloor\right),\qquad
 \end{cases}
 $$
 
-Các bộ ba trên đếm **nhóm**. Sau khi phân bổ, đếm **ảnh thật** để xác định $n_c$. Kiểm tra không giao ID, hash pixel hoặc nhóm. Lưu manifest và hash chuẩn. Benchmark tiếp theo nạp đúng manifest, không chia lại từ seed. Khóa nhóm lớp trước augmentation.
+Các bộ ba trên đếm **ảnh thật**. Sau khi phân bổ, đếm ảnh để xác định $n_c$. Kiểm tra mỗi ID ảnh chỉ thuộc một tập. Lưu manifest và hash chuẩn. Benchmark tiếp theo nạp đúng manifest, không chia lại từ seed. Khóa nhóm lớp trước augmentation.
 
 ### II.3. Ngân sách và seed
 
@@ -118,7 +118,7 @@ Một **slot** là một vị trí cần bổ sung, định danh bởi lớp và
 |---|---|
 | Sinh ảnh | Seed gốc 42 riêng. Chạy Stage 1–4 một lần cho mỗi phương pháp. Giữ nguyên ảnh qua ba lượt train |
 | Seed con | SHA-256 của mảng JSON UTF-8 gọn gồm seed gốc, tên luồng và khóa, lấy 8 byte đầu theo big-endian modulo $2^{63}$. Nguồn dùng lớp/vòng, điều kiện dùng lớp/ID ảnh, noise dùng lớp/slot. Chỉ số bắt đầu từ 0 |
-| Classifier | Khi khởi tạo Stage 5, bộ sinh Python riêng với seed 42 rút một lần 3 số khác nhau, không hoàn lại, từ 1 đến $2^{31}-1$. Lưu danh sách dùng chung, không ghi sẵn giá trị |
+| Classifier | Khi khởi tạo Stage 5, bộ sinh Python riêng với seed 42 rút một lần 3 số khác nhau, không hoàn lại, từ 1 đến 2408, gồm cả hai đầu. Dùng `random.Random(42).sample(range(1, 2409), 3)`. Lưu danh sách dùng chung, không ghi sẵn giá trị |
 | So sánh | Cùng seed classifier dùng chung khởi tạo head, thứ tự slot và quy tắc shuffle. Mỗi lượt train khởi tạo lại optimizer và scheduler |
 
 
@@ -126,7 +126,7 @@ Một **slot** là một vị trí cần bổ sung, định danh bởi lớp và
 
 ```mermaid
 flowchart TD
-A["Ảnh gốc và nhãn"] --> B["Gộp ảnh trùng và chia theo lớp"]
+A["Ảnh gốc và nhãn"] --> B["Chia ảnh độc lập theo lớp"]
     B --> C["Khóa train, validation và test"]
     C --> D["Đếm ảnh thật trong train"]
     D --> E{"Đủ điều kiện sinh?"}
@@ -145,7 +145,7 @@ Grounded SAM [1] và SAM 2 [2] cung cấp cơ chế phân vùng. Ba tầng bảo
 
 | Khối | Cấu hình |
 |---|---|
-| GroundingDINO | `IDEA-Research/grounding-dino-tiny`, cạnh ngắn 800, cạnh dài tối đa 1.333, ngưỡng box/text 0,40/0,30, NMS cùng nhãn IoU 0,50 |
+| GroundingDINO | `IDEA-Research/grounding-dino-base`, backbone Swin-B, pretrained, frozen, không fine-tune, FP32 trên CUDA. Resize giữ tỷ lệ, cạnh ngắn mục tiêu 800, cạnh dài tối đa 1333. Ngưỡng box/text 0,35/0,25, class-aware NMS cùng nhãn IoU 0,50. Box XYXY theo kích thước ảnh gốc, lưu cache |
 | SAM 2.1 | `facebook/sam2.1-hiera-large`, box XYXY gốc, một mask/box, logit > 0, trả mask về kích thước gốc |
 | Biên bảo vệ | T1 ưu tiên khi giao nhau. Nếu mask T1 rỗng, giữ cả box. Nở T1 bán kính $r=\max(2,\operatorname{round}(0.004\min(H,W)))$ pixel |
 
@@ -157,6 +157,8 @@ Grounded SAM [1] và SAM 2 [2] cung cấp cơ chế phân vùng. Ba tầng bảo
 | Cảnh đặc biệt | `tunnel. indoor room. car interior. covered parking lot.` | Hỗ trợ loại trừ hiệu ứng thời tiết ngoài trời |
 
 Chạy từng dòng prompt riêng. Vùng chưa biết và vùng có mask rỗng không được tự cấp quyền sửa. Toàn bộ model Stage 1–4 đóng băng. Dùng FP32 ngoài các khối FP16 ở V.3.
+
+Đổi từ Tiny sang Base và giảm ngưỡng nhằm hạn chế bỏ sót bằng chứng địa lý nhỏ. Mức cải thiện thực tế cần được kiểm tra trên ảnh nguồn. Cache Stage 1 phụ thuộc checkpoint/revision, preprocessing, ngưỡng box/text, NMS, prompt và hash ảnh. Cache Tiny hoặc ngưỡng cũ không dùng lại cho cấu hình mới. SAM 2.1 và biên bảo vệ giữ cấu hình trong bảng trên.
 
 
 ### III.1. Stage 1 pipeline

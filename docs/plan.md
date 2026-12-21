@@ -6,7 +6,7 @@
 
 **Architecture:** Python package với CLI theo stage và artifact schema/hash/lock bất biến. Thuật toán, model adapters, review, telemetry và Slurm có interface riêng; dữ liệu liên kết bằng ID/hash thay vì trạng thái ẩn. Các phân tích bổ sung chỉ đọc artifact, giữ nguyên RQ1/RQ2 và ma trận experiment.
 
-**Tech Stack:** Python 3.12, NumPy/Pillow/SciPy, PyTorch/torchvision, Transformers, Diffusers, SAM 2, LPIPS, pytest; stdlib `argparse`, JSON/JSONL/CSV, SQLite cho job registry và HTML tĩnh. Near-duplicate đề xuất dùng DCT perceptual hash 64 bit với Hamming distance theo block/BK-tree; threshold là cấu hình detector, không phải xác nhận tự động. Phiên bản GPU/dependency/model revision chỉ khóa sau kiểm tra tương thích thực tế; đây chưa phải môi trường đã xác minh.
+**Tech Stack:** Python 3.12, NumPy/Pillow/SciPy, PyTorch/torchvision, Transformers, Diffusers, SAM 2, LPIPS, pytest; stdlib `argparse`, JSON/JSONL/CSV, SQLite cho job registry và HTML tĩnh. Phiên bản GPU/dependency/model revision chỉ khóa sau kiểm tra tương thích thực tế; đây chưa phải môi trường đã xác minh.
 
 **Spec:** [docs/specs.md](specs.md), kèm [kiến trúc gốc](../GeoPreserve_Architecture_Pipeline_VI%20(1).md) và hướng dẫn UIT trong `ssh_uit.md` (chỉ lưu local, không đưa lên GitHub). Specs là nguồn yêu cầu; plan quyết định file/interface và tasks là thứ tự thực hiện.
 
@@ -14,8 +14,8 @@
 
 - Chỉ cập nhật tài liệu trong lượt hiện tại. Chưa kết nối/cài môi trường/sinh ảnh/nộp job.
 - Giữ nguyên model và kiến trúc, RQ1/RQ2, Real Only/T/B1/B2/B3, 15 hoặc 18 lượt classifier chính thức. Không thêm experiment để đo diagnostics/cost.
-- Dataset gốc chỉ đọc; gần trùng được đề xuất trước split và chỉ gộp sau xác nhận người dùng. Giữ nguyên các ảnh thành viên trong nhóm.
-- 124 nhãn; split theo nhóm bằng một RNG CPython 3.12 seed 42. Singleton gốc không augmentation; budget/slot theo specs.
+- Dataset gốc chỉ đọc. Người dùng xác nhận ngày 21/12/2026 rằng mỗi ảnh độc lập, không có ảnh trùng. Chia trực tiếp theo ảnh, bỏ phát hiện, gộp nhóm và duyệt gần trùng trước split.
+- 124 nhãn; split theo ảnh bằng một RNG CPython 3.12 seed 42. Singleton gốc không augmentation; budget/slot theo specs.
 - Model augmentation/prototype chỉ dùng train; pilot dùng Validation, không mở Test. Các tham số chính thức khóa chung ablation.
 - Pilot lần lượt nhóm bằng chứng → tính khả thi/diện tích → diffusion; candidate list hữu hạn từng đợt, không Cartesian Product. Một classifier seed cố định được dùng chung pilot, ba seed cho chính thức.
 - Classifier candidate cùng đợt dùng giao slot được duyệt và toàn train thật. Approval rate của từng candidate lấy trước giao; baseline sang đợt mới phải có run đúng giao mới.
@@ -31,7 +31,7 @@
 
 1. Hai pool cùng tổng số ảnh nhưng khác slot/lớp: phải lấy giao class/source/slot, không ghép theo số lượng hoặc hash ảnh; giao rỗng chặn classifier (P12/P16).
 2. Candidate thắng đợt trước nhưng giao đợt sau thay đổi: không tái sử dụng F1 cũ hoặc sửa các nhóm đã khóa ngầm (P16).
-3. Chuỗi gần trùng A–B được xác nhận, B–C pending/reject: C không được gộp chỉ vì chung nhóm đề xuất; sửa inventory làm quyết định cũ mất hiệu lực (P03).
+3. Mỗi ảnh phải được giữ thành một đơn vị split độc lập. ID lặp hoặc nhãn không hợp lệ bị báo lỗi và không làm mất ảnh trong inventory (P03/P04).
 4. Job đã được scheduler nhận nhưng response bị mất, hoặc `.batch`/`.extern` có accounting riêng: không submit đôi hoặc cộng GPU-hours hai lần; retry thật vẫn phải tính chi phí (P05/P17).
 5. Cùng requested condition nhưng khác executed condition/gain: loại khỏi matched diagnostic, không loại khỏi pool chính; gain thiếu không được suy đoán; peak VRAM thiếu không phải 0 (P13/P02).
 
@@ -44,7 +44,7 @@ configs/uit.json                  # Paths/resource requests, không chứa key/s
 src/geopreserve/
   cli.py, config.py, records.py, artifacts.py, randomness.py
   telemetry.py
-  data/inventory.py, near_duplicates.py, duplicates.py, split.py, slots.py
+  data/inventory.py, split.py, slots.py
   models/registry.py, preprocess.py, segmentation.py, depth.py
   models/embedding.py, streetclip.py, diffusion.py
   evidence/regions.py, controls.py, scoring.py
@@ -68,13 +68,38 @@ Các thư mục Python có `__init__.py`. CLI entry point `geopreserve = geopres
 | Kiểu | Ý nghĩa |
 |---|---|
 | `Config`, `ArtifactRef`, `RunContext`, `Shard` | Scientific config đầy đủ; path/hash/type; phase/config/model/input refs/output root; index/count |
-| `Inventory`, `NearCandidates`, `NearReview`, `DuplicateGroups` | Inventory+label map+errors; cặp/score/detector metadata; quyết định/review_complete; nhóm đã xác nhận |
+| `Inventory` | Inventory, label map, lỗi kiểm kê và xác nhận dataset độc lập |
 | `SplitBundle`, `SlotPlan` | Split+class summary+lock refs; slot/source/condition/noise plan |
 | `ModelRegistry`, `Segmentation`, `DepthMap`, `PrototypeTable`, `SourceEvidence` | Model revisions/cache; vùng ngữ nghĩa; depth+validity; class prototypes/confusers; B2/B3 scores+flags |
 | `PermissionMasks`, `Route`, `Proposal`, `TechnicalPool` | K/L/R+Li; requested/executed/gain/route; FloatRGB+inference metadata; valid/error/duplicate outputs |
 | `ReviewBundle`, `ReviewRevision`, `MatchedSlots`, `PoolLocks` | HTML+template+sidecar; decisions bất biến; class/source/slot keys+coverage; accepted/train manifests RQ1/RQ2 |
 | `TrainSpec`, `TrainResult`, `TrainState`, `CheckpointRef`, `EvaluationRef` | Run config/manifests/seed; status/best; đầy đủ state resume; checkpoint hashes; final-Test record |
 | `PilotRound`, `PilotSelection`, `ExperimentLock`, `CostEvent`, `ReportRef` | Candidate/group/baseline; lựa chọn người dùng; final config/seed/manifest refs; measured usage; file báo cáo+provenance |
+
+## Tích hợp CLI và kiểm tra cache theo package
+
+Đăng ký lệnh trong `src/geopreserve/cli.py` tại package sở hữu. P09–P11 mở rộng dần cùng lệnh generate từ lập route đến ghi pool. Kiểm thử qua entry point trong `tests/integration/test_cli_packages.py` với đầu vào hợp lệ và lỗi, kiểm mã thoát, artifact và tác dụng phụ. Với P02 và P06, kiểm chức năng qua lệnh hiện có. Mỗi package bổ sung ca kiểm thử trong file test của mình theo ma trận mục 02.4 của [specs](specs.md). Dùng bộ đếm lời gọi để phát hiện tính lại thừa và đọc cache cũ.
+
+| Package | CLI cần kiểm | Ca kiểm tra khi thay một đầu vào |
+|---|---|---|
+| P01 | --help và nạp cấu hình | Đổi schema hoặc checksum làm mất hiệu lực artifact, đổi đường dẫn log vẫn dùng lại |
+| P02 | Đo telemetry qua CLI nền | Không dùng lại event của attempt cũ, không làm đổi hash khoa học |
+| P03 | inventory | Pixel, nhãn hoặc danh sách ảnh đổi phải cập nhật inventory và các split phụ thuộc, giữ cache từng ảnh không đổi |
+| P04 | split, slots | Đổi danh sách ID hoặc quy tắc split phải kiểm lại split và slot, giữ cache inventory hợp lệ |
+| P05 | submit --dry-run, submit, status | Đổi hash đầu vào không nhận task cũ, đổi log không nhân job |
+| P06 | Kiểm tra model qua submit và status | Đổi revision hoặc preprocessing chặn cache model liên quan, giữ model khác |
+| P07 | segment, depth, embed-train, prototypes | Đổi GroundingDINO, ngưỡng box/text hoặc SAM tính lại segmentation và nhánh phụ thuộc, giữ embedding và depth. Đổi tập train kiểm lại prototype, giữ embedding ảnh cũ hợp lệ |
+| P08 | score | Đổi StreetCLIP tính lại cosine, đổi ngưỡng bằng chứng giữ cosine thô |
+| P09 | generate ở bước lập route | Đổi ngưỡng diện tích kiểm lại route, giữ điểm vùng. Đổi feather giữ đề xuất |
+| P10 | generate qua adapter thật | Đổi CFG, scheduler hoặc noise làm mất hiệu lực đề xuất, giữ depth |
+| P11 | generate theo shard và resume | Đổi gain B3 kiểm lại T, giữ các slot độc lập |
+| P12 | review-export, review-import, lock-pools | Đổi review kiểm lại giao và manifest, giữ PNG |
+| P13 | image-metrics, diagnostics | Đổi bộ lọc chỉ tính lại báo cáo liên quan, giữ pool và classifier |
+| P14 | train | Đổi seed tạo run khác, giữ metric ảnh |
+| P15 | train với resume, evaluate | Manifest khác chặn resume, cùng khóa trả kết quả đã hoàn tất |
+| P16 | pilot-plan, pilot-select, lock-config | Đổi ngân sách hoặc tiêu chí làm mất hiệu lực xác nhận, đổi giao chặn dùng lại F1 cũ |
+| P17 | experiment-matrix, report, cost-report | Đổi cách tổng hợp chỉ làm lại bảng tương ứng, giữ số đo gốc |
+| P18 | Toàn tuyến từ inventory đến report | Chạy lại với một thay đổi và đối chiếu danh sách stage thực sự chạy |
 
 ## Work packages
 
@@ -94,23 +119,23 @@ Mỗi Pxx tương ứng một phase trong [tasks.md](tasks.md). Test fixture dù
 
 **Produces:** `measure_stage(context: RunContext, stage: str, device: DeviceProbe) -> ContextManager[CostRecorder]`; `CostRecorder.add_counts(**counts: int) -> None`; `CostRecorder.finish(status: str) -> CostEvent`. `DeviceProbe` seam clock/synchronize/reset/read peaks; production dùng thiết bị thật, test dùng fake clock. Event có parent/attempt để aggregator phân biệt số đo con và allocation.
 
-**Tests:** đồng bộ trước/sau GPU compute, exception vẫn ghi failed event, load/I/O chỉ tách nếu đo được, CPU not-applicable và GPU missing NA, peak 2/3 GiB gộp max=3, không cộng=5. Tất cả stage/task dài tiếp theo dùng API này, kể cả proposal gần trùng.
+**Tests:** đồng bộ trước/sau GPU compute, exception vẫn ghi failed event, load/I/O chỉ tách nếu đo được, CPU not-applicable và GPU missing NA, peak 2/3 GiB gộp max=3, không cộng=5. Tất cả stage/task dài tiếp theo dùng API này.
 
-### P03 — Inventory, đề xuất gần trùng và giao diện xác nhận
+### P03 — Inventory ảnh độc lập
 
-**Files:** `data/{inventory,near_duplicates,duplicates}.py`, `review/near.py`, `tests/unit/test_inventory.py`, `tests/unit/test_near_duplicates.py`, `tests/integration/test_near_review.py` trong `src/geopreserve/` hoặc `tests/`; consumes P01/P02.
+**Files:** `src/geopreserve/data/inventory.py`, `tests/unit/test_inventory.py`, `tests/integration/test_inventory_cli.py`. Consumes P01/P02.
 
-**Produces:** `scan_inventory(root: Path, labels: LabelSource) -> Inventory`; `propose_near(inventory: Inventory, config: NearConfig) -> NearCandidates`; `export_near(candidates: NearCandidates, inventory: Inventory, out: Path) -> ReviewBundle`; `import_near(bundle: ReviewBundle, decisions: Path) -> NearReview`; `group_duplicates(inventory: Inventory, review: NearReview) -> DuplicateGroups`. LabelSource là class-directories hoặc bảng relative-path/label đã xác minh layout; NearConfig lưu pHash size/threshold/index algorithm. Bộ tìm kiếm không tạo ma trận O(N²) trên toàn dataset; xuất cả cặp khác label nếu đạt ngưỡng.
+**Produces:** `scan_inventory(root: Path, labels: LabelSource) -> Inventory`. LabelSource là class-directories hoặc bảng relative-path/label được xác minh qua preflight. Lưu xác nhận người dùng ngày 21/12/2026 trong metadata, giữ đầy đủ ảnh và hash toàn vẹn.
 
-**Tests:** EXIF/RGB và dimension+pixel hash, Unicode/path spaces/symlink ngoài root, ảnh lỗi, label conflict; ảnh gần nhau qua fixture DCT/Hamming có candidate nhưng chưa union. Cạnh A–B confirm/B–C pending/reject không gộp C; candidate group chỉnh được; stale inventory/candidate hash fail; mọi candidate phải xử lý trước complete. HTML escape label, giữ score/ID/original ảnh.
+**Tests:** EXIF/RGB, dimension+pixel hash, Unicode/path spaces, symlink ngoài root, file lỗi, ID lặp và label không xác định. Kiểm CLI inventory và cache cũ theo hash. Không tạo detector, nhóm ảnh hoặc gói duyệt gần trùng.
 
 ### P04 — Split lock và kế hoạch slot
 
 **Files:** `data/{split,slots}.py`, `tests/unit/test_split_slots.py`; consumes P03.
 
-**Produces:** `make_split(inventory: Inventory, groups: DuplicateGroups, review: NearReview) -> SplitBundle`; `build_slots(split: SplitBundle, config: Config) -> SlotPlan`; `lock_split(split: SplitBundle, slots: SlotPlan) -> ArtifactRef`.
+**Produces:** `make_split(inventory: Inventory) -> SplitBundle`; `build_slots(split: SplitBundle, config: Config) -> SlotPlan`; `lock_split(split: SplitBundle, slots: SlotPlan) -> ArtifactRef`.
 
-**Tests:** 1/2/3 nhóm →(1,0,0)/(1,0,1)/(1,1,1), m14/15 round đúng; nhóm nhiều ảnh giữ cùng split. Budget `(N,n)=(1,1),(2,1),(15,11),(106,84),(125,100)` →0,4,44,16,0; tail 4 request A/B/C/D/nguồn; medium q vòng/r dư; một RNG split seed42, seed con/shard không đổi source/noise. No ID/hash/group leakage.
+**Tests:** 1/2/3 ảnh →(1,0,0)/(1,0,1)/(1,1,1), m14/15 round đúng, mọi ID giữ nguyên và chỉ thuộc một split. Budget `(N,n)=(1,1),(2,1),(15,11),(106,84),(125,100)` →0,4,44,16,0; tail 4 request A/B/C/D/nguồn; medium q vòng/r dư; một RNG split seed42, seed con/shard không đổi source/noise. Không giao ID ảnh giữa các split.
 
 ### P05 — Preflight UIT và Slurm idempotent
 
@@ -122,6 +147,8 @@ Mỗi Pxx tương ứng một phase trong [tasks.md](tasks.md). Test fixture dù
 
 ### P06 — Model registry, preprocessing và môi trường
 
+**Kiểm tra khả thi sớm trên UIT.** Tạo `tests/gpu/test_diffusion_feasibility.py` và phần khởi tạo model dùng chung trong `models/diffusion.py`. Dùng ảnh fixture, mask và depth hợp lệ độc lập P07–P09. Kiểm đầu vào thực tế của U-Net 9 kênh và ControlNet 4 kênh, dtype từng module, TF32 tắt, pad/crop hai kích thước và scheduler A–D đúng mục 04.2 của specs. Ghi runtime đồng bộ, peak VRAM, profile, job ID, revision và PNG vào báo cáo smoke. Thiếu GPU hoặc chỉ load được trọng số chưa đạt P06. Không tạo run chính thức.
+
 **Files:** `models/{registry,preprocess}.py`, `scripts/uit_setup.sh`, `tests/unit/test_preprocess.py`, `tests/gpu/test_model_load.py`; consumes P05.
 
 **Produces:** `load_models(config: Config, names: Sequence[str]) -> ModelRegistry`; `prepare_image(rgb: RGB, spec: PreprocessSpec) -> Tensor`; `capture_environment() -> ArtifactRef`. PreprocessSpec có fit size/padding/normalize theo từng checkpoint, không tái sử dụng sai resize classifier cho diffusion.
@@ -129,6 +156,8 @@ Mỗi Pxx tương ứng một phase trong [tasks.md](tasks.md). Test fixture dù
 **Tests:** tỷ lệ/kích thước/màu letterbox và dtype; GPU load từng checkpoint đúng revision. Khi triển khai phải đọc tài liệu chính thức hiện hành của thư viện/model trước chọn version; pin environment sau smoke thật. Không thay checkpoint nếu gated/API không tương thích; báo blocker bằng log.
 
 ### P07 — Segmentation, depth, embedding train và confuser
+
+Detector dùng `IDEA-Research/grounding-dino-base`, backbone Swin-B, pretrained và frozen, FP32 trên CUDA. Resize giữ tỷ lệ với cạnh ngắn mục tiêu 800 và cạnh dài tối đa 1333, box threshold 0,35, text threshold 0,25, class-aware NMS IoU 0,50. Đưa box XYXY ở kích thước ảnh gốc vào SAM 2.1. Cache phải chứa revision và toàn bộ cấu hình detector liên quan. Kiểm thử cache Tiny hoặc ngưỡng cũ bị từ chối, còn embedding DINOv3 và depth độc lập được tái sử dụng.
 
 **Files:** `models/{segmentation,depth,embedding}.py`, `tests/unit/test_shared_artifacts.py`, `tests/gpu/test_shared_models.py`; consumes P04/P06.
 
@@ -153,6 +182,8 @@ Mỗi Pxx tương ứng một phase trong [tasks.md](tasks.md). Test fixture dù
 **Tests:** K/L/R rời-phủ kín, min permission khi overlap, B1 vẫn có cờ chung; E<5%/E=100%, loại R/sáng D/cảnh có mái và latent feasibility đúng; route không dựa quality sau sinh. Linear gain, L ratio0,80–1,20, feather và Keep byte-error=0 sau PNG; tiny/empty/border masks không NaN.
 
 ### P10 — Inpaint + ControlNet thật ở độ phân giải gốc
+
+Dùng lại phần khởi tạo đã kiểm ở P06. Chạy lại đầy đủ với mask và route P09, depth P07, ảnh tham chiếu, diffusion và ghép PNG. Kiểm byte K sau đọc lại. Fixture P06 không thay cho bài kiểm tra này.
 
 **Files:** `models/diffusion.py`, `tests/unit/test_diffusion_inputs.py`, `tests/gpu/test_diffusion.py`; consumes P06/P09.
 
@@ -186,6 +217,8 @@ Mỗi Pxx tương ứng một phase trong [tasks.md](tasks.md). Test fixture dù
 
 ### P14 — Classifier, F1, seed, sampler và schedule
 
+`classifier_seeds(root=42)` dùng `random.Random(root).sample(range(1, 2409), 3)`. Lưu kết quả một lần và dùng chung giữa các phương án. Kiểm thử đủ ba số nguyên khác nhau trong miền đóng [1, 2408], cùng root tái tạo cùng danh sách, và lời gọi sampling bao gồm đúng hai biên. Miền seed con sinh ảnh và seed split giữ theo kiến trúc.
+
 **Files:** `metrics/classification.py`, `training/{dataset,sampler,schedule,engine}.py`, `tests/unit/test_classification.py`, `tests/unit/test_sampler_schedule.py`; consumes P04/P12.
 
 **Produces:** `f1_report(confusion: Confusion, groups: Mapping[int, str]) -> ClassificationReport`; `classifier_seeds(root: int = 42) -> tuple[int, int, int]`; `epoch_order(ids: Sequence[str], seed: int, epoch: int) -> list[int]`; `lr_at(step: int, steps_per_epoch: int, config: Config) -> float`; `train(spec: TrainSpec) -> TrainResult`.
@@ -202,6 +235,10 @@ Mỗi Pxx tương ứng một phase trong [tasks.md](tasks.md). Test fixture dù
 
 ### P16 — Pilot tuần tự, giao slot từng đợt và config lock
 
+**Trước pilot thật.** Trong `experiments/pilot.py`, tạo `project_budget(rounds, smoke_rates) -> PilotBudget` và `check_submission(approval, request, usage) -> None`. Lập bảng theo mục 03.2 của specs, gồm baseline kế thừa, danh sách thay đổi hữu hạn toàn pilot, ảnh, lượt train, GPU-hours theo profile, trần tổng, dự phòng và quy tắc dừng. Trình cùng tiêu chí đánh đổi Tail F1, Medium F1, Macro-F1, tỷ lệ duyệt và chi phí. Ghi hash, người xác nhận và thời điểm trong `experiments/locks.py`. Lệnh pilot-plan được phép xuất dự toán trước xác nhận.
+
+Tại submit của P05, kiểm đúng hash, ID và cấu hình candidate, trần còn lại sau thực chi và phần đã đặt trước. Đặt trước chi phí trong cùng giao dịch registry để hai job không cùng tiêu phần còn lại. Áp dụng cả retry và continuation. Sau mỗi đợt, pilot-select chỉ nhập quyết định người dùng gắn với comparison lock, kể cả khi có một candidate vượt trội. Giữ nguyên quy tắc chọn checkpoint.
+
 **Files:** `experiments/{pilot,locks}.py`, `tests/unit/test_pilot.py`, `tests/integration/test_pilot_rounds.py`; consumes P12/P13/P15.
 
 **Produces:** `lock_round(round: PilotRound) -> ArtifactRef`; `lock_comparison(round: PilotRound, accepted: Mapping[str, ArtifactRef], reviews: Sequence[ReviewRevision]) -> MatchedSlots`; `pilot_train_specs(round: PilotRound, matched: MatchedSlots) -> list[TrainSpec]`; `advance_round(selection: PilotSelection, next_group: str) -> PilotRound`; `lock_experiment(selections: Sequence[PilotSelection], config: Config) -> ExperimentLock`.
@@ -216,26 +253,26 @@ Mỗi Pxx tương ứng một phase trong [tasks.md](tasks.md). Test fixture dù
 
 **Tests:** B3 manifest same→15, khác→18, diagnostic không thêm TrainSpec; sample SD ba seed và paired delta đúng. Hai allocation1800s/3600s×1device→1,5device-hours; steps trùng excluded, retries included, shared charged once, không cộng parent/child events vào allocations. Device profile khác giữ riêng, missing accounting incomplete/known subtotal; CPU-only not-applicable. Báo stage sum vs elapsed, load/review/queue riêng, generation end-to-end/diffusion-only/fallback mẫu số tường minh, cost whole output trước review, peak max không sum.
 
-### P18 — CLI tích hợp, runbooks và vận hành thật tới mốc người dùng
+### P18 — Kiểm thử end-to-end, runbooks và vận hành thật
 
 **Files:** `tests/integration/test_cli_workflow.py`, `tests/gpu/test_end_to_end.py`, `scripts/uit_worker.sh`, `docs/runbooks/{uit,experiments,verification}.md`; modify `cli.py`, `uit/{worker,slurm}.py`; consumes tất cả.
 
-**Produces:** CLI `inventory/near-propose/near-review-export/near-review-import/split/slots/segment/embed-train/prototypes/depth/score/generate/review-export/review-import/lock-pools/image-metrics/diagnostics/train/evaluate/pilot-plan/pilot-select/lock-config/experiment-matrix/report/cost-report/submit/status`. Tác vụ dài nhận shard/run ID/resume; worker không chứa bản sao thuật toán.
+**Kiểm tra toàn tuyến các lệnh đã tích hợp** `inventory/split/slots/segment/embed-train/prototypes/depth/score/generate/review-export/review-import/lock-pools/image-metrics/diagnostics/train/evaluate/pilot-plan/pilot-select/lock-config/experiment-matrix/report/cost-report/submit/status`. Tác vụ dài nhận shard/run ID/resume; worker không chứa bản sao thuật toán.
 
 **Tests:** end-to-end fixture chỉ dùng quyết định giả trong tests, GPU subset thật gắn smoke; stage/cost records có đủ provenance. API/class/mask/hash/test split sai fail trước compute. Slurm continuation tới completed phân biệt với clean stop. Commands trong runbook chỉ ghi sau chạy thật; dependency lock và profile chọn từ số đo thật.
 
-**Vận hành sau khi được giao implementation:** preflight → setup/smoke → inventory/candidate gần trùng và chờ xác nhận → split/shared artifacts → pilot theo đợt chờ duyệt/chọn → final lock → pool chính thức chờ duyệt/quyết định budget → metric/classifier/test/report. Agent tự submit job trong phạm vi đã giao, không tự điền bất kỳ human decision nào. Code/test độc lập có thể tiếp tục khi compute dữ liệu thật đang chờ.
+**Vận hành sau khi được giao implementation:** preflight → setup/smoke → inventory và split ảnh độc lập → split/shared artifacts → người dùng duyệt dự toán và tiêu chí → pilot theo đợt chờ duyệt/chọn → final lock → pool chính thức chờ duyệt/quyết định budget → metric/classifier/test/report. Agent tự submit job trong phạm vi đã giao, không tự điền bất kỳ human decision nào. Code/test độc lập có thể tiếp tục khi compute dữ liệu thật đang chờ.
 
 ## Dependencies và bàn giao
 
 Luồng core: `P01 → P02 → P03 → P04`; UIT có thể bắt đầu `P05 → P06` sau P02; `P07` cần P04/P06. Sau đó `P08 → P09 → P10 → P11 → P12`; metrics P13 và classifier P14 phát triển độc lập sau các prerequisite của chúng; `P15` cần P05/P14; `P16` cần P12/P13/P15; `P17 → P18` theo dependency ghi từng package. Đây là song song kỹ thuật khi có đủ đầu vào, không yêu cầu tự spawn agent.
 
-Mốc đầu tiên: code inventory + near-review thật để người dùng xác nhận. Mốc giữa: ảnh pilot từng đợt, comparison lock và approval/cost reports; ảnh chính thức, RQ locks, metrics/diagnostics. Mốc cuối: checkpoints/test/ba-seed report + paper cost tables và log job. Submit một job chưa phải hoàn tất experiment.
+Mốc đầu tiên: code inventory và split ảnh độc lập đã khóa. Mốc giữa: ảnh pilot từng đợt, comparison lock và approval/cost reports; ảnh chính thức, RQ locks, metrics/diagnostics. Mốc cuối: checkpoints/test/ba-seed report + paper cost tables và log job. Submit một job chưa phải hoàn tất experiment.
 
 ## Kiểm tra kế hoạch trước bàn giao
 
-- Specs nền và 5 bổ sung đều có package/test tương ứng; ma trận truy vết ở cuối [tasks](tasks.md).
+- Specs và các bổ sung đều có package/test tương ứng; ma trận truy vết ở cuối [tasks](tasks.md).
 - Kiểu dữ liệu/schema sở hữu bởi `records.py`; package sau dùng lại interface package trước, matching helper không hard-code ablation.
-- Plan không ấn định kết quả paper, threshold pilot tối ưu hoặc GPU profile chưa đo. Giá trị candidate cụ thể được khai báo trước mỗi đợt theo specs.
+- Plan không ấn định kết quả paper, threshold pilot tối ưu hoặc GPU profile chưa đo. Danh sách và giá trị thay đổi được duyệt trước toàn pilot. Mỗi đợt chỉ áp dụng các thay đổi đó lên baseline đã chọn.
 - Đã tách model/API verification thực tế khỏi thuật toán/mock tests, tách approval/pending thật khỏi fixtures.
 - Khuyến nghị thực hiện trực tiếp theo `executing-plans` khi người dùng giao triển khai. Các file hiện tại là tài liệu để review; chưa có task implementation nào hoàn tất.

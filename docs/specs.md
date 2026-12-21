@@ -4,7 +4,7 @@
 
 Ngày: 20/12/2026. Ngôn ngữ tài liệu và báo cáo cho người dùng: tiếng Việt.
 
-**Trạng thái: người dùng đã đồng ý specs nền; đã bổ sung 5 yêu cầu ngày 20/12/2026 để review cùng plan và tasks trước triển khai.** Tài liệu này chuyển kiến trúc đã chốt thành yêu cầu hệ thống, hợp đồng artifact và tiêu chí nghiệm thu. Đầu ra cuối cùng của dự án là code chạy toàn bộ thí nghiệm và các kết quả tái lập trên UIT. Lượt làm việc hiện tại chỉ cập nhật specs và viết [plan](plan.md), [tasks](tasks.md); chưa cài môi trường, sinh ảnh hoặc nộp job.
+**Đã duyệt kiến trúc và quy trình nền.** Sáu bổ sung dưới đây được trình review cùng [plan](plan.md) và [tasks](tasks.md) trước triển khai.
 
 ## Nguồn có thẩm quyền
 
@@ -19,11 +19,11 @@ Giữ nguyên kiến trúc. Nếu phát hiện hai yêu cầu xung đột hoặc
 
 | Nội dung | Quyết định |
 |---|---|
-| Công việc trước mắt | Bổ sung `docs/specs.md`, viết `docs/plan.md` và `docs/tasks.md`; chưa triển khai code hoặc nộp job |
+| Công việc trước mắt | Cập nhật tài liệu theo xác nhận dataset độc lập ngày 21/12/2026 |
 | Hiện trạng UIT | Chỉ có dataset; cần xây code, môi trường và artifact từ đầu |
 | Dữ liệu đầu vào | Chỉ ảnh và label; không giả định có GPS, metadata địa điểm hoặc split cũ |
 | Kiến trúc | Đã chốt theo tài liệu gốc |
-| Xác nhận ảnh gần trùng | Code đề xuất bằng perceptual hash hoặc embedding similarity và xuất giao diện; người dùng quyết định xác nhận, code không tự gộp gần trùng |
+| Dataset gốc | Người dùng xác nhận ngày 21/12/2026 rằng không có ảnh trùng, mỗi ảnh độc lập. Bỏ bước phát hiện, gộp nhóm và duyệt ảnh trùng trước split |
 | Thời gian Slurm | Mỗi job tối đa 3 ngày, tức 72 giờ |
 | Pilot | Sinh thử từ Train, đánh giá phân loại trên Validation; ưu tiên Tail F1 và Medium F1 |
 | So sánh classifier pilot | Dùng giao slot được duyệt của các candidate trong cùng đợt; báo riêng tỷ lệ duyệt từng candidate |
@@ -49,9 +49,9 @@ Giữ nguyên kiến trúc. Nếu phát hiện hai yêu cầu xung đột hoặc
 
 ```mermaid
 flowchart TD
-    A[Kiểm kê ảnh và label] --> A1[Code đề xuất cặp hoặc nhóm gần trùng]
-    A1 --> B[Người dùng xác nhận nhóm gần trùng]
+    A[Kiểm kê ảnh và label] --> B[Chia ảnh độc lập theo lớp]
     B --> C[Khóa split và slot]
+    C1 --> D[Pilot Train và Validation]
     C --> D[Pilot Train và Validation]
     D --> E[Người dùng chọn cấu hình từ ảnh và metric]
     E --> F[Khóa cấu hình chính thức]
@@ -66,7 +66,7 @@ flowchart TD
     M --> N[Đánh giá cuối cùng trên Test]
 ```
 
-Sau khi người dùng review specs và yêu cầu triển khai, agent thực hiện các thao tác kỹ thuật đã được giao mà không xin lại quyền nộp từng job. Các quyết định nghiên cứu thuộc người dùng gồm xác nhận gần trùng, chọn cấu hình khi hai F1 có đánh đổi, duyệt ảnh và xử lý ngân sách thiếu. Chỉ dừng nhánh công việc phụ thuộc quyết định đang thiếu; công việc độc lập có thể tiếp tục.
+Sau khi người dùng review specs và yêu cầu triển khai, agent thực hiện các thao tác kỹ thuật đã được giao mà không xin lại quyền nộp từng job. Các quyết định nghiên cứu thuộc người dùng gồm duyệt ngân sách và tiêu chí trước pilot, chọn candidate mỗi đợt, duyệt ảnh và xử lý ngân sách thiếu. Chỉ dừng nhánh công việc phụ thuộc quyết định đang thiếu; công việc độc lập có thể tiếp tục.
 
 ## Phạm vi và điều kiện hoàn tất
 
@@ -90,6 +90,8 @@ Mỗi lệnh nhận cấu hình tường minh và ghi cấu hình đã resolve v
 
 CLI tối thiểu có các nhóm tác vụ: `inventory`, `split`, `slots`, `segment`, `score`, `generate`, `review-export`, `review-import`, `lock-pools`, `image-metrics`, `train`, `evaluate`, `report`, `submit`, `status`. Đây là tên chức năng bắt buộc; entry point cụ thể được chốt khi viết code. Tác vụ dài hỗ trợ chọn shard hoặc run ID và tiếp tục run dở.
 
+Mỗi package đăng ký và kiểm thử lệnh thuộc phạm vi của mình ngay khi hoàn thành. Với thư viện dùng chung, kiểm qua lệnh gọi nó. Kiểm cả đầu ra và mã thoát khi đầu vào sai. P18 kiểm thử toàn tuyến các lệnh đã tích hợp.
+
 ### 2. Stage 0 — Inventory, split và slot
 
 #### Đầu vào và xử lý
@@ -97,22 +99,13 @@ CLI tối thiểu có các nhóm tác vụ: `inventory`, `split`, `slots`, `segm
 - Dataset nguồn chỉ đọc, gồm ảnh và label. Kiểm kê cách tổ chức thực tế trước khi viết bộ nạp; không suy diễn label từ cấu trúc chưa kiểm tra.
 - Decode đúng EXIF, chuyển RGB; lưu kích thước, nhãn, đường dẫn tương đối và hash pixel. Ảnh lỗi hoặc label không xác định phải được báo theo từng file trước khi khóa inventory.
 - Nếu có ID lớp hợp lệ 0–123 thì giữ nguyên; nếu chỉ có tên thì đánh số theo thứ tự UTF-8 tăng dần. Ánh xạ tên dùng cho prompt phải tách khỏi tên thư mục và được lưu rõ.
-- Tự động phát hiện trùng pixel. Chủ động đề xuất các cặp hoặc nhóm gần trùng bằng perceptual hash hoặc embedding similarity; lưu phương pháp, cấu hình, score và nguồn ảnh. Đây chỉ là đề xuất, không phải quan hệ đã xác nhận. Đầu ra xác nhận của người dùng theo [schema](#data-contracts) là điều kiện trước khi khóa split, kể cả khi không có nhóm gần trùng.
-- Gộp thành phần liên thông của quan hệ trùng pixel và gần trùng. Giữ các ảnh thành viên, không tự xóa ảnh hoặc giảm thành một ảnh đại diện. Dừng khi cùng nhóm có nhiều label.
-- Chia nhóm trong từng lớp bằng một RNG CPython 3.12 `random.Random(42)` khởi tạo một lần; thứ tự lớp và nhóm theo tài liệu gốc. Với `m >= 3`, `h = max(1, (m + 5) // 10)` và số nhóm train/val/test là `(m - 2h, h, h)`. Với `m = 1` dùng `(1,0,0)`; `m = 2` dùng `(1,0,1)`.
+- Theo xác nhận của người dùng ngày 21/12/2026, mỗi ảnh gốc là một đơn vị độc lập. Chia trực tiếp ảnh theo lớp, không có bước đề xuất, gộp hay duyệt ảnh trùng trước split.
+- Trong từng lớp, sắp ID ảnh theo chuỗi rồi xáo trộn bằng một RNG CPython 3.12 `random.Random(42)` khởi tạo một lần, duyệt lớp theo ID tăng dần. Với `m` ảnh, dùng `(m - 2h, h, h)` khi `m >= 3`, `h = max(1, (m + 5) // 10)`; với `m = 1` dùng `(1,0,0)`, `m = 2` dùng `(1,0,1)`.
 - Sau split, tính số ảnh thật `n_c`, nhóm Head ≥100, Medium 20–99, Tail 1–19; khóa nhóm trước augmentation. Mỗi lớp phải còn ảnh train.
-
-#### Đề xuất và xác nhận ảnh gần trùng
-
-Chạy trên inventory trước split; có thể đề xuất cả cặp khác label để phát hiện xung đột. Nếu dùng embedding, model phải đóng băng, có revision và preprocessing được lưu; embedding ở bước kiểm kê chỉ phục vụ phát hiện gần trùng, không dùng làm prototype/scoring địa lý từ validation/test sau split. Ngưỡng tìm ứng viên không được chọn bằng điểm classifier trên Test.
-
-Xuất HTML tĩnh hiển thị cặp ảnh hoặc nhóm gợi ý, ID, label, score/khoảng cách và ảnh gốc để người dùng đánh dấu xác nhận/không gần trùng/chưa quyết định. Cho phép xác nhận từng cặp hoặc chỉnh thành viên nhóm; nhóm ứng viên liên thông phải giữ danh sách cạnh để người dùng không vô tình xác nhận cả chuỗi. Mặc định mọi đề xuất đều pending. Code chỉ gộp theo cạnh/nhóm đã được người dùng xác nhận cùng các quan hệ trùng pixel; cạnh pending/reject không tham gia gộp. Một nhóm vẫn có thể hình thành qua tính bắc cầu của các cạnh đã xác nhận; lưu rõ đường dẫn xác nhận.
-
-Lưu hash inventory, candidate set, cấu hình detector và revision quyết định. Split chỉ khóa khi người dùng đánh dấu review hoàn tất, mọi đề xuất đã có quyết định và xung đột label đã được xử lý. Không tự sửa label hoặc âm thầm bỏ cặp khác label. Nếu dùng tìm kiếm ứng viên xấp xỉ, công bố tham số/giới hạn và không tuyên bố bảo đảm tìm hết ảnh gần trùng.
 
 #### Ngân sách
 
-`N_c` là số ảnh thật toàn lớp trước split, không phải số nhóm gần trùng. Giữ phân biệt này trong code và báo cáo.
+`N_c` là số ảnh thật toàn lớp trước split. `n_c` là số ảnh thật trong train sau split.
 
 | Điều kiện | Slot bổ sung |
 |---|---:|
@@ -121,17 +114,30 @@ Lưu hash inventory, candidate set, cấu hình detector và revision quyết đ
 | `20 <= n_c <= 99` | `100 - n_c` |
 | `n_c >= 100` | 0 |
 
-Một lớp có nhiều ảnh nhưng chỉ một nhóm độc lập không tự trở thành singleton gốc. Áp đúng `N_c` và báo tình huống này để diễn giải chất lượng split.
+Singleton gốc là lớp có đúng một ảnh thật trước split, tức `N_c = 1`.
 
 Phân nguồn theo các vòng hoán vị đầy đủ và phần dư, dùng seed con đúng quy tắc gốc. Mỗi slot có nguồn cố định dùng chung T/B1/B2/B3. Các số 49.997 ảnh, 2.377 ảnh bổ sung và 63 lớp đủ điều kiện là mốc tham khảo, không phải assert buộc manifest phải khớp.
 
 #### Điều kiện ra
 
-Khóa inventory, nhãn, kết quả gần trùng, split, nhóm lớp, ngân sách và slot. Không giao ID/hash/nhóm giữa các split. Tất cả stage sinh dữ liệu chỉ nhận source nằm trong train đã khóa.
+Khóa inventory, nhãn, split, nhóm lớp Head/Medium/Tail, ngân sách và slot. Mỗi ID ảnh chỉ thuộc một split. Tất cả stage sinh dữ liệu chỉ nhận source nằm trong train đã khóa.
 
 ### 3. Stage 1 — Phân vùng ngữ nghĩa
 
-Chạy GroundingDINO tiny và SAM 2.1 Hiera Large theo mục III của kiến trúc. Dùng nguyên prompt, resize detector, ngưỡng box/text và NMS; xử lý từng dòng prompt riêng. Mask đầu ra theo tọa độ ảnh gốc.
+Chạy GroundingDINO Base và SAM 2.1 Hiera Large theo mục III của kiến trúc. Xử lý từng dòng prompt riêng, giữ nguyên prompt ngữ nghĩa. Cấu hình GroundingDINO được cập nhật theo yêu cầu người dùng như sau.
+
+| Tham số | Cấu hình |
+|---|---|
+| Checkpoint / backbone | `IDEA-Research/grounding-dino-base` / Swin-B |
+| Trọng số và huấn luyện | Pretrained, frozen, không fine-tune |
+| Precision / device | FP32 / CUDA |
+| Resize | Giữ tỷ lệ, cạnh ngắn mục tiêu 800, cạnh dài tối đa 1333 |
+| Box / text threshold | 0,35 / 0,25 |
+| NMS | Class-aware, cùng nhãn, IoU 0,50 |
+| Bounding box | XYXY theo kích thước ảnh gốc trước khi đưa vào SAM |
+| Cache | Lưu để tái sử dụng khi input hash, model revision và scientific config liên quan khớp |
+
+Mục đích giảm ngưỡng là hạn chế bỏ sót biển báo, biển số, chữ viết và vạch đường nhỏ. Kiểm tra kết quả phân vùng thực tế trước khi kết luận hiệu quả. SAM 2.1 giữ một mask/box, logit > 0 và trả mask về kích thước gốc. Quy tắc bảo vệ T1 và bán kính nở biên giữ theo kiến trúc.
 
 Mỗi đối tượng lưu tier, label, box XYXY, detector score, mask và ID ổn định. T1 được ưu tiên khi giao nhau, nở biên theo công thức gốc; mask T1 rỗng thì giữ box. Mask rỗng khác và vùng chưa biết không tự được phép sửa.
 
@@ -200,7 +206,7 @@ Real Only không có sáu metric augmentation. Stage 4 không sửa manifest, kh
 
 Dùng đầy đủ cấu hình mục VII: EfficientNet-B0 ImageNet-1K V1, head 124, fine-tune toàn bộ, input fit 896×384 letterbox, 20 epoch, batch 128, FP32, CE không trọng số, AdamW và scheduler theo bước. Không tự giảm batch, thêm augmentation trực tuyến, weighted sampler, AMP hoặc TF32.
 
-Tạo ba seed classifier theo quy tắc mục II.3 và lưu một lần cho experiment chính thức. Cùng seed khởi tạo cùng head và dùng cùng quy tắc shuffle; mỗi run có model/optimizer/scheduler mới. Sắp tập train theo ID ổn định trước sinh hoán vị; trường hợp tập train khác số lượng không được tuyên bố thứ tự ảnh hoàn toàn giống nhau.
+Tạo ba seed classifier khác nhau, rút không hoàn lại từ 1 đến 2408, gồm cả hai đầu, bằng bộ sinh Python riêng khởi tạo seed 42. Dùng `random.Random(42).sample(range(1, 2409), 3)` và lưu danh sách một lần cho experiment chính thức. Cùng seed khởi tạo cùng head và dùng cùng quy tắc shuffle; mỗi run có model/optimizer/scheduler mới. Sắp tập train theo ID ổn định trước sinh hoán vị; trường hợp tập train khác số lượng không được tuyên bố thứ tự ảnh hoàn toàn giống nhau.
 
 Validate mỗi epoch. Chọn checkpoint theo Validation Macro-F1 chưa làm tròn, hòa chọn epoch sớm hơn. Quy tắc này áp dụng cả classifier pilot; ưu tiên Tail/Medium là quy tắc chọn cấu hình giữa các candidate, không thay tiêu chí chọn checkpoint.
 
@@ -242,7 +248,7 @@ Dùng JSON cho metadata nhỏ/cấu hình đã resolve, JSONL cho bảng bản g
 
 Mỗi artifact có `schema_version`, `artifact_type`, `run_id`, fingerprint cấu hình, hash đầu vào và trạng thái hoàn tất. ID ảnh lấy từ đường dẫn tương đối POSIX ổn định trong inventory, không từ đường dẫn tuyệt đối trên máy. Giữ riêng `image_id`, `pixel_hash` và file checksum; ảnh khác ID vẫn có thể trùng pixel.
 
-Quy ước triển khai hash pixel: SHA-256 trên width/height uint64 big-endian rồi byte RGB uint8 liên tiếp theo hàng sau EXIF. Ghi thuật toán/encoding vào schema. Đây là quy ước serialization cho yêu cầu hash kích thước và RGB của kiến trúc, không phải cơ chế phát hiện gần trùng.
+Quy ước triển khai hash pixel: SHA-256 trên width/height uint64 big-endian rồi byte RGB uint8 liên tiếp theo hàng sau EXIF. Ghi thuật toán/encoding vào schema. Hash dùng kiểm tra toàn vẹn, cache và truy vết.
 
 Hash cấu hình/manifest dùng JSON UTF-8 với key tăng dần, `ensure_ascii=False`, `allow_nan=False`, separators `(',', ':')`, không BOM và không chuẩn hóa lại Unicode của ID/label đã kiểm kê. Giá trị cấu hình dùng số JSON hữu hạn và được resolve về kiểu khai báo trước khi serialize. JSONL ghi một LF sau mỗi record, sắp theo khóa chính của bảng: class ID dạng số, image ID dạng chuỗi, slot index dạng số hoặc tuple tương ứng. Hash manifest tính trên toàn bộ byte file chuẩn hóa, kể cả LF. Cùng một hàm serialization được dùng để ghi và kiểm tra. Riêng seed con tuân thủ đúng mảng JSON gọn của kiến trúc, không thêm LF hoặc thay bằng encoding hash cấu hình.
 
@@ -278,10 +284,7 @@ Các trường dưới đây là tối thiểu, không phải ví dụ dữ li�
 |---|---|
 | Label map | `class_id`, `source_label`, `display_name`, `prompt_country`; đúng 124 ID liên tiếp, tên nguồn ánh xạ duy nhất |
 | Inventory | `image_id`, `relative_path`, `class_id`, `width`, `height`, `pixel_hash`, `file_checksum`, `decode_status`; ảnh lỗi có lý do, không được tự bỏ qua |
-| Near-duplicate candidates | `candidate_id`, `inventory_hash`, `member_ids`, cạnh/cặp đề xuất, `method`, `detector_config_hash`, model revision nếu có, score/khoảng cách, threshold và candidate-set hash; chưa có quyền gộp |
-| Near-duplicate input | `review_id`, `inventory_hash`, `candidate_set_hash`, quyết định từng candidate/cặp, `groups` hoặc cạnh đã xác nhận, `confirmed_by`, `confirmed_at`, `review_complete`; nhóm rỗng hợp lệ nếu đã xác nhận hoàn tất và mọi đề xuất đã được xử lý |
-| Duplicate groups | `group_id`, `member_ids`, `class_id`, `relation_sources`; group ID là ID thành viên nhỏ nhất, có thể truy nguồn exact/near |
-| Split | `image_id`, `class_id`, `group_id`, `split`; mỗi ID thuộc đúng một split |
+| Split | `image_id`, `class_id`, `split`; mỗi ID thuộc đúng một split |
 | Class summary | `class_id`, `N_c`, `n_train`, `n_val`, `n_test`, `group`, `eligible`, `budget`, `eligibility_reason` |
 | Slot plan | `slot_id`, `class_id`, `source_id`, `source_cycle`, `requested_condition`, `condition_order`, `noise_seed`; chung giữa method |
 | Segmentation | `source_id`, `region_id`, `tier`, `semantic_label`, `box_xyxy`, `detector_score`, `mask_path`, `mask_hash`, `empty_mask_action` |
@@ -303,12 +306,36 @@ Các trường dưới đây là tối thiểu, không phải ví dụ dữ li�
 
 ### 4. Cache và khóa
 
-Cache key bao gồm nội dung nguồn, model revision, preprocessing, cấu hình liên quan và code version. Đổi cấu hình chấm điểm không nhất thiết chạy lại segmentation; đổi mask phải làm mất hiệu lực score/route phụ thuộc. Đổi cấu hình sinh không làm thay split.
+#### Ma trận tái sử dụng và vô hiệu hóa cache
+
+Mỗi artifact có khóa từ hash đầu vào trực tiếp đã xác minh, revision trọng số, tiền xử lý, phiên bản code/schema liên quan và phần cấu hình khoa học thực sự được dùng. Ghi cả seed khi đầu ra phụ thuộc RNG. Kiểm checksum và marker trước khi đọc. Thiếu hoặc sai một thành phần thì tính lại nhánh đó. Không dùng tên file hoặc hash toàn cấu hình làm tiêu chí duy nhất.
+
+| Thay đổi | Có thể dùng lại | Phải tính hoặc xác minh lại |
+|---|---|---|
+| Pixel, EXIF, nhãn hoặc danh sách nguồn | Dữ liệu từng ảnh không đổi theo đúng khóa | Stage 0 kiểm kê, split và slot. Kiểm lại mọi phụ thuộc train |
+| Split hoặc nguồn của slot | Mask, depth, embedding từng ảnh còn hợp lệ | Kiểm tư cách nguồn, nhóm lớp, prototype theo train, confuser và các slot bị ảnh hưởng |
+| GroundingDINO checkpoint/revision, preprocessing, ngưỡng box/text, SAM, prompt, NMS hoặc biên T1 | DINOv3 và depth nguồn | Stage 1 và các vùng/điểm Stage 2 phụ thuộc mask, quyền và route Stage 3. Cache Tiny hoặc ngưỡng 0,40/0,30 bị vô hiệu với Base ngưỡng 0,35/0,25 |
+| DINOv3 hoặc preprocessing | Segmentation, depth và cosine StreetCLIP độc lập | Embedding, prototype, confuser, margin/cờ, quyền và metric DINO Stage 4 |
+| StreetCLIP, blur, lưới hoặc đối chứng | Stage 1, prototype, depth | Stage 2 tính lại các vùng, cosine và điểm phụ thuộc thay đổi |
+| Ngưỡng bằng chứng hoặc cờ | Cosine và đối chứng thô nếu vùng không đổi | Stage 2 suy lại mức bằng chứng/cờ, Stage 3 tính lại quyền liên quan từng phương án |
+| Ngưỡng diện tích, điều kiện khả thi | Stage 1–2 và depth nguồn | Stage 3 tính lại route, mask và gain thực thi cho từng slot |
+| Depth model hoặc chuẩn hóa depth | Stage 1–2 và route độc lập | Depth, diffusion phụ thuộc, depth consistency Stage 4 |
+| Prompt sinh, strength, CFG, depth scale, scheduler, noise hoặc model sinh | Stage 1–2, depth, route không đổi | Stage 3 sinh lại đề xuất bị ảnh hưởng. Đổi gain phải tính lại ảnh tham chiếu, đầu vào diffusion và T nếu gain B3 đổi |
+| Chỉ thay ghép/feather | Đề xuất đã lưu nếu đúng khóa | Ghép và kiểm tra lại PNG ở Stage 3 |
+| Quyết định duyệt ảnh | Ảnh sinh và kết quả kỹ thuật | Phiên bản duyệt, tỷ lệ duyệt, giao slot, manifest và báo cáo phụ thuộc |
+| Metric hoặc bộ lọc chẩn đoán | Pool, classifier và metric độc lập | Stage 4 hoặc báo cáo tương ứng, không sinh hay train lại |
+| Seed hoặc cấu hình classifier | Stage 0–4 | Stage 5 của run bị ảnh hưởng, không resume checkpoint sai khóa |
+| Chỉ đổi đường dẫn log hoặc chia shard | Kết quả có cùng khóa khoa học | Kiểm đủ bản ghi và tổng hợp lại, không nhân số lần tính |
+
+Lan truyền theo phụ thuộc thực tế. Khi đầu ra được tính lại nhưng đầu vào của bước sau vẫn trùng khóa thì dừng lan truyền. Ảnh thay đổi phải qua kiểm tra và duyệt theo hash trước khi khóa lại pool. Chỉ dùng lại kết quả train nếu đúng manifest, cấu hình, seed và môi trường tương thích. Không tái mở Test để tuning. Mỗi package kiểm thử cả cache cũ bị từ chối và nhánh độc lập vẫn được dùng lại.
+
+#### Các mốc khóa
 
 | Khóa | Điều kiện tạo | Nội dung |
 |---|---|---|
-| Split lock | Inventory và gần trùng hoàn tất | Label map, inventory/candidate-set/review/group/split hashes, class summary, thuật toán RNG |
-| Pilot plan lock | Trước candidate đầu tiên của từng đợt | Lịch nhóm tham số, round/baseline, candidate list, slot/source subset, seed, review protocol, ngân sách, cách lựa chọn |
+| Split lock | Inventory hợp lệ và split ảnh độc lập hoàn tất | Label map, inventory/split hashes, class summary, thuật toán RNG và xác nhận dataset độc lập ngày 21/12/2026 |
+| Pilot resource budget | Người dùng xác nhận trước job pilot đầu tiên | Hash kế hoạch toàn pilot, candidate và giá trị theo nhóm, dự toán, trần, điều kiện dừng, tiêu chí chọn, người xác nhận và thời điểm |
+| Pilot plan lock | Trước candidate đầu tiên của từng đợt | Hash ngân sách đã duyệt, lịch nhóm tham số, round/baseline, candidate list, slot/source subset, seed, review protocol, ngân sách, cách lựa chọn |
 | Pilot comparison lock | Duyệt đủ candidate trong cùng đợt | Giao slot được duyệt, per-candidate approval report, train-manifest hashes, seed và candidate configs; phải có trước train classifier so sánh |
 | Experiment config lock | Chọn xong pilot | Candidate được chọn, tham số đầy đủ, model revisions, environment, split/slot hashes, classifier seed list |
 | Pool lock RQ1 | Duyệt B3 và xử lý thiếu ngân sách xong | Toàn bộ B3 được giữ, review revision, train manifest |
@@ -375,7 +402,20 @@ Kế hoạch phải quy định:
 - Quy trình duyệt candidate trước khi xem F1 hoặc sáu metric tương ứng. Không dùng điểm để thay quyết định ảnh đã duyệt.
 - Tiêu chí chọn cấu hình: ưu tiên đồng thời Tail F1 và Medium F1, xem thêm chất lượng ảnh, fallback và metric bảo toàn. Không tự tạo một điểm trung bình hai F1 để quyết định đánh đổi chưa được người dùng chấp nhận.
 
-Sau khi khóa pilot plan, nếu cần thêm candidate thì tạo revision mới và giữ toàn bộ thử nghiệm cũ trong báo cáo. Không gọi việc liên tục thêm candidate là tập thử định trước.
+#### Ngân sách và tiêu chí lựa chọn trước pilot
+
+Trước khi chạy pilot thật, trình người dùng một bảng dự toán **có số cụ thể** cho từng đợt và toàn pilot, dựa trên throughput smoke thực đo trên UIT. Khóa danh sách ID và giá trị thay đổi của từng candidate, gồm baseline. Đợt sau kế thừa các nhóm đã chọn theo quy tắc đã duyệt. Khóa cấu hình đầy đủ từng đợt khi có baseline tương ứng.
+
+| Nội dung trình duyệt | Cách xác định |
+|---|---|
+| Ảnh và lượt train | Số slot mỗi candidate, tổng ảnh dự kiến sinh mới, ảnh dùng lại, số lượt classifier theo seed. Tính cả baseline cần train lại khi giao thay đổi. Báo cả trường hợp không dùng lại được cache |
+| GPU-hours dự kiến | Theo profile MIG, tách phần dùng chung, sinh ảnh, metric, classifier và dự phòng retry. Dùng số việc nhân thời gian đo mỗi việc và số thiết bị, chia 3.600 khi tính từ giây. Ghi nguồn đo, giả định và khoảng bất định |
+| Giới hạn và dừng | Chốt trần tổng GPU-hours theo profile và toàn pilot, số ảnh và lượt train tối đa. Dừng khi hết danh sách, đạt tiêu chí dừng sớm đã thống nhất hoặc không đủ ngân sách cho bước tiếp. Tính cả chi phí đã dùng, phần còn cam kết cho job đang chạy/chờ và retry |
+| Tiêu chí chọn | So Tail F1, Medium F1 và Macro-F1 trên Validation của giao slot, tỷ lệ duyệt trước giao và chi phí tính toán cùng phạm vi. Thống nhất mức giảm chấp nhận được, cách xử lý hòa, thiếu số đo và đánh đổi giữa chất lượng với chi phí. Giữ Tail và Medium là hai chỉ số ưu tiên |
+
+Chỉ mở pilot khi người dùng xác nhận cả ngân sách và tiêu chí trên đúng phiên bản kế hoạch. Không tự thêm candidate, nâng trần hoặc đổi tiêu chí. Mọi thay đổi cần bản sửa được người dùng xác nhận trước khi chạy tiếp. Giữ lịch sử các đợt. Nếu thiếu số đo để kiểm soát trần, tạm dừng nộp thêm job pilot. Giới hạn thời gian job theo ngân sách còn lại và giới hạn UIT.
+
+**Người dùng chọn candidate ở mọi đợt**, kể cả khi một phương án dẫn đầu. Hệ thống trình bảng so sánh với baseline và ghi quyết định, không tự gán trọng số hay chọn thay. Checkpoint từng run vẫn theo Validation Macro-F1 chưa làm tròn cao nhất, hòa chọn epoch sớm hơn.
 
 Trong một đợt candidate đã khóa, hoàn tất duyệt và khóa tất cả pool của đợt đó trước khi công bố metric/F1 candidate đầu tiên cho người duyệt. Nếu mở đợt pilot mới sau khi đã xem kết quả, ghi rõ người duyệt đã biết kết quả đợt trước; không mô tả lần duyệt mới là hoàn toàn không biết kết quả pilot.
 
@@ -386,7 +426,7 @@ Báo riêng từng candidate trên toàn pool của nó trước khi lấy giao:
 ### 3. Trình tự pilot
 
 1. Chạy preflight và smoke run để phát hiện lỗi code/tương thích. Artifact smoke không được tính thành kết quả pilot hay pool chính thức.
-2. Khóa pilot plan của nhóm tham số hiện tại; chạy B3 với baseline và các candidate đã khai báo để kiểm chứng tham số chung. Không tinh chỉnh riêng từng ablation.
+2. Kiểm tra xác nhận ngân sách và tiêu chí chọn, rồi khóa pilot plan của nhóm tham số hiện tại; chạy B3 với baseline và các candidate đã khai báo để kiểm chứng tham số chung. Không tinh chỉnh riêng từng ablation.
 3. Chạy kiểm tra kỹ thuật, xuất cặp nguồn–đầu ra và chờ người dùng duyệt toàn đợt. Khóa pool được giữ từng candidate và giao slot của đợt, cùng báo cáo tỷ lệ duyệt, trước khi tính Stage 4 hoặc train classifier so sánh.
 4. Chạy metric và classifier pilot bằng seed cố định trên các manifest giao slot cùng ngân sách; chọn checkpoint theo Validation Macro-F1, báo riêng Tail/Medium F1 cùng support. Candidate không có support cho một chỉ số phải ghi NA, không coi bằng 0.
 5. Xuất bảng F1 trên giao slot cùng báo cáo tỷ lệ duyệt/loại/fallback toàn pool từng candidate và computational cost. Phân biệt ngân sách yêu cầu, số được giữ riêng và ngân sách giao dùng cho classifier.
@@ -445,7 +485,7 @@ Sau khóa, xuất metric Stage 4 cho người dùng kiểm tra; classifier có t
 
 ### 1. Phân công và giới hạn
 
-Người dùng đã giao agent triển khai toàn bộ code, tự nộp và theo dõi job UIT trong phạm vi thí nghiệm này. Không yêu cầu xác nhận lại từng lần submit. Những bước phụ thuộc xác nhận gần trùng, lựa chọn cấu hình, duyệt ảnh và ngân sách thiếu tuân thủ [03](#pilot-and-review).
+Người dùng đã giao agent triển khai toàn bộ code, tự nộp và theo dõi job UIT trong phạm vi thí nghiệm này. Không yêu cầu xác nhận lại từng lần submit. Những bước phụ thuộc lựa chọn cấu hình, duyệt ảnh và ngân sách thiếu tuân thủ [03](#pilot-and-review).
 
 Lượt viết specs không kết nối hoặc thay đổi server. Khi triển khai, dùng alias `uit` và các thông tin trong `ssh_uit.md` lưu local; không sao chép private key hoặc thông tin kết nối riêng tư vào code/báo cáo công khai.
 
@@ -453,13 +493,19 @@ Hiện trạng do người dùng xác nhận: server chỉ có dataset. Không g
 
 ### 2. Preflight
 
-Trước cài đặt/nộp compute job, ghi báo cáo kiểm tra:
+Trước cài đặt, kiểm tra quyền và hạ tầng. Sau khi chuẩn bị môi trường, chạy smoke trong job Slurm trước khi chạy hàng loạt. Ghi báo cáo cho từng bước.
 
 - SSH/VPN hoạt động; đường dẫn làm việc và dataset đọc được; thống kê ảnh/label thực tế.
 - Không gian đĩa, inode và quyền ghi cho code, cache trọng số, PNG, checkpoint và log.
 - Conda/Python, driver/CUDA/PyTorch tương thích và khả năng tải dependency/trọng số. Tải model một lần vào cache dùng chung cho các job của dự án, ghi revision và checksum.
 - Account/partition/QoS/GRES, thời gian tối đa và giới hạn job thực tế của association. Không suy luận giới hạn cố định chỉ từ `AssocGrpJobsLimit`.
 - Smoke test từng model và tổ hợp inpaint+ControlNet ở hai kích thước nguồn đại diện. Đo peak VRAM, RAM, thời gian và dung lượng đầu ra; không chọn MIG chỉ dựa trên tên profile.
+
+#### Kiểm tra sớm diffusion ở P06
+
+Chạy thật SD1.5 Inpainting kết hợp ControlNet Depth trên GPU UIT ngay tại P06. Có thể dùng mask nhị phân và depth fixture hợp lệ, cùng kích thước nguồn, có vùng sửa và giữ. Ghi shape quan sát khi chạy U-Net 9 kênh và ControlNet 4 kênh, FP16 cho U-Net/ControlNet/text encoder, FP32 cho VAE, tắt TF32. Kiểm tra DPM-Solver++ theo cấu hình gốc và số bước hoạt động A/B/C/D lần lượt 30/32/35/40.
+
+Kiểm cả 1536×662 và 1030×703 với pad/crop đúng Stage 3, không resize. Lưu đầu ra hữu hạn đúng kích thước, job ID, revision, profile, peak VRAM và runtime đồng bộ GPU theo mục 04.9. Nếu lỗi, ghi nguyên nhân và chặn nhánh diffusion phụ thuộc. P10 vẫn phải kiểm thử tích hợp đầy đủ với mask, route, depth và ghép ảnh của pipeline thật. Chi phí P06 thuộc smoke.
 
 Nếu mạng/credential/disk chặn tác vụ, báo nguyên nhân cụ thể và phần cần người dùng can thiệp. Không coi thiếu model là lý do thay model khác.
 
@@ -490,7 +536,7 @@ GPU job mới được chạy inference/train nặng; login node dùng kiểm tr
 
 | Tác vụ | Đơn vị chia | Điều kiện vào |
 |---|---|---|
-| Inventory và split | Dataset/manifest | Kết quả gần trùng cần đủ trước split lock |
+| Inventory và split | Dataset/manifest | Inventory hợp lệ, chia ảnh độc lập theo lớp |
 | DINO embedding | Shard train thật | Split lock |
 | Segmentation/depth | Shard nguồn đủ điều kiện | Split/slot lock |
 | Scoring | Shard nguồn | Segmentation và prototype hoàn tất |
@@ -532,11 +578,11 @@ Retry có giới hạn cấu hình và ghi nguyên nhân; không tạo chuỗi j
 
 Mỗi đợt chạy cung cấp bảng job với stage/method/seed/shard, job ID, trạng thái, tài nguyên, thời gian thực, tiến độ và đường dẫn log/artifact. Ước lượng còn lại dựa trên throughput thực và tách thời gian compute khỏi thời gian chờ queue.
 
-Các mốc bàn giao bắt buộc: inventory chờ gần trùng; ảnh pilot chờ duyệt; bảng pilot chọn cấu hình; ảnh chính thức chờ duyệt; báo cáo thiếu ngân sách nếu có; sáu metric Stage 4; kết quả classifier và báo cáo cuối. Kết quả đang chờ/failed/NA phải được trình bày đúng, không điền số giả.
+Các mốc bàn giao bắt buộc: inventory và split đã khóa; ảnh pilot chờ duyệt; bảng pilot chọn cấu hình; ảnh chính thức chờ duyệt; báo cáo thiếu ngân sách nếu có; sáu metric Stage 4; kết quả classifier và báo cáo cuối. Kết quả đang chờ/failed/NA phải được trình bày đúng, không điền số giả.
 
 ### 9. Computational Cost phục vụ paper
 
-Ghi số đo cho kiểm kê/đề xuất gần trùng và Stage 0–5, tách các phase smoke/setup, pilot và chính thức. Mỗi stage/method/candidate/run/shard/attempt có wall time, thời gian load/warmup riêng, compute/I/O nếu đo tách được, số input/output/ảnh lỗi, loại thiết bị/MIG, precision, độ phân giải và trạng thái cache. Chỉ đo được tổng wall thì báo tổng và để các thành phần chưa đo là NA, không suy đoán phân rã.
+Ghi số đo cho kiểm kê và Stage 0–5, tách các phase smoke/setup, pilot và chính thức. Mỗi stage/method/candidate/run/shard/attempt có wall time, thời gian load/warmup riêng, compute/I/O nếu đo tách được, số input/output/ảnh lỗi, loại thiết bị/MIG, precision, độ phân giải và trạng thái cache. Chỉ đo được tổng wall thì báo tổng và để các thành phần chưa đo là NA, không suy đoán phân rã.
 
 - **Thời gian stage:** dùng đồng hồ monotonic, đồng bộ GPU trước/sau đoạn đo compute để tránh chỉ đo thời gian enqueue. Báo tổng thời gian xử lý các shard và elapsed từ bắt đầu tới kết thúc stage riêng; có shard song song thì không coi hai số là một. Queue wait, chờ người duyệt, tải model và setup được báo riêng với compute.
 - **Thời gian sinh trung bình/ảnh:** báo tổng thời gian xử lý các slot hoàn tất, gồm chuẩn bị theo ảnh, depth nếu chưa cache, diffusion, ghép và ghi PNG, chia số ảnh unique hợp lệ kỹ thuật trước duyệt; không lọc thời gian theo ảnh được giữ. Báo riêng diffusion và exposure-only, số ảnh/mẫu số, warm-cache/model-load policy, throughput và retry overhead. Thời gian depth chỉ được tính chi phí compute một lần; ghi rõ nếu nó được trình bày lại trong số end-to-end. Có thể báo diffusion-call-only cạnh end-to-end nhưng không thay thế tổng thời gian sinh.
@@ -561,11 +607,15 @@ Kiến trúc gốc là nguồn công thức và giá trị ban đầu; fixture e
 
 | ID | Nội dung | Điều kiện đạt |
 |---|---|---|
+| CLI-01 | CLI theo package | Lệnh chạy qua entry point, đúng đầu ra và mã lỗi trước khi đóng package. P18 kiểm toàn tuyến |
+| GEN-08 | P06 sớm | Có bằng chứng GPU UIT cho tensor, precision, scheduler, hai kích thước, VRAM và runtime. P10 vẫn tích hợp đầy đủ |
+| LOCK-02 | Cache theo phụ thuộc | Đổi một đầu vào mỗi lần theo ma trận, kiểm cả nhánh chạy lại và nhánh tái sử dụng |
+| PILOT-03 | Ngân sách | Thiếu xác nhận, sai hash, candidate ngoài danh sách hoặc vượt trần thì không submit |
+| PILOT-04 | Quyết định | Thiếu tiêu chí đã duyệt chặn pilot, thiếu lựa chọn người dùng chặn chuyển đợt. Checkpoint vẫn theo Macro-F1 |
 | DATA-01 | EXIF/RGB/hash | Cùng nội dung RGB và kích thước cho cùng hash; đổi pixel/kích thước đổi hash; đường dẫn không thay hash pixel |
-| DATA-02 | Duplicate groups | Gộp bắc cầu exact+near đúng; nhãn xung đột làm fail; ảnh thành viên không tự bị xóa |
-| DATA-07 | Near-duplicate proposals | Xuất cặp/nhóm và score trên inventory; pending/reject không tự gộp; chỉ cạnh xác nhận tham gia bắc cầu; review hoàn tất trước split lock |
-| DATA-03 | Split lớp hiếm | Các trường hợp 1/2/3 nhóm và các biên rounding khớp công thức; cùng input cho cùng manifest |
-| DATA-04 | Chống giao split | Không giao ID/pixel hash/group; cố ý đưa nhóm giao nhau phải bị từ chối |
+| DATA-02 | Ảnh độc lập | Mỗi ảnh là một đơn vị split, không gộp hoặc bỏ ảnh, không yêu cầu duyệt gần trùng |
+| DATA-03 | Split lớp hiếm | Các trường hợp 1/2/3 ảnh và các biên rounding khớp công thức; cùng input cho cùng manifest |
+| DATA-04 | Chống giao split | Không giao ID ảnh giữa các split, ID bị gán nhiều split phải bị từ chối |
 | DATA-05 | Singleton/ngân sách | Phân biệt `N_c` và `n_c`; singleton gốc 0 slot, tail hợp lệ 4 slot/nguồn, medium tới 100, head 0 |
 | DATA-06 | Slot và RNG | Khớp q vòng/r phần dư; source/condition/noise chung giữa ablation; seed con không phụ thuộc thứ tự shard |
 | SCORE-01 | Prototype/confuser | Mean vector đơn vị rồi normalize; loại đúng target, tie theo class ID, cờ yếu đúng |
@@ -614,7 +664,7 @@ Kiến trúc gốc là nguồn công thức và giá trị ban đầu; fixture e
 ### 4. Báo cáo cuối và artifact phải bàn giao
 
 - Code toàn pipeline, CLI, cấu hình đã khóa, dependency lock và script Slurm chạy được trên UIT.
-- Inventory, near-duplicate candidates/giao diện/quyết định xác nhận, split/label/slot manifests, class summary và mọi lock.
+- Inventory, xác nhận dataset độc lập, split/label/slot manifests, class summary và mọi lock.
 - Artifact dùng lại Stage 1–3: mask, prototype/confuser, điểm vùng/đối chứng/cờ, route/gain/prompt/seed và output hashes.
 - Toàn bộ ảnh giữ/loại, review decisions/revisions, báo cáo ngân sách và manifests RQ1/RQ2.
 - Hồ sơ pilot theo nhóm/đợt, candidate configs, giao slot và train manifests cùng ngân sách, approval-rate reports trước giao, ảnh/metric, seed, lựa chọn và lý do; tách khỏi bảng kết quả chính thức.
