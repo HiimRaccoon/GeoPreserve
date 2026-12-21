@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geocera"
+version = "0.1.0"
+description = "Contrastive Evidence-guided Region-aware Augmentation"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+data = ["Pillow"]
+gpu = ["numpy", "Pillow", "torch", "torchvision", "transformers>=4.56,<5", "diffusers>=0.35,<1", "accelerate", "huggingface-hub", "lpips"]
+
+[project.scripts]
+geocera = "geocera.cli:main"
+
+[tool.pytest.ini_options]
+markers = ["gpu: real CUDA model checks on a Slurm worker"]
+testpaths = ["tests"]

@@ -1,0 +1,11 @@
+{
+  "account": "uit",
+  "partition": "normal",
+  "profiles": {
+    "mig1-18": "gpu:1g.18gb:1",
+    "mig2-35": "gpu:2g.35gb:1",
+    "mig3-71": "gpu:3g.71gb:1",
+    "mig7-141": "gpu:7g.141gb:1"
+  },
+  "max_job_seconds": 259200
+}

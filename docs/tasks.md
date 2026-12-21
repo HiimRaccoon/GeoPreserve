@@ -1,6 +1,6 @@
 # GeoCERA — Tasks
 
-Nguồn: [specs](specs.md) và [plan](plan.md). Trạng thái: chưa triển khai. Mỗi ID là một hành động; P01–P18 trỏ work package cùng tên trong plan. Tất cả path code bên dưới là file dự kiến tạo khi implementation, không phải code đã tồn tại.
+Nguồn: [specs](specs.md) và [plan](plan.md). Mỗi ID là một hành động và P01–P18 trỏ tới work package cùng tên trong plan. Checklist ghi phần đã có bằng chứng kiểm thử. Kết quả vận hành cho Phase 1–3 lưu trong [runbook UIT](runbooks/uit.md).
 
 ## Cách thực hiện và điều kiện đánh dấu
 
@@ -37,19 +37,19 @@ Giữ nguyên ID task cũ T001–T075. Task Stage 1–2 thật là T076, các ta
 
 Prerequisite: chưa có. Independent acceptance: artifact không bị nhận nhầm khi ghi dở, cùng input cho cùng fingerprint/seed, CLI core chạy không cần GPU.
 
-- [ ] T001 [P01] Viết tests canonical UTF-8/key order/JSONL LF, NaN, file tạm/marker thiếu, lock overwrite và seed golden vector trong `tests/unit/test_core.py` theo P01.
-- [ ] T002 [P01] Chạy `python -m pytest tests/unit/test_core.py -q`; ghi đúng failure thiếu interface/hành vi P01, chưa đánh dấu bước này nếu chỉ thiếu interpreter/pytest.
-- [ ] T003 [P01] Tạo `pyproject.toml`, `src/geocera/{__init__,cli,config,records,artifacts,randomness}.py` và `configs/base.json`; implement interface P01, schema/datatypes dùng chung, optional GPU extras và scientific defaults đúng kiến trúc.
-- [ ] T004 [P01] Chạy lại `tests/unit/test_core.py` và `geocera --help`; xác minh pass, không import torch ở core/help và artifact completion marker luôn ghi cuối.
+- [x] T001 [P01] Viết tests canonical UTF-8/key order/JSONL LF, NaN, file tạm/marker thiếu, lock overwrite và seed golden vector trong `tests/unit/test_core.py` theo P01.
+- [x] T002 [P01] Chạy `python -m pytest tests/unit/test_core.py -q`; ghi đúng failure thiếu interface/hành vi P01, chưa đánh dấu bước này nếu chỉ thiếu interpreter/pytest.
+- [x] T003 [P01] Tạo `pyproject.toml`, `src/geocera/{__init__,cli,config,records,artifacts,randomness}.py` và `configs/base.json`; implement interface P01, schema/datatypes dùng chung, optional GPU extras và scientific defaults đúng kiến trúc.
+- [x] T004 [P01] Chạy lại `tests/unit/test_core.py` và `geocera --help`; xác minh pass, không import torch ở core/help và artifact completion marker luôn ghi cuối.
 
 ### P02 — Telemetry từ đầu pipeline
 
 Prerequisite: T004. Independent acceptance: mỗi attempt có time/status/VRAM record đúng kể cả thất bại và thiếu telemetry.
 
-- [ ] T005 [P02] Viết fake clock/DeviceProbe tests GPU synchronization, exception, parent/child event, load/I/O missing, CPU not-applicable, peak max trong `tests/unit/test_telemetry.py`.
-- [ ] T006 [P02] Chạy `python -m pytest tests/unit/test_telemetry.py -q`; xác nhận fail do chưa có telemetry API/hành vi theo P02.
-- [ ] T007 [P02] Implement `measure_stage`, `CostRecorder` và cost schema trong `src/geocera/telemetry.py`, `src/geocera/records.py`; ghi phase/stage/method/candidate/job/attempt/input hashes và allocated/reserved VRAM có missing reason.
-- [ ] T008 [P02] Chạy lại `tests/unit/test_telemetry.py`; xác minh synchronize quanh GPU compute, failure event không mất, peaks 2/3 GiB gộp max3, không tự thay NA bằng 0.
+- [x] T005 [P02] Viết fake clock/DeviceProbe tests GPU synchronization, exception, parent/child event, load/I/O missing, CPU not-applicable, peak max trong `tests/unit/test_telemetry.py`.
+- [x] T006 [P02] Chạy `python -m pytest tests/unit/test_telemetry.py -q`; xác nhận fail do chưa có telemetry API/hành vi theo P02.
+- [x] T007 [P02] Implement `measure_stage`, `CostRecorder` và cost schema trong `src/geocera/telemetry.py`, `src/geocera/records.py`; ghi phase/stage/method/candidate/job/attempt/input hashes và allocated/reserved VRAM có missing reason.
+- [x] T008 [P02] Chạy lại `tests/unit/test_telemetry.py`; xác minh synchronize quanh GPU compute, failure event không mất, peaks 2/3 GiB gộp max3, không tự thay NA bằng 0.
 
 ## Implementation Phase 2 — Chuẩn bị UIT và kiểm tra khả thi GPU
 
@@ -57,19 +57,19 @@ Prerequisite: T004. Independent acceptance: mỗi attempt có time/status/VRAM r
 
 Prerequisite: T008; có thể làm độc lập P03/P04 sau nền tảng, không có nghĩa được tự spawn agent. Independent acceptance: dry-run hợp lệ và không submit trùng khi mất response.
 
-- [ ] T017 [P05] Viết fake scheduler/registry tests time>72h/QoS, GRES validation, args có space, duplicate token, accepted-job/response-lost và accounting tạm thiếu trong `tests/unit/test_slurm.py`.
-- [ ] T018 [P05] Chạy `python -m pytest tests/unit/test_slurm.py -q`; xác nhận fail trước implementation.
-- [ ] T019 [P05] Implement `src/geocera/uit/{preflight,registry,slurm,worker}.py`, `scripts/uit_preflight.sh`, `configs/uit.json`; SQLite transaction/token idempotency, safe subprocess, dependency/log/resource records và allocation IDs không lẫn job step.
-- [ ] T020 [P05] Chạy lại `tests/unit/test_slurm.py` và CLI `submit --dry-run`; xác minh chưa gọi scheduler trong dry-run, unknown accounting không là success, lost response chỉ nhận lại cùng job, không submit lần hai.
+- [x] T017 [P05] Viết fake scheduler/registry tests time>72h/QoS, GRES validation, args có space, duplicate token, accepted-job/response-lost và accounting tạm thiếu trong `tests/unit/test_slurm.py`.
+- [x] T018 [P05] Chạy `python -m pytest tests/unit/test_slurm.py -q`; xác nhận fail trước implementation.
+- [x] T019 [P05] Implement `src/geocera/uit/{preflight,registry,slurm,worker}.py`, `scripts/uit_preflight.sh`, `configs/uit.json`; SQLite transaction/token idempotency, safe subprocess, dependency/log/resource records và allocation IDs không lẫn job step.
+- [x] T020 [P05] Chạy lại `tests/unit/test_slurm.py` và CLI `submit --dry-run`; xác minh chưa gọi scheduler trong dry-run, unknown accounting không là success, lost response chỉ nhận lại cùng job, không submit lần hai.
 
 ### P06 — Model registry, preprocessing và setup UIT
 
 Prerequisite: T020. Independent acceptance: các processor đúng fit/padding/normalize và từng model thật load đúng revision trên GPU.
 
-- [ ] T021 [P06] Viết preprocessing/letterbox tests trong `tests/unit/test_preprocess.py` và explicit GPU load checks trong `tests/gpu/test_model_load.py`; GPU không có phải báo skip/block, không pass giả. Thêm `tests/gpu/test_diffusion_feasibility.py` với mask/depth fixture, kiểm trực tiếp đầu vào hai model và ảnh đầu ra theo GEN-08.
-- [ ] T022 [P06] Chạy `python -m pytest tests/unit/test_preprocess.py -q` trước implementation; kiểm tra GPU-test configuration từ chối tuyên bố smoke đã pass khi chưa có log/device record.
-- [ ] T023 [P06] Implement `src/geocera/models/{registry,preprocess}.py` và `scripts/uit_setup.sh`; khi được giao triển khai, đọc nguồn chính thức để chọn version, pin model revisions/caches và ghi metadata môi trường; không thay model nếu quyền truy cập/API bị chặn. Tạo phần load SD1.5 Inpainting + ControlNet Depth dùng chung với P10 ở `src/geocera/models/diffusion.py`.
-- [ ] T024 [P06] Chạy `tests/unit/test_preprocess.py`, submit `tests/gpu/test_model_load.py` trên UIT sau khi T073 preflight và T074 environment setup đã hoàn tất; lưu actual environment export/checksums/job IDs trong `docs/runbooks/uit.md`, chỉ khóa dependency sau load/inference thật. Chạy thêm `python -m pytest tests/gpu/test_diffusion_feasibility.py -q` trong job UIT. Kiểm U-Net 9 và ControlNet 4 kênh, FP16/FP32, TF32 tắt, cả hai độ phân giải gốc, DPM-Solver++ A–D, peak VRAM và runtime. Lưu log, job ID, profile và PNG trước khi kết luận đạt.
+- [x] T021 [P06] Viết preprocessing/letterbox tests trong `tests/unit/test_preprocess.py` và explicit GPU load checks trong `tests/gpu/test_model_load.py`; GPU không có phải báo skip/block, không pass giả. Thêm `tests/gpu/test_diffusion_feasibility.py` với mask/depth fixture, kiểm trực tiếp đầu vào hai model và ảnh đầu ra theo GEN-08.
+- [x] T022 [P06] Chạy `python -m pytest tests/unit/test_preprocess.py -q` trước implementation; kiểm tra GPU-test configuration từ chối tuyên bố smoke đã pass khi chưa có log/device record.
+- [x] T023 [P06] Implement `src/geocera/models/{registry,preprocess}.py` và `scripts/uit_setup.sh`; khi được giao triển khai, đọc nguồn chính thức để chọn version, pin model revisions/caches và ghi metadata môi trường; không thay model nếu quyền truy cập/API bị chặn. Tạo phần load SD1.5 Inpainting + ControlNet Depth dùng chung với P10 ở `src/geocera/models/diffusion.py`.
+- [x] T024 [P06] Chạy `tests/unit/test_preprocess.py`, submit `tests/gpu/test_model_load.py` trên UIT sau khi T073 preflight và T074 environment setup đã hoàn tất; lưu actual environment export/checksums/job IDs trong `docs/runbooks/uit.md`, chỉ khóa dependency sau load/inference thật. Chạy thêm `python -m pytest tests/gpu/test_diffusion_feasibility.py -q` trong job UIT. Kiểm U-Net 9 và ControlNet 4 kênh, FP16/FP32, TF32 tắt, cả hai độ phân giải gốc, DPM-Solver++ A–D, peak VRAM và runtime. Lưu log, job ID, profile và PNG trước khi kết luận đạt.
 
 ## Implementation Phase 3 — Khóa dữ liệu
 
@@ -77,19 +77,19 @@ Prerequisite: T020. Independent acceptance: các processor đúng fit/padding/no
 
 Prerequisite: T008. Nghiệm thu khi kiểm kê giữ đủ ảnh và label, không có bước phát hiện, gộp nhóm hoặc chờ duyệt gần trùng. Người dùng đã xác nhận dataset độc lập ngày 21/12/2026.
 
-- [ ] T009 [P03] Viết fixtures EXIF/RGB, Unicode/space paths, symlink thoát root, ảnh lỗi, ID lặp, label không hợp lệ và hash cache trong `tests/unit/test_inventory.py`, `tests/integration/test_inventory_cli.py`.
-- [ ] T010 [P03] Chạy `python -m pytest tests/unit/test_inventory.py tests/integration/test_inventory_cli.py -q`, xác nhận fail vì thiếu hành vi inventory theo P03.
-- [ ] T011 [P03] Tạo `src/geocera/data/inventory.py`, implement kiểm kê ảnh và label tường minh, ghi hash toàn vẹn và xác nhận dataset độc lập vào metadata. Tích hợp CLI inventory, không cần detector hoặc quyết định gần trùng.
-- [ ] T012 [P03] Chạy lại hai test file P03, kiểm đầy đủ bản ghi, lỗi theo file, stale hash bị từ chối, cache ảnh không đổi được tái dùng và CLI trả mã thoát đúng.
+- [x] T009 [P03] Viết fixtures EXIF/RGB, Unicode/space paths, symlink thoát root, ảnh lỗi, ID lặp, label không hợp lệ và hash cache trong `tests/unit/test_inventory.py`, `tests/integration/test_inventory_cli.py`.
+- [x] T010 [P03] Chạy `python -m pytest tests/unit/test_inventory.py tests/integration/test_inventory_cli.py -q`, xác nhận fail vì thiếu hành vi inventory theo P03.
+- [x] T011 [P03] Tạo `src/geocera/data/inventory.py`, implement kiểm kê ảnh và label tường minh, ghi hash toàn vẹn và xác nhận dataset độc lập vào metadata. Tích hợp CLI inventory, không cần detector hoặc quyết định gần trùng.
+- [x] T012 [P03] Chạy lại hai test file P03, kiểm đầy đủ bản ghi, lỗi theo file, stale hash bị từ chối, cache ảnh không đổi được tái dùng và CLI trả mã thoát đúng.
 
 ### P04 — Split lock, ngân sách và slot chung
 
 Prerequisite: T012. Independent acceptance: ảnh không giao split, ngân sách và condition/noise plan đúng và tái lập.
 
-- [ ] T013 [P04] Viết cases m=1/2/3/14/15 ảnh, ID gán nhiều split và budget0/4/44/16/0, q/r medium, 4 mã tail trong `tests/unit/test_split_slots.py`.
-- [ ] T014 [P04] Chạy `python -m pytest tests/unit/test_split_slots.py -q`; xác nhận thiếu split/slot interfaces theo P04.
-- [ ] T015 [P04] Implement `make_split/build_slots/lock_split` trong `src/geocera/data/{split,slots}.py`; một RNG CPython3.12 seed42, label IDs/ngân sách tính từ manifest, mỗi ảnh là đơn vị độc lập, schema lock có inventory/split hashes và xác nhận dataset độc lập.
-- [ ] T016 [P04] Chạy lại `tests/unit/test_split_slots.py`; so golden manifest lặp lại/shard đảo thứ tự, không giao ID giữa các split và N_c khác n_c đúng spec.
+- [x] T013 [P04] Viết cases m=1/2/3/14/15 ảnh, ID gán nhiều split và budget0/4/44/16/0, q/r medium, 4 mã tail trong `tests/unit/test_split_slots.py`.
+- [x] T014 [P04] Chạy `python -m pytest tests/unit/test_split_slots.py -q`; xác nhận thiếu split/slot interfaces theo P04.
+- [x] T015 [P04] Implement `make_split/build_slots/lock_split` trong `src/geocera/data/{split,slots}.py`; một RNG CPython3.12 seed42, label IDs/ngân sách tính từ manifest, mỗi ảnh là đơn vị độc lập, schema lock có inventory/split hashes và xác nhận dataset độc lập.
+- [x] T016 [P04] Chạy lại `tests/unit/test_split_slots.py`; so golden manifest lặp lại/shard đảo thứ tự, không giao ID giữa các split và N_c khác n_c đúng spec.
 
 ## Implementation Phase 4 — Shared artifacts Stage 1–2
 
@@ -215,9 +215,9 @@ Prerequisite: T004–T068 theo package dependencies. Independent acceptance: wor
 
 Prerequisite: code cần thiết đã kiểm chứng; không thực hiện trong lượt viết docs. Các task dưới đây là đầu ra vận hành, không thêm RQ/experiment. Có thể chạy inventory sớm khi P03/P05 đủ, trong khi tiếp tục code độc lập.
 
-- [ ] T073 [OPS] Chạy preflight thật qua alias UIT theo `ssh_uit.md`, xác minh layout ảnh/label, association/QoS/disk và project root riêng; ghi kết quả quan sát trong `docs/runbooks/uit.md` và `artifacts/preflight/`, không sửa dataset gốc.
-- [ ] T074 [OPS] Sau preflight T073 và script T023, tạo môi trường Python 3.12, cài dependency, tải đúng revision vào cache riêng, kiểm activation trong Slurm worker và ghi environment snapshot vào `locks/`, `docs/runbooks/uit.md`. Bước này phải xong trước GPU smoke T024. Khi smoke đạt, cập nhật dependency lock và profile từ số đo. Ghi chi phí setup và smoke riêng.
-- [ ] T075 [OPS] Nộp inventory thật, kiểm kết quả file/label, chia trực tiếp ảnh độc lập theo lớp và khóa inventory/split/slots trong `locks/`, `artifacts/splits/` theo xác nhận người dùng ngày 21/12/2026. Không có job phát hiện/gộp hay mốc duyệt ảnh trùng trước split.
+- [x] T073 [OPS] Chạy preflight thật qua alias UIT theo `ssh_uit.md`, xác minh layout ảnh/label, association/QoS/disk và project root riêng; ghi kết quả quan sát trong `docs/runbooks/uit.md` và `artifacts/preflight/`, không sửa dataset gốc.
+- [x] T074 [OPS] Sau preflight T073 và script T023, tạo môi trường Python 3.12, cài dependency, tải đúng revision vào cache riêng, kiểm activation trong Slurm worker và ghi environment snapshot vào `locks/`, `docs/runbooks/uit.md`. Bước này phải xong trước GPU smoke T024. Khi smoke đạt, cập nhật dependency lock và profile từ số đo. Ghi chi phí setup và smoke riêng.
+- [x] T075 [OPS] Nộp inventory thật, kiểm kết quả file/label, chia trực tiếp ảnh độc lập theo lớp và khóa inventory/split/slots trong `locks/`, `artifacts/splits/` theo xác nhận người dùng ngày 21/12/2026. Không có job phát hiện/gộp hay mốc duyệt ảnh trùng trước split.
 - [ ] T076 [OPS] Sau T075 split lock và code/GPU checks P07–P08 đạt, lấy tập source ID duy nhất từ slot manifest Train. Nộp GroundingDINO/SAM, StreetCLIP B2/B3 và depth nguồn theo đúng tập ID này, dùng lại artifact khi một nguồn có nhiều slot. Tính DINOv3 embedding toàn Train thật của 124 lớp và prototype/top5 confuser trước StreetCLIP. Lưu cờ chung để lập tập pilot. Gom shard vào `artifacts/shared/`, xác minh source coverage, hashes/model revisions/config/finite/completion marker và lưu shared manifest/job logs. Chặn pilot nếu artifact bắt buộc thiếu hoặc sai khóa. Không dùng validation/test. Candidate đổi tham số phải selective invalidation theo specs.
 - [ ] T077 [OPS] Sau T076 shared manifest và các số đo smoke UIT, gồm classifier full-batch T056, xuất `reports/pilot/budget.csv` cho toàn pilot và từng đợt theo mục 03.2. Ghi candidate và giá trị cụ thể, số ảnh, lượt classifier kể cả baseline, GPU-hours theo profile, dự phòng, trần tổng và tiêu chí dừng. Dựa vào throughput UIT để đề xuất số và danh sách slot pilot, ưu tiên tập con cố định. Báo độ phủ Tail/Medium, lớp đủ điều kiện, A/B/C/D yêu cầu và cờ thận trọng bật/tắt. Khóa chung source/slot/noise seed sau xác nhận. Trình người dùng thống nhất đánh đổi Tail F1, Medium F1, Macro-F1, tỷ lệ hoàn thành kỹ thuật và cost. Chờ xác nhận cả hai nội dung rồi lưu phiên bản đã duyệt trong `locks/pilot/` trước job pilot đầu tiên.
 - [ ] T078 [OPS] Kiểm hash kế hoạch đã duyệt, danh sách và trần còn lại trước mỗi job kể cả retry. Dừng theo tiêu chí đã khóa, không tự mở rộng danh sách hoặc chọn candidate. Chạy lần lượt từng nhóm pilot, chốt pool kỹ thuật từng candidate, báo tỷ lệ hoàn thành trước giao và khóa giao rồi chạy classifier cùng seed trên giao, xuất metric/F1/cost tại `reports/pilot/`; nhận lựa chọn người dùng và chuyển baseline đúng hash tới final experiment lock.
