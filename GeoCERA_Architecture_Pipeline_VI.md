@@ -1,6 +1,12 @@
-# GeoPreserve: Geographic Evidence-Guided Diffusion Augmentation for Long-Tailed Image Geolocation
+# GeoCERA
 
-**Mục tiêu.** Xác định và bảo toàn các đặc trưng thị giác giúp phân biệt quốc gia, đồng thời chủ động sinh lại những vùng ít quan trọng để tăng độ đa dạng thời tiết và ánh sáng cho các quốc gia ít ảnh. GeoPreserve thiết lập split, điều kiện huấn luyện và quy tắc đánh giá chung cho dự án Geo.
+## Contrastive Evidence-Guided Region-Aware Diffusion Augmentation for Long-Tailed Image Geolocation
+
+**Tên phương pháp**
+
+**C**ontrastive **E**vidence-guided **R**egion-aware **A**ugmentation
+
+**Mục tiêu.** Xác định và bảo toàn các đặc trưng thị giác giúp phân biệt quốc gia, đồng thời chủ động sinh lại những vùng ít quan trọng để tăng độ đa dạng thời tiết và ánh sáng cho các quốc gia ít ảnh. GeoCERA thiết lập split, điều kiện huấn luyện và quy tắc đánh giá chung cho dự án GeoCERA.
 
 | Quyết định | Đặc tả |
 |---|---|
@@ -27,7 +33,7 @@ flowchart TD
     E -->|Khả thi| G
     E -->|Không có vùng phù hợp| F["Chỉ đổi phơi sáng"]
     G --> J["3. Ghép ảnh K/L/R"]
-    J --> Q["Kiểm tra kỹ thuật và duyệt tay"]
+    J --> Q["Kiểm tra kỹ thuật và chốt pool"]
     F --> Q
     Q --> P["Khóa manifest theo RQ"]
     P --> A4["4. Báo cáo sáu metric"]
@@ -43,7 +49,7 @@ flowchart TD
 
 | Research question | Comparison | Interpretation |
 |---|---|---|
-| **RQ1 — Overall effectiveness.** Does diffusion-based augmentation with GeoPreserve improve Tail F1 and Medium F1 in long-tailed image geolocation? | Real Only vs B3 | Hiệu quả tổng thể khi bổ sung dữ liệu, bao gồm cả thay đổi số lượng ảnh train |
+| **RQ1 — Overall effectiveness.** Does diffusion-based augmentation with GeoCERA improve Tail F1 and Medium F1 in long-tailed image geolocation? | Real Only vs B3 | Hiệu quả tổng thể khi bổ sung dữ liệu, bao gồm cả thay đổi số lượng ảnh train |
 | **RQ2 — Component ablation.** How do inpainting, geographic evidence selection, and confuser-aware scoring affect classification performance? | T, B1, B2, B3 | Đối chiếu các thành phần theo mục VIII trên cùng nguồn và ngân sách |
 
 ## II. Stage 0 — Data Split and Augmentation Budget
@@ -112,7 +118,7 @@ $$
 
 Dự kiến tail cần $4(229-13)=864$ ảnh và medium cần $100(36)-2087=1513$ ảnh. Khi đủ ngân sách, mỗi lượt train B3 dùng $39978+2377=42355$ ảnh. Tính lại từ manifest đã khóa.
 
-Một **slot** là một vị trí cần bổ sung, định danh bởi lớp và số thứ tự trong lớp. Lấy $q$ vòng hoán vị toàn bộ nguồn và $r$ nguồn đầu của hoán vị tiếp theo, với $B_c=q n_c+r$, $0\le r<n_c$. Mỗi nguồn tail đủ điều kiện có bốn slot. Sắp ID ảnh tăng dần trước khi xáo trộn. Dùng cùng danh sách nguồn cho các đối chứng.
+Một **slot** là một vị trí cần bổ sung, định danh bởi lớp và số thứ tự trong lớp. Lấy $q$ vòng hoán vị toàn bộ nguồn và $r$ nguồn đầu của hoán vị tiếp theo, với $B_c=q n_c+r$, $0\le r<n_c$. Mỗi nguồn tail đủ điều kiện có bốn slot. Sắp ID ảnh tăng dần trước khi xáo trộn. Dùng cùng danh sách nguồn cho các đối chứng. GroundingDINO, SAM 2.1, StreetCLIP và depth nguồn chỉ xử lý các `source_id` duy nhất trong slot manifest Train đã khóa. Một nguồn có bốn slot vẫn chỉ xử lý một lần cho mỗi cấu hình đầu vào hợp lệ của artifact. DINOv3 lấy embedding trên toàn bộ Train thật của 124 lớp.
 
 | Luồng ngẫu nhiên | Quy tắc |
 |---|---|
@@ -141,7 +147,7 @@ A["Ảnh gốc và nhãn"] --> B["Chia ảnh độc lập theo lớp"]
 
 **Nhiệm vụ.** Định vị từng đối tượng trước khi chấm điểm địa lý. Mỗi vùng có ID, nhãn, bounding box, điểm detector và mask nhị phân theo tọa độ gốc. T1 được bảo vệ trực tiếp. Stage 2 chấm những vùng còn lại có thể chỉnh.
 
-Grounded SAM [1] và SAM 2 [2] cung cấp cơ chế phân vùng. Ba tầng bảo vệ là đề xuất của GeoPreserve dựa trên GeoRC [3], GaGA [4] và nghiên cứu giải thích theo đối tượng [5].
+Grounded SAM [1] và SAM 2 [2] cung cấp cơ chế phân vùng. Ba tầng bảo vệ là đề xuất của GeoCERA dựa trên GeoRC [3], GaGA [4] và nghiên cứu giải thích theo đối tượng [5].
 
 | Khối | Cấu hình |
 |---|---|
@@ -224,7 +230,7 @@ $$
 
 **Vùng cần chấm.** Chỉ xét những mask có quyền chỉnh theo ít nhất một điều kiện ở V.1. Trừ T1 đã nở, người, xe, núi, đất và vùng cấm trước khi tính điểm. Khi các vùng ứng viên giao nhau, giữ mức chỉnh sửa thấp hơn. Tách từng đối tượng theo mask SAM. Nếu một mask chiếm trên 25% khung hình, chia theo lưới 3 × 3 của ảnh gốc, lấy từng phần giao không rỗng. Giữ riêng phần dưới 0,25% khung hình theo chế độ thận trọng vì ảnh scoring chỉ rộng 336 pixel. Cùng một phép chia cho mọi phương án. Bước này giúp tránh trường hợp một chi tiết nhỏ làm khóa toàn bộ con đường.
 
-**Đối chứng diện tích.** Làm mờ vùng lớn có thể khiến điểm giảm chỉ vì mất nhiều thông tin. Dịch nguyên hình mask đến tối đa 8 vị trí ngẫu nhiên không lặp, ngoài vị trí gốc, nằm trọn trong ảnh. Dùng cùng vị trí ở B2 và B3, seed con theo ID ảnh và ID vùng. Tính lại mức giảm tại mỗi vị trí bằng đúng hàm điểm của biến thể. Với ít nhất 4 đối chứng, dùng phân vị 90% nội suy tuyến tính.
+**Đối chứng diện tích.** Làm mờ vùng lớn có thể khiến điểm giảm chỉ vì mất nhiều thông tin. Lấy mẫu đồng đều, không hoàn lại, tối đa 8 độ dịch nguyên pixel sao cho toàn bộ mask sau dịch nằm trong ảnh. Bỏ độ dịch $(0,0)$. Vị trí đối chứng có thể giao với T1 và giao một phần với mask gốc. Dùng cùng vị trí ở B2 và B3, với seed con cố định theo ID ảnh và ID vùng. Lưu độ dịch và IoU của mỗi control mask với mask gốc để phân tích. IoU chỉ dùng để ghi nhận mức giao. Tính lại mức giảm tại mỗi vị trí bằng đúng hàm điểm của biến thể. Với ít nhất 4 đối chứng, dùng phân vị 90% nội suy tuyến tính.
 
 $$
 \tau_i^{(b)}=\max(10^{-4}, Q_{0.90}(I_{\mathrm{control},i}^{(b)})),\qquad
@@ -246,7 +252,7 @@ Tính một cờ thận trọng **dùng chung cho B1–B3** trước khi chọn 
 
 - Khi cờ bật, đường và vỉa hè chỉ được điều chỉnh ánh sáng. Trời và mây vẫn có thể vẽ lại khi điểm yếu. Vùng có bằng chứng mạnh luôn được giữ ở các biến thể dùng XAI. Khi cờ bật, đánh giá độ tin cậy theo ảnh và vẫn dùng điểm từng vùng để phân biệt Keep với Light only.
 - Nếu thiếu toàn bộ điểm hợp lệ hoặc mọi $|I_i^{(3)}|<10^{-4}$, áp trần Light only cho mọi ứng viên ở tất cả biến thể để tránh coi mất tín hiệu là quyền sửa. Lỗi inference hoặc NaN phải báo lỗi.
-- B1 dùng trần ngữ nghĩa và cờ chung, bỏ quyết định theo điểm từng vùng. B2 áp điểm target-only. B3 áp điểm contrastive. B1 có dùng tín hiệu cấp ảnh để kiểm soát rủi ro, nên phép so sánh B1–B2 đo phần bổ sung của **XAI theo vùng**.
+- B1 dùng trần ngữ nghĩa và mọi cờ chung, gồm cả cờ thiếu tín hiệu toàn ảnh. Giới hạn riêng do vùng XAI quá nhỏ hoặc thiếu đối chứng chỉ áp dụng cho B2/B3. B2 dùng điểm target-only và B3 dùng điểm contrastive để quyết định quyền theo vùng. Cờ chung vẫn dùng tín hiệu StreetCLIP, nên khi mô tả B1 trong paper, ghi rõ B1 bỏ **quyết định XAI theo vùng**.
 
 **Đầu ra.** Lưu ID ảnh, ID vùng, mask gốc, nhãn, confuser, cosine trước/sau che, điểm đối chứng, ngưỡng, mức bằng chứng và lý do bật cờ. Tái sử dụng bảng này cho mọi slot của ảnh.
 
@@ -287,7 +293,7 @@ Ba mức theo thứ tự **Keep < Light only < Inpaint**. Lấy mức thấp nh�
 | Mặt đường và vỉa hè | Light only | Inpaint | Inpaint | Inpaint |
 | Bầu trời và mây | Inpaint | Inpaint | Inpaint | Inpaint |
 
-Ba mask rời nhau phủ kín ảnh gồm $K$ giữ chi tiết, $L$ chỉ đổi sáng và $R$ vẽ lại. Cả ba dùng tọa độ ảnh gốc. Khi mặt tiền có biển hiệu, T1 được ưu tiên dù mask mặt tiền cho phép thay đổi ánh sáng.
+Ba mask rời nhau phủ kín ảnh gồm $K$ giữ chi tiết, $L$ chỉ đổi sáng và $R$ vẽ lại. Cả ba dùng tọa độ ảnh gốc. Khi mặt tiền có biển hiệu, T1 được ưu tiên dù mask mặt tiền cho phép thay đổi ánh sáng. Sau khi chọn quyền thấp nhất tại mỗi pixel, nếu có nhiều vùng cùng Light only, giao pixel cho vùng có detector score cao nhất. Khi bằng điểm, chọn region ID nhỏ nhất. Detector score chỉ dùng để phân xử tất định và có thể chưa được hiệu chỉnh giữa các loại đối tượng. Mỗi pixel Light only thuộc đúng một mask $L_i$. Bỏ qua mask $L_i$ rỗng.
 
 ### V.2. Chọn điều kiện và tham số [8, 9]
 
@@ -298,9 +304,9 @@ Ba mask rời nhau phủ kín ảnh gồm $K$ giữ chi tiết, $L$ chỉ đổi
 | C | Chạng vạng | 0,70 | 7,0 | 0,90 | 0,42 |
 | D | Cảnh đêm | 0,80 | 7,5 | 1,00 | 0,18 |
 
-B1–B3 dùng chung bốn điều kiện A/B/C/D. Với mỗi nguồn, xáo trộn các mã theo vòng không hoàn lại. Trong vòng, ưu tiên mã có ít slot nhất của lớp, hòa theo thứ tự đã xáo trộn. Mỗi nguồn Tail đủ điều kiện được yêu cầu một lần cho từng mã. Với Medium, giữ cùng số slot trên mỗi nguồn giữa B1–B3. Các lần lặp dùng noise seed riêng. Lưu riêng mã yêu cầu, mã thực thi và điều kiện quan sát.
+B1–B3 dùng chung bốn điều kiện A/B/C/D. Với mỗi nguồn, xáo trộn các mã theo vòng không hoàn lại. Trong vòng, ưu tiên mã có ít slot nhất của lớp, hòa theo thứ tự đã xáo trộn. Mỗi nguồn Tail đủ điều kiện được yêu cầu một lần cho từng mã. Với Medium, giữ cùng số slot trên mỗi nguồn giữa B1–B3. Các lần lặp dùng noise seed riêng. Lưu riêng mã yêu cầu và mã thực thi.
 
-- Đặt $E=R\cup L$. Yêu cầu $E$ chiếm ít nhất 5% và dưới 100% khung hình, còn pixel ở latent. A cần ít nhất 5% ảnh là trời/mây thuộc $R$. B cần ít nhất 5% là đường/vỉa hè thuộc $R$ để tạo phản xạ. C/D cần ít nhất 5% trong $R$ thuộc trời, mây, đường hoặc vỉa hè. D cần trung vị độ sáng nguồn $Y'>0.25$. Khi chỉ còn $L$, không coi đổi sáng là ảnh mưa hoặc đêm.
+- Đặt $E=R\cup L$. Yêu cầu $E$ chiếm ít nhất 5% và dưới 100% khung hình, còn pixel ở latent. A cần ít nhất 5% ảnh là trời/mây thuộc $R$. B cần ít nhất 5% là đường/vỉa hè thuộc $R$ để tạo phản xạ. C/D cần ít nhất 5% trong $R$ thuộc trời, mây, đường hoặc vỉa hè. D cần $\operatorname{median}(Y')>0.25$ trên toàn ảnh nguồn trước gain, với $Y'=0.2126R'+0.7152G'+0.0722B'$ từ các kênh sRGB chuẩn hóa về $[0,1]$. Khi chỉ còn $L$, không coi đổi sáng là ảnh mưa hoặc đêm.
 - Nếu không đạt, thử mã khả thi kế tiếp trong A/B/C/D theo hoán vị nguồn, ưu tiên mã chưa dùng. Nếu không có mã phù hợp hoặc nội thất/đường hầm có mái chiếm ≥50%, chỉ đổi phơi sáng. Chọn gain không lặp theo hoán vị riêng từng nguồn từ 0,55 / 0,70 / 0,85 / 1,15. Chỉ chọn nhánh này theo tính khả thi trước sinh.
 - Ảnh tham chiếu $b_a$ thu được bằng cách nhân RGB tuyến tính của nguồn với gain, chặn trong [0,1] rồi đổi lại sRGB. Giữ nội dung ngoài mask theo $b_a$. Gain không mô phỏng được đèn, bóng đổ hay phản xạ phức tạp.
 
@@ -337,7 +343,7 @@ B1–B3 dùng chung bốn điều kiện A/B/C/D. Với mỗi nguồn, xáo tr�
 
 VAE encode $b_a$ và bản đã che $E$. Inpainting dùng mask $E$ để sinh **một ảnh đề xuất** $z$ với ControlNet Depth. Sau decode và cắt pad, chỉ phần $R$ nhận RGB sinh trực tiếp. Phần $L$ chỉ dùng thông tin sáng tần số thấp của $z$ để điều chỉnh ảnh thật. Đây là bước ghép ngoài U-Net, không yêu cầu scheduler hỗ trợ strength theo pixel.
 
-Trong RGB tuyến tính, đặt $Y$ là độ chói theo trọng số (0,2126, 0,7152, 0,0722). $G$ là lọc Gaussian với $\sigma=\max(3,0.02\min(H,W))$. Tính riêng cho từng mask $L_i$ thuộc $L$ để tránh lấy ánh sáng từ vùng lân cận.
+Trong RGB tuyến tính, đặt $Y$ là độ chói theo trọng số (0,2126, 0,7152, 0,0722). $G$ là lọc Gaussian với $\sigma=\max(3,0.02\min(H,W))$. Tính riêng $h_i$ trên từng mask $L_i$ không rỗng sau khi phân xử giao nhau theo V.1 để tránh lấy ánh sáng từ vùng lân cận.
 
 $$
 \mu_i(v)=\frac{G(L_iY(v))}{G(L_i)+10^{-6}},\qquad
@@ -369,30 +375,31 @@ flowchart TD
     R --> O["Ghép ba vùng ở kích thước gốc"]
     L --> O
     K --> O
-    O --> Q["PNG cùng kích thước để duyệt tay"]
+    O --> Q["PNG cùng kích thước để kiểm tra kỹ thuật"]
     F -->|Hết mã| Q
 ```
 
 
-### V.6. Manual Review and Budget Matching
+### V.6. Technical Validation and Budget Matching
 
-**Sau Stage 3, người nghiên cứu tự duyệt ảnh.** Áp dụng cùng quy trình cho T và B1–B3. Real Only giữ nguyên train thật. Hoàn tất duyệt trước khi xem sáu metric hoặc điểm classifier.
+Áp dụng cùng quy trình cho T và B1–B3. Real Only dùng toàn bộ train thật.
 
-1. **Kiểm tra kỹ thuật.** Đối chiếu ID nguồn, nhãn và kích thước. Kiểm tra file giải mã được, pixel hữu hạn và trùng pixel với train thật hoặc trong cùng pool. Sửa lỗi kỹ thuật và chạy lại đúng cấu hình nếu cần. Ghi riêng ảnh trùng, không tính hai lần trong cùng pool.
-2. **Duyệt thủ công.** Xem cặp nguồn và đầu ra theo thứ tự xáo trộn cố định với seed 42, ẩn tên experiment và điểm model. Áp dụng cùng tiêu chí cho các phương án. Loại ảnh có lỗi rõ như chữ bị biến dạng, thay đổi biển báo hoặc vạch đường, kiến trúc sai, viền ghép lộ rõ, ánh sáng bất hợp lý hay mất chi tiết khiến cảnh khó nhận diện. T và nhánh chỉ đổi phơi sáng được đánh giá theo đúng mục tiêu đổi sáng. Ghi riêng điều kiện quan sát, cho phép chưa xác định.
-3. **Ghi quyết định.** Lưu ID ảnh, nguồn, slot, mã yêu cầu, mã thực thi, hash, kết quả giữ/loại và lý do. Khi cùng một cặp nguồn–đầu ra xuất hiện ở nhiều phương án, tái sử dụng quyết định. Lưu cả ảnh bị loại để kiểm tra lại. Slot bị loại ghi `unfilled`. Không tự động sinh bù, đổi gain hay nhân bản ảnh.
-4. **Khóa ngân sách.** Báo số yêu cầu, số hợp lệ kỹ thuật, số giữ, số loại theo lý do, tỷ lệ hoàn thành và tỷ lệ chỉ đổi phơi sáng theo phương án và nhóm lớp. Chỉ ghi `full_budget` khi mọi lớp đủ $B_c$.
+1. **Kiểm tra kỹ thuật.** Kiểm tra ID nguồn, nhãn, kích thước, khả năng giải mã, pixel hữu hạn và trùng pixel với train thật hoặc trong cùng pool. Sửa lỗi kỹ thuật và chạy lại đúng cấu hình khi cần.
+2. **Chốt pool.** Giữ toàn bộ đầu ra hợp lệ và duy nhất. Xử lý trùng theo thứ tự class/slot cố định. Lưu hash, kết quả kiểm tra và lý do slot thiếu. Báo số yêu cầu, số hợp lệ, số duy nhất, số trùng, tỷ lệ hoàn thành và tỷ lệ chỉ đổi phơi sáng theo phương pháp và nhóm lớp. Chỉ ghi `full_budget` khi mọi lớp đủ $B_c$.
+3. **Xử lý thiếu ngân sách.** Trình người dùng báo cáo và chốt cách tiếp tục trước khi khóa manifest chính thức. Giữ nguyên seed và gain của slot, tránh tự sinh bù hoặc nhân bản ảnh.
 
 | So sánh | Manifest dùng để đánh giá |
 |---|---|
-| RQ1 | Real Only dùng toàn bộ train thật. B3 thêm toàn bộ ảnh được giữ. Báo số bổ sung thực tế |
-| RQ2 | Lấy giao slot được giữ của T, B1, B2, B3 theo lớp, ID nguồn và chỉ số slot |
+| RQ1 | Real Only dùng toàn bộ train thật. B3 thêm toàn bộ ảnh B3 hợp lệ và duy nhất. Báo số bổ sung thực tế |
+| RQ2 | Lấy giao slot hợp lệ của T, B1, B2, B3 theo lớp, ID nguồn và chỉ số slot |
 
-Khóa giao slot cho RQ2 trước khi train. Báo ngân sách giảm và lớp mất toàn bộ slot nếu có. Chỉ tái sử dụng kết quả classifier khi manifest trùng khớp. Lọc tay có thể gây thiên lệch lựa chọn, nên công bố tỷ lệ loại theo phương án và lưu nhật ký quyết định cùng manifest.
+Khóa giao slot cho RQ2 trước khi train. Báo ngân sách giảm và lớp mất toàn bộ slot nếu có. Chỉ tái sử dụng kết quả classifier khi manifest và cấu hình train trùng khớp.
+
+---
 
 ## VI. Stage 4 — Synthetic Image Evaluation
 
-**Nhiệm vụ.** Tính và báo cáo sáu metric trên các manifest đã khóa sau duyệt tay. Stage 4 chỉ đọc dữ liệu. Điểm số không thay đổi danh sách ảnh và không kích hoạt sinh lại.
+**Nhiệm vụ.** Tính và báo cáo sáu metric trên các manifest đã khóa sau kiểm tra kỹ thuật. Stage 4 chỉ đọc dữ liệu. Điểm số không thay đổi danh sách ảnh và không kích hoạt sinh lại.
 
 ### VI.1. Image Diversity and Geographic Preservation
 
@@ -414,7 +421,7 @@ Tính mỗi cặp không thứ tự đúng một lần. Intra-source lấy trung
 
 | Metric | Công thức / cách tính | Mong muốn |
 |---|---|---|
-| DINOv3 Cosine Similarity | $\frac{f(x)^\top f(y)}{\lVert f(x)\rVert_2\lVert f(y)\rVert_2}$, dùng cùng backbone và preprocessing Stage 1 | Cao, bảo toàn tương đồng đặc trưng thị giác |
+| DINOv3 Cosine Similarity | $\frac{f(x)^\top f(y)}{\lVert f(x)\rVert_2\lVert f(y)\rVert_2}$, dùng cùng backbone và preprocessing Stage 2 (mục IV.2) | Cao, bảo toàn tương đồng đặc trưng thị giác |
 | Depth Consistency | $1-\frac{1}{\lvert V\rvert}\sum_{p\in V}\lvert \widetilde D_x(p)-\widetilde D_y(p)\rvert$ | Cao, giữ cấu trúc chiều sâu tương đối |
 | Protected Region Pixel Error | $\max_{p\in K,\,j\in\{R,G,B\}}\lvert y_j(p)-b_{a,j}(p)\rvert$ trên sRGB 8 bit | Bằng 0, xác minh ghép vùng Keep |
 
@@ -436,13 +443,13 @@ Tính mỗi cặp không thứ tự đúng một lần. Intra-source lấy trung
 | B2 | — | — | — | — | — | — |
 | **B3** | — | — | — | — | — | — |
 
-Mẫu bảng cho mỗi nhóm trong RQ2. Các số liệu mô tả ảnh được giữ sau duyệt tay. Đọc cùng tỷ lệ loại, Tail F1 và Medium F1 để đánh giá hiệu quả thực tế.
+Mẫu bảng cho mỗi nhóm trong RQ2. Các số liệu mô tả ảnh hợp lệ kỹ thuật trong pool đã khóa. Đọc cùng tỷ lệ hoàn thành, Tail F1 và Medium F1 để đánh giá hiệu quả thực tế.
 
 ### VI.2. Stage 4 pipeline
 
 ```mermaid
 flowchart TD
-    A["Manifest đã duyệt theo RQ"] --> B["Ghép nguồn và đầu ra"]
+    A["Manifest đã khóa theo RQ"] --> B["Ghép nguồn và đầu ra"]
     A --> C["Nhóm theo lớp và nguồn"]
     B --> D["LPIPS nguồn và ba chỉ số bảo toàn"]
     C --> E["Hai chỉ số LPIPS theo cặp"]
@@ -478,7 +485,7 @@ Tail F1, Medium F1 và Head F1 là trung bình không trọng số trong nhóm. 
 
 | Phương pháp | Tail F1 ↑ | Medium F1 ↑ | Macro-F1 ↑ | Head F1 ↑ |
 |---|---:|---:|---:|---:|
-| GeoPreserve | — | — | — | — |
+| GeoCERA | — | — | — | — |
 
 Báo từng seed và trung bình ± SD mẫu của ba seed theo %. Với RQ1, báo B3 trừ Real Only. Với RQ2, báo B3 trừ T và từng bước B1−T, B2−B1, B3−B2. Báo chênh lệch ghép cặp từng seed theo điểm phần trăm. SD chỉ phản ánh biến động huấn luyện trên cùng dữ liệu. Đánh giá khả năng nhận diện ban đêm cần tập test đêm thật có nhãn.
 
@@ -501,7 +508,7 @@ A["Train thật"] --> M["Khóa tập train theo phương án"]
 
 Có **5 cấu hình × 3 seed = 15 lượt huấn luyện classifier** nếu B3 dùng chung manifest cho RQ1 và RQ2. Nếu giao slot RQ2 làm thay đổi manifest B3, huấn luyện thêm ba lượt B3 trên tập đã ghép cặp, tổng cộng **18 lượt**. Mỗi bộ ảnh chỉ sinh một lần.
 
-**Phân biệt Stage và Experiment.** Stage 0–5 là các giai đoạn liên tiếp của một pipeline. B1–B3 là những cấu hình ablation của cùng pipeline, không phải các giai đoạn sinh ảnh nối tiếp. Stage 0–2 chuẩn bị dữ liệu, mask và điểm vùng. Stage 3 mới sinh và ghép ảnh. Người nghiên cứu duyệt tay rồi Stage 4 tính metric. Stage 5 huấn luyện classifier. Mỗi ablation thay đổi đúng chính sách chỉ định dưới đây, rồi chạy phần sinh ảnh tương ứng.
+**Phân biệt Stage và Experiment.** Stage 0–5 là các giai đoạn liên tiếp của một pipeline. B1–B3 là những cấu hình ablation của cùng pipeline, không phải các giai đoạn sinh ảnh nối tiếp. Stage 0–2 chuẩn bị dữ liệu, mask và điểm vùng. Stage 3 mới sinh và ghép ảnh. Sau khi kiểm tra kỹ thuật và khóa pool, Stage 4 tính metric. Stage 5 huấn luyện classifier. Mỗi ablation thay đổi đúng chính sách chỉ định dưới đây, rồi chạy phần sinh ảnh tương ứng.
 
 ### VIII.1. Experiment configurations
 
@@ -511,7 +518,7 @@ Có **5 cấu hình × 3 seed = 15 lượt huấn luyện classifier** nếu B3 
 | T — Exposure Only | Cùng nguồn và gain thực thi của B3, không diffusion | RQ2 · T vs B3, hiệu quả tổng thể ngoài đổi sáng |
 | B1 — Semantic Prior | Trần ngữ nghĩa + cờ chung, không chấm quyền theo vùng | RQ2 · đối chứng không dùng XAI theo vùng |
 | B2 — Target-Only Scoring | B1 + điểm vùng target-only | RQ2 · B1 vs B2 đo XAI theo vùng |
-| **B3 — Full GeoPreserve** | Semantic prior + XAI theo margin target–confuser, đủ A/B/C/D | RQ1 và RQ2 · phương pháp đầy đủ |
+| **B3 — Full GeoCERA** | Semantic prior + XAI theo margin target–confuser, đủ A/B/C/D | RQ1 và RQ2 · phương pháp đầy đủ |
 
 ### VIII.2. Controlled ablations
 
@@ -527,8 +534,9 @@ Có **5 cấu hình × 3 seed = 15 lượt huấn luyện classifier** nếu B3 
 
 - T không chạy diffusion, dùng ảnh tham chiếu của slot B3. B1, B2, B3 dùng chung split, artifact Stage 1, điểm Stage 2, nguồn, seed ban đầu và ngân sách. Các biến thể khác chính sách vùng sửa ở Stage 3. Mỗi biến thể có pool riêng.
 - Một synthetic pool cố định dùng chung cho ba seed classifier. Không sinh lại ảnh cho từng seed.
+- Chốt số slot pilot sau khi đo throughput trên UIT và thống nhất ngân sách. Ưu tiên một tập con cố định từ slot manifest Train, bao phủ Tail/Medium, cố gắng đại diện mọi lớp đủ điều kiện, bốn điều kiện yêu cầu A/B/C/D và cả hai trạng thái cờ thận trọng. Các candidate dùng cùng nguồn, slot và noise seed, còn classifier dùng toàn bộ Train thật cộng giao slot hợp lệ. Kết quả trên tập con có thể khác khi tăng lên toàn ngân sách.
 
-**Kiểm tra tác động của XAI trong RQ2.** Trước duyệt tay, lưu mask và mã thực thi của B1–B3 theo cùng nguồn, mã yêu cầu và noise ban đầu. Sau khi khóa manifest, đối chiếu B1–B2 và B2–B3 trên toàn bộ slot có đầu ra hợp lệ kỹ thuật. Báo tỷ lệ pixel đổi quyền K/L/R, tỷ lệ slot đổi điều kiện và tỷ lệ chuyển sang chỉ đổi phơi sáng. Tách Tail, Medium và nhóm StreetCLIP đoán sai. Nếu quyết định chỉnh sửa giống nhau, kiểm tra tính tái lập trước khi quy chênh lệch F1 cho XAI.
+**Kiểm tra tác động của XAI trong RQ2.** Khi sinh ảnh, lưu mask và mã thực thi của B1–B3 theo cùng nguồn, mã yêu cầu và noise ban đầu. Sau khi khóa manifest, đối chiếu B1–B2 và B2–B3 trên toàn bộ slot có đầu ra hợp lệ kỹ thuật. Báo tỷ lệ pixel đổi quyền K/L/R, tỷ lệ slot đổi điều kiện và tỷ lệ chuyển sang chỉ đổi phơi sáng. Tách Tail, Medium và nhóm StreetCLIP đoán sai. Nếu quyết định chỉnh sửa giống nhau, kiểm tra tính tái lập trước khi quy chênh lệch F1 cho XAI.
 
 ### VIII.4. Ablation pipeline
 
@@ -541,7 +549,7 @@ flowchart TD
     C --> F["Stage 3 · Ảnh B2"]
     D --> G["Stage 3 · Ảnh B3"]
     D --> T["T · Cùng gain với B3"]
-    E --> M["Duyệt tay và khóa giao slot RQ2"]
+    E --> M["Kiểm tra kỹ thuật và khóa giao slot RQ2"]
     F --> M
     G --> M
     T --> M
@@ -555,7 +563,7 @@ flowchart TD
 | Phạm vi | Dữ liệu cần khóa |
 |---|---|
 | Chung cho dự án Geo | Inventory, ánh xạ nhãn, split manifest và SHA-256, ngân sách từng lớp, ba seed classifier, cấu hình và revision trọng số |
-| Stage 1–4 | Prototype, top 5 confuser, mask, cờ thận trọng, điểm vùng, kế hoạch slot, prompt, seed con, nhật ký duyệt tay, hash pixel và manifest đã nhận |
+| Stage 1–4 | Prototype, top 5 confuser, mask, cờ thận trọng, điểm vùng, kế hoạch slot, prompt, seed con, kết quả kiểm tra kỹ thuật, hash pixel và manifest đã nhận |
 | Stage 5 | Hash manifest train và split, trạng thái model, optimizer, scheduler, epoch, bước optimizer, batch kế tiếp, hoán vị sampler, RNG Python/NumPy/PyTorch CPU và CUDA, seed worker, best score và best epoch |
 
 - **Sinh ảnh.** Chỉ bỏ qua slot đã hoàn tất khi hash nguồn, cấu hình và đầu ra khớp. Xử lý trùng theo thứ tự lớp và slot. Classifier chỉ đọc bộ ảnh đã khóa.
