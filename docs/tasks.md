@@ -93,9 +93,14 @@ Prerequisite: T012. Independent acceptance: ảnh không giao split, ngân sách
 
 ## Implementation Phase 4 — Shared artifacts Stage 1–2
 
+**Điều kiện vào Phase 4:** hoàn tất T083 sau khi người dùng duyệt mẫu ở T082. Các job Phase 4 dùng lock cũ đã được hủy. Xem [runbook kiểm chứng](runbooks/verification.md).
+
+- [x] T082 [P04] Khảo sát ảnh thực tế ở hai kích thước, chuẩn bị layout và xuất ảnh trước/sau ở độ phân giải gốc. Kiểm tra byte ảnh ngoài mask mới và trình mẫu cho người dùng duyệt.
+- [ ] T083 [OPS] Sau xác nhận của người dùng, chạy `ui-mask-dataset --apply` cho đủ Train/Validation/Test vào `/datastore/binhvp/BuiTrongTan/data/Geo`. Xác minh độ phủ, kích thước và màu UI. Chỉ phát hành khóa split mới sau khi che xong. Kiểm tra label map, split, class summary và slot vẫn khớp từng byte.
+
 ### P07 — Segmentation, depth và prototype train
 
-Prerequisite: T016/T024. Independent acceptance: model adapter đúng masks/depth/embedding và artifact dùng chung có lineage/cost rõ.
+Prerequisite: T016/T024 cho code và fixture. T083 cho các job dùng dataset thật. Independent acceptance: model adapter đúng masks/depth/embedding và artifact dùng chung có lineage/cost rõ.
 
 - [x] T025 [P07] Viết tests độ phủ theo source ID duy nhất của slot manifest, gồm lớp Medium 90 ảnh/10 nguồn có slot và nguồn lặp bốn slot. Kiểm DINOv3 phủ toàn Train. Kiểm T1 empty→box/dilation, non-T1 empty giữ thận trọng, normalized prototype/top5/tie/weak confuser trong `tests/unit/test_shared_artifacts.py`. Kiểm cấu hình GroundingDINO Base/Swin-B, box/text 0,35/0,25, resize giữ tỷ lệ 800/max1333, NMS cùng nhãn IoU0,50 và box XYXY tọa độ gốc. Kiểm cache Tiny/ngưỡng cũ bị từ chối, embedding/depth độc lập vẫn dùng lại. Chuẩn bị kiểm tra pretrained/frozen/FP32/CUDA thực tế trong `tests/gpu/test_shared_models.py`.
 - [x] T026 [P07] Chạy `python -m pytest tests/unit/test_shared_artifacts.py -q`; xác nhận fail theo P07.
@@ -280,4 +285,4 @@ Sau P02, P03/P04 và P05/P06 có thể tiến hành độc lập vì file/đầu
 | PILOT-03, PILOT-04, duyệt ngân sách, tiêu chí và từng lựa chọn | T061–T064, T077–T078 |
 | End-to-end, runbooks, bàn giao thật | P18: T069–T072; OPS: T073–T081 |
 
-Tổng cộng **81 task**, gồm 72 task code/verification trong 18 package và 9 task vận hành thật. Chưa task nào được đánh dấu hoàn tất chỉ từ việc viết các tài liệu này.
+Tổng cộng **83 task**. T082–T083 bổ sung bước duyệt và khóa dataset UI Masking trước Phase 4, giữ nguyên toàn bộ ID cũ. Checklist chỉ đánh dấu hoàn tất khi có bằng chứng kiểm thử hoặc artifact thực tế.

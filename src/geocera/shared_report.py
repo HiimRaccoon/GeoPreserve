@@ -10,6 +10,8 @@ import numpy as np
 
 from .artifacts import atomic_write, canonical_bytes, commit_artifact, digest, open_artifact, read_records
 from .config import load_config
+from .data.ui_mask import ui_pixels
+from .evidence.controls import shifted_mask
 from .models.registry import read_index
 from .records import ArtifactMeta
 from .shared import (
@@ -120,7 +122,7 @@ def _model_provenance(args, stage, fingerprint, scientific, locked_models, depen
 
 
 def audit_shared(args):
-    inputs = locked_inputs(args.stage0)
+    inputs = locked_inputs(args.stage0, require_ui=args.require_slurm)
     cfg = load_config(args.config).scientific
     lock = read_index(args.model_lock)
     wanted = {"segment": inputs.sources, "depth": inputs.sources, "embed-train": inputs.train,
@@ -169,6 +171,16 @@ def audit_shared(args):
         _, raw, values = blob_for(args.out, score["raw_artifact"])
         cosine = values["cosines"]
         validate_raw_regions(raw, values, shape, raw_configs, len(inputs.labels))
+        if inputs.ui_layout is not None:
+            ui = ui_pixels(inputs.ui_layout, source["width"], source["height"])
+            if segmentation.get("ui_layout_hash") != source["ui_layout_hash"] or not protected[ui.locked].all():
+                raise ValueError("Published segmentation does not protect the masked UI")
+            effective_masks = np.unpackbits(values["masks"], axis=1, count=math.prod(shape))
+            for region, mask in zip(raw["regions"], effective_masks, strict=True):
+                mask = mask.reshape(shape).astype(bool)
+                if np.any(mask & ui.locked) or any(np.any(shifted_mask(mask, item["offset"]) & ui.locked)
+                                                   for item in region["controls"]):
+                    raise ValueError("Published XAI region or area control overlaps masked UI")
         if (raw["segmentation_sha256"] != manifests["segment"][image_id]["sha256"]
                 or score["source_id"] != image_id or raw["source"] != image_id
                 or score["class_id"] != source["class_id"]

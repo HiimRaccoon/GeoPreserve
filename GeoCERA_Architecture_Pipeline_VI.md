@@ -101,6 +101,8 @@ $$
 
 Các bộ ba trên đếm **ảnh thật**. Sau khi phân bổ, đếm ảnh để xác định $n_c$. Kiểm tra mỗi ID ảnh chỉ thuộc một tập. Lưu manifest và hash chuẩn. Benchmark tiếp theo nạp đúng manifest, không chia lại từ seed. Khóa nhóm lớp trước augmentation.
 
+**UI Masking trước khóa thí nghiệm.** Khảo sát tọa độ ảnh gốc theo từng kích thước, trình người dùng duyệt PNG trước/sau rồi xử lý toàn bộ Train/Validation/Test thành PNG lossless cùng kích thước. Che la bàn, fullscreen, report và zoom bên trái bằng RGB `(128,128,128)` với mask tròn hoặc viên nang ôm sát nút. Giữ nguyên byte RGB bên ngoài mask mới, gồm cả hai vùng xám có sẵn bên phải. Dataset nguồn chỉ đọc. Phát hành khóa split cho phiên bản PNG sau khi che xong toàn bộ ảnh. Ánh xạ ảnh vào tập, `image_id`, nhãn, ngân sách, slot và seed dùng lại từ khóa trước. Inventory mới ghi đường dẫn PNG, hash pixel, checksum file và hash layout. Mọi thí nghiệm dùng cùng phiên bản ảnh đã che.
+
 ### II.3. Ngân sách và seed
 
 Đặt $\mathcal T_+=\{c:N_c>1,\ 1\le n_c\le19\}$ và $\mathcal M=\{c:20\le n_c\le99\}$. Ngân sách $B_c$ đếm ảnh bổ sung được nhận, kể cả nhánh chỉ đổi phơi sáng. Real Only luôn có ngân sách bằng 0.
@@ -163,6 +165,8 @@ Grounded SAM [1] và SAM 2 [2] cung cấp cơ chế phân vùng. Ba tầng bảo
 | Cảnh đặc biệt | `tunnel. indoor room. car interior. covered parking lot.` | Hỗ trợ loại trừ hiệu ứng thời tiết ngoài trời |
 
 Chạy từng dòng prompt riêng. Vùng chưa biết và vùng có mask rỗng không được tự cấp quyền sửa. Toàn bộ model Stage 1–4 đóng băng. Dùng FP32 ngoài các khối FP16 ở V.3.
+
+Hợp mask các nút bên trái và hai vùng xám bên phải vào phần bảo vệ theo tọa độ gốc. UI đã che luôn thuộc Keep.
 
 Đổi từ Tiny sang Base và giảm ngưỡng nhằm hạn chế bỏ sót bằng chứng địa lý nhỏ. Mức cải thiện thực tế cần được kiểm tra trên ảnh nguồn. Cache Stage 1 phụ thuộc checkpoint/revision, preprocessing, ngưỡng box/text, NMS, prompt và hash ảnh. Cache Tiny hoặc ngưỡng cũ không dùng lại cho cấu hình mới. SAM 2.1 và biên bảo vệ giữ cấu hình trong bảng trên.
 
@@ -230,7 +234,7 @@ $$
 
 **Vùng cần chấm.** Chỉ xét những mask có quyền chỉnh theo ít nhất một điều kiện ở V.1. Trừ T1 đã nở, người, xe, núi, đất và vùng cấm trước khi tính điểm. Khi các vùng ứng viên giao nhau, giữ mức chỉnh sửa thấp hơn. Tách từng đối tượng theo mask SAM. Nếu một mask chiếm trên 25% khung hình, chia theo lưới 3 × 3 của ảnh gốc, lấy từng phần giao không rỗng. Giữ riêng phần dưới 0,25% khung hình theo chế độ thận trọng vì ảnh scoring chỉ rộng 336 pixel. Cùng một phép chia cho mọi phương án. Bước này giúp tránh trường hợp một chi tiết nhỏ làm khóa toàn bộ con đường.
 
-**Đối chứng diện tích.** Làm mờ vùng lớn có thể khiến điểm giảm chỉ vì mất nhiều thông tin. Lấy mẫu đồng đều, không hoàn lại, tối đa 8 độ dịch nguyên pixel sao cho toàn bộ mask sau dịch nằm trong ảnh. Bỏ độ dịch $(0,0)$. Vị trí đối chứng có thể giao với T1 và giao một phần với mask gốc. Dùng cùng vị trí ở B2 và B3, với seed con cố định theo ID ảnh và ID vùng. Lưu độ dịch và IoU của mỗi control mask với mask gốc để phân tích. IoU chỉ dùng để ghi nhận mức giao. Tính lại mức giảm tại mỗi vị trí bằng đúng hàm điểm của biến thể. Với ít nhất 4 đối chứng, dùng phân vị 90% nội suy tuyến tính.
+**Đối chứng diện tích.** Làm mờ vùng lớn có thể khiến điểm giảm chỉ vì mất nhiều thông tin. Lấy mẫu đồng đều, không hoàn lại, tối đa 8 độ dịch nguyên pixel sao cho toàn bộ mask sau dịch nằm trong ảnh và không giao UI đã che. Bỏ độ dịch $(0,0)$. Vị trí đối chứng có thể giao với T1 và giao một phần với mask gốc. Dùng cùng vị trí ở B2 và B3, với seed con cố định theo ID ảnh và ID vùng. Lưu độ dịch và IoU của mỗi control mask với mask gốc để phân tích. IoU chỉ dùng để ghi nhận mức giao. Tính lại mức giảm tại mỗi vị trí bằng đúng hàm điểm của biến thể. Với ít nhất 4 đối chứng, dùng phân vị 90% nội suy tuyến tính. Trừ UI đã che khỏi vùng chấm. Chuẩn hóa Gaussian theo phần ảnh ngoài UI để màu xám không lan vào phép thử vùng cảnh vật.
 
 $$
 \tau_i^{(b)}=\max(10^{-4}, Q_{0.90}(I_{\mathrm{control},i}^{(b)})),\qquad
@@ -308,7 +312,7 @@ B1–B3 dùng chung bốn điều kiện A/B/C/D. Với mỗi nguồn, xáo tr�
 
 - Đặt $E=R\cup L$. Yêu cầu $E$ chiếm ít nhất 5% và dưới 100% khung hình, còn pixel ở latent. A cần ít nhất 5% ảnh là trời/mây thuộc $R$. B cần ít nhất 5% là đường/vỉa hè thuộc $R$ để tạo phản xạ. C/D cần ít nhất 5% trong $R$ thuộc trời, mây, đường hoặc vỉa hè. D cần $\operatorname{median}(Y')>0.25$ trên toàn ảnh nguồn trước gain, với $Y'=0.2126R'+0.7152G'+0.0722B'$ từ các kênh sRGB chuẩn hóa về $[0,1]$. Khi chỉ còn $L$, không coi đổi sáng là ảnh mưa hoặc đêm.
 - Nếu không đạt, thử mã khả thi kế tiếp trong A/B/C/D theo hoán vị nguồn, ưu tiên mã chưa dùng. Nếu không có mã phù hợp hoặc nội thất/đường hầm có mái chiếm ≥50%, chỉ đổi phơi sáng. Chọn gain không lặp theo hoán vị riêng từng nguồn từ 0,55 / 0,70 / 0,85 / 1,15. Chỉ chọn nhánh này theo tính khả thi trước sinh.
-- Ảnh tham chiếu $b_a$ thu được bằng cách nhân RGB tuyến tính của nguồn với gain, chặn trong [0,1] rồi đổi lại sRGB. Giữ nội dung ngoài mask theo $b_a$. Gain không mô phỏng được đèn, bóng đổ hay phản xạ phức tạp.
+- Ảnh tham chiếu $b_a$ thu được bằng cách nhân RGB tuyến tính của nguồn với gain, chặn trong [0,1] rồi đổi lại sRGB và chép nguyên byte nguồn trên UI đã che. Giữ nội dung ngoài mask theo $b_a$. Gain không mô phỏng được đèn, bóng đổ hay phản xạ phức tạp.
 
 **Prompt SD1.5.** Ghép phần đầu, nội dung theo mã và phần cuối. Không chèn tên quốc gia. Kiểm tra giới hạn 77 token.
 
@@ -357,6 +361,8 @@ $$
 | $R$ | $z$ | Cho phép thay đổi ngoại quan theo prompt và depth |
 
 Trong từng vùng sửa, tăng tuyến tính trọng số giá trị đích từ 0 tại biên tới 1 cách biên $r$ pixel, phần còn lại lấy từ $b_a$. Chuyển về sRGB 8 bit, sao chép lại byte $b_a$ trên $K$, lưu PNG và mở kiểm tra kích thước. Nhánh chỉ đổi phơi sáng trả trực tiếp $b_a$. Nguyên tắc phục hồi chi tiết tham khảo [14]. Nhánh Light only là đề xuất cần đánh giá về viền ghép, bóng và ánh sáng ban đêm.
+
+Vùng UI đã che nằm ngoài mask inpaint và feather. Trước khi lưu PNG của T, B1, B2, B3 hoặc exposure fallback, kiểm tra byte sRGB trên UI bằng đúng nguồn đã che. Các nút bên trái phải giữ RGB `(128,128,128)`.
 
 ### V.5. Stage 3 pipeline
 

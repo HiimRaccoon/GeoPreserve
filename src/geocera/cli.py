@@ -127,6 +127,21 @@ def main(argv: list[str] | None = None) -> int:
         from .data.slots import command
         print_json(command(args))
     slots.set_defaults(handler=run_slots)
+    def ui_command(args):
+        from .data.mask_dataset import command
+        print_json(command(args))
+    for name, help_text in (("ui-preview", "Create native-size UI masking previews"),
+                            ("ui-mask-dataset", "Rebind Stage 0 to the approved masked PNG dataset")):
+        ui = sub.add_parser(name, help=help_text)
+        for option in ("source", "stage0", "out", "layout"):
+            ui.add_argument("--" + option, type=Path, required=True)
+        if name == "ui-preview":
+            ui.add_argument("--image-id", action="append", required=True)
+        else:
+            ui.add_argument("--destination", type=Path, required=True)
+            ui.add_argument("--workers", type=int, default=1)
+            ui.add_argument("--apply", action="store_true")
+        ui.set_defaults(handler=ui_command)
     def shared_command(args):
         import re
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.run):

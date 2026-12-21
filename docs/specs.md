@@ -28,6 +28,7 @@ Giữ nguyên kiến trúc. Nếu phát hiện hai yêu cầu xung đột hoặc
 | Dữ liệu đầu vào | Chỉ ảnh và label; không giả định có GPS, metadata địa điểm hoặc split cũ |
 | Kiến trúc | Đã chốt theo tài liệu gốc |
 | Dataset gốc | Người dùng xác nhận ngày 21/12/2026 rằng không có ảnh trùng, mỗi ảnh độc lập. Bỏ bước phát hiện, gộp nhóm và duyệt ảnh trùng trước split |
+| UI Masking | Mẫu được duyệt ngày 22/12/2026. Che UI trên toàn dataset trước khi phát hành khóa split chính thức. Giữ nguyên phân bổ tập, image ID và slot đã chốt |
 | Thời gian Slurm | Mỗi job tối đa 3 ngày, tức 72 giờ |
 | Pilot | Sinh thử từ Train, đánh giá phân loại trên Validation; ưu tiên Tail F1 và Medium F1 |
 | So sánh classifier pilot | Dùng giao slot hợp lệ kỹ thuật của các candidate trong cùng đợt. Báo tỷ lệ hoàn thành riêng từng candidate trước khi lấy giao |
@@ -53,8 +54,8 @@ Giữ nguyên kiến trúc. Nếu phát hiện hai yêu cầu xung đột hoặc
 
 ```mermaid
 flowchart TD
-    A[Kiểm kê ảnh và label] --> B[Chia ảnh độc lập theo lớp]
-    B --> C[Khóa split và slot]
+    A[Kiểm kê ảnh và label] --> B[Che UI theo layout đã duyệt]
+    B --> C[Khóa inventory PNG và ràng buộc split/slot đã chốt]
     C --> D[Pilot Train và Validation]
     D --> E[Người dùng chọn cấu hình từ metric và chi phí]
     E --> F[Khóa cấu hình chính thức]
@@ -140,6 +141,12 @@ Phân nguồn theo các vòng hoán vị đầy đủ và phần dư, dùng seed
 
 Khóa inventory, nhãn, split, nhóm lớp Head/Medium/Tail, ngân sách và slot. Mỗi ID ảnh chỉ thuộc một split. Tất cả stage sinh dữ liệu chỉ nhận source nằm trong train đã khóa.
 
+#### UI Masking trước khi phát hành khóa split chính thức
+
+1. Khảo sát hai kích thước 1536×662 và 1030×703 từ ảnh UIT. `configs/ui-masking.json` ghi tọa độ gốc, hình tròn cho la bàn/fullscreen/report, hình viên nang cho zoom và hai vùng xám sẵn có bên phải. `geocera ui-preview` xuất trước/sau ở kích thước gốc để người dùng duyệt.
+2. Sau xác nhận, `geocera ui-mask-dataset --apply` đọc dataset gốc và xuất cây PNG RGB vào `/datastore/binhvp/BuiTrongTan/data/Geo`. Chỉ thay pixel trong mask mới bằng RGB `(128,128,128)`. Giữ nguyên phần còn lại, kể cả hai vùng xám sẵn có, và dừng nếu gặp kích thước không có layout.
+3. Che xong toàn bộ ảnh rồi phát hành inventory và split lock mới. Giữ nguyên các byte của label map, split, class summary và slot plan. Inventory cập nhật đường dẫn PNG, pixel hash, file checksum, checksum nguồn và hash layout. Lock mới trỏ về khóa nguồn và layout đã dùng. Khóa nguồn và các ảnh gốc giữ nguyên. Các pipeline chính thức dùng cùng inventory đã che cho Train, Validation và Test.
+
 ### 3. Stage 1 — Phân vùng ngữ nghĩa
 
 Chạy GroundingDINO Base và SAM 2.1 Hiera Large theo mục III của kiến trúc. Xử lý từng dòng prompt riêng, giữ nguyên prompt ngữ nghĩa. Cấu hình GroundingDINO được cập nhật theo yêu cầu người dùng như sau.
@@ -158,6 +165,8 @@ Chạy GroundingDINO Base và SAM 2.1 Hiera Large theo mục III của kiến tr
 Mục đích giảm ngưỡng là hạn chế bỏ sót biển báo, biển số, chữ viết và vạch đường nhỏ. Kiểm tra kết quả phân vùng thực tế trước khi kết luận hiệu quả. SAM 2.1 giữ một mask/box, logit > 0 và trả mask về kích thước gốc. Quy tắc bảo vệ T1 và bán kính nở biên giữ theo kiến trúc.
 
 Mỗi đối tượng lưu tier, label, box XYXY, detector score, mask và ID ổn định. T1 được ưu tiên khi giao nhau, nở biên theo công thức gốc; mask T1 rỗng thì giữ box. Mask rỗng khác và vùng chưa biết không tự được phép sửa.
+
+Phase 4 chỉ đọc lock của dataset đã qua UI Masking. Hợp toàn bộ mask UI với vùng Keep, kể cả hai vùng xám sẵn có. Cache mask đổi khi geometry UI đổi, kể cả khi hash pixel vô tình trùng.
 
 Model đóng băng. Lấy tập `source_id` duy nhất từ slot manifest Train đã khóa để chạy GroundingDINO, SAM 2.1, StreetCLIP và depth nguồn. Với lớp Medium có 90 ảnh Train và 10 nguồn được phân slot, bốn model này chỉ xử lý 10 nguồn. Nếu một nguồn có bốn slot, chuẩn bị artifact theo nguồn một lần rồi dùng lại. DINOv3 vẫn lấy embedding trên cả 90 ảnh của lớp và toàn bộ Train thật của 124 lớp. Lưu mask cảnh nội thất/đường hầm để Stage 3 xác định tính khả thi.
 
@@ -193,6 +202,8 @@ B1 dùng trần ngữ nghĩa và cờ chung, không dùng quyết định theo �
 #### Mask và route
 
 Tạo ba mask rời nhau `K/L/R` phủ kín ảnh gốc. Quyền cuối là mức thấp nhất của trần theo đối tượng/điều kiện, cờ chung và bằng chứng vùng; B1 bỏ thành phần cuối. T1, người, xe, núi, đất và vùng chưa biết luôn Keep. Mặt tiền/cây tối đa Light only. Trời/mây được Inpaint; đường/vỉa hè chỉ được Inpaint ở B/C/D khi các giới hạn khác cho phép.
+
+Trừ toàn bộ UI đã che khỏi L/R, vùng bị blur và mọi mask đối chứng. Mẫu đối chứng lấy đều trên tập độ dịch còn hợp lệ. Sau gain và sau ghép, giữ nguyên byte RGB từ ảnh nguồn đã che trên UI, kể cả T và exposure fallback. Kiểm điều này sau khi đọc lại PNG synthetic.
 
 Lập yêu cầu A/B/C/D theo vòng và cân bằng đúng V.2. Mỗi nguồn tail có bốn yêu cầu khác nhau. Các phương án dùng chung yêu cầu và seed noise theo slot; mã thực thi có thể khác do mask khác. Lưu cả hai mã.
 
@@ -333,6 +344,7 @@ Mỗi artifact có khóa từ hash đầu vào trực tiếp đã xác minh, rev
 | Thay đổi | Có thể dùng lại | Phải tính hoặc xác minh lại |
 |---|---|---|
 | Pixel, EXIF, nhãn hoặc danh sách nguồn | Dữ liệu từng ảnh không đổi theo đúng khóa | Stage 0 kiểm kê, split và slot. Kiểm lại mọi phụ thuộc train |
+| UI Masking trên danh sách ảnh đã khóa | Byte label map, split, class summary và slot | Inventory/checksum và khóa lineage mới. Pixel hash mới làm mất hiệu lực cache ảnh phụ thuộc, geometry UI làm mất hiệu lực mask và scoring |
 | Split hoặc nguồn của slot | Mask, depth, embedding và điểm vùng còn đúng khóa | Dựng lại tập source ID duy nhất theo slot manifest. Bổ sung artifact thiếu cho các nguồn mới và cập nhật hash manifest. Nếu Train đổi, tính lại nhóm lớp, prototype/confuser và nhánh phụ thuộc |
 | GroundingDINO checkpoint/revision, preprocessing, ngưỡng box/text, SAM, prompt, NMS hoặc biên T1 | DINOv3 và depth nguồn | Stage 1 và các vùng/điểm Stage 2 phụ thuộc mask, quyền và route Stage 3. Cache Tiny hoặc ngưỡng 0,40/0,30 bị vô hiệu với Base ngưỡng 0,35/0,25 |
 | DINOv3 hoặc preprocessing | Segmentation, depth và cosine StreetCLIP độc lập | Embedding, prototype, confuser, margin/cờ, quyền và metric DINO Stage 4 |

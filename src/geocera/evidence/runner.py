@@ -2,6 +2,7 @@
 
 from geocera.artifacts import canonical_bytes, digest
 from geocera.config import load_config
+from geocera.data.ui_mask import ui_pixels
 from geocera.models.shared_runtime import LockedModels
 from geocera.models.streetclip import StreetCLIP
 from geocera.records import RunContext
@@ -21,7 +22,7 @@ def run_score(args):
     config = load_config(args.config)
     scientific = config.scientific
     evidence = scientific["evidence"]
-    inputs = locked_inputs(args.stage0)
+    inputs = locked_inputs(args.stage0, require_ui=True)
     segment_rows, segment_fingerprint = read_stage(args.out, "segment", inputs, inputs.sources, args.run)
     proto, table, _ = load_prototypes(args.out, args.run, inputs, evidence)
     confusers = {row["class_id"]: row for row in table["rows"]}
@@ -57,10 +58,14 @@ def run_score(args):
                     _, segmentation, masks = blob_for(args.out, segment_row)
                     rgb = load_rgb(args.dataset, source)
                     regions, protected = decode_masks(segmentation, masks)
+                    ui = ui_pixels(inputs.ui_layout, source["width"], source["height"])
+                    if segmentation.get("ui_layout_hash") != source["ui_layout_hash"] or not protected[ui.locked].all():
+                        raise ValueError("Segmentation does not reserve the locked UI pixels")
                 with cost.segment("compute"):
                     descriptors, effective = scoring_regions(segmentation["regions"], regions, protected, evidence)
                     cosines, descriptors = collect_cosines(model, rgb, descriptors, effective, image_id,
-                                                           scientific["root_seed"], evidence, args.batch_size)
+                                                           scientific["root_seed"], evidence, args.batch_size,
+                                                           ui.locked)
                     raw_meta = {"regions": descriptors, "shape": list(rgb.shape[:2]), "source": image_id,
                                 "segmentation_sha256": segment_row["sha256"], "config_hash": raw_config}
                     raw = {"cosines": cosines, "masks": np.packbits(

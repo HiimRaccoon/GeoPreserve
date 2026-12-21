@@ -10,14 +10,22 @@ from .regions import ROADS, permission_ceiling
 ORDER = {"keep": 0, "light_only": 1, "inpaint": 2, "semantic": 3}
 
 
-def blurred_reference(rgb, cfg):
+def blurred_reference(rgb, cfg, excluded=None):
     sigma = max(cfg["blur_min"], cfg["blur_factor"] * min(rgb.shape[:2]))
-    blurred = gaussian_filter(rgb.astype(np.float32), sigma=sigma, axes=(0, 1), mode="reflect")
+    values = rgb.astype(np.float32)
+    if excluded is not None:
+        valid = (~excluded).astype(np.float32)
+        values *= valid[:,:,None]
+    blurred = gaussian_filter(values, sigma=sigma, axes=(0, 1), mode="reflect")
+    if excluded is not None:
+        weight = gaussian_filter(valid, sigma=sigma, mode="reflect")
+        blurred = np.divide(blurred, weight[:,:,None], out=rgb.astype(np.float32),
+                            where=weight[:,:,None] > 0)
     return np.rint(blurred).clip(0, 255).astype(np.uint8)
 
 
-def collect_cosines(model, rgb, descriptors, masks, image_id, root_seed, cfg, batch_size):
-    blurred = blurred_reference(rgb, cfg) if len(masks) else None
+def collect_cosines(model, rgb, descriptors, masks, image_id, root_seed, cfg, batch_size, excluded=None):
+    blurred = blurred_reference(rgb, cfg, excluded) if len(masks) else None
     records = []
     padded = [rgb]
     vectors = []
@@ -39,7 +47,7 @@ def collect_cosines(model, rgb, descriptors, masks, image_id, root_seed, cfg, ba
         index = add_variant(mask)
         seed = child_seed(root_seed, "area-control", [image_id, descriptor["region_id"]])
         controls = []
-        for offset in control_positions(mask, seed, cfg["controls_max"]):
+        for offset in control_positions(mask, seed, cfg["controls_max"], excluded):
             control = shifted_mask(mask, offset)
             controls.append({"offset": list(offset), "iou": mask_iou(mask, control),
                              "variant_index": add_variant(control)})

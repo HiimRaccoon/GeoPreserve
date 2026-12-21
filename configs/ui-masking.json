@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "color": [
+    128,
+    128,
+    128
+  ],
+  "layouts": {
+    "1536x662": {
+      "shapes": [
+        {
+          "name": "compass",
+          "kind": "disk",
+          "x": 44,
+          "y": 406,
+          "radius": 33.5
+        },
+        {
+          "name": "fullscreen",
+          "kind": "disk",
+          "x": 44,
+          "y": 474,
+          "radius": 21.5
+        },
+        {
+          "name": "report",
+          "kind": "disk",
+          "x": 44,
+          "y": 530,
+          "radius": 21.5
+        },
+        {
+          "name": "zoom",
+          "kind": "capsule",
+          "x": 44,
+          "y": 586,
+          "end_y": 626,
+          "radius": 21.5
+        }
+      ],
+      "existing_right": [
+        [
+          1253,
+          15,
+          1505,
+          73
+        ],
+        [
+          1257,
+          448,
+          1505,
+          603
+        ]
+      ]
+    },
+    "1030x703": {
+      "shapes": [
+        {
+          "name": "compass",
+          "kind": "disk",
+          "x": 44,
+          "y": 447,
+          "radius": 33.5
+        },
+        {
+          "name": "fullscreen",
+          "kind": "disk",
+          "x": 44,
+          "y": 515,
+          "radius": 21.5
+        },
+        {
+          "name": "report",
+          "kind": "disk",
+          "x": 44,
+          "y": 571,
+          "radius": 21.5
+        },
+        {
+          "name": "zoom",
+          "kind": "capsule",
+          "x": 44,
+          "y": 627,
+          "end_y": 667,
+          "radius": 21.5
+        }
+      ],
+      "existing_right": [
+        [
+          747,
+          15,
+          999,
+          73
+        ],
+        [
+          832,
+          554,
+          1001,
+          646
+        ]
+      ]
+    }
+  }
+}

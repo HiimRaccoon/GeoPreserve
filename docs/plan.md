@@ -178,6 +178,10 @@ Mỗi Pxx là một work package thuộc Implementation Phase trong [tasks.md](t
 
 **Tests:** 1/2/3 ảnh →(1,0,0)/(1,0,1)/(1,1,1), m14/15 round đúng, mọi ID giữ nguyên và chỉ thuộc một split. Budget `(N,n)=(1,1),(2,1),(15,11),(106,84),(125,100)` →0,4,44,16,0; tail 4 request A/B/C/D/nguồn; medium q vòng/r dư; một RNG split seed42, seed con/shard không đổi source/noise. Không giao ID ảnh giữa các split.
 
+**UI Masking trước Phase 4.** `data/ui_mask.py` rasterize layout ở kích thước gốc và cung cấp helper giữ UI trong vùng bảo vệ, chép byte nguồn qua gain/ghép. `data/mask_dataset.py` tích hợp `ui-preview` và `ui-mask-dataset`. Chỉ thực thi toàn dataset sau khi người dùng duyệt mẫu. Sau khi xuất PNG, đối chiếu mỗi ID và khóa mới trên inventory đã che, giữ nguyên byte split/slot/label/class summary của lock trước. Phase 4 dùng dataset PNG và chỉ chấp nhận lock mới.
+
+Cache segmentation gắn hash layout. Raw scoring gắn hash segmentation, loại UI khỏi mask chấm và tập độ dịch đối chứng, đồng thời bỏ ảnh hưởng màu UI khỏi ảnh Gaussian blur. P09–P11 áp helper khi tạo K/L/R, dựng `b_a` và kiểm byte trên PNG synthetic. Các test UI kiểm kích thước, pixel ngoài mask, đường dẫn/provenance, split và slot giữ nguyên từng byte.
+
 ### Implementation Phase 4 — Shared artifacts Stage 1–2
 
 #### P07 — Segmentation, depth, embedding train và confuser

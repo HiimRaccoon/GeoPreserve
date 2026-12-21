@@ -13,6 +13,7 @@ from PIL import Image, ImageOps
 
 from .artifacts import atomic_write, canonical_bytes, commit_artifact, digest, open_artifact, read_records
 from .config import load_config
+from .data.ui_mask import Layout, masked_relative_path, ui_pixels
 from .models.embedding import rank_prototypes
 from .records import ArtifactMeta, RunContext
 from .telemetry import DeviceProbe, cuda_probe, measure_stage
@@ -20,7 +21,7 @@ from .uit.worker import worker_metadata
 
 MODEL_NAMES = {"segment": ("grounding_dino", "sam2"), "depth": ("depth",),
                "embed-train": ("dinov3",), "score": ("streetclip",)}
-CACHE_SCHEMA = {"segment": 2, "depth": 1, "embed-train": 1, "score": 1, "raw-score": 1}
+CACHE_SCHEMA = {"segment": 3, "depth": 1, "embed-train": 1, "score": 2, "raw-score": 2}
 
 
 @dataclass(frozen=True)
@@ -29,6 +30,7 @@ class Inputs:
     sources: list
     labels: list
     hashes: dict
+    ui_layout: Layout | None = None
 
 
 def select_ids(split, slots):
@@ -50,18 +52,41 @@ def select_ids(split, slots):
     return sorted(labels), sorted(sources)
 
 
-def locked_inputs(stage0):
+def stage0_refs(stage0):
     types = {"inventory": "inventory", "labels": "label_map", "split": "split", "slots": "slots",
              "class-summary": "class_summary", "inventory-info": "inventory_info", "split-lock": "split_lock"}
     refs = {name: open_artifact(stage0 / f"{name}.jsonl", kind) for name, kind in types.items()}
     lock, = read_records(refs["split-lock"])
+    if "ui_layout" in lock["hashes"]:
+        refs["ui-layout"] = open_artifact(stage0 / "ui-layout.jsonl", "ui_layout")
     for name, ref in refs.items():
         if name != "split-lock" and lock["hashes"].get(name.replace("-", "_")) != ref.sha256:
             raise ValueError(f"Stage 0 lock checksum mismatch: {name}")
+    return refs, lock
+
+
+def locked_inputs(stage0, require_ui=False):
+    refs, _ = stage0_refs(stage0)
+    ui_ref = refs.get("ui-layout")
+    if require_ui and ui_ref is None:
+        raise ValueError("Phase 4 requires a completed UI-masked dataset lock")
+    layout = None
+    if ui_ref is not None:
+        ui_record, = read_records(ui_ref)
+        layout = Layout.from_record(ui_record)
     split, slots = read_records(refs["split"]), read_records(refs["slots"])
     train_ids, sources = select_ids(split, slots)
     allowed = set(train_ids)
-    records = {r["image_id"]: r for r in read_records(refs["inventory"]) if r["image_id"] in allowed}
+    inventory = read_records(refs["inventory"])
+    if layout is not None:
+        split_ids = {r["image_id"] for r in split}
+        if len(inventory) != len(split) or {r["image_id"] for r in inventory} != split_ids:
+            raise ValueError("UI-masked inventory must cover every locked split")
+        for row in inventory:
+            if (row.get("ui_layout_hash") != ui_ref.sha256
+                    or row["relative_path"] != masked_relative_path(row["image_id"])):
+                raise ValueError("Masked inventory row does not match the locked layout or image ID")
+    records = {r["image_id"]: r for r in inventory if r["image_id"] in allowed}
     if set(records) != allowed:
         raise ValueError("Train inventory coverage mismatch")
     for row in split:
@@ -69,7 +94,7 @@ def locked_inputs(stage0):
             raise ValueError("Train class labels differ from inventory")
     labels = read_records(refs["labels"])
     hashes = {name: ref.sha256 for name, ref in refs.items()}
-    return Inputs(records, sources, labels, hashes)
+    return Inputs(records, sources, labels, hashes, layout)
 
 
 def stage_identity(stage, config, signatures):
@@ -94,7 +119,8 @@ def stage_identity(stage, config, signatures):
 
 def load_rgb(root, row):
     relative = PurePosixPath(row["relative_path"])
-    if relative.is_absolute() or ".." in relative.parts or str(relative) != row["image_id"]:
+    expected = masked_relative_path(row["image_id"]) if row.get("ui_layout_hash") else row["image_id"]
+    if relative.is_absolute() or ".." in relative.parts or str(relative) != expected:
         raise ValueError("Unsafe source image path")
     path = (root / relative).resolve()
     if not path.is_relative_to(root.resolve()):
@@ -105,7 +131,7 @@ def load_rgb(root, row):
     with Image.open(BytesIO(data)) as image:
         rgb = np.asarray(ImageOps.exif_transpose(image).convert("RGB"))
     pixels = struct.pack(">QQ", rgb.shape[1], rgb.shape[0]) + rgb.tobytes()
-    if digest(pixels) != row["pixel_hash"]:
+    if digest(pixels) != row["pixel_hash"] or (rgb.shape[1],rgb.shape[0]) != (row["width"],row["height"]):
         raise ValueError(f"Changed source pixels: {row['image_id']}")
     return rgb
 
@@ -179,7 +205,7 @@ def publish_shard(output, stage, fingerprint, inputs, records, signatures, shard
 def run_p07(args):
     stage = args.command
     config = load_config(args.config)
-    inputs = locked_inputs(args.stage0)
+    inputs = locked_inputs(args.stage0, require_ui=True)
     ids = shard_ids(sorted(inputs.train) if stage == "embed-train" else inputs.sources,
                     args.shard_index, args.shards)
     from .models.shared_runtime import LockedModels
@@ -194,7 +220,9 @@ def run_p07(args):
     with measure_stage(ctx, stage, cuda_probe(models.torch, worker["mig_profile"])) as cost:
         pending = {}
         for image_id in ids:
-            path = cache_location(args.out, stage, fingerprint, inputs.train[image_id]["pixel_hash"])
+            source = inputs.train[image_id]
+            region_policy = source["ui_layout_hash"] if stage == "segment" else None
+            path = cache_location(args.out, stage, fingerprint, source["pixel_hash"], region_policy)
             checksum = _cache_probe(path)
             if checksum is None:
                 pending[image_id] = path
@@ -228,7 +256,11 @@ def run_p07(args):
                             sha = write_blob(path, {}, cls=output)
                         elif stage == "segment":
                             regions, masks, protected = output
-                            sha = write_blob(path, {"regions": regions, "shape": list(protected.shape)},
+                            source = inputs.train[image_id]
+                            ui = ui_pixels(inputs.ui_layout, source["width"], source["height"])
+                            protected |= ui.locked
+                            sha = write_blob(path, {"regions": regions, "shape": list(protected.shape),
+                                                    "ui_layout_hash": source["ui_layout_hash"]},
                                              masks=np.packbits(masks.reshape(len(masks), protected.size), axis=1),
                                              protected=np.packbits(protected))
                         else:
@@ -304,7 +336,7 @@ def load_prototypes(output, run, inputs, evidence):
 
 def run_prototypes(args):
     config = load_config(args.config)
-    inputs = locked_inputs(args.stage0)
+    inputs = locked_inputs(args.stage0, require_ui=getattr(args, "command", None) == "prototypes")
     rows, embedding_config = read_stage(args.out, "embed-train", inputs, inputs.train, args.run)
     vectors = defaultdict(list)
     evidence = config.scientific["evidence"]

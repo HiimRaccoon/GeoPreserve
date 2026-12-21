@@ -29,4 +29,17 @@ Cache depth lưu raw FP32 đúng kích thước gốc với mã hóa ngang XOR t
 
 Hai smoke chạy trên H200 MIG 18 GB, cùng worker với cache model công khai của Phase 2. T076 có dependency thành công từ smoke. Chuỗi cũ 482482/482486 và job kiểm tra 482498 đã được thay thế khi còn chờ. Log ở `phase4/logs/` và registry ở `slurm/registry.sqlite`.
 
-Khi ghi tài liệu này, smoke P07 đang chờ `Priority`, các job phụ thuộc đang chờ `Dependency`. Chưa có số mask, confuser, điểm bằng chứng, tỷ lệ cờ, tỷ lệ giới hạn quyền hay chi phí GPU thực đo của T076. Khi kiểm tra đạt, job cuối ghi shared manifest ở `artifacts/shared/runs/baseline/shared-manifest.jsonl` cùng báo cáo JSON có hash trong thư mục `reports/` của run. Báo cáo tách thời gian compute đo được, wall time, cache hit, peak VRAM và device-hours từ Slurm.
+Chuỗi trên dùng dữ liệu trước UI Masking. Theo yêu cầu người dùng, cả mười job được hủy khi còn chờ. Accounting xác nhận elapsed bằng 0 cho cả chuỗi. T028, T032 và T076 vẫn mở. Chỉ lập chuỗi mới sau khi khóa dataset PNG đã che. Khi kiểm tra đạt, job cuối ghi shared manifest cùng báo cáo JSON về mask, confuser, điểm bằng chứng, cờ, quyền vùng và chi phí.
+
+## UI Masking trước Phase 4
+
+Đã khảo sát 18 ảnh, 9 ảnh mỗi kích thước, và xác minh checksum nguồn theo inventory đã khóa. Đường dẫn được nêu ban đầu không tồn tại trên UIT. Khảo sát dùng thư mục nguồn của Stage 0, có basename `Geo_LIFT_LT-Soups/data/cleaned_dataset`. Gốc tọa độ là góc trái trên.
+
+| Nút | 1536×662, tâm hoặc trục | 1030×703, tâm hoặc trục | Bán kính (px) |
+|---|---|---|---:|
+| La bàn | (44, 406) | (44, 447) | 33,5 |
+| Fullscreen | (44, 474) | (44, 515) | 21,5 |
+| Report | (44, 530) | (44, 571) | 21,5 |
+| Zoom | x=44, y=586–626 | x=44, y=627–667 | 21,5 |
+
+Đã xuất sáu cặp PNG ở kích thước gốc, mỗi kích thước có một ảnh Train, một Validation và một Test. Vùng che mới gồm 9.580 pixel mỗi ảnh. Đã kiểm tra RGB `(128,128,128)` trên toàn bộ vùng đó và byte RGB trùng khớp trước/sau ở mọi pixel còn lại, kể cả vùng xám sẵn có. Bản preview trên UIT ở `artifacts/ui-masking-preview-v1/comparison/`. Người dùng đã duyệt mẫu ngày 22/12/2026. T083 chỉ đạt khi toàn bộ PNG và split lock mới được xác minh.
