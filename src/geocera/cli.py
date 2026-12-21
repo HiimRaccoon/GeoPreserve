@@ -127,6 +127,48 @@ def main(argv: list[str] | None = None) -> int:
         from .data.slots import command
         print_json(command(args))
     slots.set_defaults(handler=run_slots)
+    def shared_command(args):
+        import re
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.run):
+            raise ValueError("Invalid shared artifact run name")
+        if getattr(args, "batch_size", 1) < 1:
+            raise ValueError("Batch size must be positive")
+        if args.command == "score":
+            from .evidence.runner import run_score
+            result = run_score(args)
+        elif args.command == "prototypes":
+            from .shared import run_prototypes
+            result = run_prototypes(args)
+        elif args.command == "verify-shared":
+            from .shared_report import audit_shared
+            result = audit_shared(args)
+        else:
+            from .shared import run_p07
+            result = run_p07(args)
+        print_json(result)
+    for name, description in {
+        "segment": "GroundingDINO and SAM on unique Train slot sources",
+        "depth": "Native-resolution source depth",
+        "embed-train": "DINOv3 CLS features on all real Train images",
+        "prototypes": "Build class prototypes and top-five confusers",
+        "score": "StreetCLIP region and area-control evidence",
+        "verify-shared": "Verify shared artifacts and report Stage 1-2 statistics",
+    }.items():
+        task = sub.add_parser(name, help=description)
+        for option in ("config", "stage0", "out"):
+            task.add_argument("--" + option, type=Path, required=True)
+        task.add_argument("--run", default="baseline")
+        if name != "prototypes":
+            task.add_argument("--model-lock", type=Path, required=True)
+        if name == "verify-shared":
+            task.add_argument("--require-slurm", action="store_true")
+        elif name != "prototypes":
+            for option in ("dataset", "model-index"):
+                task.add_argument("--" + option, type=Path, required=True)
+            task.add_argument("--shard-index", type=int, default=0)
+            task.add_argument("--shards", type=int, default=1)
+            task.add_argument("--batch-size", type=int, default=16)
+        task.set_defaults(handler=shared_command)
     args = parser.parse_args(argv)
     try:
         args.handler(args)

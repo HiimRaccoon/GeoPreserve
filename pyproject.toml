@@ -12,7 +12,7 @@ dependencies = []
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 data = ["Pillow"]
-gpu = ["numpy", "Pillow", "torch", "torchvision", "transformers>=4.56,<5", "diffusers>=0.35,<1", "accelerate", "huggingface-hub", "lpips"]
+gpu = ["numpy", "scipy", "Pillow", "torch", "torchvision", "transformers>=4.56,<5", "diffusers>=0.35,<1", "accelerate", "huggingface-hub", "lpips"]
 
 [project.scripts]
 geocera = "geocera.cli:main"

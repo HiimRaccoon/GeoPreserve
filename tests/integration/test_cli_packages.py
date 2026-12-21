@@ -12,6 +12,18 @@ def cli(*arguments):
     )
 
 
+def test_P07_P08_cli_rejects_missing_stage0_before_inference(tmp_path):
+    for command in ("segment", "depth", "embed-train", "prototypes", "score", "verify-shared"):
+        result = cli(command, "--help")
+        assert result.returncode == 0
+        assert "--stage0" in result.stdout
+    result = cli("segment", "--config", "configs/base.json", "--stage0", tmp_path, "--out", tmp_path,
+                 "--dataset", tmp_path, "--model-index", tmp_path / "index",
+                 "--model-lock", tmp_path / "lock")
+    assert result.returncode == 1
+    assert "artifact" in result.stderr.lower()
+
+
 def test_P01_help_and_config_without_gpu_import(tmp_path):
     help_result = cli("--help")
     assert help_result.returncode == 0, help_result.stderr
