@@ -237,7 +237,7 @@ Real Only không có sáu metric augmentation. Stage 4 không sửa manifest, kh
 
 ### 7. Stage 5 — Classifier và đánh giá
 
-Dùng đầy đủ cấu hình mục VII: EfficientNet-B0 ImageNet-1K V1, head 124, fine-tune toàn bộ, input fit 896×384 letterbox, 20 epoch, batch 128, FP32, CE không trọng số, AdamW và scheduler theo bước. Không tự giảm batch, thêm augmentation trực tuyến, weighted sampler, AMP hoặc TF32.
+Dùng đầy đủ cấu hình mục VII: EfficientNet-B0 ImageNet-1K V1, head 124, fine-tune toàn bộ, input fit 896×384 letterbox, 20 epoch, batch 128, FP32, AdamW và scheduler theo bước. Bảng chính RQ1/RQ2 dùng CE không trọng số. Không tự giảm batch, thêm augmentation trực tuyến, weighted sampler, AMP hoặc TF32.
 
 Tạo ba seed classifier khác nhau, rút không hoàn lại từ 1 đến 2408, gồm cả hai đầu, bằng bộ sinh Python riêng khởi tạo seed 42. Dùng `random.Random(42).sample(range(1, 2409), 3)` và lưu danh sách một lần cho experiment chính thức. Cùng seed khởi tạo cùng head và dùng cùng quy tắc shuffle; mỗi run có model/optimizer/scheduler mới. Sắp tập train theo ID ổn định trước sinh hoán vị; trường hợp tập train khác số lượng không được tuyên bố thứ tự ảnh hoàn toàn giống nhau.
 
@@ -246,6 +246,13 @@ Validate mỗi epoch. Chọn checkpoint theo Validation Macro-F1 chưa làm trò
 Ma trận nhầm lẫn 124×124 được tính trước khi lọc nhóm. Chỉ trung bình F1 qua lớp có support thật trong split đang đánh giá; nhóm rỗng là NA. Dự đoán sang lớp không có support vẫn được tính trong ma trận. Báo Tail, Medium, Macro, Head F1 và số lớp/ảnh tương ứng.
 
 Mỗi run chính thức đánh giá test một lần bằng checkpoint tốt nhất. Báo ba seed, trung bình ± SD mẫu theo %, chênh lệch ghép cặp theo điểm phần trăm. Không dùng test để chỉnh cấu hình hoặc chọn checkpoint.
+
+#### Additional Experiments
+
+- **Real Only + LA và GeoCERA (B3) + LA.** Hai run family dùng đúng train manifest của Real Only và B3 trong RQ1. B3 + LA dùng cùng ảnh, nhãn và hash pool RQ1. Tính prior từ số bản ghi từng lớp trên manifest thực tế của mỗi family, kể cả ảnh synthetic thực nhận ở B3. Khóa vector prior dương đủ 124 lớp, tử số, mẫu số, hash manifest và `tau=1.0`. Chỉ cộng `tau * log(prior)` vào logits trước CE ở bước train. Tính Validation Macro-F1 và các metric Test từ raw logits. Resume phải xác minh cả prior lock và cấu hình loss. [Menon et al., mục 5.1 và 5.3](https://arxiv.org/pdf/2007.07314)
+- **Photometric RandAugment.** Sau khóa pool B3 của RQ1, lập kế hoạch theo đúng giao thức class/source/slot của toàn bộ pool B3 hợp lệ và duy nhất thực nhận ở RQ1. Mỗi slot dùng ảnh nguồn Train thật đã che UI và cùng nhãn. Dùng đúng năm phép Brightness, Contrast, Color, Sharpness, AutoContrast, đề xuất `N=2, M=9` và 31 mức theo mục VII.2 kiến trúc. Hai lượt lấy mẫu đều, độc lập, có hoàn lại. Bốn phép có cường độ dùng hệ số 0,73 hoặc 1,27 với dấu đều, AutoContrast dùng cường độ cố định. Sinh một lần, khóa pool PNG cùng độ phân giải, giữ byte RGB trên mọi vùng UI đã che. Ghi hash input/output/layout, seed theo slot, thứ tự phép và hệ số đã dùng. Classifier dùng toàn bộ Train thật cộng pool này, CE không trọng số và dùng lại pool qua ba seed. Kiểm ngân sách thực nhận theo lớp và đối chiếu đầy đủ class/source/slot với B3 của RQ1. Khi thiếu slot, báo nguyên nhân và chờ quyết định theo quy tắc ngân sách thiếu. [Cubuk et al., mục 3–4](https://arxiv.org/pdf/1909.13719) · [Thang cường độ Torchvision 0.23](https://github.com/pytorch/vision/blob/v0.23.0/torchvision/transforms/autoaugment.py#L268-L344)
+
+Giữ nguyên split, nhóm lớp trước augmentation, training protocol, checkpoint selection, Test evaluator, bốn F1 và ba classifier seed. Báo bảng Additional Experiments và chênh lệch theo seed so với đối chứng CE tương ứng ở mục VII.2 kiến trúc. Các cấu hình này không tham gia chọn tham số pilot.
 
 ### 8. Ma trận thí nghiệm
 
@@ -257,7 +264,7 @@ Mỗi run chính thức đánh giá test một lần bằng checkpoint tốt nh�
 | B2 | B1 + target-only theo vùng | RQ2 |
 | B3 | Semantic prior + target–confuser theo vùng | RQ1 và RQ2 |
 
-RQ1 dùng toàn bộ B3 hợp lệ và duy nhất. RQ2 dùng giao slot hợp lệ của T/B1/B2/B3, cùng source/class/slot. Mỗi pool cố định qua ba seed. Có 15 lượt train chính thức nếu B3 dùng chung được; nếu manifest train B3 của hai RQ khác nhau, có 18 lượt. Không gộp số lượt pilot vào con số này.
+RQ1 dùng toàn bộ B3 hợp lệ và duy nhất. RQ2 dùng giao slot hợp lệ của T/B1/B2/B3, cùng source/class/slot. Mỗi pool cố định qua ba seed. Bảng chính có 15 lượt nếu B3 dùng chung manifest và 18 lượt nếu cần hai manifest B3. Additional Experiments thêm 9 lượt, đưa tổng lên **24–27 lượt classifier chính thức**, chưa tính benchmark SOTA và pilot.
 
 Báo tác động XAI bằng thay đổi quyền pixel K/L/R, route và fallback theo các cặp B1–B2/B2–B3 trên đầu ra hợp lệ kỹ thuật; phân tầng Tail/Medium và StreetCLIP đoán sai. Lưu dữ liệu theo từng phương pháp để phân tích trên tập slot hợp lệ tương ứng, kể cả ngoài giao RQ2.
 
@@ -326,6 +333,8 @@ Các trường dưới đây là tối thiểu, không phải ví dụ dữ li�
 | Generation | `output_id`, `slot_id`, `method`, `phase`, source hash, requested/executed condition, route, gain, seed, prompt, resolved config, mask paths/hashes/areas, depth reference, output path/hash, trạng thái kỹ thuật và số lần chạy |
 | Eligible augmentation | output/slot/source/class ID, hash ảnh, gain/route/condition, hash kết quả kiểm tra kỹ thuật và lock hash. Chỉ chứa đầu ra hợp lệ và duy nhất |
 | Training manifest | `sample_id`, `class_id`, `sample_type`, đường dẫn/hash ảnh, source/slot nếu là augmentation; bao gồm toàn bộ train thật |
+| LA prior lock | Hash train manifest, thứ tự 124 class ID, số bản ghi từng lớp, tổng số bản ghi, vector prior, `tau` và loss config hash |
+| Photometric pool lock | Hash pool B3 của RQ1, khóa layout UI, danh sách class/source/slot thực nhận, hash đầu vào/PNG, seed và phép biến đổi theo thứ tự, kết quả kiểm tra kỹ thuật và train-manifest hash |
 | Image metric record | metric name/version, pool hash, source/output hoặc pair ID, value, `na_reason`, group/class/source và aggregation unit |
 | Pilot comparison | `round_id`, `parameter_group`, `baseline_config_hash`, candidate IDs, hashes của các pool hợp lệ, matched slot IDs/hash, per-class counts/lost slots, train-manifest hashes, classifier seed và tử số và mẫu số tỷ lệ hoàn thành |
 | Ablation diagnostic subset | method pair hoặc all-three, input hashes, matched slot IDs/hash, executed condition, global gain, phạm vi pool và giao slot, route, counts/coverage và lý do không ghép |
@@ -358,6 +367,8 @@ Mỗi artifact có khóa từ hash đầu vào trực tiếp đã xác minh, rev
 | Kết quả hoặc cấu hình kiểm tra kỹ thuật | PNG, nếu identity sinh không đổi | Danh sách slot hợp lệ, giao slot, tỷ lệ hoàn thành, manifest và báo cáo phụ thuộc |
 | Metric hoặc bộ lọc chẩn đoán | Pool, classifier và metric độc lập | Stage 4 hoặc báo cáo tương ứng, không sinh hay train lại |
 | Seed hoặc cấu hình classifier | Stage 0–4 | Stage 5 của run bị ảnh hưởng, không resume checkpoint sai khóa |
+| Manifest Train hoặc tau của một cấu hình LA | Pool ảnh có cùng khóa và classifier CE độc lập | Tính lại prior nếu manifest đổi, khóa loss mới và chạy lại cấu hình LA bị ảnh hưởng |
+| Pool B3 RQ1, layout UI hoặc cấu hình Photometric RandAugment | Các pool RQ1/RQ2 còn khớp khóa | Kiểm lại class/source/slot, khóa lại nhánh sinh photometric bị ảnh hưởng và các classifier phụ thuộc |
 | Chỉ đổi đường dẫn log hoặc chia shard | Kết quả có cùng khóa khoa học | Kiểm đủ bản ghi và tổng hợp lại, không nhân số lần tính |
 
 Lan truyền theo phụ thuộc thực tế. Khi đầu ra được tính lại nhưng đầu vào của bước sau vẫn trùng khóa thì dừng lan truyền. Ảnh thay đổi phải qua kiểm tra kỹ thuật theo hash trước khi khóa lại pool. Chỉ dùng lại kết quả train nếu đúng manifest, cấu hình, seed và môi trường tương thích. Không tái mở Test để tuning. Mỗi package kiểm thử cả cache cũ bị từ chối và nhánh độc lập vẫn được dùng lại.
@@ -394,7 +405,7 @@ Tính metric hỗ trợ resume theo record/pair ID; tổng hợp chỉ nhận re
 
 ### 7. Checkpoint classifier
 
-Lưu sau optimizer step và scheduler step hoàn tất, tại ranh giới batch đã tiêu thụ. Checkpoint chứa:
+Lưu sau optimizer step và scheduler step hoàn tất, tại ranh giới batch đã tiêu thụ. Với LA, checkpoint tham chiếu thêm prior lock và chính sách loss của manifest tương ứng. Checkpoint chứa:
 
 - Model, optimizer, scheduler và cấu hình số học.
 - Epoch, global optimizer step, batch kế tiếp và hoán vị sampler của epoch.
@@ -578,7 +589,7 @@ Gom shard, xác minh hash, revision, cấu hình, độ phủ theo từng model 
 | Classifier | Method × seed × train-manifest | Pool/config lock hoặc Real Only manifest |
 | Test/report | Run hoặc experiment | Best checkpoint và điều kiện đánh giá cuối |
 
-Dùng dependency thành công của Slurm cho công việc thuần máy. Các mốc cần quyết định của người dùng là trạng thái chờ ngoài queue, không submit job giữ tài nguyên để chờ quyết định của người dùng. Concurrency được đặt theo giới hạn association và tài nguyên quan sát, không giả định có thể chạy cả 15–18 run cùng lúc.
+Dùng dependency thành công của Slurm cho công việc thuần máy. Các mốc cần quyết định của người dùng là trạng thái chờ ngoài queue, không submit job giữ tài nguyên để chờ quyết định của người dùng. Concurrency của ma trận 24–27 run được đặt theo giới hạn association và tài nguyên quan sát.
 
 ### 6. Chu kỳ tối đa 72 giờ
 
@@ -672,6 +683,9 @@ Kiến trúc gốc là nguồn công thức và giá trị ban đầu; fixture e
 | CLS-02 | Checkpoint selection | Chọn max Validation Macro-F1 chưa làm tròn; tie epoch sớm hơn; độc lập tiêu chí chọn candidate pilot |
 | CLS-03 | F1 có support | Tính từ confusion 124 lớp; prediction sang lớp vắng support vẫn tính; Macro không phải mean ba nhóm |
 | CLS-04 | Tổng hợp seed | SD mẫu với ba seed; chênh lệch ghép cặp đúng seed và đơn vị phần trăm/điểm phần trăm |
+| ADD-01 | Training-time LA | Prior đủ 124 lớp do đúng manifest của từng biến thể sinh ra. Train cộng `log(prior)` với tau 1,0. Validate/Test dùng raw logits. Từ chối prior hoặc loss lock sai khi resume. B3 + LA đọc cùng pool B3 RQ1 |
+| ADD-02 | Photometric RandAugment | Sinh một pool offline từ đúng class/source/slot và ngân sách B3 thực nhận ở RQ1. Chỉ năm phép đã nêu, output PNG cùng kích thước và byte UI giữ nguyên. Thiếu slot phải báo. Cả ba seed đọc cùng pool |
+| ADD-03 | Ma trận chính thức | Bảng chính CE có 15/18 lượt theo manifest B3. Additional Experiments thêm 9 lượt, tổng 24/27. Cùng ba seed, bốn F1 và quy trình Validation/Test. Loại benchmark SOTA và pilot khỏi tổng |
 | RESUME-01 | Generation ngắt | Slot hoàn tất đúng hash được bỏ qua; slot dở chạy cùng seed/config; thứ tự hoàn thành shard không đổi quyết định trùng |
 | RESUME-02 | Train ngắt | Cùng batch order/LR và checkpoint tensors/RNG so với chạy liên tục trên cùng môi trường |
 | RESUME-03 | Checkpoint hỏng | Phát hiện file thiếu/checksum sai; latest hỏng không ghi đè best hoặc checkpoint hợp lệ trước |
@@ -703,7 +717,7 @@ Kiến trúc gốc là nguồn công thức và giá trị ban đầu; fixture e
 - Hồ sơ pilot theo nhóm/đợt, candidate configs, giao slot và train manifests cùng ngân sách, báo cáo tỷ lệ hoàn thành kỹ thuật trước giao, ảnh/metric, seed, lựa chọn và lý do; tách khỏi bảng kết quả chính thức.
 - Sáu metric Stage 4, bảng tổng hợp Tail/Medium, valid counts, NA, fallback và chẩn đoán XAI/mask/route; tập bổ sung cùng executed condition/global gain có coverage và provenance.
 - Checkpoint latest/best, log train/validation, test evaluation record, confusion matrices và bốn F1 từng seed.
-- Bảng mean ± sample SD, paired deltas RQ1/RQ2, hỗ trợ 15 hoặc 18 run theo manifest thực tế.
+- Bảng mean ± sample SD và paired deltas RQ1/RQ2. Hồ sơ prior LA, pool photometric và bảng Additional Experiments. Ma trận gồm 24 hoặc 27 run theo manifest thực tế, chưa tính benchmark SOTA và pilot.
 - Registry job UIT, báo cáo môi trường/tài nguyên, bằng chứng resume và danh sách lỗi hoặc kết quả thiếu còn tồn tại.
 - Bảng computational cost từng stage/method/phase, thời gian sinh trung bình mỗi ảnh (diffusion và fallback), peak VRAM, GPU-hours theo MIG profile và tổng thực chi có retry/shared-cost accounting.
 

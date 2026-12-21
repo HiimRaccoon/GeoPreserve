@@ -474,7 +474,7 @@ flowchart TD
 | Classifier [16] | EfficientNet-B0, ImageNet-1K V1, fine-tune toàn bộ, dropout 0,2, head 1280 → 124 |
 | Input classifier | Fit 896 × 384, bilinear antialias, letterbox giữa bằng mean ImageNet, chuẩn hóa ImageNet. Không ghi đè ảnh gốc |
 | Huấn luyện | 20 epoch, batch 128, giữ batch cuối, mỗi epoch duyệt đủ một lần không hoàn lại. FP32, AMP/TF32 tắt |
-| Loss | Cross-entropy không trọng số, không label smoothing, không Mixup, CutMix, weighted sampler hay augmentation trực tuyến |
+| Loss bảng chính RQ1/RQ2 | Cross-entropy không trọng số (CE), không label smoothing, Mixup, CutMix, weighted sampler hay augmentation trực tuyến |
 | Optimizer | AdamW, LR 0,0003, weight decay 0,0001, betas (0,9 và 0,999), epsilon $10^{-8}$ |
 | Scheduler | Theo bước optimizer. Warmup tuyến tính một epoch từ 0,1 lần LR, sau đó cosine tới $10^{-6}$ |
 | DataLoader | 4 worker, pin memory, prefetch 2, không giữ worker qua epoch |
@@ -510,9 +510,25 @@ A["Train thật"] --> M["Khóa tập train theo phương án"]
     E --> O["Trung bình, SD và chênh lệch theo cặp"]
 ```
 
+### VII.2. Additional Experiments
+
+Ba cấu hình bổ sung dưới đây dùng chung kiến trúc classifier, giao thức train, phân nhóm Head/Medium/Tail trước augmentation, Validation Macro-F1 chưa làm tròn để chọn checkpoint và ba classifier seed đã khóa. Test chỉ dùng cho lần đánh giá cuối của mỗi run. Dùng cùng bốn F1 và cách tổng hợp từng seed, trung bình ± SD mẫu và chênh lệch ghép cặp. Báo trong bảng bổ sung, giữ nguyên RQ1, RQ2 và CE của bảng chính.
+
+| Cấu hình | Manifest Train | Loss | So sánh bổ sung |
+|---|---|---|---|
+| Real Only + LA | Manifest Real Only của RQ1 | Training-time LA | Với Real Only dùng CE |
+| GeoCERA (B3) + LA | Manifest B3 đầy đủ của RQ1 gồm Train thật và pool B3 thực nhận | Training-time LA | Với B3 của RQ1 dùng CE |
+| Photometric RandAugment | Train thật cộng pool Photometric RandAugment khớp slot thực nhận của B3 trong RQ1 | CE không trọng số | Với B3 của RQ1 dùng CE |
+
+**Logit Adjustment (LA).** Với manifest $D_e$ của cấu hình $e$, đặt $n_{e,c}$ bằng số bản ghi train mang nhãn $c$ và $\pi_{e,c}=n_{e,c}/\lvert D_e\rvert$. Tính trên manifest thực tế của từng cấu hình, gồm cả ảnh sinh B3 đã được nhận đối với B3 + LA. Training-time LA đưa $z_c+\tau\log\pi_{e,c}$ vào CE với $\tau=1.0$. Validation và Test phân loại bằng raw logits $z_c$. Khóa vector prior theo thứ tự 124 class ID cùng hash manifest trước khi train. Nhánh B3 + LA dùng lại pool B3 đã khóa của RQ1. [Menon et al., Long-Tail Learning via Logit Adjustment, mục 5.1 và 5.3](https://arxiv.org/pdf/2007.07314)
+
+**Photometric RandAugment.** Từ mỗi slot hợp lệ và duy nhất của B3 trong RQ1, đọc đúng ảnh nguồn Train thật đã che UI rồi xuất một ứng viên PNG cùng kích thước. Chỉ lấy mẫu trong Brightness, Contrast, Color, Sharpness và AutoContrast. Đề xuất $N=2$, $M=9$ trên 31 mức từ 0 đến 30. Hai phép được lấy đều, độc lập, có hoàn lại và áp dụng theo thứ tự lấy mẫu. Với bốn phép có cường độ, lấy dấu $s\in\{-1,+1\}$ đều và dùng hệ số $1+s\,0.9M/30$, tức $0.73$ hoặc $1.27$. AutoContrast dùng phép chuẩn với cường độ cố định. Chuỗi hai phép và mức 9 giới hạn mức thay đổi mỗi bước để giữ chi tiết địa lý. Đây là cấu hình đề xuất cố định cho đối chứng photometric. [Cubuk et al., RandAugment, mục 3–4](https://arxiv.org/pdf/1909.13719) · [Cấu hình và thang cường độ Torchvision 0.23](https://github.com/pytorch/vision/blob/v0.23.0/torchvision/transforms/autoaugment.py#L268-L344)
+
+Sinh offline một lần và dùng chung pool cho ba seed classifier. Dùng seed con tất định theo class/source/slot, ghi thứ tự phép, dấu và cường độ. Giữ nguyên byte RGB vùng UI đã che và đọc lại PNG để kiểm tra. Phiên bản đủ điều kiện so sánh ghép phải khớp từng class/source/slot với pool B3 thực nhận của RQ1. Nếu ảnh lỗi hoặc trùng khiến thiếu slot, báo độ phủ và chờ quyết định trước khi báo kết quả như một so sánh cùng ngân sách.
+
 ## VIII. Experiment Matrix and Ablation Study
 
-Có **5 cấu hình × 3 seed = 15 lượt huấn luyện classifier** nếu B3 dùng chung manifest cho RQ1 và RQ2. Nếu giao slot RQ2 làm thay đổi manifest B3, huấn luyện thêm ba lượt B3 trên tập đã ghép cặp, tổng cộng **18 lượt**. Mỗi bộ ảnh chỉ sinh một lần.
+Bảng chính RQ1/RQ2 có **5 cấu hình × 3 seed = 15 lượt classifier** nếu B3 dùng chung manifest. Nếu giao slot RQ2 làm thay đổi manifest B3, bảng chính có **18 lượt**. Ba cấu hình trong mục VII.2 thêm **9 lượt** ở cả hai trường hợp. Ma trận chính thức có **24–27 lượt classifier**, chưa tính benchmark SOTA và pilot. Mỗi bộ ảnh chỉ sinh một lần.
 
 **Phân biệt Stage và Experiment.** Stage 0–5 là các giai đoạn liên tiếp của một pipeline. B1–B3 là những cấu hình ablation của cùng pipeline, không phải các giai đoạn sinh ảnh nối tiếp. Stage 0–2 chuẩn bị dữ liệu, mask và điểm vùng. Stage 3 mới sinh và ghép ảnh. Sau khi kiểm tra kỹ thuật và khóa pool, Stage 4 tính metric. Stage 5 huấn luyện classifier. Mỗi ablation thay đổi đúng chính sách chỉ định dưới đây, rồi chạy phần sinh ảnh tương ứng.
 

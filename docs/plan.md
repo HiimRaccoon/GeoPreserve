@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - Chỉ cập nhật tài liệu trong lượt hiện tại. Chưa kết nối/cài môi trường/sinh ảnh/nộp job.
-- Giữ nguyên model và kiến trúc, RQ1/RQ2, Real Only/T/B1/B2/B3, 15 hoặc 18 lượt classifier chính thức. Không thêm experiment để đo diagnostics/cost.
+- Giữ nguyên model và kiến trúc, RQ1/RQ2 và bảng chính Real Only/T/B1/B2/B3 dùng CE với 15 hoặc 18 lượt classifier. Additional Experiments của Stage 5 thêm 9 lượt, tổng 24 hoặc 27 lượt chính thức, chưa tính benchmark SOTA và pilot. Không thêm experiment để đo diagnostics/cost.
 - Dataset gốc chỉ đọc. Người dùng xác nhận ngày 21/12/2026 rằng mỗi ảnh độc lập, không có ảnh trùng. Chia trực tiếp theo ảnh, bỏ phát hiện, gộp nhóm và duyệt gần trùng trước split.
 - 124 nhãn; split theo ảnh bằng một RNG CPython 3.12 seed 42. Singleton gốc không augmentation; budget/slot theo specs.
 - Model augmentation/prototype chỉ dùng train; pilot dùng Validation, không mở Test. Các tham số chính thức khóa chung ablation.
@@ -240,6 +240,8 @@ Dùng lại phần khởi tạo đã kiểm ở P06. Chạy lại đầy đủ v
 
 **Tests** kiểm tra hash và nguồn của pool, loại slot lỗi hoặc trùng khỏi manifest, giao `{a,b}` và `{b,c}` được `{b}` theo class/source/slot, chặn key thiếu hoặc lặp, RQ1 dùng toàn bộ B3 hợp lệ, RQ2 dùng giao bốn phương pháp, cộng toàn bộ train thật và xử lý thiếu ngân sách trước khi khóa.
 
+**Photometric RandAugment cho Stage 5.** Sau khi khóa B3 của RQ1, tạo pool offline riêng từ đúng ảnh Train thật đã che UI của từng class/source/slot hợp lệ và duy nhất. Cấu hình đề xuất ở mục VII.2 kiến trúc là `N=2, M=9` trên 31 mức, lấy mẫu đều có hoàn lại từ Brightness, Contrast, Color, Sharpness và AutoContrast. Cố định và lưu seed con, phép và hệ số theo slot. Kiểm PNG cùng kích thước, byte UI giữ nguyên, hash và độ phủ đúng bằng pool B3 RQ1 theo từng slot/lớp. Trình ngân sách thiếu theo quy trình khi một phép tạo ảnh lỗi hoặc trùng. Tạo train manifest cộng toàn bộ Train thật, khóa một lần cho ba lượt CE. Pool này không đưa vào giao RQ2 hoặc pilot.
+
 #### P13 — Sáu metric ảnh và diagnostics cùng condition/gain
 
 **Files:** `metrics/{image,pairs,aggregate,diagnostics}.py`, `tests/unit/test_image_metrics.py`, `tests/unit/test_diagnostics.py`, `tests/gpu/test_image_metrics.py`; consumes P07/P12.
@@ -261,6 +263,8 @@ Dùng lại phần khởi tạo đã kiểm ở P06. Chạy lại đầy đủ v
 **Tests:** full124 confusion trước support-filter, predictions sang unsupported vẫn tạo FN; group-empty NA, Macro khác mean3nhóm. N=129/batch128→2 steps/epoch, giữ batch cuối; warmup/cosine optimizer-step đúng đầu/cuối. EfficientNet-B0 V1/head124/20epoch/dropout0,2, AdamW/CE/896×384 và loader/precision theo spec, best Macro unrounded tie sớm; model RNG độc lập loader seed.
 
 **Classifier smoke trên UIT.** Trong `tests/gpu/test_classifier_smoke.py`, chạy EfficientNet-B0 V1/head124 ở train mode, FP32 và AMP/TF32 tắt. Dùng batch 128, input fit 896×384 tương ứng tensor [128,3,384,896], label124 lớp, CE và AdamW đúng cấu hình. Kiểm logits [128,124], loss hữu hạn, backward tạo gradient hữu hạn và optimizer step làm đổi ít nhất một tham số trainable. Ghi peak VRAM và thời gian toàn bước, job ID, phần cứng và environment. Fixture train/synthetic được dùng cho smoke này. Giữ batch/input nếu OOM và chọn profile phù hợp hoặc báo blocker.
+
+**Training-time LA cho Stage 5.** Giữ CE hiện tại cho bảng chính và Photometric RandAugment. Với Real Only + LA và B3 + LA, đếm đúng số bản ghi từng lớp trong từng train manifest RQ1 và khóa prior 124 lớp, hash manifest và `tau=1.0`. Cộng `log(prior)` vào logits ngay trước CE trong bước train. Validate/Test cùng dùng raw logits. Kiểm loss với logits fixture để bắt sai dấu, dùng nhầm prior Real Only ở B3 hoặc điều chỉnh nhầm lúc evaluation. B3 + LA tái sử dụng nguyên manifest và pool RQ1. P15 xác minh prior lock khi resume. Giữ nguyên các thông số train và ba seed còn lại.
 
 #### P15 — Checkpoint/resume, continuation và Test idempotent
 
@@ -284,13 +288,13 @@ Tại submit của P05, kiểm đúng hash, ID và cấu hình candidate, trần
 
 **Tests:** chỉ nhóm hiện tại khác baseline, groups cũ fixed, không product; plan revision trước candidate mới. Khóa pool kỹ thuật toàn đợt trước metric/F1; cùng source/slot/noise seed từ tập pilot đã khóa, cùng giao/số lượng mỗi lớp/toàn Train thật/seed; giao rỗng/mất Tail hoặc Medium cần xét chặn và trình người dùng. Tử số và mẫu số tỷ lệ hoàn thành kỹ thuật tính trước giao. Baseline manifest khác đợt trước không được cache F1 cũ; same config/train/seed mới reuse. Một seed cố định mọi đợt, final đúng3 seed, không dùng Test/chọn checkpoint bằng Tail.
 
-#### P17 — Ma trận 15/18, báo cáo paper và cost accounting
+#### P17 — Ma trận 24–27, báo cáo paper và cost accounting
 
 **Files:** `experiments/{matrix,report,cost}.py`, `tests/unit/test_matrix_reporting.py`, `tests/unit/test_cost_accounting.py`; consumes P02/P05/P13/P15/P16.
 
 **Produces:** `build_matrix(lock: ExperimentLock, pools: PoolLocks) -> list[TrainSpec]`; `aggregate_cost(events: Sequence[CostEvent], allocations: Sequence[AllocationRecord]) -> CostReport`; `export_report(lock: ExperimentLock, results: Sequence[ArtifactRef], out: Path) -> ReportRef`.
 
-**Tests:** B3 manifest same→15, khác→18, diagnostic không thêm TrainSpec; sample SD ba seed và paired delta đúng. Hai allocation1800s/3600s×1device→1,5device-hours; steps trùng excluded, retries included, shared charged once, không cộng parent/child events vào allocations. Device profile khác giữ riêng, missing accounting incomplete/known subtotal; CPU-only not-applicable. Báo stage sum vs elapsed, load/queue riêng, generation end-to-end/diffusion-only/fallback mẫu số tường minh, cost toàn pool trước khi lấy giao, peak max không sum.
+**Tests:** Bảng chính có 15 run khi B3 chung manifest và 18 khi khác. Thêm đúng 9 run cho Real Only + LA, B3 + LA và Photometric RandAugment, tổng 24/27, chưa tính benchmark SOTA và pilot. Hai cấu hình LA dùng cùng manifest RQ1 với đối chứng CE nhưng có identity loss khác, chỉ sinh pool photometric một lần. Diagnostic không thêm TrainSpec. Kiểm sample SD ba seed và paired delta đúng, xuất bảng Additional Experiments riêng cùng prior/pool lineage. Hai allocation 1800s và 3600s mỗi job một device thành 1,5 device-hours. Loại job step trùng, tính retry, tính shared compute một lần và giữ riêng profile. Báo tổng đã biết khi thiếu accounting, tổng thời gian shard và elapsed, load và queue riêng, thời gian sinh với mẫu số tường minh, chi phí toàn pool trước giao và peak VRAM theo max.
 
 ### Implementation Phase 8 — Kiểm thử toàn tuyến và vận hành thí nghiệm
 

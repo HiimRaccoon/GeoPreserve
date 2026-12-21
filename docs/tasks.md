@@ -153,6 +153,7 @@ Hoàn tất T044 trước P12. Nghiệm thu bằng giao slot đúng, manifest b�
 - [ ] T046 [P12] Chạy `python -m pytest tests/unit/test_pool_locks.py tests/integration/test_pool_locking.py -q` và xác nhận tests fail trước implementation.
 - [ ] T047 [P12] Implement `src/geocera/experiments/{matching,pools}.py` và CLI `lock-pools`. Dùng chung `intersect_slots` cho pilot và RQ2. Xuất báo cáo ngân sách và khóa manifest RQ1/RQ2 với toàn bộ train thật.
 - [ ] T048 [P12] Chạy lại tests của T046. Kiểm tra pool không ghép slot chỉ vì cùng số lượng, chặn key thiếu/lặp và báo lớp mất slot. Giữ bản ghi lỗi/trùng, ghi lý do slot thiếu và kiểm tra quyết định ngân sách chính thức trước khóa khi cần.
+- [ ] T084 [P12, Additional Experiments] Sau pool lock B3 của RQ1, triển khai Photometric RandAugment offline theo đề xuất `N=2, M=9` trên 31 mức. Acceptance: một PNG mỗi slot từ đúng ảnh nguồn Train thật và nhãn, chỉ Brightness/Contrast/Color/Sharpness/AutoContrast, kích thước và byte UI nguyên vẹn. Test seed ổn định qua shard/retry, phép và hệ số ghi được, không có geometric transform, khớp class/source/slot và ngân sách thực nhận theo lớp. Một pool khóa dùng cho cả ba seed. Lỗi hoặc trùng làm thiếu slot phải được báo trước khi so sánh cùng ngân sách.
 
 ### P13 — Image metrics và condition/gain diagnostics
 
@@ -175,6 +176,7 @@ Prerequisite: T016/T048. Independent acceptance: train configuration/schedule v�
 - [ ] T054 [P14] Chạy `python -m pytest tests/unit/test_classification.py tests/unit/test_sampler_schedule.py -q`; xác nhận fail theo P14.
 - [ ] T055 [P14] Implement `src/geocera/metrics/classification.py`, `src/geocera/training/{dataset,sampler,schedule,engine}.py`; EfficientNet-B0 V1/20epoch/batch128/FP32/CE/AdamW/loader theo specs, ba seed chính thức tạo một lần, head RNG riêng và checkpoint validation-Macro unrounded/tie sớm.
 - [ ] T056 [P14] Chạy lại tests và classifier GPU smoke `tests/gpu/test_classifier_smoke.py` với batch128/input896×384, tensor [128,3,384,896], FP32 và AMP/TF32 tắt. Kiểm forward logits [128,124], loss hữu hạn, backward có gradient hữu hạn và một AdamW optimizer step thực sự đổi tham số. Lưu peak VRAM/runtime và job ID; xác minh không online augmentation/weighted sampler/AMP/TF32, last batch giữ và source metadata/hash đúng; fixture F1 không được đưa vào bảng kết quả thật trong `docs/runbooks/verification.md`.
+- [ ] T085 [P14/P15, Additional Experiments] Triển khai Real Only + LA và GeoCERA (B3) + LA theo mục VII.2 kiến trúc. Acceptance: đếm prior 124 lớp trên đúng manifest mỗi cấu hình, CE lúc train nhận `raw_logits + log(prior)` với tau 1,0, Validation/Test nhận raw logits. Fixture khác phân bố phải tạo prior khác. Resume từ chối prior/loss lock sai. B3 + LA đọc pool RQ1 đã khóa. Loss bảng chính và Photometric RandAugment vẫn là CE.
 
 ### P15 — Resume classifier và Test cuối
 
@@ -198,12 +200,13 @@ Prerequisite: T048/T052/T060. Independent acceptance: candidate so trên giao ri
 
 ### P17 — Matrix, báo cáo paper và computational cost
 
-Prerequisite: T008/T020/T052/T060/T064. Independent acceptance: matrix15/18 giữ nguyên và chi phí không thiếu/đếm đôi ẩn.
+Prerequisite: T008/T020/T052/T060/T064. Independent acceptance: bảng chính có 15/18 run CE, Additional Experiments có 9 run, kế toán chi phí theo đúng allocation.
 
 - [ ] T065 [P17] Viết matrix15/18/no-extra-diagnostic-train/sample-SD/paired-delta tests trong `tests/unit/test_matrix_reporting.py`; allocations1800+3600s=1,5device-hours, steps/parent-child/retry/shared/missing/MIG grouping/generation denominators trong `tests/unit/test_cost_accounting.py`.
 - [ ] T066 [P17] Chạy `python -m pytest tests/unit/test_matrix_reporting.py tests/unit/test_cost_accounting.py -q`; xác nhận fail theo P17.
 - [ ] T067 [P17] Implement `src/geocera/experiments/{matrix,report,cost}.py`; per-stage wall/elapsed/load/queue, generation mean diffusion/fallback trước khi lấy giao, peak max allocated/reserved, allocation-only GPU-hours incl retries và MIG profile groups, shared charged once, phase smoke/pilot/main tách và tổng thực chi; xuất CSV/JSON paper tables có provenance.
 - [ ] T068 [P17] Chạy lại `python -m pytest tests/unit/test_matrix_reporting.py tests/unit/test_cost_accounting.py -q`; missing accounting ghi known subtotal+missing không là full total, CPU N/A, main/pilot/cost không trộn units hoặc nhân shared theo seed; diagnostic subset không thay pool/train matrix.
+- [ ] T086 [P17, Additional Experiments] Sau T084–T085, thêm đúng ba cấu hình bổ sung dùng chung ba seed. Acceptance: test B3 chia sẻ manifest cho tổng 24 run, B3 tách manifest cho tổng 27 run. Tách bảng Additional Experiments và paired deltas với CE. Phân biệt identity LA khi manifest giống CE, lưu hash prior/pool và chỉ tính một lượt sinh offline. Pilot, benchmark SOTA và diagnostics không làm tăng tổng này.
 
 ## Implementation Phase 8 — Kiểm thử toàn tuyến và vận hành thí nghiệm
 
@@ -227,7 +230,8 @@ Prerequisite: code cần thiết đã kiểm chứng; không thực hiện trong
 - [ ] T077 [OPS] Sau T076 shared manifest và các số đo smoke UIT, gồm classifier full-batch T056, xuất `reports/pilot/budget.csv` cho toàn pilot và từng đợt theo mục 03.2. Ghi candidate và giá trị cụ thể, số ảnh, lượt classifier kể cả baseline, GPU-hours theo profile, dự phòng, trần tổng và tiêu chí dừng. Dựa vào throughput UIT để đề xuất số và danh sách slot pilot, ưu tiên tập con cố định. Báo độ phủ Tail/Medium, lớp đủ điều kiện, A/B/C/D yêu cầu và cờ thận trọng bật/tắt. Khóa chung source/slot/noise seed sau xác nhận. Trình người dùng thống nhất đánh đổi Tail F1, Medium F1, Macro-F1, tỷ lệ hoàn thành kỹ thuật và cost. Chờ xác nhận cả hai nội dung rồi lưu phiên bản đã duyệt trong `locks/pilot/` trước job pilot đầu tiên.
 - [ ] T078 [OPS] Kiểm hash kế hoạch đã duyệt, danh sách và trần còn lại trước mỗi job kể cả retry. Dừng theo tiêu chí đã khóa, không tự mở rộng danh sách hoặc chọn candidate. Chạy lần lượt từng nhóm pilot, chốt pool kỹ thuật từng candidate, báo tỷ lệ hoàn thành trước giao và khóa giao rồi chạy classifier cùng seed trên giao, xuất metric/F1/cost tại `reports/pilot/`; nhận lựa chọn người dùng và chuyển baseline đúng hash tới final experiment lock.
 - [ ] T079 [OPS] Theo experiment lock, tự submit/follow/resume pools B1/B2/B3/T vào `artifacts/main/`; chốt pool kỹ thuật, trình thiếu budget nếu có và khóa RQ1/RQ2 vào `manifests/main/`; không tự sinh bù hoặc thêm condition-matched train.
-- [ ] T080 [OPS] Chạy Stage4, matched condition/gain diagnostics và matrix15/18 chính thức ba seed theo locked manifests; theo dõi continuation đến complete, chọn best từng run và evaluate Test cuối đúng một evaluation hoàn chỉnh; lưu trong `runs/`, `reports/main/` và job registry `slurm/`.
+- [ ] T080 [OPS] Chạy Stage 4, matched condition/gain diagnostics và 15/18 run CE của bảng chính theo locked manifests. Theo dõi continuation đến complete, chọn best từng run và evaluate Test cuối đúng một evaluation hoàn chỉnh. Lưu trong `runs/`, `reports/main/` và job registry `slurm/`.
+- [ ] T087 [OPS, Additional Experiments] Sau khóa B3 RQ1 và các kiểm tra T084–T086, chạy 9 run bổ sung bằng ba seed đã khóa. Acceptance: đối chiếu hai prior LA với manifest thực nhận, pool photometric khớp từng slot B3 RQ1, chọn checkpoint và đánh giá Test theo giao thức chung. Báo bốn F1, paired deltas và chi phí trong bảng bổ sung. Tổng classifier chính thức đạt 24 hoặc 27 lượt, chưa tính benchmark SOTA và pilot.
 - [ ] T081 [OPS] Bàn giao code/config/checkpoint/ảnh/kết quả kiểm tra kỹ thuật/manifest/provenance, bảng4F1/6metric/paired deltas và cost-stage/gen-time/peak-VRAM/GPU-hours theo MIG, pilot/main/tổng thực chi tại `reports/`; ghi mọi pending/failed/NA/missing thay vì điền số giả hoặc tuyên bố hoàn tất khi job còn chạy.
 
 ## Dependencies và cơ hội thực hiện độc lập
@@ -279,10 +283,11 @@ Sau P02, P03/P04 và P05/P06 có thể tiến hành độc lập vì file/đầu
 | PILOT-02, tuần tự nhóm/không Cartesian Product/một seed pilot | P16: T061–T064; T077–T078 |
 | LOCK-01, fair ablation/main3seeds | P01/P16/P17: T001–T004, T061–T068 |
 | CLS-04, matrix15/18/báo cáo mean/SD/deltas | P17: T065–T068 |
+| ADD-01–03, LA, Photometric RandAugment và ma trận chính thức 24–27 | T084–T087 |
 | COST-01, COST-02, stage time/gen mean/peak VRAM/GPU-hours | P02: T005–T008; P17: T065–T068; đo mọi package và T073–T081 |
 | CLI-01, LOCK-02 | T001–T072 theo bảng CLI và cache từng package trong plan |
 | GEN-08, kiểm chứng sớm và tích hợp đầy đủ | T021–T024, T037–T040 |
 | PILOT-03, PILOT-04, duyệt ngân sách, tiêu chí và từng lựa chọn | T061–T064, T077–T078 |
 | End-to-end, runbooks, bàn giao thật | P18: T069–T072; OPS: T073–T081 |
 
-Tổng cộng **83 task**. T082–T083 bổ sung bước duyệt và khóa dataset UI Masking trước Phase 4, giữ nguyên toàn bộ ID cũ. Checklist chỉ đánh dấu hoàn tất khi có bằng chứng kiểm thử hoặc artifact thực tế.
+Tổng cộng **87 task**. T082–T083 bổ sung bước duyệt và khóa dataset UI Masking trước Phase 4. T084–T087 quy định Additional Experiments của Stage 5. Giữ nguyên các ID cũ. Checklist chỉ đánh dấu hoàn tất khi có bằng chứng kiểm thử hoặc artifact thực tế.
