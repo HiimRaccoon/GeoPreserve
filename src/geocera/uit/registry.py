@@ -22,7 +22,11 @@ class JobRegistry:
     def reserve(self, token: str, request: str) -> tuple[bool, str | None]:
         with closing(self.connect()) as db, db:
             cursor = db.execute("INSERT OR IGNORE INTO jobs(token, request) VALUES (?, ?)", (token, request))
-            job_id, = db.execute("SELECT job_id FROM jobs WHERE token = ?", (token,)).fetchone()
+            saved_request, job_id = db.execute(
+                "SELECT request, job_id FROM jobs WHERE token = ?", (token,),
+            ).fetchone()
+            if saved_request != request:
+                raise ValueError(f"Submission request conflict for token {token}")
             return cursor.rowcount == 1, job_id
 
     def attach(self, token: str, job_id: str) -> None:

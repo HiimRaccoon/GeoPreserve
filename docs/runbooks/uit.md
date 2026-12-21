@@ -56,3 +56,21 @@ Job `482463` xác minh U-Net nhận latent 9 kênh và ControlNet nhận 4 kênh
 | 1030×703 | 13,44 / 13,97 / 14,93 / 16,54 | 5,06 | 7,17 |
 
 Hồ sơ từng điều kiện, kết quả kiểm tra độc lập và accounting lưu trong `artifacts/smoke/verification.json`. Tổng thực chi là 288 giây cấp phát H200 MIG 18 GB, tương ứng 0,080 MIG-device-hours, gồm cả job kích hoạt và lượt smoke thất bại `482461`. Cache model công khai hiện nằm trên worker đã dùng cho smoke. Các index có checksum để xác minh lại cache khi đổi worker hoặc khi vùng lưu trữ tạm được dọn.
+
+## Kiểm tra hồi quy Phase 1–3
+
+Khi phục hồi trên worker khác, dùng model lock đã chốt và tạo lại index riêng cho cache hiện tại:
+
+```bash
+geocera models-cache --config configs/base.json --index "$MODEL_INDEX" --lock "$MODEL_LOCK" depth
+geocera verify-model-cache --config configs/base.json --index "$MODEL_INDEX" --lock "$MODEL_LOCK" depth
+geocera register-model-snapshot --config configs/base.json --index "$DINO_INDEX" \
+  --lock "$MODEL_LOCK" --snapshot "$DINO_SNAPSHOT" dinov3
+geocera torchvision-cache --index "$TORCH_INDEX" --lock "$MODEL_LOCK"
+```
+
+`--bootstrap` dành cho lần tạo cache đầu tiên. Khi phục hồi, model lock quyết định revision, danh sách file và SHA-256. Chỉ các file thiếu hoặc sai checksum mới cần tải lại.
+
+- Đã thử trên UIT với cache Hugging Face độc lập trong thư mục tạm. Depth Anything V2 được phục hồi từ cache trống, sau đó phục hồi lại khi cố ý làm hỏng `config.json` và JSON của cache index. Cả hai lần đều khớp revision `b1958afc87fb45a9e3746cb387596094de553ed8` và toàn bộ checksum từ model lock. DINOv3 được lập lại index offline từ snapshot GeoDiSC-DS đã xác minh.
+- Từ inventory thật đã khóa, kiểm tra lại split, class summary và slot trong bộ nhớ. SHA-256 khớp byte với các bản đã lưu. Bản sao SQLite của registry trả lại job `482455` cho request giống hệt và từ chối request đổi số CPU với cùng token. Các kiểm tra này chạy ở login node, không nộp lại job.
+- Inventory cho phép chạy lại cùng thư mục sau khi sửa ảnh lỗi. Label map hợp lệ từ phiên bản cũ được tái sử dụng khi nội dung khớp và báo cáo lỗi trước đó vẫn được giữ. Inventory đã khóa cần thư mục đầu ra mới khi nội dung đầu vào thay đổi.

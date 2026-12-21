@@ -50,3 +50,22 @@ def test_science_fingerprint_ignores_deployment(tmp_path):
     first.write_text('{"schema_version":2,"scientific":{}}')
     with pytest.raises(ValueError):
         load_config(first)
+
+
+@pytest.mark.parametrize(("group", "key", "value"), [
+    (None, "root_seed", 43), (None, "class_count", 123),
+    ("split", "seed", 43), ("split", "head_min", 99),
+    ("split", "medium_min", 21), ("split", "tail_slots_per_source", 3),
+    ("split", "seed", 42.0), ("split", "medium_target", 101),
+])
+def test_stage0_config_rejects_changes_to_locked_rules(tmp_path, group, key, value):
+    import json
+    config = json.loads(Path("configs/base.json").read_bytes())
+    section = config["scientific"]
+    if group:
+        section = section[group]
+    section[key] = value
+    path = tmp_path / "config.json"
+    path.write_bytes(canonical_bytes(config))
+    with pytest.raises(ValueError, match=key):
+        load_config(path)

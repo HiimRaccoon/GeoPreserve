@@ -58,9 +58,24 @@ def test_lost_response_and_unknown_scheduler_never_duplicate(tmp_path):
     assert scheduler.calls == 1
     scheduler.visible = True
     assert submit_once(job, scheduler, registry).job_id == "17"
-    assert submit_once(replace(job, log_dir=tmp_path / "other"), scheduler, registry).job_id == "17"
+    assert submit_once(job, scheduler, registry).job_id == "17"
     assert scheduler.calls == 1
     assert replace(job, input_hashes={"split":"new"}).token != job.token
+
+
+@pytest.mark.parametrize("field", ["cpus", "argv", "log_dir", "node", "dependencies"])
+def test_same_token_rejects_a_different_submission(tmp_path, field):
+    job = request(tmp_path)
+    replacement = {"cpus": 3, "argv": ("python", "other.py"), "log_dir": tmp_path / "elsewhere",
+                   "node": "node01", "dependencies": ("16",)}
+    changed = replace(job, **{field: replacement[field]})
+    assert changed.token == job.token
+    scheduler = Scheduler()
+    registry = JobRegistry(tmp_path / "registry.sqlite")
+    assert submit_once(job, scheduler, registry).job_id == "17"
+    with pytest.raises(ValueError, match="conflict"):
+        submit_once(changed, scheduler, registry)
+    assert scheduler.calls == 1
 
 
 def test_accounting_excludes_job_steps_and_reports_unknown():

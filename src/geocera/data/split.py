@@ -7,7 +7,7 @@ import random
 import sys
 
 from geocera.artifacts import canonical_bytes, commit_artifact, digest, open_artifact, read_records
-from geocera.config import load_config
+from geocera.config import STAGE0_RULES, Stage0Rules, load_config
 from geocera.records import ArtifactMeta, Record, RunContext
 from geocera.telemetry import DeviceProbe, measure_stage
 from geocera.uit.worker import worker_metadata
@@ -31,23 +31,23 @@ def split_counts(total: int) -> tuple[int, int, int]:
     return total - 2 * holdout, holdout, holdout
 
 
-def class_summary(class_id: int, counts: tuple[int, int, int]) -> Record:
+def class_summary(class_id: int, counts: tuple[int, int, int], rules: Stage0Rules = STAGE0_RULES) -> Record:
     train, validation, test = counts
     total = sum(counts)
-    group = "Head" if train >= 100 else "Medium" if train >= 20 else "Tail"
+    group = "Head" if train >= rules.head_min else "Medium" if train >= rules.medium_min else "Tail"
     if total == 1:
         budget, reason = 0, "original_singleton"
     elif group == "Head":
         budget, reason = 0, "head"
     elif group == "Medium":
-        budget, reason = 100 - train, "medium_to_100"
+        budget, reason = rules.head_min - train, "medium_to_100"
     else:
-        budget, reason = 4 * train, "eligible_tail"
+        budget, reason = rules.tail_slots_per_source * train, "eligible_tail"
     return {"class_id": class_id, "N_c": total, "n_train": train, "n_val": validation, "n_test": test,
             "group": group, "eligible": budget > 0, "budget": budget, "eligibility_reason": reason}
 
 
-def make_split(inventory: Inventory) -> SplitBundle:
+def make_split(inventory: Inventory, rules: Stage0Rules = STAGE0_RULES) -> SplitBundle:
     if sys.implementation.name != "cpython" or sys.version_info[:2] != (3, 12):
         raise RuntimeError("Split requires CPython 3.12")
     if inventory.errors:
@@ -64,7 +64,7 @@ def make_split(inventory: Inventory) -> SplitBundle:
             raise ValueError(f"Invalid or duplicated inventory image ID: {identifier!r}")
         seen.add(identifier)
         groups[class_id].append(identifier)
-    rng = random.Random(42)
+    rng = random.Random(rules.seed)
     rows, summaries = [], []
     for class_id in sorted(classes):
         ids = sorted(groups[class_id])
@@ -75,11 +75,11 @@ def make_split(inventory: Inventory) -> SplitBundle:
             rows.extend({"image_id": image_id, "class_id": class_id, "split": split_name}
                         for image_id in ids[start:start + length])
             start += length
-        summaries.append(class_summary(class_id, counts))
+        summaries.append(class_summary(class_id, counts, rules))
     return SplitBundle(sorted(rows, key=lambda row: row["image_id"]), summaries)
 
 
-def validate_split(bundle: SplitBundle) -> None:
+def validate_split(bundle: SplitBundle, rules: Stage0Rules = STAGE0_RULES) -> None:
     counts = defaultdict(lambda: [0, 0, 0])
     seen = set()
     for row in bundle.rows:
@@ -90,13 +90,13 @@ def validate_split(bundle: SplitBundle) -> None:
         counts[class_id][SPLITS.index(split_name)] += 1
     if not counts or sorted(counts) != list(range(len(counts))):
         raise ValueError("Split class IDs are not complete")
-    expected = [class_summary(class_id, tuple(count)) for class_id, count in sorted(counts.items())]
+    expected = [class_summary(class_id, tuple(count), rules) for class_id, count in sorted(counts.items())]
     if (expected != bundle.summary
             or any(tuple(count) != split_counts(sum(count)) for count in counts.values())):
         raise ValueError("Split counts do not match the locked class summary or allocation rule")
 
 
-def run_split(inventory_dir: Path, output: Path, class_count: int) -> dict:
+def run_split(inventory_dir: Path, output: Path, rules: Stage0Rules = STAGE0_RULES) -> dict:
     label_ref = open_artifact(inventory_dir / "labels.jsonl", "label_map")
     inventory_ref = open_artifact(inventory_dir / "inventory.jsonl", "inventory")
     info = open_artifact(inventory_dir / "inventory-info.jsonl", "inventory_info")
@@ -106,16 +106,16 @@ def run_split(inventory_dir: Path, output: Path, class_count: int) -> dict:
         raise ValueError("Inventory lineage mismatch")
     hashes = {"inventory": inventory_ref.sha256, "labels": label_ref.sha256,
               "inventory_info": info.sha256}
-    split_config = {"seed": 42, "rng": "CPython 3.12 random.Random", "split_rule": "independent-v1"}
+    split_config = {"seed": rules.seed, "rng": "CPython 3.12 random.Random", "split_rule": "independent-v1"}
     config_hash = digest(canonical_bytes(split_config))
     run_id = digest(canonical_bytes([hashes, config_hash]))
     worker = worker_metadata()
     context = RunContext(run_id, "stage0", output / "cost", job_id=worker["job_id"], attempt=worker["attempt"],
                          config_hash=config_hash, input_hashes=hashes)
     with measure_stage(context, "split", DeviceProbe("cpu")) as cost:
-        labels = normalize_labels(read_records(label_ref), class_count)
-        bundle = make_split(Inventory(read_records(inventory_ref), labels, []))
-        validate_split(bundle)
+        labels = normalize_labels(read_records(label_ref), rules.class_count)
+        bundle = make_split(Inventory(read_records(inventory_ref), labels, []), rules)
+        validate_split(bundle, rules)
         split = commit_artifact(output / "split.jsonl", bundle.rows,
                                 ArtifactMeta("split", run_id, config_hash, hashes))
         summary = commit_artifact(output / "class-summary.jsonl", bundle.summary,
@@ -127,4 +127,4 @@ def run_split(inventory_dir: Path, output: Path, class_count: int) -> dict:
 
 
 def command(args):
-    return run_split(args.inventory_dir, args.out, load_config(args.config).scientific["class_count"])
+    return run_split(args.inventory_dir, args.out, load_config(args.config).stage0)

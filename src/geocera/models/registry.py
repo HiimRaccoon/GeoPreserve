@@ -2,11 +2,12 @@
 
 from dataclasses import dataclass
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 from collections.abc import Sequence
+from tempfile import NamedTemporaryFile
 
-from geocera.artifacts import atomic_write, canonical_bytes, digest, file_checksum
+from geocera.artifacts import atomic_write, canonical_bytes, digest, file_checksum, writer_lock
 from geocera.config import Config, load_config
 from geocera.telemetry import cuda_probe, measure_stage
 from geocera.records import RunContext
@@ -25,22 +26,74 @@ class ModelRegistry:
     revisions: dict[str, str]
 
 
-def load_models(config: Config, names: Sequence[str], cache_index: Path) -> ModelRegistry:
-    index = json.loads(cache_index.read_bytes())
+def read_index(path: Path) -> dict:
+    data = json.loads(path.read_bytes())
+    if not isinstance(data, dict):
+        raise ValueError(f"Expected a model index object: {path}")
+    return data
+
+
+def cache_index_data(path: Path, has_lock: bool) -> dict:
+    try:
+        return read_index(path)
+    except FileNotFoundError:
+        return {}
+    except ValueError:
+        if not has_lock:
+            raise
+        return {}
+
+
+def pinned_model(config: Config, name: str, row: dict) -> dict:
+    if not isinstance(row, dict) or row.get("model_id") != config.scientific["models"][name]:
+        raise ValueError(f"Model lock entry is missing or for another repository: {name}")
+    revision = row.get("revision")
+    if not isinstance(revision, str):
+        raise ValueError(f"Model lock is missing a revision: {name}")
+    model_cache_key(row["model_id"], revision, {})
+    files = row.get("files")
+    if not isinstance(files, dict) or not files:
+        raise ValueError(f"Model lock is missing file checksums: {name}")
+    for filename, checksum in files.items():
+        relative = PurePosixPath(filename)
+        if (relative.is_absolute() or ".." in relative.parts or "\\" in filename or ":" in filename
+                or not relative.parts or filename != relative.as_posix()
+                or not isinstance(checksum, str) or not re.fullmatch("[a-f0-9]{64}", checksum)):
+            raise ValueError(f"Invalid file entry in model lock: {name}")
+    return {"model_id": row["model_id"], "revision": revision, "files": files}
+
+
+def snapshot_mismatches(path: Path, identity: dict) -> list[str]:
+    failed = []
+    for filename, checksum in identity["files"].items():
+        if not (path / filename).is_file() or file_checksum(path / filename) != checksum:
+            failed.append(filename)
+    return failed
+
+
+def verify_snapshot(path: Path, identity: dict) -> None:
+    if failed := snapshot_mismatches(path, identity):
+        raise ValueError(f"Model cache checksum mismatch: {identity['model_id']}/{failed[0]}")
+
+
+def ready_path(config: Config, name: str, row: dict, identity: dict) -> Path:
+    if (not isinstance(row, dict) or row.get("status") != "ready"
+            or not isinstance(row.get("path"), str) or pinned_model(config, name, row) != identity):
+        raise ValueError(f"Cache index does not match the pinned model: {name}")
+    path = Path(row["path"])
+    verify_snapshot(path, identity)
+    return path
+
+
+def load_models(config: Config, names: Sequence[str], cache_index: Path, *,
+                model_lock: Path | None = None) -> ModelRegistry:
+    index = read_index(cache_index)
+    pins = read_index(model_lock) if model_lock is not None else index
     paths, revisions = {}, {}
     for name in names:
-        row = index.get(name, {})
-        if row.get("model_id") != config.scientific["models"][name] or row.get("status") != "ready":
-            raise ValueError(f"Model cache is not ready: {name}")
-        model_cache_key(row["model_id"], row["revision"], {})
-        path = Path(row["path"])
-        if not path.is_dir() or not row.get("files"):
-            raise ValueError(f"Missing model snapshot: {name}")
-        if any(not (path / filename).is_file() or file_checksum(path / filename) != checksum
-               for filename, checksum in row["files"].items()):
-            raise ValueError(f"Model cache checksum mismatch: {name}")
-        paths[name] = path
-        revisions[name] = row["revision"]
+        identity = pinned_model(config, name, pins.get(name))
+        paths[name] = ready_path(config, name, index.get(name, {}), identity)
+        revisions[name] = identity["revision"]
     return ModelRegistry(paths, revisions)
 
 
@@ -60,7 +113,10 @@ def snapshot_files(info, name: str) -> list[str]:
     return selected
 
 
-def register_local_snapshot(config: Config, name: str, snapshot: Path, index_path: Path) -> dict:
+def register_local_snapshot(config: Config, name: str, snapshot: Path, index_path: Path, *,
+                            model_lock: Path | None = None) -> dict:
+    if model_lock is not None and model_lock.resolve() == index_path.resolve():
+        raise ValueError("The model lock and cache index must be separate files")
     model_id = config.scientific["models"][name]
     expected_cache_dir = "models--" + model_id.replace("/", "--")
     if snapshot.parent.name != "snapshots" or snapshot.parent.parent.name != expected_cache_dir:
@@ -76,43 +132,84 @@ def register_local_snapshot(config: Config, name: str, snapshot: Path, index_pat
         if (architecture.get("model_type"), architecture.get("hidden_size"),
                 architecture.get("patch_size")) != ("dinov3_vit", 768, 16):
             raise ValueError("Snapshot config does not describe the configured DINOv3 ViT-B/16")
-    row = {"status": "ready", "model_id": model_id, "revision": revision, "path": str(snapshot.absolute()),
-           "files": {filename: file_checksum(snapshot / filename) for filename in files},
-           "source": "existing_local_snapshot"}
-    existing = json.loads(index_path.read_bytes()) if index_path.is_file() else {}
-    existing[name] = row
-    atomic_write(index_path, [canonical_bytes(existing) + b"\n"])
+    with writer_lock(index_path):
+        existing = cache_index_data(index_path, model_lock is not None)
+        pins = read_index(model_lock) if model_lock is not None else existing
+        if model_lock is not None or name in pins:
+            pin = pinned_model(config, name, pins.get(name))
+            if pin["revision"] != revision:
+                raise ValueError(f"Local snapshot differs from the locked revision: {name}")
+            verify_snapshot(snapshot, pin)
+        else:
+            pin = {"model_id": model_id, "revision": revision,
+                   "files": {filename: file_checksum(snapshot / filename) for filename in files}}
+        row = {**pin, "status": "ready", "path": str(snapshot.absolute()),
+               "source": "existing_local_snapshot"}
+        existing[name] = row
+        atomic_write(index_path, [canonical_bytes(existing) + b"\n"])
     return row
 
 
-def warm_cache(config: Config, cache_index: Path, names: Sequence[str]) -> dict:
+def recover_snapshot(identity: dict) -> Path:
+    from huggingface_hub import snapshot_download
+
+    options = {"revision": identity["revision"], "allow_patterns": sorted(identity["files"])}
+    model_id = identity["model_id"]
+    try:
+        path = Path(snapshot_download(model_id, **options, local_files_only=True))
+    except (OSError, ValueError):
+        # A cold cache can fetch the locked revision without replacing other blobs.
+        path = Path(snapshot_download(model_id, **options))
+    if failed := snapshot_mismatches(path, identity):
+        path = Path(snapshot_download(model_id, revision=identity["revision"],
+                                      allow_patterns=sorted(failed), force_download=True))
+        verify_snapshot(path, identity)
+    return path
+
+
+def bootstrap_snapshot(config: Config, name: str) -> tuple[dict, Path]:
     from huggingface_hub import HfApi, snapshot_download
 
-    api = HfApi()
-    index = json.loads(cache_index.read_bytes()) if cache_index.exists() else {}
-    for name in names:
-        model_id = config.scientific["models"][name]
-        stored = index.get(name, {})
-        try:
-            if stored.get("status") == "ready":
-                load_models(config, [name], cache_index)
-                continue
-            info = api.model_info(model_id, revision=stored.get("revision"), token=None)
-            revision = info.sha
-            model_cache_key(model_id, revision, {})
-            files = snapshot_files(info, name)
-            # Read a gated file early, before attempting all of its weights.
-            if info.gated:
-                from huggingface_hub import hf_hub_download
-                hf_hub_download(model_id, "config.json", revision=revision)
-            path = Path(snapshot_download(model_id, revision=revision, allow_patterns=files))
-            index[name] = {"status": "ready", "model_id": model_id, "revision": revision,
-                           "path": str(path), "files": {f: file_checksum(path / f) for f in files}}
-        except Exception as exc:
-            response = getattr(exc, "response", None)
-            index[name] = {"status": "blocked", "model_id": model_id,
-                           "error_type": type(exc).__name__, "http_status": getattr(response, "status_code", None)}
-        atomic_write(cache_index, [canonical_bytes(index) + b"\n"])
+    model_id = config.scientific["models"][name]
+    info = HfApi().model_info(model_id)
+    revision = info.sha
+    model_cache_key(model_id, revision, {})
+    files = snapshot_files(info, name)
+    path = Path(snapshot_download(repo_id=model_id, revision=revision, allow_patterns=files))
+    identity = {"model_id": model_id, "revision": revision,
+                "files": {f: file_checksum(path / f) for f in files}}
+    return identity, path
+
+
+def warm_cache(config: Config, cache_index: Path, names: Sequence[str], *,
+               model_lock: Path | None = None, bootstrap: bool = False) -> dict:
+    if model_lock is None and not bootstrap:
+        raise ValueError("Recovery requires a model lock; use explicit bootstrap only for initial setup")
+    if model_lock is not None and model_lock.resolve() == cache_index.resolve():
+        raise ValueError("The model lock and cache index must be separate files")
+    pinned = read_index(model_lock) if model_lock is not None else {}
+    identities = {name: pinned_model(config, name, pinned.get(name)) for name in names} if model_lock else {}
+    with writer_lock(cache_index):
+        index = cache_index_data(cache_index, model_lock is not None)
+        if bootstrap:
+            if model_lock is not None or any(name in index for name in names):
+                raise ValueError("Bootstrap cannot replace an existing model identity")
+        for name in names:
+            identity = identities.get(name, {"model_id": config.scientific["models"][name]})
+            try:
+                if bootstrap:
+                    identity, path = bootstrap_snapshot(config, name)
+                else:
+                    try:
+                        path = ready_path(config, name, index.get(name, {}), identity)
+                    except (KeyError, OSError, ValueError):
+                        path = recover_snapshot(identity)
+                index[name] = {**identity, "status": "ready", "path": str(path.absolute())}
+            except Exception as exc:
+                response = getattr(exc, "response", None)
+                index[name] = {**identity, "status": "blocked", "error_type": type(exc).__name__,
+                               "http_status": getattr(response, "status_code", None)}
+            atomic_write(cache_index, [canonical_bytes(index) + b"\n"])
     return index
 
 
@@ -137,12 +234,24 @@ def verify_torch_asset(row: dict) -> str:
     return checksum
 
 
-def warm_torch_cache(output: Path) -> dict:
+def warm_torch_cache(output: Path, *, model_lock: Path | None = None, bootstrap: bool = False) -> dict:
     import importlib.resources
     from urllib.parse import urlsplit
     import torch
     from torchvision.models import AlexNet_Weights, EfficientNet_B0_Weights
 
+    if model_lock is not None and (bootstrap or model_lock.resolve() == output.resolve()):
+        raise ValueError("The torch model lock must be separate from the cache index and bootstrap")
+    if model_lock is None and (not bootstrap or output.exists()):
+        raise ValueError("Torch cache recovery requires a model lock")
+    pins = read_index(model_lock).get("torchvision") if model_lock is not None else {}
+    if model_lock is not None and (
+        not isinstance(pins, dict) or any(
+            not isinstance(pins.get(name), str) or not re.fullmatch("[a-f0-9]{64}", pins[name])
+            for name in ("classifier", "lpips_backbone", "lpips_calibration")
+        )
+    ):
+        raise ValueError("Missing full torchvision checksums in the model lock")
     result = {}
     for name, weights in (
         ("classifier", EfficientNet_B0_Weights.IMAGENET1K_V1),
@@ -150,17 +259,31 @@ def warm_torch_cache(output: Path) -> dict:
     ):
         filename = Path(urlsplit(weights.url).path).name
         prefix = filename.removesuffix(".pth").rsplit("-", 1)[1]
+        expected = pins.get(name, prefix)
+        if not expected.startswith(prefix):
+            raise ValueError(f"Locked digest does not match torchvision weights: {filename}")
         path = Path(torch.hub.get_dir()) / "checkpoints" / filename
         path.parent.mkdir(parents=True, exist_ok=True)
-        if not path.is_file():
-            torch.hub.download_url_to_file(weights.url, str(path), hash_prefix=prefix, progress=False)
-        checksum = file_checksum(path)
-        if not checksum.startswith(prefix):
-            raise ValueError(f"Wrong torchvision weight digest: {filename}")
+        with writer_lock(path):
+            checksum = file_checksum(path) if path.is_file() else ""
+            if not checksum.startswith(expected):
+                with NamedTemporaryFile(dir=path.parent, delete=False) as temporary:
+                    candidate = Path(temporary.name)
+                try:
+                    torch.hub.download_url_to_file(weights.url, str(candidate), hash_prefix=expected, progress=False)
+                    checksum = file_checksum(candidate)
+                    if not checksum.startswith(expected):
+                        raise ValueError(f"Wrong torchvision weight digest: {filename}")
+                    candidate.replace(path)
+                finally:
+                    candidate.unlink(missing_ok=True)
         result[name] = {"url": weights.url, "path": str(path), "sha256": checksum}
     calibration = importlib.resources.files("lpips").joinpath("weights/v0.1/alex.pth")
     with importlib.resources.as_file(calibration) as path:
-        result["lpips_calibration"] = {"path": str(path), "sha256": file_checksum(path)}
+        checksum = file_checksum(path)
+        if model_lock is not None and checksum != pins["lpips_calibration"]:
+            raise ValueError("LPIPS calibration digest differs from the model lock")
+        result["lpips_calibration"] = {"path": str(path), "sha256": checksum}
     atomic_write(output, [canonical_bytes(result) + b"\n"])
     return {name: row["sha256"] for name, row in result.items()}
 

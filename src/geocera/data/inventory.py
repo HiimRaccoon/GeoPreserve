@@ -10,7 +10,9 @@ import warnings
 
 from PIL import Image, ImageOps, __version__ as pillow_version
 
-from geocera.artifacts import commit_artifact, digest, canonical_bytes, open_artifact, read_records
+from geocera.artifacts import (
+    canonical_bytes, commit_artifact, digest, marker_path, open_artifact, read_records, writer_lock,
+)
 from geocera.records import ArtifactMeta, Record, RunContext
 from geocera.telemetry import DeviceProbe, measure_stage
 
@@ -154,13 +156,24 @@ def run_inventory(root: Path, sources: LabelSource, output: Path, class_count: i
         if not report.errors and {r["class_id"] for r in report.rows} != set(range(class_count)):
             raise ValueError("At least one label has no valid source images")
         run_id = digest(canonical_bytes([label_map, report.rows, report.errors]))
-        label_ref = commit_artifact(output / "labels.jsonl", label_map,
-                                    ArtifactMeta("label_map", run_id, "label-map-v1", {}))
+        label_path = output / "labels.jsonl"
+        label_hash = digest(b"".join(canonical_bytes(row) + b"\n" for row in label_map))
+        if marker_path(label_path).exists():
+            label_ref = open_artifact(label_path, "label_map")
+            if label_ref.sha256 != label_hash or label_ref.metadata.config_hash != "label-map-v1":
+                raise ValueError(f"Artifact fingerprint mismatch: {label_path}")
+        else:
+            label_ref = commit_artifact(label_path, label_map,
+                                        ArtifactMeta("label_map", label_hash, "label-map-v1", {}))
         meta = ArtifactMeta("inventory", run_id, config_hash, {"label_map": label_ref.sha256})
         if report.errors:
-            commit_artifact(output / "inventory-errors.jsonl", report.errors,
-                            ArtifactMeta("inventory_errors", run_id, config_hash, meta.input_hashes))
-            raise ValueError(f"{len(report.errors)} inventory errors in {output / 'inventory-errors.jsonl'}")
+            path = output / "inventory-errors.jsonl"
+            error_meta = ArtifactMeta("inventory_errors", run_id, config_hash, meta.input_hashes)
+            with writer_lock(output / "inventory-diagnostics"):
+                if marker_path(path).exists() and open_artifact(path, "inventory_errors").metadata != error_meta:
+                    path = output / "inventory-errors" / f"{run_id}.jsonl"
+                commit_artifact(path, report.errors, error_meta)
+            raise ValueError(f"{len(report.errors)} inventory errors in {path}")
         inventory_ref = commit_artifact(output / "inventory.jsonl", report.rows, meta)
         commit_artifact(output / "inventory-info.jsonl", [{
             "dataset_independence": INDEPENDENT_DATASET, "pixel_hash_encoding": PIXEL_HASH_ENCODING,
@@ -180,5 +193,5 @@ def command(args):
         raw = raw["labels"]
     worker = worker_metadata()
     return run_inventory(args.root, LabelSource(raw, assignments), args.out,
-                         load_config(args.config).scientific["class_count"], args.cache,
+                         load_config(args.config).stage0.class_count, args.cache,
                          worker["job_id"], worker["attempt"])

@@ -60,13 +60,13 @@ def main(argv: list[str] | None = None) -> int:
             if name not in config.scientific["models"]:
                 raise ValueError(f"Unknown model: {name}")
         if args.command == "models-cache":
-            result = warm_cache(config, args.index, args.names)
+            result = warm_cache(config, args.index, args.names, model_lock=args.lock, bootstrap=args.bootstrap)
             print_json({name: {k: v for k, v in result[name].items() if k not in {"path", "files"}}
                         for name in args.names})
             if any(result[name]["status"] != "ready" for name in args.names):
                 raise RuntimeError("Some model snapshots could not be prepared")
         else:
-            print_json(load_models(config, args.names, args.index).revisions)
+            print_json(load_models(config, args.names, args.index, model_lock=args.lock).revisions)
     for name, description in (
             ("models-cache", "Prepare immutable model snapshots"),
             ("verify-model-cache", "Verify pinned snapshots and checksums"),
@@ -74,6 +74,9 @@ def main(argv: list[str] | None = None) -> int:
         cache = sub.add_parser(name, help=description)
         cache.add_argument("--config", type=Path, required=True)
         cache.add_argument("--index", type=Path, required=True)
+        cache.add_argument("--lock", type=Path)
+        if name == "models-cache":
+            cache.add_argument("--bootstrap", action="store_true", help="Resolve first-time model revisions")
         cache.add_argument("names", nargs="+")
         cache.set_defaults(handler=cache_command)
     environment = sub.add_parser("environment", help="Report the current worker environment")
@@ -85,19 +88,22 @@ def main(argv: list[str] | None = None) -> int:
     for option in ("config", "index", "snapshot"):
         local_model.add_argument("--" + option, type=Path, required=True)
     local_model.add_argument("name")
+    local_model.add_argument("--lock", type=Path)
     def run_local_model(args):
         from .models.registry import register_local_snapshot
         config = load_config(args.config)
         if args.name not in config.scientific["models"]:
             raise ValueError(f"Unknown model: {args.name}")
-        row = register_local_snapshot(config, args.name, args.snapshot, args.index)
+        row = register_local_snapshot(config, args.name, args.snapshot, args.index, model_lock=args.lock)
         print_json({key: row[key] for key in ("model_id", "revision", "files")})
     local_model.set_defaults(handler=run_local_model)
     torchvision_cache = sub.add_parser("torchvision-cache", help="Pin classifier and LPIPS weights")
     torchvision_cache.add_argument("--index", type=Path, required=True)
+    torchvision_cache.add_argument("--lock", type=Path)
+    torchvision_cache.add_argument("--bootstrap", action="store_true")
     def run_torchvision_cache(args):
         from .models.registry import warm_torch_cache
-        print_json(warm_torch_cache(args.index))
+        print_json(warm_torch_cache(args.index, model_lock=args.lock, bootstrap=args.bootstrap))
     torchvision_cache.set_defaults(handler=run_torchvision_cache)
     inventory = sub.add_parser("inventory", help="Check and fingerprint the labeled image dataset")
     for option in ("config", "root", "labels", "out"):

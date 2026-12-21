@@ -9,10 +9,39 @@ from .records import Record
 
 
 @dataclass(frozen=True)
+class Stage0Rules:
+    root_seed: int = 42
+    class_count: int = 124
+    seed: int = 42
+    head_min: int = 100
+    medium_min: int = 20
+    tail_slots_per_source: int = 4
+
+
+STAGE0_RULES = Stage0Rules()
+
+
+@dataclass(frozen=True)
 class Config:
     scientific: Record
     deployment: Record
     schema_version: int = 1
+
+    @property
+    def stage0(self) -> Stage0Rules:
+        split = self.scientific.get("split")
+        if not isinstance(split, dict):
+            raise ValueError("scientific.split must be an object")
+        if unknown := split.keys() - {"seed", "head_min", "medium_min", "tail_slots_per_source"}:
+            raise ValueError(f"Unknown scientific.split settings: {', '.join(sorted(unknown))}")
+        values = {"root_seed": self.scientific.get("root_seed"),
+                  "class_count": self.scientific.get("class_count"), **split}
+        for key in Stage0Rules.__dataclass_fields__:
+            expected = getattr(STAGE0_RULES, key)
+            actual = values.get(key)
+            if type(actual) is not int or actual != expected:
+                raise ValueError(f"Stage 0 requires {key}={expected}")
+        return Stage0Rules(**values)
 
     @property
     def fingerprint(self) -> str:
@@ -31,7 +60,7 @@ def load_config(path: Path) -> Config:
     deployment = raw.get("deployment", {})
     if not isinstance(scientific, dict) or not isinstance(deployment, dict):
         raise ValueError("scientific and deployment must be objects")
-    if type(scientific.get("root_seed")) is not int or scientific["root_seed"] < 0:
-        raise ValueError("root_seed must be a nonnegative integer")
     canonical_bytes(raw)
-    return Config(scientific, deployment)
+    config = Config(scientific, deployment)
+    config.stage0
+    return config

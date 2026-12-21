@@ -26,8 +26,9 @@ class SlotPlan:
 
 
 def build_slots(split: SplitBundle, config: Config) -> SlotPlan:
-    validate_split(split)
-    root = config.scientific["root_seed"]
+    rules = config.stage0
+    validate_split(split, rules)
+    root = rules.root_seed
     sources = defaultdict(list)
     for row in split.rows:
         if row["split"] == "train":
@@ -71,10 +72,11 @@ def lock_split(split_dir: Path, output: Path, config: Config) -> dict:
     if summary.metadata.input_hashes.get("split") != split.sha256:
         raise ValueError("Class summary was calculated for a different split")
     bundle = SplitBundle(read_records(split), read_records(summary))
-    if len(bundle.summary) != config.scientific["class_count"]:
+    rules = config.stage0
+    if len(bundle.summary) != rules.class_count:
         raise ValueError("Wrong number of classes in split")
     inputs = {**split.metadata.input_hashes, "split": split.sha256, "class_summary": summary.sha256}
-    scientific = {"root_seed": config.scientific["root_seed"], "conditions": list(CONDITIONS),
+    scientific = {"root_seed": rules.root_seed, "conditions": list(CONDITIONS),
                   "streams": [SOURCE_STREAM, CONDITION_STREAM, NOISE_STREAM]}
     config_hash = digest(canonical_bytes(scientific))
     run_id = digest(canonical_bytes([inputs, config_hash]))
@@ -89,7 +91,7 @@ def lock_split(split_dir: Path, output: Path, config: Config) -> dict:
             "dataset_independence": INDEPENDENT_DATASET,
             "hashes": {**inputs, "slots": slots.sha256},
             "split_config_hash": split.metadata.config_hash,
-            "split_rng": {"seed": 42, "implementation": "CPython 3.12 random.Random"},
+            "split_rng": {"seed": rules.seed, "implementation": "CPython 3.12 random.Random"},
             "slot_config": scientific,
         }], ArtifactMeta("split_lock", run_id, config_hash, {**inputs, "slots": slots.sha256}))
         cost.add_counts(slots=len(plan.rows))
