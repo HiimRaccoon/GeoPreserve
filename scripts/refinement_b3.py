@@ -8,16 +8,17 @@ import json
 import numpy as np
 
 from geocera.artifacts import (
-    atomic_write, canonical_bytes, digest, file_checksum, open_artifact, read_records,
+    atomic_write, canonical_bytes, commit_artifact, digest, file_checksum, marker_path, open_artifact, read_records,
 )
 from geocera.config import load_config
 from geocera.evidence.regions import SKY
 from geocera.generation.color import reference
+from geocera.generation.composite import composite
 from geocera.generation.policy import KEEP, light_owners, permissions
-from geocera.generation.runner import LockedSources, generate_slot, pixel_hash, read_png, verified_result
+from geocera.generation.runner import LockedSources, generate_slot, pixel_hash, png_bytes, read_png, verified_result
 from geocera.metrics.image import Models, depth_consistency
 from geocera.models.embedding import unit_vectors
-from geocera.records import RunContext
+from geocera.records import ArtifactMeta, RunContext
 from geocera.shared import blob_for, decode_masks
 from geocera.telemetry import cuda_probe
 from geocera.uit.worker import worker_metadata
@@ -25,7 +26,21 @@ from geocera.uit.worker import worker_metadata
 from qualitative_b3 import grid_energy, road_stats
 
 VARIANTS = ("G1", "G2", "G4")
+ROUND2_DIFFUSION = ("G3", "G6")
+ALL_DIFFUSION_VARIANTS = ("G1", "G2", "G3", "G4", "G6")
+G7_SPECS = {
+    "G7_G0_12": ("G0", 12),
+    "G7_G0_24": ("G0", 24),
+    "G7_G2_12": ("G2", 12),
+    "G7_G2_24": ("G2", 24),
+    "G7_G6_12": ("G6", 12),
+    "G7_G6_24": ("G6", 24),
+}
+G7_VARIANTS = tuple(G7_SPECS)
 CODES = "ABCD"
+G2_STRENGTH = dict(zip(CODES, (.80, .78, .82, .86), strict=True))
+G3_CFG = dict(zip(CODES, (8.0, 8.5, 8.0, 8.5), strict=True))
+G4_DEPTH = dict(zip(CODES, (.65, .80, .70, .80), strict=True))
 SHA = "ea2a1fba73da9628db641eee4f6bcfeb2e5588e4d5a9ee59dfe7004a78df681a"
 POSITIVE = {
     "A": "Dense overcast sky completely covered by layered grey clouds, soft diffuse daylight, "
@@ -54,10 +69,17 @@ def variant_config(config, variant, code):
         settings["negative"] = f'{base["negative"]}, {NEGATIVE[code]}'
         condition["prompt"] = POSITIVE[code]
     elif variant == "G2":
-        condition["strength"] = dict(zip(CODES, (.80, .78, .82, .86), strict=True))[code]
+        condition["strength"] = G2_STRENGTH[code]
         condition["active_steps"] = int(base["steps"] * condition["strength"])
+    elif variant == "G3":
+        condition["cfg"] = G3_CFG[code]
     elif variant == "G4":
-        condition["depth_scale"] = dict(zip(CODES, (.65, .80, .70, .80), strict=True))[code]
+        condition["depth_scale"] = G4_DEPTH[code]
+    elif variant == "G6":
+        settings["negative"] = f'{base["negative"]}, {NEGATIVE[code]}'
+        condition["prompt"] = POSITIVE[code]
+        condition["strength"] = G2_STRENGTH[code]
+        condition["active_steps"] = int(base["steps"] * condition["strength"])
     else:
         raise ValueError(f"Unknown diagnostic variant {variant}")
     return {**config, "diffusion": settings}
@@ -209,21 +231,183 @@ def generate(args):
         print(f"{args.variant} {key} scored", flush=True)
 
 
+def _load_saved_proposal(base_variant, base_cfg, data, row, base_rgb, edit, roots):
+    """Load and verify the exact float32 proposal (.npz) saved by G0, G2, or G6."""
+    condition = row["executed_condition"]
+    if base_variant == "G0":
+        proposal_identity = [1, base_cfg["diffusion"], data.model_hash, row["depth_sha256"]]
+        proposal_root = roots["G0"]
+    else:
+        proposal_identity = [1, base_variant, base_cfg["diffusion"], data.model_hash, row["depth_sha256"]]
+        proposal_root = roots[base_variant]
+    proposal_key = digest(canonical_bytes([
+        proposal_identity, row["noise_seed"], condition, row["gain"], pixel_hash(base_rgb),
+        digest(np.packbits(edit).tobytes()),
+    ]))
+    proposal_file = proposal_root / "proposals" / f"{proposal_key}.npz"
+    proposal_marker = proposal_file.with_suffix(".jsonl")
+    if not marker_path(proposal_marker).exists():
+        raise FileNotFoundError(f"Missing saved proposal marker for {base_variant} {row['sample_id']}: {proposal_marker}")
+    item, = read_records(open_artifact(proposal_marker, "proposal"))
+    if item["key"] != proposal_key or item["sha256"] != file_checksum(proposal_file):
+        raise ValueError(f"Saved proposal checksum mismatch: {base_variant} {row['sample_id']}")
+    with np.load(proposal_file, allow_pickle=False) as cached:
+        proposal = cached["image"].copy()
+    return proposal, item["observed"], proposal_key, item["sha256"]
+
+
+def recomposite(args):
+    """Apply G7 inward grid-boundary feathering (12px / 24px) to saved G0/G2/G6 proposals."""
+    import time
+
+    data = LockedSources(args)
+    sample, rows = load_g0(args, data)
+    worker = worker_metadata()
+    g7_names = list(G7_VARIANTS) if args.g7_variant == "all" else [args.g7_variant]
+    roots = {
+        "G0": args.baseline,
+        "G2": args.round1 / "G2",
+        "G6": args.out / "G6",
+    }
+    args.model_index = args.metric_index
+    models = Models(args)
+
+    for g7_name in g7_names:
+        base_variant, grid_radius = G7_SPECS[g7_name]
+        base_cfg = (data.config.scientific if base_variant == "G0"
+                    else variant_config(data.config.scientific, base_variant, args.condition))
+        root = args.out / g7_name
+        hashes = {
+            **sample.metadata.input_hashes,
+            "qualitative_sample": sample.sha256,
+            "base_variant": base_variant,
+            "variant_config": digest(canonical_bytes({
+                "base_variant": base_variant,
+                "diffusion": base_cfg["diffusion"],
+                "grid_feather_radius": grid_radius,
+            })),
+        }
+        for row in rows:
+            key = row["sample_id"]
+            source_id = row["source_id"]
+            base_dir = roots[base_variant] / "run" / "B3" / key
+            g0_dir = args.baseline / "run" / "B3" / key
+            g0_metrics = json.loads((args.baseline / "gallery" / f"{key}.json").read_text())
+            base_metrics = (g0_metrics if base_variant == "G0"
+                            else json.loads((roots[base_variant] / "metrics" / f"{key}.json").read_text()))
+
+            rgb, regions, masks, protected, ui = data.source(source_id)
+            shape = rgb.shape[:2]
+            caps = permissions(regions, masks, protected, "B3", args.condition)
+            owners = light_owners(regions, masks, caps, "B3", args.condition)
+            reference_rgb = reference(rgb, row["gain"], ui)
+            if pixel_hash(reference_rgb) != g0_metrics["T_pixel_hash"]:
+                raise ValueError(f"Exposure T differs for {g7_name} {key}")
+            base_caps = read_png(base_dir / "permissions.png", shape)[..., 0]
+            if not np.array_equal(caps, base_caps) or pixel_hash(rgb) != row["source_hash"]:
+                raise ValueError(f"Source or permissions differ for {g7_name} {key}")
+
+            proposal, observed, proposal_key, proposal_sha = _load_saved_proposal(
+                base_variant, base_cfg, data, row, reference_rgb, caps != KEEP, roots)
+            repro_base = composite(reference_rgb, proposal, caps, owners, base_cfg)
+            if pixel_hash(repro_base) != base_metrics["output_pixel_hash"]:
+                raise ValueError(f"Loaded proposal does not reproduce {base_variant} baseline for {key}")
+
+            t0 = time.perf_counter()
+            output = composite(reference_rgb, proposal, caps, owners, base_cfg,
+                               regions=regions, masks=masks, grid_feather_radius=grid_radius)
+            runtime_s = time.perf_counter() - t0
+
+            target = root / "run" / "B3" / key
+            out_path = target / "synthetic.png"
+            out_sha = atomic_write(out_path, [png_bytes(output)])
+            decoded = read_png(out_path, shape)
+            error = int(np.abs(decoded[caps == KEEP].astype(np.int16)
+                               - reference_rgb[caps == KEEP]).max(initial=0))
+            if error or not np.array_equal(decoded[ui], rgb[ui]):
+                raise ValueError(f"Keep or UI bytes changed on {g7_name} {key}: error={error}")
+            caps_sha = atomic_write(target / "permissions.png", [png_bytes(np.repeat(caps[..., None], 3, axis=2))])
+            out_pixel_hash = pixel_hash(decoded)
+
+            identity = digest(canonical_bytes([hashes, g7_name, row]))
+            gen_record = {
+                **row, "output_id": identity, "output_sha256": out_sha, "output_pixel_hash": out_pixel_hash,
+                "mask_sha256": caps_sha, "width": shape[1], "height": shape[0], "keep_pixel_error": error,
+                "base_variant": base_variant, "grid_feather_radius": grid_radius,
+                "proposal_key": proposal_key, "proposal_sha256": proposal_sha,
+                "observed": observed, "runtime_seconds": runtime_s, "peak_allocated_bytes": 0,
+            }
+            commit_artifact(target / "result.jsonl", [gen_record],
+                            ArtifactMeta("generation", identity, identity, hashes))
+
+            photos = {
+                "original": rgb,
+                "T": reference_rgb,
+                "proposal": read_png(base_dir / "proposal.png", shape),
+                "B3": decoded,
+                "G0": read_png(g0_dir / "synthetic.png", shape),
+                "base": read_png(base_dir / "synthetic.png", shape),
+            }
+            features = {name: models.lpips_input(image) for name, image in photos.items()}
+            scores = {
+                label: models.distance(features[left], features["B3"])
+                for label, left in (
+                    ("lpips_original_B3", "original"),
+                    ("lpips_T_B3", "T"),
+                    ("lpips_proposal_B3", "proposal"),
+                    ("lpips_G0_B3", "G0"),
+                    ("lpips_base_B3", "base"),
+                )
+            }
+            _, _, arrays = blob_for(data.shared_root, data.stages["embed-train"][source_id])
+            cosine = float(np.clip(unit_vectors(arrays["cls"])
+                                   @ unit_vectors(models.dino([photos["B3"]])[0]), -1, 1))
+            _, meta, packed = blob_for(data.shared_root, data.stages["segment"][source_id])
+            objects, _ = decode_masks(meta, packed)
+            labels = [item["semantic_label"] for item in meta["regions"]]
+            sky = objects[[i for i, label in enumerate(labels) if label in SKY]].any(axis=0)
+            road = objects[[i for i, label in enumerate(labels) if label == "road"]].any(axis=0) & ~ui
+            variant_depth, _ = models.depth(photos["B3"])
+            depth_value, na = depth_consistency(data.depth(source_id), variant_depth, ~sky,
+                                                base_cfg["metrics"]["depth_percentiles"])
+            record = {
+                **{k: gen_record[k] for k in ("sample_id", "source_id", "slot_id", "class_id", "group", "gain",
+                                              "executed_condition", "noise_seed", "width", "height", "mask_sha256",
+                                              "source_hash", "depth_sha256", "output_pixel_hash", "output_sha256",
+                                              "observed", "runtime_seconds", "peak_allocated_bytes",
+                                              "base_variant", "grid_feather_radius", "proposal_key", "proposal_sha256")},
+                **scores, "variant": g7_name, "dino_cosine": cosine, "depth_consistency": depth_value,
+                "depth_na_reason": na, "keep_pixel_error": error, **hashes,
+                "job_id": worker["job_id"], "T_pixel_hash": pixel_hash(reference_rgb),
+                "G0_pixel_hash": g0_metrics["output_pixel_hash"],
+                "base_pixel_hash": base_metrics["output_pixel_hash"],
+                "changed_from_base": out_pixel_hash != base_metrics["output_pixel_hash"],
+                "grid": grid_energy(photos, caps, owners, regions, masks, base_cfg["evidence"]["grid"]),
+                "road": road_stats({k: v for k, v in photos.items() if k not in {"G0", "base"}}, caps, road),
+            }
+            atomic_write(root / "metrics" / f"{key}.json", [canonical_bytes(record) + b"\n"])
+            print(f"{g7_name} {key} recomposited+scored (changed={record['changed_from_base']})", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("tokens", "generate"))
-    for name in ("config", "model-lock", "model-index", "out"):
+    parser.add_argument("action", choices=("tokens", "generate", "recomposite"))
+    for name in ("config", "model-lock", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
-    for name in ("stage0", "dataset", "shared-manifest", "sample", "baseline", "metric-index", "torch-index"):
+    for name in ("model-index", "stage0", "dataset", "shared-manifest", "sample",
+                 "baseline", "round1", "metric-index", "torch-index"):
         parser.add_argument("--" + name, type=Path)
     parser.add_argument("--shared-sha256")
-    parser.add_argument("--variant", choices=VARIANTS)
+    parser.add_argument("--variant", choices=ALL_DIFFUSION_VARIANTS)
+    parser.add_argument("--g7-variant", choices=(*G7_VARIANTS, "all"))
     parser.add_argument("--condition", choices=list(CODES))
     args = parser.parse_args()
     if args.action == "tokens":
         check_tokens(args)
-    else:
+    elif args.action == "generate":
         generate(args)
+    else:
+        recomposite(args)
 
 
 if __name__ == "__main__":
