@@ -169,7 +169,7 @@ Mỗi đối tượng lưu tier, label, box XYXY, detector score, mask và ID �
 
 Phase 4 chỉ đọc lock của dataset đã qua UI Masking. Hợp toàn bộ mask UI với vùng Keep, kể cả hai vùng xám sẵn có. Cache mask đổi khi geometry UI đổi, kể cả khi hash pixel vô tình trùng.
 
-Model đóng băng. Lấy tập `source_id` duy nhất từ slot manifest Train đã khóa để chạy GroundingDINO, SAM 2.1, StreetCLIP và depth nguồn. Với lớp Medium có 90 ảnh Train và 10 nguồn được phân slot, bốn model này chỉ xử lý 10 nguồn. Nếu một nguồn có bốn slot, chuẩn bị artifact theo nguồn một lần rồi dùng lại. DINOv3 vẫn lấy embedding trên cả 90 ảnh của lớp và toàn bộ Train thật của 124 lớp. Lưu mask cảnh nội thất/đường hầm để Stage 3 xác định tính khả thi.
+Model đóng băng. Lấy tập `source_id` duy nhất từ slot manifest Train đã khóa để chạy GroundingDINO, SAM 2.1, StreetCLIP và depth nguồn. Với lớp Medium có 90 ảnh Train và 10 nguồn được phân slot, bốn model này chỉ xử lý 10 nguồn. Nếu một nguồn có bốn slot, chuẩn bị artifact theo nguồn một lần rồi dùng lại. DINOv3 vẫn lấy embedding trên cả 90 ảnh của lớp và toàn bộ Train thật của 124 lớp. Lưu mask cảnh nội thất/đường hầm chỉ để phục vụ diagnostic và phân tích. Covered Scene không tham gia quyết định routing.
 
 ### 4. Stage 2 — Confuser và điểm bằng chứng
 
