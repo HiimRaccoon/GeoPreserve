@@ -29,6 +29,7 @@ Giữ nguyên kiến trúc. Nếu phát hiện hai yêu cầu xung đột hoặc
 | Kiến trúc | Đã chốt theo tài liệu gốc |
 | Dataset gốc | Người dùng xác nhận ngày 21/12/2026 rằng không có ảnh trùng, mỗi ảnh độc lập. Bỏ bước phát hiện, gộp nhóm và duyệt ảnh trùng trước split |
 | UI Masking | Mẫu được duyệt ngày 22/12/2026. Che UI trên toàn dataset trước khi phát hành khóa split chính thức. Giữ nguyên phân bổ tập, image ID và slot đã chốt |
+| C2 và routing | Caution chỉ giới hạn đường/vỉa hè khi margin ≤0. Bỏ Covered Scene khỏi routing. Giữ ngưỡng diện tích edit và inpaint 5% |
 | Thời gian Slurm | Mỗi job tối đa 3 ngày, tức 72 giờ |
 | Pilot | Sinh thử từ Train, đánh giá phân loại trên Validation; ưu tiên Tail F1 và Medium F1 |
 | So sánh classifier pilot | Dùng giao slot hợp lệ kỹ thuật của các candidate trong cùng đợt. Báo tỷ lệ hoàn thành riêng từng candidate trước khi lấy giao |
@@ -164,7 +165,7 @@ Chạy GroundingDINO Base và SAM 2.1 Hiera Large theo mục III của kiến tr
 
 Mục đích giảm ngưỡng là hạn chế bỏ sót biển báo, biển số, chữ viết và vạch đường nhỏ. Kiểm tra kết quả phân vùng thực tế trước khi kết luận hiệu quả. SAM 2.1 giữ một mask/box, logit > 0 và trả mask về kích thước gốc. Quy tắc bảo vệ T1 và bán kính nở biên giữ theo kiến trúc.
 
-Mỗi đối tượng lưu tier, label, box XYXY, detector score, mask và ID ổn định. T1 được ưu tiên khi giao nhau, nở biên theo công thức gốc; mask T1 rỗng thì giữ box. Mask rỗng khác và vùng chưa biết không tự được phép sửa.
+Mỗi đối tượng lưu tier, label, box XYXY, detector score, mask và ID ổn định. Tách hai lượt GroundingDINO cho `road marking` và `lane marking`. Kiểm tra mask T1 liên quan đến vạch theo quy tắc hình học và màu sơn ở mục III của kiến trúc. Giữ các mask không đủ điều kiện coi là mặt đường, các unknown khác, biển báo, chữ và vùng T1 còn lại. Sau khi kiểm tra mới hợp và nở T1 theo công thức gốc. Mask T1 rỗng do SAM dùng box làm đầu vào kiểm tra hoặc giữ box với nhãn khác. Nếu kiểm tra loại hết pixel của một ứng viên trùng mặt đường, ghi lý do và số pixel trước/sau.
 
 Phase 4 chỉ đọc lock của dataset đã qua UI Masking. Hợp toàn bộ mask UI với vùng Keep, kể cả hai vùng xám sẵn có. Cache mask đổi khi geometry UI đổi, kể cả khi hash pixel vô tình trùng.
 
@@ -193,7 +194,7 @@ Tính cả target-only B2 và target–confuser B3. Với mỗi vùng, dùng see
 
 B1 áp dụng semantic prior và cờ chung. B2 áp dụng thêm quyền theo điểm target-only và B3 theo điểm contrastive. Giới hạn Light only do vùng XAI quá nhỏ hoặc thiếu đối chứng áp dụng riêng cho B2/B3. Trong paper, mô tả B1 là bỏ quyết định XAI theo vùng. Tín hiệu StreetCLIP cấp ảnh vẫn được dùng cho cờ chung.
 
-Cờ chung áp đúng IV.4: confuser yếu, StreetCLIP đoán sai hoặc margin không dương; đường/vỉa hè bị giới hạn Light only khi cờ bật. Nếu không có điểm hợp lệ hoặc mọi độ lớn điểm B3 dưới ngưỡng, giới hạn mọi ứng viên tối đa Light only cho cả B1–B3. Phân biệt tình huống này với lỗi inference/NaN: lỗi phải làm tác vụ thất bại, không biến thành fallback.
+Cờ chung dùng C2 ở IV.4. Chỉ margin không dương giới hạn đường/vỉa hè tới Light only. Vẫn ghi confuser yếu và StreetCLIP top-1 sai phục vụ phân tích. Nếu không có điểm hợp lệ hoặc mọi độ lớn điểm B3 dưới ngưỡng, giới hạn mọi ứng viên tối đa Light only cho cả B1–B3. Lỗi inference/NaN làm tác vụ thất bại.
 
 B1 dùng trần ngữ nghĩa và cờ chung, không dùng quyết định theo điểm từng vùng. B2 dùng target-only, B3 dùng contrastive; lưu chung artifact điểm để tái sử dụng.
 
@@ -209,7 +210,9 @@ Lập yêu cầu A/B/C/D theo vòng và cân bằng đúng V.2. Mỗi nguồn ta
 
 Nếu một pixel có nhiều vùng cùng quyền Light only, chọn detector score cao nhất rồi region ID nhỏ nhất khi bằng điểm. Detector score chỉ dùng để phân xử tất định. Mỗi pixel `L` thuộc đúng một `L_i`. Tính hệ số $h_i$ trên mask đã phân tách và bỏ qua mask rỗng.
 
-Kiểm tra diện tích `E = L ∪ R`, diện tích loại vùng thuộc R, điều kiện sáng của D, cảnh có mái và khả năng còn pixel sau đưa về latent. Điều kiện sáng của D là $\operatorname{median}(Y\prime)>0.25$, tính trên toàn ảnh nguồn trước gain. Tính $Y\prime=0.2126R\prime+0.7152G\prime+0.0722B\prime$ từ sRGB chuẩn hóa về $[0,1]$. Exposure gain và Light only fusion đều dùng RGB tuyến tính. Các ngưỡng khởi đầu theo V.2. Thử mã khác theo hoán vị nguồn đã lưu; chỉ chọn exposure fallback khi không có điều kiện khả thi trước sinh. Không dùng ảnh sinh xấu, lỗi GPU hoặc điểm metric thấp làm lý do đổi route.
+Kiểm tra diện tích `E = L ∪ R`, diện tích loại vùng thuộc R, điều kiện sáng của D và khả năng còn pixel sau đưa về latent. Điều kiện sáng của D là $\operatorname{median}(Y\prime)>0.25$, tính trên toàn ảnh nguồn trước gain. Tính $Y\prime=0.2126R\prime+0.7152G\prime+0.0722B\prime$ từ sRGB chuẩn hóa về $[0,1]$. Exposure gain và Light only fusion đều dùng RGB tuyến tính. Các ngưỡng khởi đầu theo V.2. Thử mã khác theo hoán vị nguồn đã lưu; chỉ chọn exposure fallback khi không có điều kiện khả thi trước sinh. Không dùng ảnh sinh xấu, lỗi GPU hoặc điểm metric thấp làm lý do đổi route.
+
+Ngưỡng tối thiểu của E và R đúng loại đều là 5%. Covered Scene chỉ phục vụ phân tích.
 
 #### Sinh và ghép
 
@@ -356,6 +359,7 @@ Mỗi artifact có khóa từ hash đầu vào trực tiếp đã xác minh, rev
 | UI Masking trên danh sách ảnh đã khóa | Byte label map, split, class summary và slot | Inventory/checksum và khóa lineage mới. Pixel hash mới làm mất hiệu lực cache ảnh phụ thuộc, geometry UI làm mất hiệu lực mask và scoring |
 | Split hoặc nguồn của slot | Mask, depth, embedding và điểm vùng còn đúng khóa | Dựng lại tập source ID duy nhất theo slot manifest. Bổ sung artifact thiếu cho các nguồn mới và cập nhật hash manifest. Nếu Train đổi, tính lại nhóm lớp, prototype/confuser và nhánh phụ thuộc |
 | GroundingDINO checkpoint/revision, preprocessing, ngưỡng box/text, SAM, prompt, NMS hoặc biên T1 | DINOv3 và depth nguồn | Stage 1 và các vùng/điểm Stage 2 phụ thuộc mask, quyền và route Stage 3. Cache Tiny hoặc ngưỡng 0,40/0,30 bị vô hiệu với Base ngưỡng 0,35/0,25 |
+| Tách prompt vạch từ shared manifest Phase 4 đã audit | Mask native cũ của đối tượng còn hợp lệ, DINOv3, prototype và depth. Tái sử dụng cosine/đối chứng của vùng khi region ID, mask và cấu hình raw trùng | Sinh mới box/mask từ hai prompt vạch, kiểm tra lại ứng viên T1, dựng lại mask hiệu lực. Chấm các vùng mới hoặc đổi mask trước khi tính lại C2 |
 | DINOv3 hoặc preprocessing | Segmentation, depth và cosine StreetCLIP độc lập | Embedding, prototype, confuser, margin/cờ, quyền và metric DINO Stage 4 |
 | StreetCLIP, blur, lưới hoặc quy tắc lấy mẫu đối chứng | Stage 1, prototype, depth | Stage 2 tính lại các vùng, cosine và điểm phụ thuộc thay đổi |
 | Ngưỡng bằng chứng hoặc cờ | Cosine và đối chứng thô nếu vùng không đổi | Stage 2 suy lại mức bằng chứng/cờ, Stage 3 tính lại quyền liên quan từng phương án |

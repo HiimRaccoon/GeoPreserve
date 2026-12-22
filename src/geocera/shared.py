@@ -111,7 +111,7 @@ def stage_identity(stage, config, signatures):
                    "root_seed": config["root_seed"]}
         if stage == "raw-score":
             excluded = {"confuser_top", "weak_confuser_gap", "threshold_floor", "light_boundary",
-                        "keep_boundary", "control_quantile", "controls_min"}
+                        "keep_boundary", "control_quantile", "controls_min", "caution_policy"}
             science["evidence"] = {k: v for k, v in science["evidence"].items() if k not in excluded}
     models = {name: signatures[name] for name in MODEL_NAMES["score" if stage == "raw-score" else stage]}
     return digest(canonical_bytes([CACHE_SCHEMA[stage], stage, models, signatures.get("runtime"), science]))
@@ -211,6 +211,8 @@ def run_p07(args):
     from .models.shared_runtime import LockedModels
     models = LockedModels(config, args.model_index, args.model_lock, MODEL_NAMES[stage])
     scientific = config.scientific
+    reuse = getattr(args, "reuse_from", None)
+    prior = reuse_rows(args, inputs, "segment", reuse) if reuse else {}
     fingerprint = stage_identity(stage, scientific, models.signatures)
     shard = f"{args.shard_index:04}-of-{args.shards:04}"
     worker = worker_metadata()
@@ -222,6 +224,8 @@ def run_p07(args):
         for image_id in ids:
             source = inputs.train[image_id]
             region_policy = source["ui_layout_hash"] if stage == "segment" else None
+            if prior:
+                region_policy = [region_policy, prior[image_id]["sha256"]]
             path = cache_location(args.out, stage, fingerprint, source["pixel_hash"], region_policy)
             checksum = _cache_probe(path)
             if checksum is None:
@@ -248,7 +252,15 @@ def run_p07(args):
                 with cost.segment("io"):
                     images = [load_rgb(args.dataset, inputs.train[i]) for i in batch_ids]
                 with cost.segment("compute"):
-                    outputs = model(images) if stage == "embed-train" else [model(images[0])]
+                        if prior:
+                            _, metadata, arrays = blob_for(args.out, prior[batch_ids[0]])
+                            masks, _ = decode_masks(metadata, arrays)
+                            regions, masks, protected, review = model.refresh_markings(
+                                images[0], metadata["regions"], masks)
+                            outputs = [(regions, masks, protected)]
+                        else:
+                            review = []
+                            outputs = model(images) if stage == "embed-train" else [model(images[0])]
                 with cost.segment("io"):
                     for image_id, output in zip(batch_ids, outputs, strict=True):
                         path = pending[image_id]
@@ -259,8 +271,12 @@ def run_p07(args):
                             source = inputs.train[image_id]
                             ui = ui_pixels(inputs.ui_layout, source["width"], source["height"])
                             protected |= ui.locked
-                            sha = write_blob(path, {"regions": regions, "shape": list(protected.shape),
-                                                    "ui_layout_hash": source["ui_layout_hash"]},
+                            meta = {"regions": regions, "shape": list(protected.shape),
+                                    "ui_layout_hash": source["ui_layout_hash"]}
+                            if prior:
+                                meta.update(marking_review=review, prior_segment_sha256=prior[image_id]["sha256"])
+                                cost.add_counts(marking_only_sources=1, trimmed_masks=len(review))
+                            sha = write_blob(path, meta,
                                              masks=np.packbits(masks.reshape(len(masks), protected.size), axis=1),
                                              protected=np.packbits(protected))
                         else:
@@ -274,6 +290,21 @@ def run_p07(args):
                         cost.add_counts(computed=1)
     return {"images": len(rows), "stage": stage, "shard": shard, "manifest": publish_shard(
         args.out, stage, fingerprint, inputs, [rows[i] for i in sorted(rows)], models.signatures, shard, args.run)}
+
+
+def reuse_rows(args, inputs, stage, run):
+    if run == args.run:
+        raise ValueError("Cache source and destination must be different runs")
+    manifest = open_artifact(args.out / "runs" / run / "shared-manifest.jsonl", "shared_manifest")
+    if manifest.metadata.input_hashes != {**inputs.hashes, "model_lock": digest(args.model_lock.read_bytes())}:
+        raise ValueError("Invalid locked inputs for cache reuse")
+    rows, _ = read_stage(args.out, stage, inputs, inputs.sources, run)
+    recorded = [row for row in read_records(manifest) if row["stage"] == stage]
+    if len(recorded) != len(rows) or any(
+        {k: v for k, v in row.items() if k != "stage"} != rows.get(row["image_id"]) for row in recorded
+    ):
+        raise ValueError(f"Cache reuse {stage} does not match audited manifest")
+    return rows
 
 
 def read_stage(output, stage, inputs, expected, run="baseline"):

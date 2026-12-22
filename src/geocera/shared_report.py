@@ -234,7 +234,7 @@ def audit_shared(args):
         variants += len(cosine)
         for name in score["flags"]["caution_reasons"]:
             flags[name] += 1
-        flags["any_caution"] += bool(score["flags"]["caution_reasons"])
+        flags["any_caution"] += score["flags"].get("caution", bool(score["flags"]["caution_reasons"]))
         flags["all_scores_uninformative"] += score["flags"]["all_scores_uninformative"]
         for region in score["regions"]:
             label = region["semantic_label"]

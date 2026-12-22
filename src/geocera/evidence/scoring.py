@@ -77,6 +77,7 @@ def derive_evidence(cosines, descriptors, label, confuser, cfg):
     caution = [name for condition, name in [(top1 != label, "top1_mismatch"),
                (contrast[0] <= 0, "nonpositive_margin"), (confuser["weak_flag"], "weak_confuser")]
                if condition]
+    caution_active = contrast[0] <= 0 if cfg.get("caution_policy") == "hierarchical" else bool(caution)
     uninformative = all(abs(contrast[0] - contrast[r["variant_index"]]) < cfg["threshold_floor"]
                         for r in descriptors)
     result = []
@@ -88,7 +89,7 @@ def derive_evidence(cosines, descriptors, label, confuser, cfg):
         permissions = {}
         for condition in "ABCD":
             common = permission_ceiling(record["semantic_label"], condition)
-            if uninformative or (caution and record["semantic_label"] in ROADS):
+            if uninformative or (caution_active and record["semantic_label"] in ROADS):
                 common = min(common, "light_only", key=ORDER.__getitem__)
             permissions[condition] = {"B1": common, "B2": min(common, b2["cap"], key=ORDER.__getitem__),
                                       "B3": min(common, b3["cap"], key=ORDER.__getitem__)}
@@ -100,6 +101,7 @@ def derive_evidence(cosines, descriptors, label, confuser, cfg):
                        "confuser_after": float(cosines[variant, other]), "permissions": permissions})
     return {"class_id": label, "confuser_id": other,
             "flags": {"top1": top1, "margin": float(contrast[0]), "caution_reasons": caution,
+                      "caution": bool(caution_active),
                       "all_scores_uninformative": uninformative,
                       "uninformative_reason": ("no_candidate_regions" if not descriptors else "all_below_floor")
                                               if uninformative else None},

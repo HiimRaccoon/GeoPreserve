@@ -184,6 +184,8 @@ Cache segmentation gắn hash layout. Raw scoring gắn hash segmentation, loạ
 
 ### Implementation Phase 4 — Shared artifacts Stage 1–2
 
+Sau khi chốt C2, cập nhật shared artifacts trong run có tên mới. `segment --reuse-from baseline` giữ các mask native đã audit, chạy riêng từng prompt vạch, xét mask trùng đường và dựng lại vùng bảo vệ. `score --reuse-from baseline` đối chiếu hash cấu hình raw, ID vùng và byte mask để dùng lại cosine/đối chứng trước khi hiệu chuẩn C2. Tái dùng depth, DINOv3 và prototype qua manifest và provenance đã xác minh. Audit run mới trước khi dùng bản preview routing B1/B2/B3 trên slot khóa. Bản preview chỉ tính tính khả thi, với Inpaint và Edit 5% và không có cổng Covered Scene.
+
 #### P07 — Segmentation, depth, embedding train và confuser
 
 Detector dùng `IDEA-Research/grounding-dino-base`, backbone Swin-B, pretrained và frozen, FP32 trên CUDA. Resize giữ tỷ lệ với cạnh ngắn mục tiêu 800 và cạnh dài tối đa 1333, box threshold 0,35, text threshold 0,25, class-aware NMS IoU 0,50. Đưa box XYXY ở kích thước ảnh gốc vào SAM 2.1. Cache phải chứa revision và toàn bộ cấu hình detector liên quan. Kiểm thử cache Tiny hoặc ngưỡng cũ bị từ chối, còn embedding DINOv3 và depth độc lập được tái sử dụng.
@@ -202,7 +204,7 @@ Các lệnh `segment` và `depth` lấy tập source ID duy nhất từ slot man
 
 **Produces:** `scoring_regions(segmentation: Segmentation, config: Config) -> list[ScoringRegion]`; `control_positions(mask: Mask, seed: int, limit: int = 8) -> list[Offset]` (lưu IoU với mask gốc bên cạnh mỗi offset trong artifact region score); `score_source(source: SourceRecord, regions: Sequence[ScoringRegion], prototypes: PrototypeTable, models: ModelRegistry, config: Config) -> SourceEvidence`.
 
-**Tests:** I3=0,050−0,018=0,032; u=0,5 theo trần/u=1 Light only/u>1 Keep, Q90 tuyến tính; dưới 4 controls hoặc vùng nhỏ tối đa Light only ở B2/B3. Kiểm tra lấy mẫu đồng đều không hoàn lại trong tập độ dịch nguyên pixel hợp lệ, dùng chung B2/B3 với seed cố định, cho phép giao T1 và một phần mask gốc, lưu IoU, bỏ vị trí gốc. Full mask không có độ dịch hợp lệ vẫn kết thúc. Blur mỗi vùng từ ảnh gốc, lưới 3×3, cờ sai/top1/margin/weak chung; NaN fail, không fallback.
+**Tests:** I3=0,050−0,018=0,032; u=0,5 theo trần/u=1 Light only/u>1 Keep, Q90 tuyến tính; dưới 4 controls hoặc vùng nhỏ tối đa Light only ở B2/B3. Kiểm tra lấy mẫu đồng đều không hoàn lại trong tập độ dịch nguyên pixel hợp lệ, dùng chung B2/B3 với seed cố định, cho phép giao T1 và một phần mask gốc, lưu IoU, bỏ vị trí gốc. Full mask không có độ dịch hợp lệ vẫn kết thúc. Blur mỗi vùng từ ảnh gốc, lưới 3×3, cờ C2 theo margin, lưu top-1 sai và weak confuser; NaN fail, không fallback.
 
 ### Implementation Phase 5 — Sinh ảnh, khóa pool và metric
 
@@ -212,7 +214,7 @@ Các lệnh `segment` và `depth` lấy tập source ID duy nhất từ slot man
 
 **Produces:** `permissions(seg: Segmentation, evidence: SourceEvidence, method: str, condition: str, config: Config) -> PermissionMasks`; `choose_route(slot: SlotRecord, masks: Mapping[str, PermissionMasks], rgb: RGB, config: Config) -> Route`; `reference(rgb: RGB, gain: float) -> RGB`; `compose(base: RGB, proposal: FloatRGB, masks: PermissionMasks, config: Config) -> RGB`.
 
-**Tests:** K/L/R rời-phủ kín, chọn quyền thấp nhất khi giao nhau. B1 giữ cờ chung và bỏ giới hạn riêng do vùng XAI quá nhỏ/thiếu đối chứng. Kiểm tra phân vùng L bằng detector score rồi region ID, mỗi pixel có một chủ và mask rỗng được bỏ qua. Kiểm E, vùng R, cảnh có mái và latent feasibility. D dùng median $Y\prime$ của sRGB gốc trước gain, kể cả ca bằng 0,25. Kiểm tra linear RGB cho gain và Light only, $h_i$ trên mask đã phân tách, giới hạn 0,80–1,20, feather và Keep byte-error=0 sau PNG.
+**Tests:** K/L/R rời-phủ kín, chọn quyền thấp nhất khi giao nhau. B1 giữ cờ chung và bỏ giới hạn riêng do vùng XAI quá nhỏ/thiếu đối chứng. Kiểm tra phân vùng L bằng detector score rồi region ID, mỗi pixel có một chủ và mask rỗng được bỏ qua. Kiểm E, vùng R và latent feasibility. D dùng median $Y\prime$ của sRGB gốc trước gain, kể cả ca bằng 0,25. Kiểm tra linear RGB cho gain và Light only, $h_i$ trên mask đã phân tách, giới hạn 0,80–1,20, feather và Keep byte-error=0 sau PNG.
 
 #### P10 — Inpaint + ControlNet thật ở độ phân giải gốc
 

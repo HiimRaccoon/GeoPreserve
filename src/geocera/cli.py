@@ -146,6 +146,9 @@ def main(argv: list[str] | None = None) -> int:
         import re
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.run):
             raise ValueError("Invalid shared artifact run name")
+        reuse = getattr(args, "reuse_from", None)
+        if reuse is not None and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", reuse):
+            raise ValueError("Invalid shared artifact source run")
         if getattr(args, "batch_size", 1) < 1:
             raise ValueError("Batch size must be positive")
         if args.command == "score":
@@ -173,6 +176,8 @@ def main(argv: list[str] | None = None) -> int:
         for option in ("config", "stage0", "out"):
             task.add_argument("--" + option, type=Path, required=True)
         task.add_argument("--run", default="baseline")
+        if name in {"segment", "score"}:
+            task.add_argument("--reuse-from")
         if name != "prototypes":
             task.add_argument("--model-lock", type=Path, required=True)
         if name == "verify-shared":

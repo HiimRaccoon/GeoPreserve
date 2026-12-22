@@ -116,13 +116,19 @@ Prerequisite: T028. Independent acceptance: mọi vùng và đối chứng có s
 - [x] T031 [P08] Implement `src/geocera/models/streetclip.py`, `src/geocera/evidence/{regions,controls,scoring}.py`; đủ124 cosine prompts, target truth giữ nguyên, lưới3×3/vùng cấm, controls chung B2/B3 và cờ thận trọng/uninformative theo specs. Dùng tập source ID duy nhất từ slot manifest, seed con cố định theo nguồn/vùng, lưu offset và IoU cho từng control.
 - [x] T032 [P08] Chạy lại unit và GPU StreetCLIP check; xác minh NaN/inference fail không trở thành weak evidence/fallback và artifact ghi đầy đủ đối chứng/mask/cosine trước-sau. Job `482571` kiểm cả hai kích thước theo UI exclusion và ghi 0 control giao UI. Xem [runbook kiểm chứng](runbooks/verification.md#gpu-smoke-trên-dataset-đã-che).
 
+### Làm mới Phase 4 sau khi chốt C2
+
+- [x] T088 [P07] Dùng hai prompt độc lập cho vạch đường và lọc mask trùng đường. Regression, job làm mới và [so sánh S14/S24 trước/sau](../reports/phase4-c2-refresh/README.md#quan-sát-vạch-và-quyền-chỉnh-sửa).
+- [x] T089 [P08] Áp C2 theo margin. Chấm mới 1.405 vùng và tái sử dụng cosine/đối chứng cho 12.237 vùng. Audit UIT 482714 hoàn tất với shared manifest mới, dùng lại depth/embedding/prototype.
+- [x] T090 [OPS] UIT 482715 mô phỏng đủ 2.377 slot cho từng B1/B2/B3 với C2, bỏ Covered Scene, Edit và Inpaint 5%. [Bảng routing Tail/Medium và grid trước/sau](../reports/phase4-c2-refresh/README.md). Dừng để review trước Phase 5.
+
 ## Implementation Phase 5 — Sinh ảnh, khóa pool và metric
 
 ### P09 — Mask K/L/R, route và ghép pixel
 
 Prerequisite: T016/T032. Independent acceptance: mask permission đúng và Keep pixel-error bằng 0 sau PNG.
 
-- [ ] T033 [P09] Viết tests quyền thấp nhất khi overlap, unknown/T1 và B1 giữ cờ chung nhưng bỏ hai giới hạn XAI theo vùng. Kiểm owner của mỗi pixel L theo score/ID, mask rỗng và $h_i$ sau phân tách. Kiểm E/latent/cảnh có mái, D dùng median $Y\prime$ sRGB trước gain quanh ngưỡng 0,25, fallback gain vòng riêng và RGB tuyến tính cho gain/Light only trong `tests/unit/test_generation_policy.py`, `tests/unit/test_composite.py`.
+- [ ] T033 [P09] Viết tests quyền thấp nhất khi overlap, unknown/T1 và B1 giữ cờ chung nhưng bỏ hai giới hạn XAI theo vùng. Kiểm owner của mỗi pixel L theo score/ID, mask rỗng và $h_i$ sau phân tách. Kiểm E/latent, D dùng median $Y\prime$ sRGB trước gain quanh ngưỡng 0,25, fallback gain vòng riêng và RGB tuyến tính cho gain/Light only trong `tests/unit/test_generation_policy.py`, `tests/unit/test_composite.py`.
 - [ ] T034 [P09] Chạy `python -m pytest tests/unit/test_generation_policy.py tests/unit/test_composite.py -q`; xác nhận fail theo interface P09.
 - [ ] T035 [P09] Implement `src/geocera/generation/{policy,routing,color,composite}.py`; chọn quyền thấp nhất, dùng detector score rồi region ID để phân tách L, bỏ mask rỗng và tính $h_i$ trong RGB tuyến tính trên mask đã phân tách. Tính điều kiện sáng D trên sRGB nguồn trước gain, route trước sinh, gain trên RGB tuyến tính, chặn $h_i$ trong 0,80–1,20 và chép lại byte K. Lưu executed condition/global gain vào Route.
 - [ ] T036 [P09] Chạy lại `python -m pytest tests/unit/test_generation_policy.py tests/unit/test_composite.py -q`; roundtrip PNG xác minh K exact b_a, tiny/empty/border mask hữu hạn, fallback không tuyên bố thời tiết và không đổi gain/condition sau đánh giá ảnh.
@@ -290,4 +296,4 @@ Sau P02, P03/P04 và P05/P06 có thể tiến hành độc lập vì file/đầu
 | PILOT-03, PILOT-04, duyệt ngân sách, tiêu chí và từng lựa chọn | T061–T064, T077–T078 |
 | End-to-end, runbooks, bàn giao thật | P18: T069–T072; OPS: T073–T081 |
 
-Tổng cộng **87 task**. T082–T083 bổ sung bước duyệt và khóa dataset UI Masking trước Phase 4. T084–T087 quy định Additional Experiments của Stage 5. Giữ nguyên các ID cũ. Checklist chỉ đánh dấu hoàn tất khi có bằng chứng kiểm thử hoặc artifact thực tế.
+Tổng cộng **90 task**. T082–T083 bổ sung bước duyệt và khóa dataset UI Masking trước Phase 4. T084–T087 quy định Additional Experiments của Stage 5. T088–T090 xác minh bản cập nhật C2 và vạch đường của Phase 4. Giữ nguyên các ID cũ. Checklist chỉ đánh dấu hoàn tất khi có bằng chứng kiểm thử hoặc artifact thực tế.

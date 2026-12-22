@@ -159,12 +159,13 @@ Grounded SAM [1] và SAM 2 [2] cung cấp cơ chế phân vùng. Ba tầng bảo
 
 | Tầng | Chuỗi prompt tiếng Anh | Chính sách |
 |---|---|---|
-| T1 | `traffic sign. street sign. road marking. lane marking. bollard. utility pole. license plate. traffic light. written text. shop sign.` | Giữ chi tiết, không sinh lại bằng diffusion |
+| T1 | `traffic sign. street sign. bollard. utility pole. license plate. traffic light. written text. shop sign.` | Giữ chi tiết, không sinh lại bằng diffusion |
+| T1 · vạch đường | Hai lượt prompt độc lập `road marking.` và `lane marking.` | Giữ vạch thật, kiểm tra ứng viên SAM phủ mặt đường trước khi nở biên |
 | T2 | `building. house. storefront. tree. vegetation. mountain. soil. road. sidewalk. car. bus. truck. motorcycle.` | Có thể điều chỉnh theo mục tiêu và bằng chứng XAI |
 | T3 | `sky. cloud. pedestrian.` | Ứng viên chỉnh sửa. Không tự xóa người hay thêm người khi đổi thời tiết |
-| Cảnh đặc biệt | `tunnel. indoor room. car interior. covered parking lot.` | Hỗ trợ loại trừ hiệu ứng thời tiết ngoài trời |
+| Cảnh đặc biệt | `tunnel. indoor room. car interior. covered parking lot.` | Chỉ dùng để chẩn đoán |
 
-Chạy từng dòng prompt riêng. Vùng chưa biết và vùng có mask rỗng không được tự cấp quyền sửa. Toàn bộ model Stage 1–4 đóng băng. Dùng FP32 ngoài các khối FP16 ở V.3.
+Chạy từng dòng prompt riêng. Vùng chưa biết và vùng có mask rỗng không được tự cấp quyền sửa. Hai prompt vạch được chạy riêng từng cụm. Đối với ứng viên T1 từ nhánh vạch, gồm `unknown:road` và `unknown:lane`, nếu vùng giao chiếm ít nhất một nửa mask ứng viên và một nửa hợp mặt đường/vỉa hè T2, chỉ giữ phần ngoài hợp T2 và pixel có dấu hiệu sơn trong phần giao. So độ sáng với phép mở hình thái 9×9 theo tọa độ gốc. Giữ pixel có độ tương phản cục bộ ít nhất 18 mức 8 bit và đạt điều kiện trắng (min RGB ≥115, khoảng kênh ≤60) hoặc vàng (R≥115, G≥90, G−B≥18). Giữ nguyên ứng viên không đạt tiêu chí trùng mặt đường và các nhãn T1 khác. Nở vùng bảo vệ theo công thức gốc. Toàn bộ model Stage 1–4 đóng băng. Dùng FP32 ngoài các khối FP16 ở V.3.
 
 Hợp mask các nút bên trái và hai vùng xám bên phải vào phần bảo vệ theo tọa độ gốc. UI đã che luôn thuộc Keep.
 
@@ -252,7 +253,7 @@ $$
 
 ### IV.4. Khi StreetCLIP đoán sai
 
-Tính một cờ thận trọng **dùng chung cho B1–B3** trước khi chọn vùng. Bật khi top 1 trong 124 lớp sai, $D_3(x)\le0$ hoặc confuser yếu. Giữ nguyên nhãn train. Không khóa toàn bộ T2.
+Áp dụng **C2 — Hierarchical Caution** chung cho B1–B3. Chỉ bật giới hạn khi $D_3(x)\le0$. Top-1 sai và confuser yếu vẫn lưu để chẩn đoán. Hai dấu hiệu này không làm giảm quyền khi margin dương. Giữ nguyên nhãn train.
 
 - Khi cờ bật, đường và vỉa hè chỉ được điều chỉnh ánh sáng. Trời và mây vẫn có thể vẽ lại khi điểm yếu. Vùng có bằng chứng mạnh luôn được giữ ở các biến thể dùng XAI. Khi cờ bật, đánh giá độ tin cậy theo ảnh và vẫn dùng điểm từng vùng để phân biệt Keep với Light only.
 - Nếu thiếu toàn bộ điểm hợp lệ hoặc mọi $|I_i^{(3)}|<10^{-4}$, áp trần Light only cho mọi ứng viên ở tất cả biến thể để tránh coi mất tín hiệu là quyền sửa. Lỗi inference hoặc NaN phải báo lỗi.
@@ -311,7 +312,7 @@ Ba mask rời nhau phủ kín ảnh gồm $K$ giữ chi tiết, $L$ chỉ đổi
 B1–B3 dùng chung bốn điều kiện A/B/C/D. Với mỗi nguồn, xáo trộn các mã theo vòng không hoàn lại. Trong vòng, ưu tiên mã có ít slot nhất của lớp, hòa theo thứ tự đã xáo trộn. Mỗi nguồn Tail đủ điều kiện được yêu cầu một lần cho từng mã. Với Medium, giữ cùng số slot trên mỗi nguồn giữa B1–B3. Các lần lặp dùng noise seed riêng. Lưu riêng mã yêu cầu và mã thực thi.
 
 - Đặt $E=R\cup L$. Yêu cầu $E$ chiếm ít nhất 5% và dưới 100% khung hình, còn pixel ở latent. A cần ít nhất 5% ảnh là trời/mây thuộc $R$. B cần ít nhất 5% là đường/vỉa hè thuộc $R$ để tạo phản xạ. C/D cần ít nhất 5% trong $R$ thuộc trời, mây, đường hoặc vỉa hè. D cần $\operatorname{median}(Y')>0.25$ trên toàn ảnh nguồn trước gain, với $Y'=0.2126R'+0.7152G'+0.0722B'$ từ các kênh sRGB chuẩn hóa về $[0,1]$. Khi chỉ còn $L$, không coi đổi sáng là ảnh mưa hoặc đêm.
-- Nếu không đạt, thử mã khả thi kế tiếp trong A/B/C/D theo hoán vị nguồn, ưu tiên mã chưa dùng. Nếu không có mã phù hợp hoặc nội thất/đường hầm có mái chiếm ≥50%, chỉ đổi phơi sáng. Chọn gain không lặp theo hoán vị riêng từng nguồn từ 0,55 / 0,70 / 0,85 / 1,15. Chỉ chọn nhánh này theo tính khả thi trước sinh.
+- Nếu không đạt, thử mã khả thi kế tiếp trong A/B/C/D theo hoán vị nguồn, ưu tiên mã chưa dùng. Nếu không có mã phù hợp, chỉ đổi phơi sáng. Covered Scene không tham gia quyết định routing. Chọn gain không lặp theo hoán vị riêng từng nguồn từ 0,55 / 0,70 / 0,85 / 1,15. Chỉ chọn nhánh này theo tính khả thi trước sinh.
 - Ảnh tham chiếu $b_a$ thu được bằng cách nhân RGB tuyến tính của nguồn với gain, chặn trong [0,1] rồi đổi lại sRGB và chép nguyên byte nguồn trên UI đã che. Giữ nội dung ngoài mask theo $b_a$. Gain không mô phỏng được đèn, bóng đổ hay phản xạ phức tạp.
 
 **Prompt SD1.5.** Ghép phần đầu, nội dung theo mã và phần cuối. Không chèn tên quốc gia. Kiểm tra giới hạn 77 token.

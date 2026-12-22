@@ -58,8 +58,10 @@
       "nms_iou": 0.5,
       "t1_radius_factor": 0.004,
       "t1_radius_min": 2,
+      "marking_prompts": ["road marking", "lane marking"],
+      "marking_mask_policy": "road-surface-local-paint-preserve-cached-v2",
       "prompts": {
-        "T1": "traffic sign. street sign. road marking. lane marking. bollard. utility pole. license plate. traffic light. written text. shop sign.",
+        "T1": "traffic sign. street sign. bollard. utility pole. license plate. traffic light. written text. shop sign.",
         "T2": "building. house. storefront. tree. vegetation. mountain. soil. road. sidewalk. car. bus. truck. motorcycle.",
         "T3": "sky. cloud. pedestrian.",
         "scene": "tunnel. indoor room. car interior. covered parking lot."
@@ -67,6 +69,7 @@
     },
     "evidence": {
       "country_prompt": "A street-level photograph in {country}.",
+      "caution_policy": "hierarchical",
       "confuser_top": 5,
       "weak_confuser_gap": 0.01,
       "large_fraction": 0.25,
@@ -84,7 +87,6 @@
     "routing": {
       "min_edit_fraction": 0.05,
       "min_inpaint_fraction": 0.05,
-      "covered_fraction": 0.5,
       "night_median": 0.25,
       "fallback_gains": [
         0.55,

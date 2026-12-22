@@ -115,7 +115,9 @@ def test_distinguishes_B1_region_caps_and_common_caution():
     assert region["permissions"]["B"]["B1"] == "inpaint"
     assert region["permissions"]["B"]["B2"] == "light_only"
     wrong = derive_evidence(rows, descriptor, 0, {"confuser_id":1, "weak_flag":True}, CFG)
-    assert wrong["regions"][0]["permissions"]["B"]["B1"] == "light_only"
+    assert wrong["regions"][0]["permissions"]["B"]["B1"] == "inpaint"
+    assert wrong["flags"]["caution_reasons"] == ["weak_confuser"]
+    assert not wrong["flags"]["caution"]
     blank = derive_evidence(np.repeat(rows[:1],2,axis=0), descriptor, 0,
                             {"confuser_id":1, "weak_flag":False}, CFG)
     assert blank["flags"]["all_scores_uninformative"]
