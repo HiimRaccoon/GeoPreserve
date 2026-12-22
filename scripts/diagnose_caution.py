@@ -84,8 +84,10 @@ def select_route(requested, order, feasible, used):
                 candidates[0] if candidates else EXPOSURE)
 
 
-def source_masks(args, image_id, source, segment_row, score_row):
-    _, scene_data, packed = blob_for(args.shared, segment_row)
+def source_masks(args, image_id, source, segment_row, score_row, *, segmentation=None):
+    if segmentation is None:
+        segmentation = blob_for(args.shared, segment_row)
+    _, scene_data, packed = segmentation
     objects, protected = decode_masks(scene_data, packed)
     _, score, _ = blob_for(args.shared, score_row)
     _, raw, arrays = blob_for(args.shared, score["raw_artifact"])
@@ -231,7 +233,7 @@ def simulate(args, inputs, slots, groups, segment_rows, score_rows, cfg):
     return summary, transitions, differences
 
 
-def run(args):
+def locked_run(args):
     cfg = load_config(args.config).scientific
     inputs = locked_inputs(args.stage0, require_ui=True)
     manifest = open_artifact(args.shared / "runs" / "baseline" / "shared-manifest.jsonl", "shared_manifest")
@@ -255,28 +257,42 @@ def run(args):
             or {row["source_id"] for row in slots} != set(inputs.sources)
             or any(groups[row["class_id"]] not in GROUPS[1:] for row in slots)):
         raise ValueError("Invalid slots or locked class groups")
-    data = simulate(args, inputs, slots, groups, stages["segment"], stages["score"], cfg)
+    provenance = {"slots": len(slots), "sources": len(inputs.sources), "shared": manifest.sha256,
+                  "split": inputs.hashes["split-lock"], "slot_plan": slots_ref.sha256}
+    return inputs, slots, groups, stages, cfg, provenance
+
+
+def write_results(args, outputs, provenance):
     args.out.mkdir(parents=True, exist_ok=True)
-    names = ("routing-summary.csv", "requested-to-executed.csv", "pixel-disagreement.csv")
-    for name, rows in zip(names, data, strict=True):
+    for name, rows in outputs.items():
         with (args.out / name).open("w", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
-    print(json.dumps({"slots": len(slots), "sources": len(inputs.sources), "shared": manifest.sha256,
-                      "split": inputs.hashes["split-lock"], "slot_plan": slots_ref.sha256,
-                      "csv": {name: file_checksum(args.out / name) for name in names}}, sort_keys=True))
+    print(json.dumps({**provenance, "csv": {name: file_checksum(args.out / name) for name in outputs}},
+                     sort_keys=True))
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def parse_args(description):
+    parser = argparse.ArgumentParser(description=description)
     for path in ("config", "stage0", "shared", "model-lock", "dataset", "out"):
         parser.add_argument("--" + path, type=Path, required=True)
     parser.add_argument("--shared-sha256", required=True)
     args = parser.parse_args()
     if any(args.out.resolve().is_relative_to(path.resolve()) for path in (args.stage0, args.shared, args.dataset)):
         parser.error("Output directory must be separate from the locked input directories")
-    run(args)
+    return args
+
+
+def run(args):
+    inputs, slots, groups, stages, cfg, provenance = locked_run(args)
+    data = simulate(args, inputs, slots, groups, stages["segment"], stages["score"], cfg)
+    names = ("routing-summary.csv", "requested-to-executed.csv", "pixel-disagreement.csv")
+    write_results(args, dict(zip(names, data, strict=True)), provenance)
+
+
+def main():
+    run(parse_args(__doc__))
 
 
 if __name__ == "__main__":
