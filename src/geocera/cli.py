@@ -189,6 +189,48 @@ def main(argv: list[str] | None = None) -> int:
             task.add_argument("--shards", type=int, default=1)
             task.add_argument("--batch-size", type=int, default=16)
         task.set_defaults(handler=shared_command)
+    def phase5_command(args):
+        if args.command == "generate":
+            from .generation.runner import run
+        elif args.command == "lock-pools":
+            from .experiments.pools import run
+        else:
+            from .metrics.image import run
+        print_json(run(args))
+
+    generate = sub.add_parser("generate", help="Plan or execute generation from audited shared artifacts")
+    for name in ("config", "stage0", "dataset", "shared-manifest", "model-lock", "out"):
+        generate.add_argument("--" + name, type=Path, required=True)
+    generate.add_argument("--shared-sha256", required=True)
+    generate.add_argument("--model-index", type=Path)
+    generate.add_argument("--verify-routing", type=Path)
+    generate.add_argument("--phase", choices=("main", "verification"), default="main")
+    generate.add_argument("--execute", action="store_true")
+    generate.add_argument("--smoke", action="store_true")
+    generate.add_argument("--gallery", action="store_true")
+    generate.add_argument("--shard-index", type=int, default=0)
+    generate.add_argument("--shards", type=int, default=1)
+    generate.set_defaults(handler=phase5_command)
+
+    pools = sub.add_parser("lock-pools", help="Verify generation records and lock the RQ1/RQ2 manifests")
+    for name in ("stage0", "generation", "out"):
+        pools.add_argument("--" + name, type=Path, required=True)
+    pools.add_argument("--budget-decision", type=Path)
+    pools.add_argument("--audit-only", action="store_true")
+    pools.set_defaults(handler=phase5_command)
+
+    for name in ("image-metrics", "diagnostics"):
+        metrics = sub.add_parser(name, help="Evaluate a locked augmentation pool")
+        for option in ("config", "stage0", "dataset", "shared-manifest", "model-lock", "pool-dir", "out"):
+            metrics.add_argument("--" + option, type=Path, required=True)
+        metrics.add_argument("--shared-sha256", required=True)
+        metrics.add_argument("--model-index", type=Path)
+        metrics.add_argument("--torch-index", type=Path)
+        metrics.add_argument("--rq", choices=("RQ1", "RQ2"), required=True)
+        metrics.add_argument("--shard-index", type=int, default=0)
+        metrics.add_argument("--shards", type=int, default=1)
+        metrics.add_argument("--aggregate", action="store_true")
+        metrics.set_defaults(handler=phase5_command)
     args = parser.parse_args(argv)
     try:
         args.handler(args)

@@ -1,5 +1,7 @@
 # Kiểm chứng Phase 4 trên UIT
 
+Kết quả sau khi chốt C2 và làm mới mask vạch đường nằm trong [báo cáo Phase 4](../../reports/phase4-c2-refresh/README.md). Đối chiếu routing, kiểm tra tái lập segmentation và smoke sinh ảnh P09–P13 nằm trong [báo cáo Phase 5](../../reports/phase5-smoke/README.md).
+
 Phạm vi là P07, P08 và T076. Đầu vào là khóa Stage 0 sau UI Masking, SHA-256 `057e29c0a7185f8a7346496f0be854e4ff60b51625fe0f813baccde06f98ae82`. Khóa gồm 39.978 ảnh Train thật của 124 lớp và 1.323 source ID duy nhất từ 2.377 slot. Trong đó có 216 nguồn Tail và 1.107 nguồn Medium. Hai fixture smoke là PNG từ Train. Worker xác minh revision và toàn bộ checksum theo model lock SHA-256 `4b53e188973bdbbf188920a4971dece1e11777bef724db2e041d137501baa29d` trước khi nạp model offline.
 
 ## Kiểm thử local

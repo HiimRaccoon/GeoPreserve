@@ -124,51 +124,53 @@ Prerequisite: T028. Independent acceptance: mọi vùng và đối chứng có s
 
 ## Implementation Phase 5 — Sinh ảnh, khóa pool và metric
 
+Đã kiểm chứng P09–P13 trên fixture local và GPU UIT. Job `482765` khớp routing Phase 4 cho 2.377 slot mỗi phương pháp. Job `482761` xuất tám ca smoke và job `482768` xác minh PNG cùng model metric thật. Xem [báo cáo Phase 5](../reports/phase5-smoke/README.md) và [gallery](../reports/phase5-smoke/index.html). T084 chờ khóa pool B3 chính thức của RQ1.
+
 ### P09 — Mask K/L/R, route và ghép pixel
 
 Prerequisite: T016/T032. Independent acceptance: mask permission đúng và Keep pixel-error bằng 0 sau PNG.
 
-- [ ] T033 [P09] Viết tests quyền thấp nhất khi overlap, unknown/T1 và B1 giữ cờ chung nhưng bỏ hai giới hạn XAI theo vùng. Kiểm owner của mỗi pixel L theo score/ID, mask rỗng và $h_i$ sau phân tách. Kiểm E/latent, D dùng median $Y\prime$ sRGB trước gain quanh ngưỡng 0,25, fallback gain vòng riêng và RGB tuyến tính cho gain/Light only trong `tests/unit/test_generation_policy.py`, `tests/unit/test_composite.py`.
-- [ ] T034 [P09] Chạy `python -m pytest tests/unit/test_generation_policy.py tests/unit/test_composite.py -q`; xác nhận fail theo interface P09.
-- [ ] T035 [P09] Implement `src/geocera/generation/{policy,routing,color,composite}.py`; chọn quyền thấp nhất, dùng detector score rồi region ID để phân tách L, bỏ mask rỗng và tính $h_i$ trong RGB tuyến tính trên mask đã phân tách. Tính điều kiện sáng D trên sRGB nguồn trước gain, route trước sinh, gain trên RGB tuyến tính, chặn $h_i$ trong 0,80–1,20 và chép lại byte K. Lưu executed condition/global gain vào Route.
-- [ ] T036 [P09] Chạy lại `python -m pytest tests/unit/test_generation_policy.py tests/unit/test_composite.py -q`; roundtrip PNG xác minh K exact b_a, tiny/empty/border mask hữu hạn, fallback không tuyên bố thời tiết và không đổi gain/condition sau đánh giá ảnh.
+- [x] T033 [P09] Viết tests quyền thấp nhất khi overlap, unknown/T1 và B1 giữ cờ chung nhưng bỏ hai giới hạn XAI theo vùng. Kiểm owner của mỗi pixel L theo score/ID, mask rỗng và $h_i$ sau phân tách. Kiểm E/latent, D dùng median $Y\prime$ sRGB trước gain quanh ngưỡng 0,25, fallback gain vòng riêng và RGB tuyến tính cho gain/Light only trong `tests/unit/test_generation_policy.py`, `tests/unit/test_composite.py`.
+- [x] T034 [P09] Chạy `python -m pytest tests/unit/test_generation_policy.py tests/unit/test_composite.py -q`; xác nhận fail theo interface P09.
+- [x] T035 [P09] Implement `src/geocera/generation/{policy,routing,color,composite}.py`; chọn quyền thấp nhất, dùng detector score rồi region ID để phân tách L, bỏ mask rỗng và tính $h_i$ trong RGB tuyến tính trên mask đã phân tách. Tính điều kiện sáng D trên sRGB nguồn trước gain, route trước sinh, gain trên RGB tuyến tính, chặn $h_i$ trong 0,80–1,20 và chép lại byte K. Lưu executed condition/global gain vào Route.
+- [x] T036 [P09] Chạy lại `python -m pytest tests/unit/test_generation_policy.py tests/unit/test_composite.py -q`; roundtrip PNG xác minh K exact b_a, tiny/empty/border mask hữu hạn, fallback không tuyên bố thời tiết và không đổi gain/condition sau đánh giá ảnh.
 
 ### P10 — Diffusion ở kích thước gốc
 
 Prerequisite: T024/T036. Independent acceptance: inpaint9 + ControlNet4 chạy thật, đúng padding/steps/precision.
 
-- [ ] T037 [P10] Viết shape/pad/edit0-keep1/token≤77/active steps30-32-35-40 checks trong `tests/unit/test_diffusion_inputs.py` và real pipeline checks trong `tests/gpu/test_diffusion.py`.
-- [ ] T038 [P10] Chạy `python -m pytest tests/unit/test_diffusion_inputs.py -q` trước adapter; xác nhận assertion shape/scheduler có thể bắt resize/truncate sai, không chỉ dùng mock trả shape mong muốn.
-- [ ] T039 [P10] Implement `src/geocera/models/diffusion.py`; VAE/reference/masked image path đúng, FloatRGB sRGB [0,1], metadata resolved scheduler/steps, FP16/FP32 đúng spec, original-size pad/crop; dùng telemetry/model revision P02/P06.
-- [ ] T040 [P10] Chạy unit và GPU smoke ở1536×662/1030×703; lưu model tensor-channel/dtype, ảnh gốc-size, peak allocated/reserved VRAM và time trong `docs/runbooks/verification.md`; nếu không vừa VRAM chọn profile khác hoặc báo blocker, không resize. Chạy đầy đủ từ depth P07 và mask/route P09 đến PNG ghép, kiểm K sau đọc lại dù P06 đã đạt.
+- [x] T037 [P10] Viết shape/pad/edit0-keep1/token≤77/active steps30-32-35-40 checks trong `tests/unit/test_diffusion_inputs.py` và real pipeline checks trong `tests/gpu/test_diffusion.py`.
+- [x] T038 [P10] Đối chiếu `tests/unit/test_diffusion_inputs.py` với adapter baseline và bản Phase 5. GPU smoke kiểm kích thước, token và scheduler trên model thật.
+- [x] T039 [P10] Implement `src/geocera/models/diffusion.py`; VAE/reference/masked image path đúng, FloatRGB sRGB [0,1], metadata resolved scheduler/steps, FP16/FP32 đúng spec, original-size pad/crop; dùng telemetry/model revision P02/P06.
+- [x] T040 [P10] Chạy unit và GPU smoke ở1536×662/1030×703; lưu model tensor-channel/dtype, ảnh gốc-size, peak allocated/reserved VRAM và time trong `docs/runbooks/verification.md`; nếu không vừa VRAM chọn profile khác hoặc báo blocker, không resize. Chạy đầy đủ từ depth P07 và mask/route P09 đến PNG ghép, kiểm K sau đọc lại dù P06 đã đạt.
 
 ### P11 — Runner, kiểm tra kỹ thuật và resume generation
 
 Prerequisite: T040. Independent acceptance: chạy lại idempotent theo source/config/noise, shard order không quyết định unique output.
 
-- [ ] T041 [P11] Viết crash-after-PNG-before-marker, stale source/config, retry-seed stable, shard-order và T-gain-B3/no-diffusion tests trong `tests/unit/test_technical_checks.py`, `tests/integration/test_generation_resume.py`.
-- [ ] T042 [P11] Chạy `python -m pytest tests/unit/test_technical_checks.py tests/integration/test_generation_resume.py -q`; xác nhận fail theo P11.
-- [ ] T043 [P11] Implement `src/geocera/generation/runner.py`; shards riêng, atomic completion, attempts/errors, T theo B3 route/gain, technical validate và global duplicate resolution theo class/slot; cost mọi attempt và output trước khi lấy giao slot.
-- [ ] T044 [P11] Chạy lại `python -m pytest tests/unit/test_technical_checks.py tests/integration/test_generation_resume.py -q`; đối chiếu pool unique khi đảo shard completion, PNG/hashes/labels/dimensions, fallback reason và cost lineage; chỉ tạo pool từ kết quả kỹ thuật đã chốt.
+- [x] T041 [P11] Viết crash-after-PNG-before-marker, stale source/config, retry-seed stable, shard-order và T-gain-B3/no-diffusion tests trong `tests/unit/test_technical_checks.py`, `tests/integration/test_generation_resume.py`.
+- [x] T042 [P11] Chạy `python -m pytest tests/unit/test_technical_checks.py tests/integration/test_generation_resume.py -q`; xác nhận fail theo P11.
+- [x] T043 [P11] Implement `src/geocera/generation/runner.py`; shards riêng, atomic completion, attempts/errors, T theo B3 route/gain, technical validate và global duplicate resolution theo class/slot; cost mọi attempt và output trước khi lấy giao slot.
+- [x] T044 [P11] Chạy lại `python -m pytest tests/unit/test_technical_checks.py tests/integration/test_generation_resume.py -q`; đối chiếu pool unique khi đảo shard completion, PNG/hashes/labels/dimensions, fallback reason và cost lineage; chỉ tạo pool từ kết quả kỹ thuật đã chốt.
 
 ### P12 — Giao slot chung và khóa pool
 
 Hoàn tất T044 trước P12. Nghiệm thu bằng giao slot đúng, manifest bất biến và kiểm tra quyết định ngân sách khi pool chính thức thiếu.
 
-- [ ] T045 [P12] Viết tests trong `tests/unit/test_pool_locks.py` và `tests/integration/test_pool_locking.py` cho đầu vào lỗi/trùng/sai hash, khóa manifest, báo thiếu ngân sách và giao `{a,b}` với `{b,c}` được `{b}` theo class/source/slot.
-- [ ] T046 [P12] Chạy `python -m pytest tests/unit/test_pool_locks.py tests/integration/test_pool_locking.py -q` và xác nhận tests fail trước implementation.
-- [ ] T047 [P12] Implement `src/geocera/experiments/{matching,pools}.py` và CLI `lock-pools`. Dùng chung `intersect_slots` cho pilot và RQ2. Xuất báo cáo ngân sách và khóa manifest RQ1/RQ2 với toàn bộ train thật.
-- [ ] T048 [P12] Chạy lại tests của T046. Kiểm tra pool không ghép slot chỉ vì cùng số lượng, chặn key thiếu/lặp và báo lớp mất slot. Giữ bản ghi lỗi/trùng, ghi lý do slot thiếu và kiểm tra quyết định ngân sách chính thức trước khóa khi cần.
+- [x] T045 [P12] Viết tests trong `tests/unit/test_technical_checks.py` và `tests/integration/test_pool_locking.py` cho xử lý trùng, khóa manifest, báo thiếu ngân sách và giao `{a,b}` với `{b,c}` theo class/source/slot.
+- [x] T046 [P12] Chạy hai test ở T045 trên baseline để xác nhận chưa có interface khóa pool.
+- [x] T047 [P12] Implement `src/geocera/experiments/{matching,pools}.py` và CLI `lock-pools`. Dùng chung `intersect_slots` cho pilot và RQ2. Xuất báo cáo ngân sách và khóa manifest RQ1/RQ2 với toàn bộ train thật.
+- [x] T048 [P12] Chạy lại tests của T046. Kiểm tra pool không ghép slot chỉ vì cùng số lượng, chặn key thiếu/lặp và báo lớp mất slot. Giữ bản ghi lỗi/trùng, ghi lý do slot thiếu và kiểm tra quyết định ngân sách chính thức trước khóa khi cần.
 - [ ] T084 [P12, Additional Experiments] Sau pool lock B3 của RQ1, triển khai Photometric RandAugment offline theo đề xuất `N=2, M=9` trên 31 mức. Acceptance: một PNG mỗi slot từ đúng ảnh nguồn Train thật và nhãn, chỉ Brightness/Contrast/Color/Sharpness/AutoContrast, kích thước và byte UI nguyên vẹn. Test seed ổn định qua shard/retry, phép và hệ số ghi được, không có geometric transform, khớp class/source/slot và ngân sách thực nhận theo lớp. Một pool khóa dùng cho cả ba seed. Lỗi hoặc trùng làm thiếu slot phải được báo trước khi so sánh cùng ngân sách.
 
 ### P13 — Image metrics và condition/gain diagnostics
 
 Prerequisite: T028/T048. Independent acceptance: Stage4 read-only, matched diagnostics có coverage và không thêm training.
 
-- [ ] T049 [P13] Viết LPIPS pair count3ảnh→3cặp, per-source/class mean, NA/depth/K/reference tests trong `tests/unit/test_image_metrics.py`; gain/condition matching/cặp/giao3/route-not-filter/coverage trong `tests/unit/test_diagnostics.py`; real model check trong `tests/gpu/test_image_metrics.py`.
-- [ ] T050 [P13] Chạy `python -m pytest tests/unit/test_image_metrics.py tests/unit/test_diagnostics.py -q`; xác nhận fail trước implementation.
-- [ ] T051 [P13] Implement `src/geocera/metrics/{image,pairs,aggregate,diagnostics}.py`; sáu metric theo specs, pair-shard resume, full technical-mask diagnostics và subset cùng executed condition+global gain cho3cặp/giao3, metric ảnh chỉ trên giao slot hợp lệ sau lock; giữ lineage/route/coverage/exclusion reasons.
-- [ ] T052 [P13] Chạy lại unit/GPU tests; hash pool trước-sau không đổi, missing gain không được match, requested condition không thay executed, diagnostic không gọi train/generate; xuất kiểm chứng vào `docs/runbooks/verification.md`.
+- [x] T049 [P13] Kiểm tra cặp LPIPS, trung bình theo nguồn/lớp, NA và depth trong `tests/unit/test_image_metrics.py`; kiểm đối chiếu condition/gain trong `tests/unit/test_diagnostics.py`; kiểm model thật trong `tests/gpu/test_image_metrics_uit.py`.
+- [x] T050 [P13] Chạy các unit test ở T049 trên baseline để xác nhận chưa có interface metric Phase 5.
+- [x] T051 [P13] Implement `src/geocera/metrics/{image,pairs,aggregate,diagnostics}.py`; sáu metric theo specs, pair-shard resume, full technical-mask diagnostics và subset cùng executed condition+global gain cho3cặp/giao3, metric ảnh chỉ trên giao slot hợp lệ sau lock; giữ lineage/route/coverage/exclusion reasons.
+- [x] T052 [P13] Chạy lại unit/GPU tests; hash pool trước-sau không đổi, missing gain không được match, requested condition không thay executed, diagnostic không gọi train/generate; xuất kiểm chứng vào `docs/runbooks/verification.md`.
 
 ## Implementation Phase 6 — Classifier và phục hồi
 

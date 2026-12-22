@@ -36,15 +36,20 @@ def scheduler_metadata(resolved: dict) -> dict:
     return {"config": config, "nonfinite": tagged}
 
 
-def prepare_smoke_inputs(rgb: np.ndarray, edit: np.ndarray, depth: np.ndarray) -> PaddedInputs:
+def prepare_inputs(rgb: np.ndarray, edit: np.ndarray, depth: np.ndarray) -> PaddedInputs:
     height, width = rgb.shape[:2]
     if (rgb.shape != (height, width, 3) or depth.shape != rgb.shape or edit.shape != (height, width)
-            or edit.dtype != np.bool_ or not edit.any() or edit.all()):
+            or rgb.dtype != np.uint8 or edit.dtype != np.bool_ or not edit.any() or edit.all()
+            or not np.isfinite(depth).all()
+            or (depth.dtype != np.uint8 and (depth.min() < 0 or depth.max() > 1))):
         raise ValueError("Expected aligned RGB/depth and a nontrivial binary edit mask")
     pad = ((0, -height % 8), (0, -width % 8))
     rgb_pad = (*pad, (0, 0))
     return PaddedInputs(np.pad(rgb, rgb_pad, mode="reflect"), np.pad(edit, pad),
                         np.pad(~edit, pad, constant_values=True), np.pad(depth, rgb_pad, mode="reflect"))
+
+
+prepare_smoke_inputs = prepare_inputs
 
 
 def load_inpainting(paths, scheduler_config):
@@ -72,7 +77,7 @@ def on_gpu(torch, array: np.ndarray):
     return torch.from_numpy(np.ascontiguousarray(array)).to("cuda", dtype=torch.float32)
 
 
-def propose_fixture(pipe, inputs: PaddedInputs, settings: dict, condition: dict, seed: int):
+def propose(pipe, inputs: PaddedInputs, settings: dict, condition: dict, seed: int):
     import torch
     import torch.nn.functional as functional
 
@@ -89,8 +94,6 @@ def propose_fixture(pipe, inputs: PaddedInputs, settings: dict, condition: dict,
             observations[name + "_input"] = list(tensor.shape)
         return check
 
-    unet_hook = pipe.unet.register_forward_pre_hook(observe("unet", 9))
-    control_hook = pipe.controlnet.register_forward_pre_hook(observe("controlnet", 4))
     prompt = " ".join([settings["prefix"], condition["prompt"], settings["suffix"]])
     texts = [settings["negative"], prompt]
     lengths = [len(ids) for ids in pipe.tokenizer(texts, truncation=False).input_ids]
@@ -99,11 +102,15 @@ def propose_fixture(pipe, inputs: PaddedInputs, settings: dict, condition: dict,
     input_ids = pipe.tokenizer(texts, padding="max_length", max_length=settings["token_limit"],
                                return_tensors="pt").input_ids.to("cuda")
     generator = torch.Generator("cuda").manual_seed(seed)
+    unet_hook = pipe.unet.register_forward_pre_hook(observe("unet", 9))
+    control_hook = pipe.controlnet.register_forward_pre_hook(observe("controlnet", 4))
     try:
         with torch.inference_mode():
             text = pipe.text_encoder(input_ids)[0]
             pixels = on_gpu(torch, inputs.rgb).permute(2, 0, 1).unsqueeze(0) / 127.5 - 1
-            depth = on_gpu(torch, inputs.depth).permute(2, 0, 1).unsqueeze(0) / 255
+            depth = on_gpu(torch, inputs.depth).permute(2, 0, 1).unsqueeze(0)
+            if inputs.depth.dtype == np.uint8:
+                depth = depth / 255
             edit = on_gpu(torch, inputs.edit)[None, None]
             image_latent = pipe.vae.encode(pixels).latent_dist.sample(generator)
             noise = torch.randn(image_latent.shape, device="cuda", dtype=torch.float32, generator=generator)
@@ -144,7 +151,17 @@ def propose_fixture(pipe, inputs: PaddedInputs, settings: dict, condition: dict,
         control_hook.remove()
     if calls["unet"] != calls["controlnet"] or calls["unet"] != condition["active_steps"]:
         raise RuntimeError(f"Unexpected forward counts: {calls}")
-    return output, {**observations, "active_steps": calls["unet"], "token_lengths": lengths}
+    return output, {
+        **observations, "active_steps": calls["unet"], "token_lengths": lengths,
+        "dtypes": {name: str(next(getattr(pipe, name).parameters()).dtype)
+                   for name in ("unet", "controlnet", "text_encoder", "vae")},
+        "scheduler": scheduler_metadata(dict(pipe.scheduler.config)),
+        "tf32": torch.backends.cuda.matmul.allow_tf32 or torch.backends.cudnn.allow_tf32,
+        "padded_size": [width, height],
+    }
+
+
+propose_fixture = propose
 
 
 def run_smoke(out: Path, config_path: Path, width: int, height: int) -> dict:

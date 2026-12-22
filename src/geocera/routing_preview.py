@@ -1,18 +1,8 @@
 """CPU feasibility only, for inspecting route inputs before image generation."""
 
-import numpy as np
-
 from geocera.evidence.regions import ROADS, SKY
 from geocera.evidence.scoring import ORDER
-
-
-def permissions(rows, masks, protected, method, condition):
-    unset = ORDER["semantic"]
-    result = np.full(protected.shape, unset, dtype=np.uint8)
-    for row, mask in zip(rows, masks, strict=True):
-        np.minimum(result, ORDER[row["permissions"][condition][method]], out=result, where=mask)
-    result[(result == unset) | protected] = ORDER["keep"]
-    return result
+from geocera.generation.policy import permissions
 
 
 def feasible_routes(overcast, other, sky, road, brightness, settings, stride):
