@@ -11,7 +11,7 @@ from PIL import Image
 
 from geocera.artifacts import (atomic_write, canonical_bytes, commit_artifact, digest, file_checksum,
                                marker_path, open_artifact, read_records, writer_lock)
-from geocera.config import load_config
+from geocera.config import ADAPTIVE_GENERATION, generation_mode, load_config, resolved_diffusion
 from geocera.data.ui_mask import ui_pixels
 from geocera.models.depth import normalize_depth
 from geocera.records import ArtifactMeta, RunContext
@@ -20,9 +20,10 @@ from geocera.telemetry import DeviceProbe, cuda_probe, measure_stage
 from geocera.uit.worker import worker_metadata
 
 from .color import reference
-from .composite import composite
-from .policy import KEEP, light_owners, permissions
+from .composite import composite, light_aware_composite
+from .policy import INPAINT, KEEP, LIGHT, light_owners, permissions
 from .routing import METHODS, plan_source
+from .strength import strength_maps
 
 
 def pixel_hash(rgb):
@@ -142,11 +143,94 @@ def verified_result(path, identity, shape=None):
         raise ValueError("Generation pixel checksum differs")
     if file_checksum(path.parent / "permissions.png") != result["mask_sha256"]:
         raise ValueError("Generation permissions checksum differs")
+    if result.get("strength_map_hash"):
+        _, smoothed, _ = read_strength(path.parent, result)
+        if digest(smoothed.tobytes()) != result["strength_map_hash"]:
+            raise ValueError("Generation Strength Map checksum differs")
     return result
 
 
+def read_strength(directory, result):
+    path = directory / "strength.npz"
+    if file_checksum(path) != result["strength_sha256"]:
+        raise ValueError("Invalid Strength Map payload")
+    with np.load(path, allow_pickle=False) as maps:
+        return maps["raw"], maps["smoothed"], maps["ceiling"]
+
+
+def store_arrays(path, **arrays):
+    with BytesIO() as buffer:
+        np.savez_compressed(buffer, **arrays)
+        return atomic_write(path, [buffer.getvalue()])
+
+
+def cached_proposal(path, key, produce, metadata=None):
+    with writer_lock(path):
+        marker = path.with_suffix(".jsonl")
+        if marker_path(marker).exists():
+            ref = open_artifact(marker, "proposal")
+            item, = read_records(ref)
+            if (item["key"] != key or ref.metadata.config_hash != key
+                    or item["sha256"] != file_checksum(path)):
+                raise ValueError("Proposal cache mismatch")
+            with np.load(path, allow_pickle=False) as cached:
+                return cached["image"], item["observed"], item["sha256"]
+        proposal, observed = produce()
+        checksum = store_arrays(path, image=proposal)
+        commit_artifact(marker, [{**(metadata or {}), "key": key, "sha256": checksum, "observed": observed}],
+                        ArtifactMeta("proposal", key, key, {}))
+        return proposal, observed, checksum
+
+
+def adaptive_proposal(directory, cache, science, route, base, caps, regions, masks, depth,
+                      make_proposal, model_lock_hash):
+    from geocera.models.diffusion import differential_schedule_steps, prepare_differential_inputs
+
+    settings = science["generation"]
+    method, code = route["method"], route["executed_condition"]
+    raw, smoothed, ceiling = strength_maps(caps, regions, masks, method, code, settings)
+    strength_hash = digest(smoothed.tobytes())
+    diffusion = resolved_diffusion(science, code)
+    condition = diffusion["conditions"][code]
+    proposal_dependencies = {
+        "algorithm_version": "r4.2-v1", "generation_mode": ADAPTIVE_GENERATION, "method": method,
+        "strength_map_hash": strength_hash, "strength_policy": {k: settings[k] for k in ("bounds", "gamma", "tau_light")},
+        "smoothing_config": settings["smoothing"], "total_steps": diffusion["steps"],
+        "scheduler_config": diffusion["scheduler"], "token_limit": diffusion["token_limit"],
+        "resolved_prompt": " ".join((diffusion["prefix"], condition["prompt"], diffusion["suffix"])),
+        "resolved_negative": diffusion["negative"], "cfg": condition["cfg"], "depth_scale": condition["depth_scale"],
+        "executed_condition": code, "gain": route["gain"], "noise_seed": route["noise_seed"],
+        "depth_sha256": route["depth_sha256"], "depth_percentiles": science["metrics"]["depth_percentiles"],
+        "base_pixel_hash": pixel_hash(base), "model_lock_hash": model_lock_hash,
+    }
+    key = digest(canonical_bytes(proposal_dependencies))
+    def propose_once():
+        if smoothed.max() <= 1e-5:
+            return base.astype(np.float32) / 255, {"active_steps": 0, "differential": True, "s_top": 0.0}
+        normalized, _, _ = normalize_depth(depth, science["metrics"]["depth_percentiles"])
+        inputs, padded = prepare_differential_inputs(base, smoothed, np.repeat(normalized[..., None], 3, axis=2))
+        proposal, observed = make_proposal(inputs, diffusion, condition, route["noise_seed"], padded_strength=padded)
+        return proposal[:base.shape[0], :base.shape[1]], observed
+
+    proposal, observed, proposal_sha = cached_proposal(cache / f"{key}.npz", key, propose_once,
+                                                       proposal_dependencies)
+    active, _, thresholds = differential_schedule_steps(smoothed, diffusion["steps"])
+    pixels = int(np.count_nonzero(caps == INPAINT))
+    mean_steps = sum(np.count_nonzero(smoothed >= threshold - 1e-6) for threshold in thresholds) / pixels if pixels else None
+    metadata = {
+        "proposal_key": key, "proposal_sha256": proposal_sha, "strength_map_hash": strength_hash,
+        "strength_sha256": store_arrays(directory / "strength.npz", raw=raw, smoothed=smoothed, ceiling=ceiling),
+        "pixel_max_active_steps": active, "inpaint_mean_steps": mean_steps,
+        "latent_active_steps": observed["active_steps"], "effective_active_steps": observed["active_steps"],
+        "zero_effective_support": observed["active_steps"] == 0,
+        "resolved_prompt": proposal_dependencies["resolved_prompt"],
+        "resolved_negative": proposal_dependencies["resolved_negative"],
+    }
+    return proposal, observed, diffusion, metadata
+
+
 def generate_slot(path, identity, proposal_identity, route, science, source, depth,
-                  make_proposal, context, probe, gallery):
+                  make_proposal, context, probe, gallery, *, proposal_cache=None):
     rgb, regions, masks, protected, ui = source
     directory = path.parent
     with writer_lock(directory / "slot"):
@@ -162,6 +246,13 @@ def generate_slot(path, identity, proposal_identity, route, science, source, dep
         base = reference(rgb, route["gain"], ui)
         caps = np.zeros(rgb.shape[:2], dtype=np.uint8)
         proposal = None
+        adaptive = generation_mode(science) == ADAPTIVE_GENERATION
+        adaptive_metadata = {
+            "algorithm_version": "r4.2-v1", "generation_mode": ADAPTIVE_GENERATION,
+            "compositing_version": "light-aware-v1", "proposal_key": None, "proposal_sha256": None,
+            "strength_map_hash": None, "pixel_max_active_steps": 0, "latent_active_steps": 0,
+            "effective_active_steps": 0, "inpaint_mean_steps": None, "zero_effective_support": False,
+        } if adaptive else {}
         with measure_stage(context, route["route"], probe) as cost:
             with cost.segment("compute"):
                 observed = {}
@@ -172,34 +263,40 @@ def generate_slot(path, identity, proposal_identity, route, science, source, dep
                     condition = route["executed_condition"]
                     caps = permissions(regions, masks, protected, route["method"], condition)
                     owners = light_owners(regions, masks, caps, route["method"], condition)
-                    edit = caps != KEEP
-                    proposal_key = digest(canonical_bytes([
-                        proposal_identity, route["noise_seed"], condition, route["gain"], pixel_hash(base),
-                        digest(np.packbits(edit).tobytes()),
-                    ]))
-                    proposal_file = directory.parents[2] / "proposals" / f"{proposal_key}.npz"
-                    with writer_lock(proposal_file):
-                        proposal_marker = proposal_file.with_suffix(".jsonl")
-                        if marker_path(proposal_marker).exists():
-                            item, = read_records(open_artifact(proposal_marker, "proposal"))
-                            if item["key"] != proposal_key or item["sha256"] != file_checksum(proposal_file):
-                                raise ValueError("Proposal cache mismatch")
-                            with np.load(proposal_file, allow_pickle=False) as cached:
-                                proposal = cached["image"]
-                            observed = item["observed"]
+                    if adaptive:
+                        proposal, observed, config, metadata = adaptive_proposal(
+                            directory, proposal_cache, science, route, base, caps, regions, masks, depth,
+                            make_proposal, proposal_identity[2])
+                        adaptive_metadata.update(metadata)
+                        if metadata["zero_effective_support"]:
+                            output = base
                         else:
+                            output, ratios = light_aware_composite(
+                                base, proposal, caps, owners, science, regions=regions, masks=masks,
+                                grid_feather_radius=science["generation"]["grid_feather_px"])
+                            light = ratios[caps == LIGHT]
+                            adaptive_metadata["light_ratio"] = ({
+                                "pixels": int(light.size), "mean": float(light.mean(dtype=np.float64)),
+                                "std": float(light.std(dtype=np.float64)),
+                                "percentiles": np.percentile(light, [5, 25, 50, 75, 95]).tolist(),
+                            } if light.size else None)
+                    else:
+                        edit = caps != KEEP
+                        proposal_key = digest(canonical_bytes([
+                            proposal_identity, route["noise_seed"], condition, route["gain"], pixel_hash(base),
+                            digest(np.packbits(edit).tobytes()),
+                        ]))
+                        proposal_file = directory.parents[2] / "proposals" / f"{proposal_key}.npz"
+
+                        def produce():
                             normalized, _, _ = normalize_depth(depth, science["metrics"]["depth_percentiles"])
                             inputs = prepare_inputs(base, edit, np.repeat(normalized[..., None], 3, axis=2))
-                            proposal, observed = make_proposal(inputs, config, config["conditions"][condition],
-                                                               route["noise_seed"])
-                            proposal = proposal[:rgb.shape[0], :rgb.shape[1]]
-                            buffer = BytesIO()
-                            np.savez_compressed(buffer, image=proposal)
-                            checksum = atomic_write(proposal_file, [buffer.getvalue()])
-                            commit_artifact(proposal_marker, [{
-                                "key": proposal_key, "sha256": checksum, "observed": observed,
-                            }], ArtifactMeta("proposal", proposal_key, proposal_key, {}))
-                    output = composite(base, proposal, caps, owners, science)
+                            image, details = make_proposal(inputs, config, config["conditions"][condition],
+                                                           route["noise_seed"])
+                            return image[:rgb.shape[0], :rgb.shape[1]], details
+
+                        proposal, observed, _ = cached_proposal(proposal_file, proposal_key, produce)
+                        output = composite(base, proposal, caps, owners, science)
                 else:
                     output = base
             with cost.segment("io"):
@@ -217,14 +314,14 @@ def generate_slot(path, identity, proposal_identity, route, science, source, dep
                     write_review(directory, rgb, caps, proposal, decoded, route)
             cost.add_counts(generated=1)
         result = {
-            **route, "output_id": identity, "phase": context.phase, "source_hash": pixel_hash(rgb),
+            **route, **adaptive_metadata, "output_id": identity, "phase": context.phase, "source_hash": pixel_hash(rgb),
             "output_sha256": output_sha, "output_pixel_hash": pixel_hash(decoded),
             "output_path": "synthetic.png", "mask_path": "permissions.png", "mask_sha256": caps_sha,
             "width": rgb.shape[1], "height": rgb.shape[0], "status": "technical_valid",
-            "attempt": attempt, "keep_pixel_error": error if proposal is not None else None,
+            "attempt": attempt, "keep_pixel_error": error if adaptive or proposal is not None else None,
             "areas": {name: int(np.count_nonzero(caps == code))
                       for code, name in enumerate(("keep", "light", "inpaint"))},
-            "resolved_config": science["diffusion"] if proposal is not None else None,
+            "resolved_config": config if proposal is not None else None,
             "observed": observed, "runtime_seconds": cost.event.compute_seconds,
             "peak_allocated_bytes": cost.event.peak_allocated_bytes,
             "peak_reserved_bytes": cost.event.peak_reserved_bytes,
@@ -236,6 +333,7 @@ def generate_slot(path, identity, proposal_identity, route, science, source, dep
 def run(args):
     data = LockedSources(args)
     cfg = data.config.scientific
+    adaptive = generation_mode(cfg) == ADAPTIVE_GENERATION
     if args.shards < 1 or not 0 <= args.shard_index < args.shards:
         raise ValueError("Invalid generation shard")
     if (args.verify_routing or args.smoke) and args.shards != 1:
@@ -245,6 +343,9 @@ def run(args):
     sources = sorted(data.slots)[args.shard_index::args.shards]
     settings = {k: cfg[k] for k in ("root_seed", "evidence", "routing", "diffusion", "composition",
                                      "segmentation", "metrics")}
+    if adaptive:
+        settings.update(generation=cfg["generation"], algorithm_version="r4.2-v1",
+                        compositing_version="light-aware-v1")
     hashes = {**data.inputs.hashes, "shared_manifest": data.manifest.sha256, "model_lock": data.model_hash}
     mode = "smoke" if args.smoke else args.phase
     run_id = digest(canonical_bytes([1 if args.smoke else 2, mode, settings, hashes]))
@@ -252,6 +353,7 @@ def run(args):
     worker = worker_metadata()
     context = RunContext(run_id, mode, root / "cost", job_id=worker["job_id"], input_hashes=hashes)
     counts, planned, selection, feasible_selection = Counter(), [], {}, {}
+    exposure_selection = {}
     for source_id in sources:
         source = data.source(source_id)
         routes = plan_source(data.slots[source_id], *source[1:4], source[0], cfg)
@@ -269,11 +371,13 @@ def run(args):
             if args.smoke and method in METHODS:
                 size = entry["width"], entry["height"]
                 if route["route"] == "diffusion":
-                    key = *size, route["executed_condition"]
+                    key = (*size, route["executed_condition"], method) if adaptive else (*size, route["executed_condition"])
                     if key not in selection or method > selection[key]["method"]:
                         selection[key] = route
+                elif adaptive:
+                    exposure_selection.setdefault((*size, method), route)
                 for code in route["feasible"]:
-                    key = *size, code
+                    key = (*size, code, method) if adaptive else (*size, code)
                     if key not in feasible_selection or method > feasible_selection[key]["method"]:
                         feasible_selection[key] = {
                             **route, "executed_condition": code, "route": "diffusion",
@@ -283,11 +387,22 @@ def run(args):
         verify_routing(args.verify_routing, counts, set(data.groups.values()) - {"Head"})
     planned.sort(key=lambda row: (row["class_id"], row["slot_index"], row["method"]))
     if args.smoke:
-        required = {(width, height, code)
-                    for width, height in [(1536, 662), (1030, 703)] for code in "ABCD"}
+        sizes = [(1536, 662), (1030, 703)]
+        required = {(*size, code) for size in sizes for code in "ABCD"}
+        if adaptive:
+            required = {(*key, method) for key in required for method in METHODS}
         selection = {**feasible_selection, **selection}
         if set(selection) != required:
             raise ValueError(f"Missing smoke routes: {sorted(required - selection.keys())}")
+        if adaptive:
+            t_by_slot = {row["slot_id"]: row for row in planned if row["method"] == "T"}
+            for size in sizes:
+                fallback = sorted(key for key in exposure_selection if key[:2] == size)
+                if not fallback:
+                    raise ValueError(f"Missing Exposure Only smoke route: {size}")
+                route = exposure_selection[fallback[0]]
+                selection[(*size, "exposure", route["method"])] = route
+                selection[(*size, "exposure", "T")] = t_by_slot[route["slot_id"]]
         planned = [selection[key] for key in sorted(selection)]
     route_ref = commit_artifact(root / f"routes-{args.shard_index}-of-{args.shards}.jsonl", planned,
                                ArtifactMeta("routes", run_id, run_id, hashes))
@@ -297,14 +412,14 @@ def run(args):
         return summary
     pipe, probe = None, DeviceProbe("cpu")
 
-    def make_proposal(inputs, diffusion, condition, seed):
+    def make_proposal(inputs, diffusion, condition, seed, **options):
         nonlocal pipe, probe
         if pipe is None:
             from geocera.models.diffusion import load_inpainting
             assets = load_models()
             pipe = load_inpainting(assets.paths, diffusion["scheduler"])
         from geocera.models.diffusion import propose
-        return propose(pipe, inputs, diffusion, condition, seed)
+        return propose(pipe, inputs, diffusion, condition, seed, **options)
 
     def load_models():
         from geocera.models.shared_runtime import LockedModels
@@ -332,7 +447,7 @@ def run(args):
         path = record_path(root, method, route, args.smoke)
         result = generate_slot(path, identity, proposal_identity, route, cfg, source, depth,
                                make_proposal, context, probe if is_diffusion else DeviceProbe("cpu"),
-                               args.smoke or args.gallery)
+                               args.smoke or args.gallery, proposal_cache=args.out / "r42-proposals")
         results.append({"method": method, "slot_id": route["slot_id"], "output_id": identity,
                         "result_path": path.relative_to(root).as_posix(),
                         "output_sha256": result["output_sha256"]})
