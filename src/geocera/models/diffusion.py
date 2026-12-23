@@ -43,10 +43,47 @@ def prepare_inputs(rgb: np.ndarray, edit: np.ndarray, depth: np.ndarray) -> Padd
             or not np.isfinite(depth).all()
             or (depth.dtype != np.uint8 and (depth.min() < 0 or depth.max() > 1))):
         raise ValueError("Expected aligned RGB/depth and a nontrivial binary edit mask")
+    return _pad_inputs(rgb, edit, depth)
+
+
+def _pad_inputs(rgb, edit, depth):
+    height, width = edit.shape
     pad = ((0, -height % 8), (0, -width % 8))
     rgb_pad = (*pad, (0, 0))
     return PaddedInputs(np.pad(rgb, rgb_pad, mode="reflect"), np.pad(edit, pad),
                         np.pad(~edit, pad, constant_values=True), np.pad(depth, rgb_pad, mode="reflect"))
+
+
+def prepare_differential_inputs(rgb, strength, depth):
+    height, width = strength.shape
+    if (rgb.shape != (height, width, 3) or depth.shape != rgb.shape or rgb.dtype != np.uint8
+            or strength.dtype != np.float32 or not np.isfinite(strength).all()
+            or strength.min() < 0 or strength.max() > 1 or not np.isfinite(depth).all()):
+        raise ValueError("Invalid differential diffusion inputs")
+    return (_pad_inputs(rgb, strength > 0, depth),
+            np.pad(strength, ((0, -height % 8), (0, -width % 8))))
+
+
+def differential_schedule_steps(strength, total_steps):
+    maximum = float(strength.max())
+    active = max(1, int(total_steps * maximum)) if maximum > 0 else 0
+    return active, total_steps - active, [(active - k) / total_steps for k in range(active)]
+
+
+def latent_strength_map(strength_tensor):
+    import torch
+    from torch.nn.functional import interpolate
+
+    height, width = strength_tensor.shape[-2:]
+    latent = interpolate(strength_tensor, size=(height // 8, width // 8), mode="area")
+    return torch.where(latent > 1e-5, latent, torch.zeros_like(latent))
+
+
+def clamp_differential(scheduler, updated, original, noise, active, mask_any, next_timestep):
+    if next_timestep is None:
+        return mask_any * updated + (1.0 - mask_any) * original
+    noised = scheduler.add_noise(original, noise, next_timestep)
+    return active * updated + (1.0 - active) * noised
 
 
 prepare_smoke_inputs = prepare_inputs
@@ -77,13 +114,27 @@ def on_gpu(torch, array: np.ndarray):
     return torch.from_numpy(np.ascontiguousarray(array)).to("cuda", dtype=torch.float32)
 
 
-def propose(pipe, inputs: PaddedInputs, settings: dict, condition: dict, seed: int):
+def propose(pipe, inputs: PaddedInputs, settings: dict, condition: dict, seed: int, *, padded_strength=None):
     import torch
     import torch.nn.functional as functional
 
     height, width = inputs.edit.shape
     observations = {}
     calls = Counter()
+    differential = padded_strength is not None
+    if differential:
+        strength_lat = latent_strength_map(on_gpu(torch, padded_strength)[None, None])
+        active, start, thresholds = differential_schedule_steps(strength_lat, settings["steps"])
+        observations = {"differential": True, "s_top": float(strength_lat.max())}
+        if not active:
+            return inputs.rgb.astype(np.float32) / 255, {
+                **observations, "active_steps": 0, "padded_size": [width, height],
+            }
+        mask_any = (strength_lat > 0).to(dtype=torch.float32)
+    else:
+        active = condition["active_steps"]
+        # Keep the historical schedule and validation for G0.
+        start = settings["steps"] - int(settings["steps"] * condition["strength"])
 
     def observe(name, channels):
         def check(module, args):
@@ -117,17 +168,17 @@ def propose(pipe, inputs: PaddedInputs, settings: dict, condition: dict, seed: i
             masked_latent = pipe.vae.encode(pixels * (1 - edit)).latent_dist.sample(generator)
             scale = pipe.vae.config.scaling_factor
             pipe.scheduler.set_timesteps(settings["steps"], device="cuda")
-            active = int(settings["steps"] * condition["strength"])
-            start = (settings["steps"] - active) * pipe.scheduler.order
-            timesteps = pipe.scheduler.timesteps[start:]
-            pipe.scheduler.set_begin_index(start)
-            if len(timesteps) != condition["active_steps"]:
+            start_index = start * pipe.scheduler.order
+            timesteps = pipe.scheduler.timesteps[start_index:]
+            pipe.scheduler.set_begin_index(start_index)
+            if len(timesteps) != active:
                 raise RuntimeError(f"Unexpected active schedule length: {len(timesteps)}")
-            latent = pipe.scheduler.add_noise(image_latent * scale, noise, timesteps[:1])
-            mask = functional.interpolate(edit, size=(height // 8, width // 8))
+            original = image_latent * scale
+            latent = pipe.scheduler.add_noise(original, noise, timesteps[:1])
+            mask = mask_any if differential else functional.interpolate(edit, size=(height // 8, width // 8))
             inpaint_conditions = torch.cat((mask, masked_latent * scale), dim=1).repeat(2, 1, 1, 1)
             control_image = depth.repeat(2, 1, 1, 1).half()
-            for t in timesteps:
+            for k, t in enumerate(timesteps):
                 sample = pipe.scheduler.scale_model_input(latent.repeat(2, 1, 1, 1), t)
                 sample = sample.half()
                 residuals, middle = pipe.controlnet(
@@ -142,6 +193,10 @@ def propose(pipe, inputs: PaddedInputs, settings: dict, condition: dict, seed: i
                 uncond, cond = estimate.float().chunk(2)
                 guided = uncond + condition["cfg"] * (cond - uncond)
                 latent = pipe.scheduler.step(guided, t, latent, return_dict=False)[0]
+                if differential:
+                    active_k = (strength_lat >= thresholds[k] - 1e-6).to(dtype=torch.float32)
+                    next_t = timesteps[k + 1:k + 2] if k + 1 < len(timesteps) else None
+                    latent = clamp_differential(pipe.scheduler, latent, original, noise, active_k, mask_any, next_t)
             decoded = pipe.vae.decode(latent.float() / scale, return_dict=False)[0]
             if not torch.isfinite(decoded).all().item():
                 raise RuntimeError("Nonfinite diffusion image")
@@ -149,7 +204,7 @@ def propose(pipe, inputs: PaddedInputs, settings: dict, condition: dict, seed: i
     finally:
         unet_hook.remove()
         control_hook.remove()
-    if calls["unet"] != calls["controlnet"] or calls["unet"] != condition["active_steps"]:
+    if calls["unet"] != calls["controlnet"] or calls["unet"] != active:
         raise RuntimeError(f"Unexpected forward counts: {calls}")
     return output, {
         **observations, "active_steps": calls["unet"], "token_lengths": lengths,
