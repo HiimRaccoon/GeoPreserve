@@ -1,0 +1,422 @@
+{
+  "sample": {
+    "sample_id": "C04",
+    "source_id": "Albania/canvas_1629838267.jpg",
+    "slot_id": "1:50",
+    "class_id": 1,
+    "group": "Medium",
+    "gain": 0.42,
+    "executed_condition": "C",
+    "noise_seed": 236223272715239212,
+    "r_grid_edges": 0,
+    "has_nonzero_u_any": false,
+    "has_nonzero_u_sky": false,
+    "r41_changed": false,
+    "r42_changed": false,
+    "r43_changed": false
+  },
+  "variants": {
+    "G0": {
+      "variant": "G0",
+      "output_pixel_hash": "ac4d6da7d74439d24166f24b34eacf2a1dafb1969f9b9f2f7ed645c0ab4fa140",
+      "T_pixel_hash": "90c9bebb38d509ae17a5159a38126f5cd96aa856738deaae9abde68183251f9b",
+      "keep_pixel_error": 0,
+      "runtime_seconds": null,
+      "peak_allocated_bytes": null,
+      "reused_proposal": null,
+      "same_s_as_r40": null,
+      "latent_active_steps": null,
+      "inpaint_mean_steps": null,
+      "sky_mean_steps": null,
+      "road_mean_steps": null,
+      "lpips_original_B3": 0.14156678318977356,
+      "lpips_T_B3": 0.04897313565015793,
+      "lpips_proposal_B3": 0.06850340217351913,
+      "lpips_G0_B3": 0.0,
+      "lpips_R40_B3": null,
+      "dino_cosine": 0.9808287620544434,
+      "depth_consistency": 0.9745989441871643,
+      "grid_edges": 0,
+      "grid_residual_on": null,
+      "grid_residual_near": null,
+      "grid_proposal_near": null,
+      "grid_jump_ratio": null,
+      "road_R_lap": 8.159153938293457,
+      "road_T_lap": 2.329486608505249,
+      "road_texture_ratio": 3.5025545579456683,
+      "road_proposal_ratio": 3.8050202777216287,
+      "road_inpaint_pixels": 44796
+    },
+    "R3.0": {
+      "variant": "R3.0",
+      "output_pixel_hash": "68a13871f74680d486f13753764fbba28aaafbae60e5e3a4ca84e9a6427847bf",
+      "T_pixel_hash": "90c9bebb38d509ae17a5159a38126f5cd96aa856738deaae9abde68183251f9b",
+      "keep_pixel_error": 0,
+      "runtime_seconds": 0.8890926078893244,
+      "peak_allocated_bytes": 0,
+      "reused_proposal": true,
+      "same_s_as_r40": null,
+      "latent_active_steps": 35,
+      "inpaint_mean_steps": null,
+      "sky_mean_steps": null,
+      "road_mean_steps": null,
+      "lpips_original_B3": 0.14231210947036743,
+      "lpips_T_B3": 0.05039729177951813,
+      "lpips_proposal_B3": 0.06845152378082275,
+      "lpips_G0_B3": 0.0019013270502910018,
+      "lpips_R40_B3": null,
+      "dino_cosine": 0.9791196584701538,
+      "depth_consistency": 0.9747690558433533,
+      "grid_edges": 0,
+      "grid_residual_on": null,
+      "grid_residual_near": null,
+      "grid_proposal_near": null,
+      "grid_jump_ratio": null,
+      "road_R_lap": 8.476468086242676,
+      "road_T_lap": 2.329486608505249,
+      "road_texture_ratio": 3.6387709014054956,
+      "road_proposal_ratio": 3.9425589589149053,
+      "road_inpaint_pixels": 44796
+    },
+    "R4.0": {
+      "variant": "R4.0",
+      "output_pixel_hash": "fd1ad8fb6d7ea1573ba9e5caa3d0f224bc70f1dde0a16b8243517ee5f50e9930",
+      "T_pixel_hash": "90c9bebb38d509ae17a5159a38126f5cd96aa856738deaae9abde68183251f9b",
+      "keep_pixel_error": 0,
+      "runtime_seconds": 0.0,
+      "peak_allocated_bytes": 0,
+      "reused_proposal": true,
+      "same_s_as_r40": null,
+      "latent_active_steps": 40,
+      "inpaint_mean_steps": 35.39490104231849,
+      "sky_mean_steps": 40.0,
+      "road_mean_steps": 17.0,
+      "lpips_original_B3": 0.13597826659679413,
+      "lpips_T_B3": 0.03788202628493309,
+      "lpips_proposal_B3": 0.05034622177481651,
+      "lpips_G0_B3": 0.019626230001449585,
+      "lpips_R40_B3": 0.0,
+      "dino_cosine": 0.985188364982605,
+      "depth_consistency": 0.9776138663291931,
+      "grid_edges": 0,
+      "grid_residual_on": null,
+      "grid_residual_near": null,
+      "grid_proposal_near": null,
+      "grid_jump_ratio": null,
+      "road_R_lap": 3.0543112754821777,
+      "road_T_lap": 2.329486608505249,
+      "road_texture_ratio": 1.3111521072198924,
+      "road_proposal_ratio": 1.4620067907978804,
+      "road_inpaint_pixels": 44796
+    },
+    "R4.1": {
+      "variant": "R4.1",
+      "output_pixel_hash": "fd1ad8fb6d7ea1573ba9e5caa3d0f224bc70f1dde0a16b8243517ee5f50e9930",
+      "T_pixel_hash": "90c9bebb38d509ae17a5159a38126f5cd96aa856738deaae9abde68183251f9b",
+      "keep_pixel_error": 0,
+      "runtime_seconds": 0.8702610060572624,
+      "peak_allocated_bytes": 0,
+      "reused_proposal": true,
+      "same_s_as_r40": true,
+      "latent_active_steps": 40,
+      "inpaint_mean_steps": 35.39490104231849,
+      "sky_mean_steps": 40.0,
+      "road_mean_steps": 17.0,
+      "lpips_original_B3": 0.13597826659679413,
+      "lpips_T_B3": 0.03788202628493309,
+      "lpips_proposal_B3": 0.05034622177481651,
+      "lpips_G0_B3": 0.019626230001449585,
+      "lpips_R40_B3": 0.0,
+      "dino_cosine": 0.985188364982605,
+      "depth_consistency": 0.9776138663291931,
+      "grid_edges": 0,
+      "grid_residual_on": null,
+      "grid_residual_near": null,
+      "grid_proposal_near": null,
+      "grid_jump_ratio": null,
+      "road_R_lap": 3.0543112754821777,
+      "road_T_lap": 2.329486608505249,
+      "road_texture_ratio": 1.3111521072198924,
+      "road_proposal_ratio": 1.4620067907978804,
+      "road_inpaint_pixels": 44796
+    },
+    "R4.2": {
+      "variant": "R4.2",
+      "output_pixel_hash": "fd1ad8fb6d7ea1573ba9e5caa3d0f224bc70f1dde0a16b8243517ee5f50e9930",
+      "T_pixel_hash": "90c9bebb38d509ae17a5159a38126f5cd96aa856738deaae9abde68183251f9b",
+      "keep_pixel_error": 0,
+      "runtime_seconds": 0.870302892755717,
+      "peak_allocated_bytes": 0,
+      "reused_proposal": true,
+      "same_s_as_r40": true,
+      "latent_active_steps": 40,
+      "inpaint_mean_steps": 35.39490104231849,
+      "sky_mean_steps": 40.0,
+      "road_mean_steps": 17.0,
+      "lpips_original_B3": 0.13597826659679413,
+      "lpips_T_B3": 0.03788202628493309,
+      "lpips_proposal_B3": 0.05034622177481651,
+      "lpips_G0_B3": 0.019626230001449585,
+      "lpips_R40_B3": 0.0,
+      "dino_cosine": 0.985188364982605,
+      "depth_consistency": 0.9776138663291931,
+      "grid_edges": 0,
+      "grid_residual_on": null,
+      "grid_residual_near": null,
+      "grid_proposal_near": null,
+      "grid_jump_ratio": null,
+      "road_R_lap": 3.0543112754821777,
+      "road_T_lap": 2.329486608505249,
+      "road_texture_ratio": 1.3111521072198924,
+      "road_proposal_ratio": 1.4620067907978804,
+      "road_inpaint_pixels": 44796
+    },
+    "R4.3": {
+      "variant": "R4.3",
+      "output_pixel_hash": "fd1ad8fb6d7ea1573ba9e5caa3d0f224bc70f1dde0a16b8243517ee5f50e9930",
+      "T_pixel_hash": "90c9bebb38d509ae17a5159a38126f5cd96aa856738deaae9abde68183251f9b",
+      "keep_pixel_error": 0,
+      "runtime_seconds": 0.8805074929259717,
+      "peak_allocated_bytes": 0,
+      "reused_proposal": true,
+      "same_s_as_r40": true,
+      "latent_active_steps": 40,
+      "inpaint_mean_steps": 35.39490104231849,
+      "sky_mean_steps": 40.0,
+      "road_mean_steps": 17.0,
+      "lpips_original_B3": 0.13597826659679413,
+      "lpips_T_B3": 0.03788202628493309,
+      "lpips_proposal_B3": 0.05034622177481651,
+      "lpips_G0_B3": 0.019626230001449585,
+      "lpips_R40_B3": 0.0,
+      "dino_cosine": 0.985188364982605,
+      "depth_consistency": 0.9776138663291931,
+      "grid_edges": 0,
+      "grid_residual_on": null,
+      "grid_residual_near": null,
+      "grid_proposal_near": null,
+      "grid_jump_ratio": null,
+      "road_R_lap": 3.0543112754821777,
+      "road_T_lap": 2.329486608505249,
+      "road_texture_ratio": 1.3111521072198924,
+      "road_proposal_ratio": 1.4620067907978804,
+      "road_inpaint_pixels": 44796
+    }
+  },
+  "strength": {
+    "R4.0": {
+      "by_label": {
+        "cloud": {
+          "max": 0.800000011920929,
+          "mean": 0.8000001311302185,
+          "min": 0.800000011920929,
+          "pixels": 178923
+        },
+        "road": {
+          "max": 0.3499999940395355,
+          "mean": 0.34999993443489075,
+          "min": 0.3499999940395355,
+          "pixels": 44796
+        },
+        "sky": {
+          "max": 0.800000011920929,
+          "mean": 0.8000001907348633,
+          "min": 0.800000011920929,
+          "pixels": 178935
+        }
+      },
+      "inpaint_max": 0.800000011920929,
+      "inpaint_mean": 0.7099002599716187,
+      "inpaint_pixels": 223732,
+      "non_inpaint_max": 0.0
+    },
+    "R4.1": {
+      "by_label": {
+        "cloud": {
+          "max": 0.800000011920929,
+          "mean": 0.8000001311302185,
+          "min": 0.800000011920929,
+          "pixels": 178923
+        },
+        "road": {
+          "max": 0.3499999940395355,
+          "mean": 0.34999993443489075,
+          "min": 0.3499999940395355,
+          "pixels": 44796
+        },
+        "sky": {
+          "max": 0.800000011920929,
+          "mean": 0.8000001907348633,
+          "min": 0.800000011920929,
+          "pixels": 178935
+        }
+      },
+      "inpaint_max": 0.800000011920929,
+      "inpaint_mean": 0.7099002599716187,
+      "inpaint_pixels": 223732,
+      "non_inpaint_max": 0.0
+    },
+    "R4.2": {
+      "by_label": {
+        "cloud": {
+          "max": 0.800000011920929,
+          "mean": 0.8000001311302185,
+          "min": 0.800000011920929,
+          "pixels": 178923
+        },
+        "road": {
+          "max": 0.3499999940395355,
+          "mean": 0.34999993443489075,
+          "min": 0.3499999940395355,
+          "pixels": 44796
+        },
+        "sky": {
+          "max": 0.800000011920929,
+          "mean": 0.8000001907348633,
+          "min": 0.800000011920929,
+          "pixels": 178935
+        }
+      },
+      "inpaint_max": 0.800000011920929,
+      "inpaint_mean": 0.7099002599716187,
+      "inpaint_pixels": 223732,
+      "non_inpaint_max": 0.0
+    },
+    "R4.3": {
+      "by_label": {
+        "cloud": {
+          "max": 0.800000011920929,
+          "mean": 0.8000001311302185,
+          "min": 0.800000011920929,
+          "pixels": 178923
+        },
+        "road": {
+          "max": 0.3499999940395355,
+          "mean": 0.34999993443489075,
+          "min": 0.3499999940395355,
+          "pixels": 44796
+        },
+        "sky": {
+          "max": 0.800000011920929,
+          "mean": 0.8000001907348633,
+          "min": 0.800000011920929,
+          "pixels": 178935
+        }
+      },
+      "inpaint_max": 0.800000011920929,
+      "inpaint_mean": 0.7099002599716187,
+      "inpaint_pixels": 223732,
+      "non_inpaint_max": 0.0
+    }
+  },
+  "active_steps": {
+    "R4.0": {
+      "by_label": {
+        "cloud": {
+          "max_steps": 40,
+          "mean_steps": 40.0,
+          "min_steps": 40,
+          "pixels": 178923
+        },
+        "road": {
+          "max_steps": 17,
+          "mean_steps": 17.0,
+          "min_steps": 17,
+          "pixels": 44796
+        },
+        "sky": {
+          "max_steps": 40,
+          "mean_steps": 40.0,
+          "min_steps": 40,
+          "pixels": 178935
+        }
+      },
+      "inpaint_mean_steps": 35.39490104231849,
+      "latent_active_steps": 40,
+      "non_inpaint_max_steps": 0,
+      "pixel_max_active_steps": 40,
+      "total_steps": 50
+    },
+    "R4.1": {
+      "by_label": {
+        "cloud": {
+          "max_steps": 40,
+          "mean_steps": 40.0,
+          "min_steps": 40,
+          "pixels": 178923
+        },
+        "road": {
+          "max_steps": 17,
+          "mean_steps": 17.0,
+          "min_steps": 17,
+          "pixels": 44796
+        },
+        "sky": {
+          "max_steps": 40,
+          "mean_steps": 40.0,
+          "min_steps": 40,
+          "pixels": 178935
+        }
+      },
+      "inpaint_mean_steps": 35.39490104231849,
+      "latent_active_steps": 40,
+      "non_inpaint_max_steps": 0,
+      "pixel_max_active_steps": 40,
+      "total_steps": 50
+    },
+    "R4.2": {
+      "by_label": {
+        "cloud": {
+          "max_steps": 40,
+          "mean_steps": 40.0,
+          "min_steps": 40,
+          "pixels": 178923
+        },
+        "road": {
+          "max_steps": 17,
+          "mean_steps": 17.0,
+          "min_steps": 17,
+          "pixels": 44796
+        },
+        "sky": {
+          "max_steps": 40,
+          "mean_steps": 40.0,
+          "min_steps": 40,
+          "pixels": 178935
+        }
+      },
+      "inpaint_mean_steps": 35.39490104231849,
+      "latent_active_steps": 40,
+      "non_inpaint_max_steps": 0,
+      "pixel_max_active_steps": 40,
+      "total_steps": 50
+    },
+    "R4.3": {
+      "by_label": {
+        "cloud": {
+          "max_steps": 40,
+          "mean_steps": 40.0,
+          "min_steps": 40,
+          "pixels": 178923
+        },
+        "road": {
+          "max_steps": 17,
+          "mean_steps": 17.0,
+          "min_steps": 17,
+          "pixels": 44796
+        },
+        "sky": {
+          "max_steps": 40,
+          "mean_steps": 40.0,
+          "min_steps": 40,
+          "pixels": 178935
+        }
+      },
+      "inpaint_mean_steps": 35.39490104231849,
+      "latent_active_steps": 40,
+      "non_inpaint_max_steps": 0,
+      "pixel_max_active_steps": 40,
+      "total_steps": 50
+    }
+  }
+}
