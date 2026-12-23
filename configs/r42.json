@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "extends": "base.json",
+  "scientific": {
+    "generation": {
+      "mode": "adaptive_differential_r4_2",
+      "bounds": {
+        "sky": [0.45, 0.80],
+        "cloud": [0.45, 0.80],
+        "road": [0.00, 0.35],
+        "sidewalk": [0.00, 0.30]
+      },
+      "gamma": 1.0,
+      "tau_light": 0.5,
+      "smoothing": {"alpha": 0.24, "sky_steps": 600, "road_steps": 160},
+      "grid_feather_px": 24,
+      "prompts": {
+        "A": {
+          "positive": "Dense overcast sky completely covered by layered grey clouds, soft diffuse daylight, muted natural colors, soft shadows, atmospheric depth, realistic cloud texture.",
+          "negative": "blue sky, direct sunlight, bright sunshine, hard shadows"
+        },
+        "B": {
+          "positive": "Active light rainfall, visible fine rain streaks, naturally wet road surface, subtle water reflections, dark rain clouds, diffuse daylight, realistic moisture while preserving the original road material.",
+          "negative": "sunny weather, dry pavement, harsh sunlight, new lane markings, painted lines, artificial speckles"
+        },
+        "C": {
+          "positive": "Atmospheric blue hour immediately after sunset, deep blue and violet sky, subtle warm horizon glow, soft fading ambient light, realistic evening shadows, natural twilight color temperature.",
+          "negative": "midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings"
+        },
+        "D": {
+          "positive": "Realistic nighttime photograph, deep dark blue sky, low ambient illumination, subtle illumination from existing light sources, natural nighttime contrast, visible silhouettes and realistic shadow detail.",
+          "negative": "daylight, sunlight, daytime shadows, new streetlights, new buildings, new lane markings, glowing road patterns"
+        }
+      }
+    }
+  }
+}
