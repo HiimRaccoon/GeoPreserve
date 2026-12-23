@@ -12,15 +12,15 @@
 
 ## Global Constraints
 
-- Chỉ cập nhật tài liệu trong lượt hiện tại. Chưa kết nối/cài môi trường/sinh ảnh/nộp job.
-- Giữ nguyên model và kiến trúc, RQ1/RQ2 và bảng chính Real Only/T/B1/B2/B3 dùng CE với 15 hoặc 18 lượt classifier. Additional Experiments của Stage 5 thêm 9 lượt, tổng 24 hoặc 27 lượt chính thức, chưa tính benchmark SOTA và pilot. Không thêm experiment để đo diagnostics/cost.
+- Chỉ cập nhật tài liệu trong lượt Architecture Revision hiện tại; chưa sửa `configs/base.json`, source code, tests, locks, artifacts hoặc báo cáo các Round trước, và chưa nộp job mới.
+- Giữ nguyên tên phương pháp, RQ1/RQ2 và bảng chính Real Only/T/B1/B2/B3 dùng CE với 15 hoặc 18 lượt classifier. Kiến trúc Stage 3 hiện hành tiếp nhận **R4.2 — Bounded Adaptive Strength** làm baseline khởi đầu cho official pilot (B1/B2/B3 dùng chung backbone Stage 3 mới; G0 được giữ để truy vết lịch sử và khả năng tái lập). Additional Experiments của Stage 5 thêm 9 lượt, tổng 24 hoặc 27 lượt chính thức, chưa tính benchmark SOTA và pilot. Không thêm experiment để đo diagnostics/cost.
 - Dataset gốc chỉ đọc. Người dùng xác nhận ngày 21/12/2026 rằng mỗi ảnh độc lập, không có ảnh trùng. Chia trực tiếp theo ảnh, bỏ phát hiện, gộp nhóm và duyệt gần trùng trước split.
 - 124 nhãn; split theo ảnh bằng một RNG CPython 3.12 seed 42. Singleton gốc không augmentation; budget/slot theo specs.
 - Model augmentation/prototype chỉ dùng train; pilot dùng Validation, không mở Test. Các tham số chính thức khóa chung ablation.
-- Pilot lần lượt nhóm bằng chứng → tính khả thi/diện tích → diffusion; candidate list hữu hạn từng đợt, không Cartesian Product. Một classifier seed cố định được dùng chung pilot, ba seed cho chính thức.
+- Pilot lần lượt nhóm bằng chứng → tính khả thi/diện tích → diffusion/generation (baseline khởi đầu là kiến trúc R4.2 đã tích hợp và xác minh vào core, không mặc định G0); candidate list hữu hạn từng đợt, không Cartesian Product. Một classifier seed cố định được dùng chung pilot, ba seed cho chính thức.
 - Classifier candidate cùng đợt dùng giao slot hợp lệ kỹ thuật và toàn train thật. Tỷ lệ hoàn thành kỹ thuật của từng candidate lấy trước giao; baseline sang đợt mới phải có run đúng giao mới.
 - Người dùng chọn candidate và quyết định khi ngân sách chính thức thiếu. Pool nhận đầu ra hợp lệ và duy nhất. Slot thiếu được báo cáo, không tự sinh bù.
-- Diffusion giữ độ phân giải nguồn, PNG lossless, Keep bằng byte b_a sau gain. Giữ precision/batch/scheduler của specs; OOM không cho phép âm thầm giảm batch/resize/đổi model.
+- Diffusion giữ độ phân giải nguồn, PNG lossless, Keep bằng byte b_a sau gain (`Keep pixel error == 0`), byte UI bất biến. Giữ precision/batch/scheduler của specs; OOM không cho phép âm thầm giảm batch/resize/đổi model. Giữ khả năng tái lập cấu hình G0 legacy bên cạnh R4.2.
 - Stage 4 chỉ đọc pool lock; so condition/gain là tập mô tả bổ sung, không thay pool chính hoặc train thêm classifier.
 - Checkpoint theo Validation Macro-F1 chưa làm tròn, hòa chọn epoch sớm; không đổi sang Tail/Medium để chọn checkpoint pilot.
 - Slurm ≤72 giờ/job và ≤giới hạn QoS; continuation giữ trạng thái model/optimizer/scheduler/RNG/sampler.
@@ -48,7 +48,8 @@ src/geocera/
   models/registry.py, preprocess.py, segmentation.py, depth.py
   models/embedding.py, streetclip.py, diffusion.py
   evidence/regions.py, controls.py, scoring.py
-  generation/policy.py, routing.py, color.py, composite.py, runner.py
+  generation/policy.py, strength.py, routing.py, color.py, composite.py, runner.py
+  experimental/round3.py, round4.py   # Experimental refinement đã hoàn tất (chỉ đọc để đối chiếu parity)
   experiments/matching.py, pools.py
   metrics/image.py, pairs.py, aggregate.py, diagnostics.py, classification.py
   training/dataset.py, sampler.py, schedule.py, checkpoint.py, engine.py, evaluate.py
@@ -71,7 +72,7 @@ Các thư mục Python có `__init__.py`. CLI entry point `geocera = geocera.cli
 | `Inventory` | Inventory, label map, lỗi kiểm kê và xác nhận dataset độc lập |
 | `SplitBundle`, `SlotPlan` | Split+class summary+lock refs; slot/source/condition/noise plan |
 | `ModelRegistry`, `Segmentation`, `DepthMap`, `PrototypeTable`, `SourceEvidence` | Model revisions/cache; vùng ngữ nghĩa; depth+validity; class prototypes/confusers; B2/B3 scores+flags |
-| `PermissionMasks`, `Route`, `Proposal`, `TechnicalPool` | K/L/R+Li; requested/executed/gain/route; FloatRGB+inference metadata; valid/error/duplicate outputs |
+| `PermissionMasks`, `StrengthMap`, `Route`, `Proposal`, `TechnicalPool` | K/L/R+Li; raw/smoothed FP32 strength map + latent steps; requested/executed/gain/route; FloatRGB+inference metadata+proposal key; valid/error/duplicate outputs |
 | `TechnicalPool`, `MatchedSlots`, `PoolLocks` | Kết quả kỹ thuật và hash; class/source/slot keys và coverage; augmentation/train manifests RQ1/RQ2 |
 | `TrainSpec`, `TrainResult`, `TrainState`, `CheckpointRef`, `EvaluationRef` | Run config/manifests/seed; status/best; đầy đủ state resume; checkpoint hashes; final-Test record |
 | `PilotRound`, `PilotSelection`, `ExperimentLock`, `CostEvent`, `ReportRef` | Candidate/group/baseline; lựa chọn người dùng; final config/seed/manifest refs; measured usage; file báo cáo+provenance |
@@ -95,6 +96,10 @@ Các thư mục Python có `__init__.py`. CLI entry point `geocera = geocera.cli
 | P11 | generate theo shard và resume | Đổi gain B3 kiểm lại T, giữ các slot độc lập |
 | P12 | lock-pools | Đổi kết quả kiểm tra kỹ thuật thì tính lại giao và manifest, giữ PNG |
 | P13 | image-metrics, diagnostics | Đổi bộ lọc chỉ tính lại báo cáo liên quan, giữ pool và classifier |
+| P19 | generate (chính sách strength & smoothing) | Đổi semantic bounds/`gamma`/smoothing làm mất hiệu lực Strength Map & proposal phụ thuộc, giữ Stage 0–2 và depth |
+| P20 | generate (Differential Diffusion & light-aware composite) | Đổi tham số Differential Diffusion tính lại proposal; đổi riêng `compositing_version`/feather 24px tái sử dụng proposal `.npz` đã xác minh |
+| P21 | generate (cache migration, runner) & diagnostics | Cache proposal G0 và R4.2 tách khóa tuyệt đối; đổi compositing không sinh lại proposal; diagnostics strength/steps chỉ đọc pool |
+| P22 | generate --smoke (R4.2) & parity suite | Smoke B1/B2/B3 ở hai kích thước và kiểm chứng parity 40 slot khóa dùng namespace kiểm chứng riêng, không sửa artifact lịch sử |
 | P14 | train | Đổi seed tạo run khác, giữ metric ảnh |
 | P15 | train với resume, evaluate | Manifest khác chặn resume, cùng khóa trả kết quả đã hoàn tất |
 | P16 | pilot-plan, pilot-select, lock-config | Đổi ngân sách hoặc tiêu chí làm mất hiệu lực xác nhận, đổi giao chặn dùng lại F1 cũ |
@@ -109,12 +114,12 @@ Các thư mục Python có `__init__.py`. CLI entry point `geocera = geocera.cli
 | 2. Chuẩn bị UIT và kiểm tra khả thi GPU | P05, P06 | Preflight thật → tạo môi trường/cache → GPU smoke. Có log model và diffusion trước khi chạy dữ liệu lớn. |
 | 3. Khóa dữ liệu | P03, P04 | Inventory hợp lệ và split/slot theo ảnh độc lập đã khóa. |
 | 4. Shared artifacts Stage 1–2 | P07, P08 | Chạy train thật, lưu mask, embedding/prototype/confuser, điểm vùng/cờ và depth nguồn với hash hợp lệ. |
-| 5. Sinh ảnh, khóa pool và metric | P09, P10, P11, P12, P13 | Các lệnh sinh/khóa pool/metric và diagnostics được kiểm chứng. |
-| 6. Classifier và phục hồi | P14, P15 | Smoke batch 128, forward/backward/optimizer step đạt, cùng checkpoint/resume và Test evaluator đã kiểm thử. |
-| 7. Điều phối pilot và báo cáo | P16, P17 | Ngân sách, tiêu chí, mốc xác nhận và báo cáo sẵn sàng trước pilot thật. |
-| 8. Kiểm thử toàn tuyến và vận hành thí nghiệm | P18 | End-to-end đạt, chạy pilot/chính thức qua các mốc quyết định đã thống nhất. |
+| 5. Sinh ảnh, khóa pool, metric và tích hợp R4.2 | P09–P13 (core G0 đã kiểm chứng), P19–P22 (Phase 5 Refinement Integration — pending) | Các lệnh sinh/khóa pool/metric/diagnostics gốc đã kiểm chứng; hoàn tất tích hợp kiến trúc R4.2 vào core, regression, smoke UIT và parity 40 slot trước official pilot. |
+| 6. Classifier và phục hồi | P14, P15 | Smoke batch 128, forward/backward/optimizer step đạt, cùng checkpoint/resume và Test evaluator đã kiểm thử. Có thể phát triển độc lập khi prerequisite (`P04, P12`) đã đủ. |
+| 7. Điều phối pilot và báo cáo | P16, P17 | Ngân sách, tiêu chí, mốc xác nhận và báo cáo sẵn sàng trước official pilot với baseline R4.2 đã tích hợp. |
+| 8. Kiểm thử toàn tuyến và vận hành thí nghiệm | P18 | End-to-end đạt, chạy official pilot/chính thức qua các mốc quyết định đã thống nhất. |
 
-Giữ nguyên ID P01–P18 để truy vết. Thực hiện theo thứ tự phase và phụ thuộc, không suy thứ tự từ số ID. Tại Phase 2, hoàn tất preflight thật T073 và setup T074 trước GPU smoke T024. T023 tạo script/setup và adapter trước khi thực hiện T074. Các task vận hành được áp dụng tại phase cần chúng, dù danh sách OPS đặt riêng trong tasks.
+Giữ nguyên ID P01–P18 để truy vết và bổ sung P19–P22 cho nhóm tích hợp tinh chỉnh Stage 3 thuộc Phase 5 (không đánh số lại các package cũ). Thực hiện theo thứ tự phase và phụ thuộc, không suy thứ tự từ số ID. Tại Phase 2, hoàn tất preflight thật T073 và setup T074 trước GPU smoke T024. T023 tạo script/setup và adapter trước khi thực hiện T074. Các task vận hành được áp dụng tại phase cần chúng, dù danh sách OPS đặt riêng trong tasks.
 
 ## Work packages
 
@@ -252,6 +257,54 @@ Dùng lại phần khởi tạo đã kiểm ở P06. Chạy lại đầy đủ v
 
 **Tests:** 3 images→3 unordered pairs; intra-source mean nguồn trước lớp, NA không thành0; depth invalid V/range và Keep b_a sau gain đúng. Stage4 không mutate pool. Diagnostic cả3 cặp và giao3: khác executed condition/gain bị loại, gain thiếu không suy, nominal same-request không đủ; route không là hidden filter. Báo mask/route trên slot hợp lệ, giao slot hợp lệ cho image metrics sau lock, counts/coverage/reasons. Không gọi train hoặc đổi matrix.
 
+### Phase 5 Refinement Integration — Adaptive Diffusion and Compositing
+
+Nhóm công việc tích hợp này thuộc Implementation Phase 5, nằm sau khi hoàn tất thực nghiệm Generation Refinement Round 1–4 (`src/geocera/experimental/`) và **bắt buộc hoàn tất trước khi dùng kiến trúc R4.2 trong official pilot (`P16` / `T077–T078`)**. Các package `P09–P13` (G0 core) giữ nguyên lịch sử nghiệm thu; `P19–P22` đưa kiến trúc R4.2 vào core một cách phiên bản hóa, bảo toàn khả năng tái lập G0 và thống nhất backbone cho cả B1/B2/B3. *(Lượt tài liệu này chưa chỉnh sửa code hay `configs/base.json`.)*
+
+#### P19 — Versioned Generation Config, Method-Aware Strength Policy và Neumann Smoothing
+
+- **Mục tiêu:** (1) Bổ sung cấu hình Stage 3 phiên bản hóa hỗ trợ cả `legacy_global_g0` và `adaptive_differential_r4_2` (bộ prompt G1 có negative theo điều kiện, giữ nguyên per-condition `CFG [6.5, 7.0, 7.0, 7.5]`, `ControlNet depth scale [0.85, 0.90, 0.90, 1.00]`, `gain [0.80, 0.68, 0.42, 0.18]` đúng code thực thi R4.2, semantic bounds, $\gamma$, tham số smoothing và compositing); (2) triển khai chính sách Bounded Adaptive Strength tách biệt rõ theo phương pháp (`B1` dùng $s_i=s_{\max}(c_i)$ không đọc $u$, `B2` chỉ đọc $u_{B2}$, `B3` chỉ đọc $u_{B3}$), phân biệt missing evidence có `na_reason` hợp lệ với lỗi `NaN`/`Inf`/thiếu không lý do; (3) triển khai Neumann zero-flux spatial smoothing (`alpha=0.24`, `sky_steps=600`, `road_steps=160`) sử dụng đúng bản đồ quyền của từng phương pháp `B1/B2/B3` (không hard-code B3).
+- **Files dự kiến:** `configs/base.json` (khi triển khai), `src/geocera/config.py`, `src/geocera/records.py`, `src/geocera/generation/strength.py` (kế thừa logic xác minh từ `experimental/round3.py` & `round4.py`), `tests/unit/test_strength_policy.py`.
+- **Input / Output:** Input gồm `PermissionMasks`, `SourceEvidence`, `method`, `condition`, `Config`; Output gồm `StrengthMap` (`s_raw`, `s_smooth` FP32, `strength_map_hash`, thống kê vùng và kiểm tra biên).
+- **Dependency:** `P01`, `P09`.
+- **Test strategy:** Unit tests độc lập kiểm tra công thức chuẩn hóa và bounds bất đối xứng, tính cô lập `B1` (kể cả khi cố ý xóa/nhiễu $u_{B2}/u_{B3}$), `B2`/`B3` đọc đúng trường, chồng lấn lấy `min`, `K/L/UI/unlisted == 0`, `NaN`/`Inf` ném lỗi, và Neumann smoothing sử dụng đúng permission của từng method `B1/B2/B3` đồng thời bảo toàn $\max_{p\notin R^{(m)}} S_{\mathrm{smooth}} == 0$.
+- **Acceptance criteria:** Đạt đầy đủ `GEN-09` và `GEN-10` trong [specs](specs.md#verification).
+- **Artifact tái sử dụng:** Toàn bộ Stage 0 (inventory, UI-masked PNG, split, slots), Stage 1–2 (shared manifest C2, masks, DINOv3 prototypes, StreetCLIP scores) và depth nguồn.
+- **Artifact phải tính lại:** `StrengthMap` (`S_raw`, `S_smooth`) cho mọi slot diffusion chạy dưới `adaptive_differential_r4_2`.
+
+#### P20 — Differential Diffusion Adapter và Light-Aware Compositing
+
+- **Mục tiêu:** (1) Tích hợp bộ chuyển đổi Differential Diffusion thực sự vào `models/diffusion.py` song song với nhánh G0 legacy (nội suy `area` $S_{\mathrm{smooth}}\to S_{\mathrm{lat}}$, cắt nhiễu $\le 10^{-5}$, lịch bước $N_{\mathrm{act}}=\max(1,\lfloor 50 s_{\mathrm{top}}\rfloor)$ và ngưỡng $\tau_k$, một tensor nhiễu $\epsilon$, 9-ch U-Net / 4-ch ControlNet, xử lý edge case zero-effective-support và edge case $0 < S_{\mathrm{lat}} < 1/N$ giữa `mask_any` với `active_k` tại bước cuối, pad/crop native `1536×662` và `1030×703`); (2) tích hợp Light-aware Compositing (`r=3px` biên địa lý, `r_grid=24px` geodesic 8-liên thông trong `R ∩ parent_mask`, `R–K → b_a`, `R–L → clip(h_prop * b_a, 0, 1)`, cầu nối `R–L`, chống rò rỉ, `Keep pixel error == 0`, bảo toàn byte UI), giữ nguyên hành vi `Light-only` R4.2 làm baseline và kiểm chứng/ghi nhận phân bố illumination ratio $h_i$ trong integration.
+- **Files dự kiến:** `src/geocera/models/diffusion.py`, `src/geocera/generation/composite.py`, `tests/unit/test_differential_diffusion.py`, `tests/unit/test_composite.py`.
+- **Input / Output:** Input gồm ảnh tham chiếu $b_a$, `DepthMap`, `StrengthMap`, `PermissionMasks`, `noise_seed`, `Config`; Output gồm `Proposal` (`FloatRGB` + metadata `latent_active_steps`, `zero_effective_support`, `unet_input`, `controlnet_input`, `token_lengths`) và ảnh RGB uint8 cuối cùng.
+- **Dependency:** `P10`, `P19`.
+- **Test strategy:** Unit tests với fake scheduler/latent kiểm tra kích hoạt theo từng timestep $\tau_k$ (bao gồm mốc `0.45 → 22` bước vs `0.46 → 23` bước), edge case $\max(S_{\mathrm{lat}})\le 0$, regression test trường hợp biên $0 < S_{\mathrm{lat}} < 1/N$ đối chiếu `mask_any` và `active_k` ở bước denoising cuối, pad/crop hai kích thước, geodesic feather không xuyên biên địa lý/T1/K/UI, `L` không nhận texture sinh và `Keep == 0` sau roundtrip PNG.
+- **Acceptance criteria:** Đạt đầy đủ `GEN-11` và `GEN-12` trong [specs](specs.md#verification).
+- **Artifact tái sử dụng:** Stage 0–2, depth nguồn, model locks/caches; các proposal `.npz` G0 cũ vẫn hợp lệ khi chạy `legacy_global_g0`.
+- **Artifact phải tính lại:** Diffusion proposal `.npz` mới và final composite PNG cho cấu hình R4.2.
+
+#### P21 — Cache/Artifact Migration, Runner Integration, RQ2 Diagnostics và Regression Suite
+
+- **Mục tiêu:** (1) Nâng cấp lược đồ `Proposal cache` và `Generation` tách biệt khóa proposal (gồm `algorithm_version`, `generation_mode`, `strength_map_hash`, strength/smoothing/differential/scheduler configs, resolved prompts/params, depth, seed, `b_a` hash, model revision) khỏi khóa compositing (`compositing_version`, feather config) để không bao giờ nhận nhầm cache G0 thành R4.2 và tái sử dụng `.npz` khi chỉ đổi compositing; (2) tích hợp toàn bộ vào `generation/runner.py` với resume an toàn và xử lý zero-effective-support; (3) mở rộng `metrics/diagnostics.py` theo `DIAG-02` (quyền, strength, active steps, semantic distribution, tỷ lệ pixel điều biến, condition/gain/fallback, tách Tail/Medium và StreetCLIP đúng/sai, không thêm classifier run); (4) hoàn thiện bộ regression test CPU đầy đủ.
+- **Files dự kiến:** `src/geocera/generation/runner.py`, `src/geocera/records.py`, `src/geocera/metrics/diagnostics.py`, `tests/unit/test_technical_checks.py`, `tests/unit/test_diagnostics.py`, `tests/integration/test_generation_resume.py`, `tests/integration/test_cli_packages.py`.
+- **Input / Output:** Input gồm locked `SlotPlan`, shared manifest C2, versioned `Config`; Output gồm `routes`, `proposals/*.npz`, `result.jsonl`, `synthetic.png` và báo cáo diagnostics RQ2.
+- **Dependency:** `P11`, `P13`, `P20`.
+- **Test strategy:** Integration/regression tests kiểm tra: tái lập G0 legacy, tách khóa cache G0 vs R4.2, thay compositing tái dùng 100% proposal (0 lần gọi diffusion), resume sau crash, tính tất định cùng seed/input, và toàn bộ chỉ số diagnostics `DIAG-02`.
+- **Acceptance criteria:** Đạt `GEN-13`, `DIAG-02`, `LOCK-02`, `RESUME-01` và toàn bộ CPU regression pass không skip giả.
+- **Artifact tái sử dụng:** Stage 0–2, depth nguồn, cache G0 cũ dưới khóa legacy, và proposal `.npz` R4.2 khi chỉ thay compositing.
+- **Artifact phải tính lại:** Generation records, R4.2 proposals/PNGs và báo cáo diagnostics RQ2 mới.
+
+#### P22 — UIT GPU Smoke (R4.2), Parity 40 Slot và Bàn giao trước Official Pilot
+
+- **Mục tiêu:** (1) Chạy GPU smoke thật trên UIT cho kiến trúc R4.2 tích hợp phủ đủ `B1/B2/B3/T`, bốn điều kiện `A/B/C/D`, nhánh `Exposure Only` và cả hai kích thước `1536×662`, `1030×703`; (2) kiểm chứng parity giữa `experimental/round4.py` (R4.2) và core tích hợp trên đúng 40 slot B3 khóa (`ea2a1fba...`): **CPU parity bắt buộc bit-exact** (mask `K/L/R`, `S_raw`, `S_smooth`, `S_lat`, active step schedules, và final composite từ cùng `.npz` proposal), còn **GPU parity ưu tiên bit-exact** trên cùng phần cứng/môi trường UIT — nếu phát sinh khác biệt phải điều tra nguyên nhân và báo cáo trước khi xác nhận `PASS` (không đặt tolerance tùy ý); (3) đo throughput & VRAM thực tế của R4.2, tổng hợp kiểm chứng `Light-only` illumination ratio và bàn giao báo cáo sẵn sàng trước official pilot.
+- **Files dự kiến:** `tests/gpu/test_diffusion_r42_smoke.py`, `tests/gpu/test_r42_parity.py`, `docs/runbooks/verification.md` (cập nhật khi chạy thật).
+- **Input / Output:** Input gồm shared manifest C2 (`6c0d0337...`), model lock UIT (`4b53e188...`), khóa 40 slot (`ea2a1fba...`) và experimental R4.2 `.npz` chỉ đọc; Output gồm báo cáo smoke/parity trong namespace mới và số liệu throughput/VRAM phục vụ `T077`.
+- **Dependency:** `P21`.
+- **Test strategy:** Chạy Slurm GPU job thật trên UIT (cùng profile H200 MIG đã xác minh), ghi đủ job ID, exit code, tensor shapes 9/4 kênh, FP16/FP32, TF32 off, `Keep=0`, UI bytes và báo cáo parity đầy đủ; giữ nguyên chỉ đọc toàn bộ artifact Phase 4, G0 và Round 1–4.
+- **Acceptance criteria:** Đạt đầy đủ `GEN-14`, `GEN-15`: toàn bộ CPU parity đạt **bit-exact** (0 sai lệch), GPU parity đạt bit-exact hoặc (nếu khác biệt) có điều tra nguyên nhân và báo cáo được người dùng xác nhận trước khi gắn `PASS`, và báo cáo bàn giao (kèm kiểm chứng illumination ratio `Light-only`) được người dùng review trước khi mở official pilot.
+- **Artifact tái sử dụng:** Shared manifest Phase 4 C2, model lock/cache UIT, 40-slot lock và experimental R4.2 `.npz` (chỉ đọc để kiểm bit-exact compositing).
+- **Artifact phải tính lại:** Core R4.2 smoke outputs, core R4.2 parity proposals/PNGs và telemetry mới trong namespace tách biệt.
+
 ### Implementation Phase 6 — Classifier và phục hồi
 
 #### P14 — Classifier, F1, seed, sampler và schedule
@@ -280,11 +333,11 @@ Dùng lại phần khởi tạo đã kiểm ở P06. Chạy lại đầy đủ v
 
 #### P16 — Pilot tuần tự, giao slot từng đợt và config lock
 
-**Trước pilot thật.** Trong `experiments/pilot.py`, tạo `project_budget(rounds, smoke_rates) -> PilotBudget` và `check_submission(approval, request, usage) -> None`. Lập bảng theo mục 03.2 của specs, gồm baseline kế thừa, danh sách thay đổi hữu hạn toàn pilot, ảnh, lượt train, GPU-hours theo profile, trần tổng, dự phòng và quy tắc dừng. Sau khi đo throughput UIT, đề xuất số lượng slot theo trần đã dự toán, ưu tiên tập con cố định từ slot manifest. Báo độ phủ Tail/Medium, từng lớp đủ điều kiện, bốn mã yêu cầu A/B/C/D và cả hai trạng thái cờ thận trọng. Ghi lớp hoặc tình huống còn thiếu cùng giới hạn khi suy rộng lên toàn ngân sách. Khóa source/slot/noise seed dùng chung sau khi người dùng xác nhận. Trình cùng tiêu chí đánh đổi Tail F1, Medium F1, Macro-F1, tỷ lệ hoàn thành kỹ thuật và chi phí. Ghi hash, người xác nhận và thời điểm trong `experiments/locks.py`. Lệnh pilot-plan được phép xuất dự toán trước xác nhận.
+**Trước pilot thật.** Trong `experiments/pilot.py`, tạo `project_budget(rounds, smoke_rates) -> PilotBudget` và `check_submission(approval, request, usage) -> None`. Baseline khởi đầu của official pilot là kiến trúc GeoCERA tích hợp R4.2 đã qua `P22` (không mặc định G0; G0 giữ để truy vết lịch sử). Lập bảng theo mục 03.2 của specs, gồm baseline kế thừa, danh sách thay đổi hữu hạn toàn pilot (nhóm 3 phù hợp không gian tham số R4.2, giữ mở không gian hiệu chuẩn `CFG` và `Road Strength` theo từng condition, thu hẹp từ kết quả Round 1–4 và chưa chốt thêm siêu tham số ngoài baseline), ảnh, lượt train, GPU-hours theo profile, trần tổng, dự phòng và quy tắc dừng. Sau khi đo throughput UIT (generation R4.2 `P22` và classifier `P14/T056`), đề xuất số lượng và danh sách slot theo trần đã dự toán (không ấn định trước số slot), ưu tiên tập con cố định từ slot manifest. Báo độ phủ thực tế gồm Tail/Medium, lớp đủ điều kiện, A/B/C/D, hai kích thước ảnh (`1536×662`, `1030×703`), cờ thận trọng C2 bật/tắt, exposure fallback, vùng `sky`/`cloud` và `road`/`sidewalk`, vùng $u$ thấp và $u$ cao, nguồn nhiều slot và lớp nhiều mẫu synthetic (hỗ trợ Intra-class/Intra-source Pairwise LPIPS). Ghi lớp hoặc tình huống còn thiếu cùng giới hạn khi suy rộng lên toàn ngân sách. Khóa source/slot/noise seed dùng chung sau khi người dùng xác nhận. Trình cùng tiêu chí đánh đổi Tail F1, Medium F1, Macro-F1, tỷ lệ hoàn thành kỹ thuật và chi phí. Ghi hash, người xác nhận và thời điểm trong `experiments/locks.py`. Lệnh pilot-plan được phép xuất dự toán trước xác nhận.
 
 Tại submit của P05, kiểm đúng hash, ID và cấu hình candidate, trần còn lại sau thực chi và phần đã đặt trước. Đặt trước chi phí trong cùng giao dịch registry để hai job không cùng tiêu phần còn lại. Áp dụng cả retry và continuation. Sau mỗi đợt, pilot-select chỉ nhập quyết định người dùng gắn với comparison lock, kể cả khi có một candidate vượt trội. Giữ nguyên quy tắc chọn checkpoint.
 
-**Files:** `experiments/{pilot,locks}.py`, `tests/unit/test_pilot.py`, `tests/integration/test_pilot_rounds.py`; consumes P12/P13/P15.
+**Files:** `experiments/{pilot,locks}.py`, `tests/unit/test_pilot.py`, `tests/integration/test_pilot_rounds.py`; consumes P12/P13/P15/P22.
 
 **Produces:** `lock_round(round: PilotRound) -> ArtifactRef`; `lock_comparison(round: PilotRound, pools: Mapping[str, ArtifactRef]) -> MatchedSlots`; `pilot_train_specs(round: PilotRound, matched: MatchedSlots) -> list[TrainSpec]`; `advance_round(selection: PilotSelection, next_group: str) -> PilotRound`; `lock_experiment(selections: Sequence[PilotSelection], config: Config) -> ExperimentLock`.
 
@@ -308,18 +361,18 @@ Tại submit của P05, kiểm đúng hash, ID và cấu hình candidate, trần
 
 **Tests:** end-to-end fixture dùng pool kỹ thuật và quyết định ngân sách giả khi cần, GPU subset thật gắn smoke; stage/cost records có đủ provenance. API/class/mask/hash/test split sai fail trước compute. Slurm continuation tới completed phân biệt với clean stop. Commands trong runbook chỉ ghi sau chạy thật; dependency lock và profile chọn từ số đo thật.
 
-**Vận hành sau khi được giao implementation:** preflight → environment setup → GPU smoke → inventory và split ảnh độc lập → Stage 1–2 trên unique slot sources, DINOv3 trên toàn Train thật và khóa shared artifacts → người dùng duyệt dự toán và tiêu chí → pilot theo đợt và người dùng chọn candidate → final lock → kiểm tra pool chính thức và xử lý ngân sách thiếu → metric/classifier/test/report. Agent tự submit job trong phạm vi đã giao, không tự điền bất kỳ human decision nào. Code/test độc lập có thể tiếp tục khi compute dữ liệu thật đang chờ.
+**Vận hành sau khi được giao implementation:** preflight → environment setup → GPU smoke → inventory và split ảnh độc lập → Stage 1–2 trên unique slot sources, DINOv3 trên toàn Train thật và khóa shared artifacts → tích hợp Stage 3 R4.2 vào core (`P19–P22`) cùng parity 40 slot và classifier smoke (`P14–P15`) → người dùng duyệt dự toán và tiêu chí → official pilot theo đợt với baseline R4.2 và người dùng chọn candidate → final lock → kiểm tra pool chính thức và xử lý ngân sách thiếu → metric/classifier/test/report. Agent tự submit job trong phạm vi đã giao, không tự điền bất kỳ human decision nào. Code/test độc lập có thể tiếp tục khi compute dữ liệu thật đang chờ.
 
 ## Dependencies và bàn giao
 
-Luồng triển khai ưu tiên `P01 → P02 → P05 → P06 → P03 → P04`, với preflight/setup trước GPU smoke. Code inventory/split có thể phát triển độc lập khi đủ đầu vào; `P07` cần P04/P06. Sau đó `P08 → P09 → P10 → P11 → P12`; metrics P13 và classifier P14 phát triển độc lập sau các prerequisite của chúng; `P15` cần P05/P14; `P16` cần P12/P13/P15; `P17 → P18` theo dependency ghi từng package. Đây là song song kỹ thuật khi có đủ đầu vào, không yêu cầu tự spawn agent.
+Luồng triển khai ưu tiên `P01 → P02 → P05 → P06 → P03 → P04`, với preflight/setup trước GPU smoke. Code inventory/split có thể phát triển độc lập khi đủ đầu vào; `P07` cần P04/P06. Sau đó `P08 → P09 → P10 → P11 → P12 → P13` (đã hoàn tất cho kiến trúc G0 gốc). Chuỗi tích hợp Stage 3 mới chạy tuần tự `P19 → P20 → P21 → P22` từ nền `P09–P13`; trong khi đó Phase 6 classifier (`P14 → P15`) có thể phát triển độc lập ngay khi `P04/P12` đã đủ prerequisite. `P16` (official pilot) hội tụ từ `P12, P13, P15, P22`; tiếp theo `P17 → P18` theo dependency ghi từng package. Đây là song song kỹ thuật khi có đủ đầu vào, không yêu cầu tự spawn agent.
 
-Mốc đầu tiên: preflight, môi trường, GPU smoke, inventory và split ảnh độc lập đã khóa. Sau P07/P08, chạy T076 để tạo shared manifest Stage 1–2 trước pilot. Mốc giữa: ảnh pilot từng đợt, comparison lock và báo cáo tỷ lệ hoàn thành kỹ thuật và chi phí; ảnh chính thức, RQ locks, metrics/diagnostics. Mốc cuối: checkpoints/test/ba-seed report + paper cost tables và log job. Submit một job chưa phải hoàn tất experiment.
+Mốc đã qua: preflight, môi trường, GPU smoke, inventory/UI-masked split lock, shared manifest Phase 4 C2 (`T076`, `T088–T090`), Phase 5 core G0 (`P09–P13`) và thực nghiệm Generation Refinement Round 1–4. Mốc tiếp theo: hoàn tất `P19–P22` (tích hợp R4.2 vào core + parity 40 slot) và `P14–P15` (classifier + resume), sau đó mở official pilot (`T077–T078`) với baseline R4.2, chốt experiment lock, khóa pool chính thức (`T079`, `T084`), chạy Stage 4–5 và bàn giao cuối (`T080`, `T087`, `T081`). Submit một job chưa phải hoàn tất experiment.
 
 ## Kiểm tra kế hoạch trước bàn giao
 
-- Specs và các bổ sung đều có package/test tương ứng; ma trận truy vết ở cuối [tasks](tasks.md).
+- Specs và các bổ sung (gồm Architecture Revision sau Round 4) đều có package/test tương ứng; ma trận truy vết ở cuối [tasks](tasks.md).
 - Kiểu dữ liệu/schema sở hữu bởi `records.py`; package sau dùng lại interface package trước, matching helper không hard-code ablation.
-- Plan không ấn định kết quả paper, threshold pilot tối ưu hoặc GPU profile chưa đo. Danh sách và giá trị thay đổi được duyệt trước toàn pilot. Mỗi đợt chỉ áp dụng các thay đổi đó lên baseline đã chọn.
-- Đã tách model/API verification thực tế khỏi thuật toán/mock tests, tách quyết định ngân sách thật khỏi fixtures.
-- Khuyến nghị thực hiện trực tiếp theo `executing-plans` khi người dùng giao triển khai. Các file hiện tại là tài liệu để review; chưa có task implementation nào hoàn tất.
+- Plan không ấn định kết quả paper, threshold pilot tối ưu, số slot pilot cố định hoặc GPU profile chưa đo. Danh sách và giá trị thay đổi được duyệt trước toàn pilot. Mỗi đợt chỉ áp dụng các thay đổi đó lên baseline đã chọn.
+- Đã tách model/API verification thực tế khỏi thuật toán/mock tests, tách quyết định ngân sách thật khỏi fixtures, và tách thực nghiệm trong `experimental/` khỏi core integration `P19–P22`.
+- Trạng thái thực tế từng task được phản ánh trung thực trong [tasks.md](tasks.md); lượt Architecture Revision hiện tại chỉ cập nhật đồng bộ tài liệu, chưa triển khai code `P19–P22` hay chuyển Phase 6.

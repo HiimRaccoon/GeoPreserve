@@ -23,10 +23,13 @@ Giữ nguyên kiến trúc. Nếu phát hiện hai yêu cầu xung đột hoặc
 
 | Nội dung | Quyết định |
 |---|---|
-| Công việc trước mắt | Cập nhật tài liệu theo xác nhận dataset độc lập ngày 21/12/2026 |
-| Hiện trạng UIT | Chỉ có dataset; cần xây code, môi trường và artifact từ đầu |
+| Công việc trước mắt | Hoàn tất đồng bộ tài liệu sau Architecture Revision (tiếp nhận R4.2 cho Stage 3); chuẩn bị tích hợp core Stage 3 mới trước official pilot |
+| Hiện trạng UIT | Đã thiết lập môi trường, khóa dataset UI-masked và shared artifacts Phase 4 C2; Phase 5 gốc (G0) đã kiểm chứng và Refinement Round 1–4 đã hoàn tất trong namespace `experimental/` |
 | Dữ liệu đầu vào | Chỉ ảnh và label; không giả định có GPS, metadata địa điểm hoặc split cũ |
-| Kiến trúc | Đã chốt theo tài liệu gốc |
+| Kiến trúc Stage 3 | Tiếp nhận **R4.2 — Bounded Adaptive Strength** làm kiến trúc Stage 3 đề xuất mới và baseline khởi đầu cho official pilot (chưa phải cấu hình siêu tham số cuối cùng; G0 được giữ để truy vết lịch sử và khả năng tái lập). B1/B2/B3 dùng chung generation backbone Stage 3 mới |
+| Tham số nền R4.2 & Light-only | Xác nhận giữ nguyên `CFG`, `ControlNet Depth scale` và `gain` theo từng condition đúng với code thực thi R4.2 (`configs/base.json`); giữ nguyên hành vi `Light-only` của R4.2 làm baseline và ghi nhận vấn đề `illumination ratio` cần kiểm chứng trong quá trình integration; giữ không gian hiệu chuẩn `CFG` và `Road Strength` theo từng condition trong diffusion pilot (chưa chốt thêm hyperparameter) |
+| Tiêu chí Parity R4.2 | CPU parity yêu cầu **bit-exact** (0 sai lệch). GPU parity **ưu tiên bit-exact**; nếu có khác biệt phải điều tra rõ nguyên nhân và báo cáo người dùng trước khi xác nhận `PASS` |
+| Trạng thái triển khai Stage 3 | Phase 5 core gốc (G0) đã kiểm chứng; Round 1–4 đã hoàn tất trong `src/geocera/experimental/`; tích hợp kiến trúc R4.2 vào core (`P19–P22`) đang chờ triển khai |
 | Dataset gốc | Người dùng xác nhận ngày 21/12/2026 rằng không có ảnh trùng, mỗi ảnh độc lập. Bỏ bước phát hiện, gộp nhóm và duyệt ảnh trùng trước split |
 | UI Masking | Mẫu được duyệt ngày 22/12/2026. Che UI trên toàn dataset trước khi phát hành khóa split chính thức. Giữ nguyên phân bổ tập, image ID và slot đã chốt |
 | C2 và routing | Caution chỉ giới hạn đường/vỉa hè khi margin ≤0. Bỏ Covered Scene khỏi routing. Giữ ngưỡng diện tích edit và inpaint 5% |
@@ -34,7 +37,7 @@ Giữ nguyên kiến trúc. Nếu phát hiện hai yêu cầu xung đột hoặc
 | Pilot | Sinh thử từ Train, đánh giá phân loại trên Validation; ưu tiên Tail F1 và Medium F1 |
 | So sánh classifier pilot | Dùng giao slot hợp lệ kỹ thuật của các candidate trong cùng đợt. Báo tỷ lệ hoàn thành riêng từng candidate trước khi lấy giao |
 | Pilot tuning | Thử tuần tự từng nhóm tham số, không Cartesian Product; được dùng một seed classifier cố định, chính thức vẫn ba seed |
-| Chẩn đoán ablation | Bổ sung phân tích các slot cùng executed condition và global gain giữa B1/B2/B3; không thêm lượt train |
+| Chẩn đoán ablation | Bổ sung phân tích các slot cùng executed condition và global gain giữa B1/B2/B3, cùng chẩn đoán thay đổi quyền/strength/active steps theo lớp ngữ nghĩa, Tail/Medium và trạng thái StreetCLIP; không thêm lượt train |
 | Computational Cost | Báo thời gian từng stage, thời gian sinh trung bình/ảnh, peak VRAM và tổng GPU-hours |
 | Test | Độc lập hoàn toàn với pilot và lựa chọn tham số; chỉ đánh giá cuối cùng |
 | Khóa tham số | Thực hiện sau pilot, trước experiment chính thức; dùng chung cho các ablation |
@@ -75,7 +78,7 @@ Sau khi người dùng review specs và yêu cầu triển khai, agent thực hi
 
 ## Implementation Phases
 
-18 work package được tổ chức thành 8 phase triển khai dưới đây. Các phase này chỉ sắp xếp việc xây và kiểm chứng phần mềm, giữ nguyên Stage 0–5 và ma trận thí nghiệm. Thứ tự chuẩn bị UIT và môi trường phải hoàn tất trước mọi GPU smoke. Job dữ liệu thật chạy khi code và các artifact đầu vào cần thiết đã đạt kiểm tra.
+22 work package (18 package ban đầu `P01–P18` và 4 package tích hợp tinh chỉnh Stage 3 `P19–P22` thuộc Phase 5) được tổ chức thành 8 phase triển khai dưới đây. Các phase này chỉ sắp xếp việc xây và kiểm chứng phần mềm, giữ nguyên Stage 0–5 và ma trận thí nghiệm. Thứ tự chuẩn bị UIT và môi trường phải hoàn tất trước mọi GPU smoke. Job dữ liệu thật chạy khi code và các artifact đầu vào cần thiết đã đạt kiểm tra.
 
 | Implementation Phase | Work packages | Đầu ra cần đạt |
 |---|---|---|
@@ -83,10 +86,10 @@ Sau khi người dùng review specs và yêu cầu triển khai, agent thực hi
 | 2. Chuẩn bị UIT và kiểm tra khả thi GPU | P05, P06 | Preflight thật → tạo môi trường/cache → GPU smoke. Có log model và diffusion trước khi chạy dữ liệu lớn. |
 | 3. Khóa dữ liệu | P03, P04 | Inventory hợp lệ và split/slot theo ảnh độc lập đã khóa. |
 | 4. Shared artifacts Stage 1–2 | P07, P08 | Chạy train thật, lưu mask, embedding/prototype/confuser, điểm vùng/cờ và depth nguồn với hash hợp lệ. |
-| 5. Sinh ảnh, khóa pool và metric | P09, P10, P11, P12, P13 | Các lệnh sinh/khóa pool/metric và diagnostics được kiểm chứng. |
-| 6. Classifier và phục hồi | P14, P15 | Smoke batch 128, forward/backward/optimizer step đạt, cùng checkpoint/resume và Test evaluator đã kiểm thử. |
-| 7. Điều phối pilot và báo cáo | P16, P17 | Ngân sách, tiêu chí, mốc xác nhận và báo cáo sẵn sàng trước pilot thật. |
-| 8. Kiểm thử toàn tuyến và vận hành thí nghiệm | P18 | End-to-end đạt, chạy pilot/chính thức qua các mốc quyết định đã thống nhất. |
+| 5. Sinh ảnh, khóa pool, metric và tích hợp R4.2 | P09–P13 (core G0 đã xác minh), P19–P22 (tích hợp R4.2 vào core — pending) | Các lệnh sinh/khóa pool/metric/diagnostics gốc đã xác minh; tích hợp cấu hình phiên bản hóa, strength map B1/B2/B3, smoothing, Differential Diffusion, light-aware compositing, cache migration, smoke UIT và parity R4.2 trên 40 slot khóa trước official pilot. |
+| 6. Classifier và phục hồi | P14, P15 | Smoke batch 128, forward/backward/optimizer step đạt, cùng checkpoint/resume và Test evaluator đã kiểm thử. Có thể phát triển độc lập khi prerequisite đã đủ. |
+| 7. Điều phối pilot và báo cáo | P16, P17 | Ngân sách, tiêu chí, mốc xác nhận và báo cáo sẵn sàng trước official pilot (với baseline R4.2 đã tích hợp). |
+| 8. Kiểm thử toàn tuyến và vận hành thí nghiệm | P18 | End-to-end đạt, chạy official pilot và ma trận chính thức qua các mốc quyết định đã thống nhất. |
 
 ## Phạm vi và điều kiện hoàn tất
 
@@ -198,11 +201,13 @@ Cờ chung dùng C2 ở IV.4. Chỉ margin không dương giới hạn đường
 
 B1 dùng trần ngữ nghĩa và cờ chung, không dùng quyết định theo điểm từng vùng. B2 dùng target-only, B3 dùng contrastive; lưu chung artifact điểm để tái sử dụng.
 
-### 5. Stage 3 — Lập route, diffusion và ghép ảnh
+### 5. Stage 3 — Lập route, bản đồ cường độ thích ứng, Differential Diffusion và ghép ảnh
 
-#### Mask và route
+> **Phân biệt trạng thái triển khai:** Core hiện hành (`src/geocera/generation/`, `src/geocera/models/diffusion.py`) triển khai kiến trúc gốc G0 (global strength trên $E=L\cup R$) và đã được kiểm chứng ở Phase 5 gốc. Kiến trúc cập nhật **R4.2** đã được kiểm chứng ở namespace thử nghiệm (`src/geocera/experimental/round3.py`, `src/geocera/experimental/round4.py`) trên 40 slot B3 khóa; việc tích hợp vào core (`P19–P22`) đang ở trạng thái **pending** và phải hoàn tất cùng kiểm thử parity trước official pilot.
 
-Tạo ba mask rời nhau `K/L/R` phủ kín ảnh gốc. Quyền cuối là mức thấp nhất của trần theo đối tượng/điều kiện, cờ chung và bằng chứng vùng; B1 bỏ thành phần cuối. T1, người, xe, núi, đất và vùng chưa biết luôn Keep. Mặt tiền/cây tối đa Light only. Trời/mây được Inpaint; đường/vỉa hè chỉ được Inpaint ở B/C/D khi các giới hạn khác cho phép.
+#### Mask, route và effective diffusion support
+
+Tạo ba mask rời nhau `K/L/R` phủ kín ảnh gốc. Quyền cuối là mức thấp nhất của trần theo đối tượng/điều kiện, cờ chung (C2 & uninformative) và bằng chứng vùng; B1 bỏ thành phần cuối. T1, người, xe, núi, đất, vùng chưa biết và toàn bộ UI đã che luôn Keep. Mặt tiền/cây tối đa Light only. Trời/mây được Inpaint; đường/vỉa hè chỉ được Inpaint ở B/C/D khi các giới hạn khác cho phép.
 
 Trừ toàn bộ UI đã che khỏi L/R, vùng bị blur và mọi mask đối chứng. Mẫu đối chứng lấy đều trên tập độ dịch còn hợp lệ. Sau gain và sau ghép, giữ nguyên byte RGB từ ảnh nguồn đã che trên UI, kể cả T và exposure fallback. Kiểm điều này sau khi đọc lại PNG synthetic.
 
@@ -210,23 +215,43 @@ Lập yêu cầu A/B/C/D theo vòng và cân bằng đúng V.2. Mỗi nguồn ta
 
 Nếu một pixel có nhiều vùng cùng quyền Light only, chọn detector score cao nhất rồi region ID nhỏ nhất khi bằng điểm. Detector score chỉ dùng để phân xử tất định. Mỗi pixel `L` thuộc đúng một `L_i`. Tính hệ số $h_i$ trên mask đã phân tách và bỏ qua mask rỗng.
 
-Kiểm tra diện tích `E = L ∪ R`, diện tích loại vùng thuộc R, điều kiện sáng của D và khả năng còn pixel sau đưa về latent. Điều kiện sáng của D là $\operatorname{median}(Y\prime)>0.25$, tính trên toàn ảnh nguồn trước gain. Tính $Y\prime=0.2126R\prime+0.7152G\prime+0.0722B\prime$ từ sRGB chuẩn hóa về $[0,1]$. Exposure gain và Light only fusion đều dùng RGB tuyến tính. Các ngưỡng khởi đầu theo V.2. Thử mã khác theo hoán vị nguồn đã lưu; chỉ chọn exposure fallback khi không có điều kiện khả thi trước sinh. Không dùng ảnh sinh xấu, lỗi GPU hoặc điểm metric thấp làm lý do đổi route.
+Kiểm tra diện tích `E = L ∪ R`, diện tích loại vùng thuộc R, điều kiện sáng của D và khả năng còn pixel sau đưa về latent. Điều kiện sáng của D là $\operatorname{median}(Y')>0.25$, tính trên toàn ảnh nguồn trước gain với $Y'=0.2126R'+0.7152G'+0.0722B'$ từ sRGB chuẩn hóa về $[0,1]$. Exposure gain và Light only fusion đều dùng RGB tuyến tính. Ngưỡng tối thiểu của E và R đúng loại đều là 5%. Covered Scene chỉ phục vụ phân tích. Thử mã khác theo hoán vị nguồn đã lưu; chỉ chọn exposure fallback khi không có điều kiện khả thi trước sinh.
 
-Ngưỡng tối thiểu của E và R đúng loại đều là 5%. Covered Scene chỉ phục vụ phân tích.
+**Phân biệt routing eligibility với effective diffusion support:** Routing quyết định dựa trên bản đồ quyền `K/L/R`. Sau khi xây dựng Strength Map và hạ độ phân giải sang lưới latent $S_{\mathrm{lat}}$, nếu một slot có `route == "diffusion"` nhưng $\max(S_{\mathrm{lat}}) \le 0$ (ví dụ mọi vùng $R$ là mặt đường có $u_i = \tau_{\mathrm{light}}$ hoặc bị triệt tiêu dưới ngưỡng nhiễu $10^{-5}$ ở lưới latent), hệ thống xử lý đây là trường hợp biên có kiểm soát: ghi `effective_active_steps = 0`, `zero_effective_support = true`, bỏ qua vòng lặp U-Net và trả ảnh tham chiếu $b_a$ ở nhánh diffusion (không tự chuyển sang `exposure_only` do ảnh xấu, lỗi inference hay điểm metric thấp).
 
-#### Sinh và ghép
+#### Chính sách cường độ theo phương pháp (Bounded Adaptive Strength — R4.2)
 
-- Dùng SD1.5 Inpainting 9 kênh, ControlNet Depth và Depth Anything V2 theo đúng V.3. Kiểm tra tương thích tensor 4/9 kênh bằng smoke run thực tế trước chạy hàng loạt.
-- Dùng đúng scheduler DPM-Solver++ và số bước hoạt động từng mã. Khóa cả scheduler config đã resolve và phiên bản thư viện để tránh thay đổi ngầm do mặc định.
-- Prompt không có tên quốc gia; kiểm tra bằng tokenizer thật không bị cắt quá 77 token.
-- Giữ nguyên độ phân giải gốc; reflection-pad phải/dưới tới bội 8. Mask sửa pad 0, mask Keep pad 1; crop pad sau decode. Không tự resize để vừa VRAM.
-- Tính ảnh tham chiếu `b_a` bằng gain trong RGB tuyến tính. Vùng K lấy chính xác byte sRGB 8 bit của `b_a` sau ghép. Vùng L chỉ nhận tỷ lệ độ sáng thấp tần trong khoảng 0,80–1,20; không lấy texture sinh. Vùng R nhận ảnh đề xuất, feather biên đúng công thức gốc.
-- U-Net/ControlNet/text encoder FP16, VAE và ghép pixel FP32; phần còn lại FP32, tắt TF32. Tất cả model Stage 1–4 đóng băng.
-- Lưu PNG lossless cùng kích thước nguồn, đọc lại để kiểm chứng. T chỉ lấy `b_a` theo gain thực thi của slot B3, không chạy diffusion. Khi B3 fallback, T vẫn tham chiếu đúng gain đó.
+Cấu hình Stage 3 phải phiên bản hóa tường minh (`generation_mode`: `legacy_global_g0` để giữ khả năng tái lập G0, và `adaptive_differential_r4_2` cho kiến trúc hiện hành). Trong `adaptive_differential_r4_2`, cả **B1, B2 và B3 dùng chung toàn bộ backbone và siêu tham số Stage 3** (semantic bounds, $\gamma$, smoothing, Differential Diffusion, scheduler, prompt G1, per-condition CFG `[6.5, 7.0, 7.0, 7.5]`, ControlNet depth scale `[0.85, 0.90, 0.90, 1.00]`, exposure gain `[0.80, 0.68, 0.42, 0.18]` và light-aware compositing):
 
-#### Kết thúc Stage 3
+- **B1 (Semantic Prior):** không truy cập $u_i^{(2)}$ hay $u_i^{(3)}$; gán tường minh $s_i = s_{\max}(c_i)$ cho mọi vùng $R$ hợp lệ (chính sách semantic-only, không phải missing-evidence fallback).
+- **B2 (Target-Only Evidence):** chỉ đọc $u_i^{(2)}$ cho cả quyền vùng và điều biến cường độ; cấm đọc $u_i^{(3)}$.
+- **B3 (Full GeoCERA):** chỉ đọc $u_i^{(3)}$ cho cả quyền vùng và điều biến cường độ.
+- **Công thức cho vùng $i \in R$ của B2/B3:** $u_{\mathrm{norm},i} = \operatorname{clip}(u_i / \tau_{\mathrm{light}}, 0, 1)$ với $\tau_{\mathrm{light}} = 0.5$ (khớp `light_boundary` Stage 2), và $s_i = s_{\min}(c_i) + (s_{\max}(c_i) - s_{\min}(c_i)) \cdot (1 - u_{\mathrm{norm},i})^\gamma$ với $\gamma = 1.0$.
+- **Khoảng chặn ngữ nghĩa khởi đầu (trước smoothing):** `sky`: `[0.45, 0.80]`, `cloud`: `[0.45, 0.80]`, `road`: `[0.00, 0.35]`, `sidewalk`: `[0.00, 0.30]`; `Keep`, `Light only`, UI và mọi nhãn ngoài danh sách luôn có strength `0.00`.
+- **Xây dựng bản đồ mức pixel $S_{\mathrm{raw}}$ (FP32, kích thước $H \times W$):** chỉ áp dụng trên pixel $R$; khi nhiều vùng $R$ giao nhau lấy giá trị nhỏ nhất (bảo thủ). Mọi pixel ngoài $R$ nhận chặt `0.0`.
+- **Runtime validation — phân biệt missing evidence hợp lệ và lỗi dữ liệu:** Stage 2 đã hạ vùng `too_small`/`insufficient_controls` xuống tối đa `light_only`. Nếu một vùng có `na_reason` hợp lệ xuất hiện ở bước tính strength của B2/B3, không được mặc định $u=0$ mà phải dùng fallback bảo thủ $u_{\mathrm{norm}}=1.0 \Rightarrow s_i=0.0$. Ngược lại, nếu $u_i$ là `NaN`, `Inf` hoặc `None` khi `na_reason is None` trên vùng `inpaint` của B2/B3, validator **bắt buộc ném lỗi thực thi** (không được âm thầm gán `0.0` để che giấu lỗi).
 
-Kiểm tra file, nhãn, kích thước, finite và trùng pixel. Sửa lỗi kỹ thuật và chạy lại đúng cấu hình. Slot không có đầu ra hợp lệ và duy nhất được ghi `unfilled`. Pool được chốt theo [quy tắc khóa pool](#pilot-and-pools).
+#### Làm mượt không gian Neumann và Differential Diffusion
+
+- **Neumann Zero-Flux Spatial Smoothing ($S_{\mathrm{raw}} \to S_{\mathrm{smooth}}$):** áp dụng stencil 5 điểm (lân cận 4-liên thông) với $\alpha = 0.24$ trong hai loại miền độc lập được dựng **theo đúng bản đồ quyền của từng phương pháp $m \in \{\text{B1}, \text{B2}, \text{B3}\}$** (không dùng lẫn quyền B3 cho B1/B2): (i) miền hợp nhất $M_{\mathrm{sky}}^{(m)} = (\text{sky}\cup\text{cloud})\cap R^{(m)}$ với `sky_steps = 600`, và (ii) từng đối tượng đường/vỉa hè theo `parent_region_id` trên $M_p^{(m)} = (\text{parent}_p \cap R^{(m)})\setminus M_{\mathrm{sky}}^{(m)}$ với `road_steps = 160`. Biên ngoài miền có thông lượng bằng 0; bắt buộc kiểm chứng $\max_{p\notin R^{(m)}} S_{\mathrm{smooth}}(p) == 0.0$ và không làm suy yếu biên địa lý, T1, `Keep`, `Light only` hay UI.
+- **Mask và hình học latent:** giữ nguyên độ phân giải gốc (`1536×662 → 1536×664`, `1030×703 → 1032×704`); reflection-pad cạnh phải/dưới cho $b_a$ và depth; constant-pad $S_{\mathrm{smooth}}$ bằng `0.0`, $M_{\mathrm{edit}} = (S_{\mathrm{smooth}} > 0)$ bằng `False` và `keep` bằng `True`. Không tự resize khi thiếu VRAM.
+- **Hợp đồng Differential Diffusion:**
+  - Hạ $S_{\mathrm{smooth}}$ đã pad về lưới latent $(H'/8, W'/8)$ bằng nội suy `mode="area"`, đưa giá trị $\le 10^{-5}$ về `0.0` để thu $S_{\mathrm{lat}}$.
+  - Dùng SD1.5 Inpainting 9 kênh (`4` latent nhiễu + `1` mask nhị phân $M_{\mathrm{lat}}=(S_{\mathrm{lat}}>0)$ + `4` `masked_latent = VAE(b_a * (1 - M_edit))`) và ControlNet Depth 4 kênh (`guess_mode=False`), DPM-Solver++ với $N=50$ bước lưới trước khi áp strength.
+  - Tính $s_{\mathrm{top}} = \max(S_{\mathrm{lat}})$, $N_{\mathrm{act}} = \max(1, \lfloor N \cdot s_{\mathrm{top}} \rfloor)$ (hoặc `0` nếu $s_{\mathrm{top}}\le 0$), cắt lịch từ chỉ số $N - N_{\mathrm{act}}$, ngưỡng kích hoạt bước $k$ là $\tau_k = (N_{\mathrm{act}} - k)/N$ và mask hoạt động $A_k = (S_{\mathrm{lat}} \ge \tau_k - 10^{-6})$. Ghi nhận đúng quy tắc làm tròn: ở $N=50$, $s=0.45$ đồng nhất cho `22` bước hoạt động (không phải `23`), và ghi tách biệt `pixel_max_active_steps`, `inpaint_mean_steps` với `latent_active_steps`.
+  - Dùng một tensor nhiễu chuẩn $\epsilon$ duy nhất từ `noise_seed`; ở bước $k < N_{\mathrm{act}}-1$ ghim vùng chưa kích hoạt bằng $z^{(k+1)} = A_k \odot \hat{z}^{(k+1)} + (1 - A_k) \odot \operatorname{add\_noise}(z_0, \epsilon, t_{k+1})$, sau bước cuối ghim $z^{(N_{\mathrm{act}})} = M_{\mathrm{lat}} \odot \hat{z}^{(N_{\mathrm{act}})} + (1 - M_{\mathrm{lat}}) \odot z_0$. Bắt buộc kiểm thử hồi quy trường hợp biên $0 < S_{\mathrm{lat}} < \tau_{N_{\mathrm{act}}-1} = 1/N$ (strength dương vượt $10^{-5}$ nhưng nhỏ hơn ngưỡng kích hoạt cuối cùng), đối chiếu tường minh hành vi giữa `mask_any` ($M_{\mathrm{lat}}$) và `active_k` ($A_{N_{\mathrm{act}}-1}$) tại bước khử nhiễu cuối cùng.
+  - U-Net/ControlNet/text encoder FP16; VAE, chuẩn bị Strength Map, ghép pixel và metric FP32; tắt TF32. Tất cả model Stage 1–4 đóng băng.
+  - Prompt G1 không chứa tên quốc gia; kiểm chứng bằng tokenizer SD1.5 thật dưới giới hạn 77 token cho cả positive và negative theo từng điều kiện.
+  - Lưu ý biên khối latent $8\times 8$: vì nội suy `area` gộp pixel trong ô $8\times 8$, ô latent vắt biên `R/K` hoặc `R/L` có $S_{\mathrm{lat}} > 0$ nên không khẳng định bất biến tuyệt đối ở không gian latent; tính chất `Keep pixel error == 0` được đảm bảo bắt buộc tại bước ghép pixel cuối cùng.
+
+#### Light-aware Compositing và kết thúc Stage 3
+
+- Tính ảnh tham chiếu `b_a` bằng gain trong RGB tuyến tính; mọi phép ghép chạy trong RGB tuyến tính FP32.
+- Vùng `L` tính tỷ số độ sáng thấp tần $h_i \in [0.80, 1.20]$ riêng trên từng `L_i` không rỗng; không nhận texture sinh trực tiếp.
+- **Biên địa lý vs biên lưới XAI $3\times 3$:** biên địa lý dùng bán kính $r = \max(2, \operatorname{round}(0.004\min(H, W)))$ (`3px`). Tại biên nhân tạo của lưới XAI $3\times 3$ giữa các ô thuộc cùng `parent_region_id` (`tile is not None`), tính khoảng cách geodesic 8-liên thông trong `R ∩ parent_mask` tới bán kính $r_{\mathrm{grid}} = 24\text{ px}$: biên `R–K` làm mềm về `b_a` (`T`), biên `R–L` lan truyền $h_i$ từ ô `L` kề biên để làm mềm về ảnh tham chiếu nhận thức ánh sáng $\operatorname{clip}(h_{\mathrm{prop}}\, b_a, 0, 1)$ và dùng cầu nối `R–L` cùng đối tượng cha để tránh sụt về `b_a` thô dọc đường cắt. Tuyệt đối không rò rỉ qua biên đối tượng địa lý, T1, `Keep` hay UI.
+- **Chính sách `Light-only` ($L$) dưới $S_L = 0$ (đã xác nhận làm baseline):** Vì Differential Diffusion đặt $S_L = 0$ (vùng `L` không bị che trong `masked_latent` và bị ghim về $z_0$), proposal $z$ trong vùng `L` hầu như trùng `b_a` ngoài sai lệch VAE nhỏ và phần lan biên khối $8\times 8$, khiến $h_i \approx 1.0$. Giữ nguyên hành vi `Light-only` của R4.2 làm baseline tích hợp, đồng thời bắt buộc kiểm chứng và ghi nhận định lượng phân bố illumination ratio $h_i$ trong quá trình integration (`T095`, `T102`).
+- Chuyển sRGB 8 bit, chép trực tiếp byte `b_a` lên toàn bộ `K` và byte ảnh nguồn đã che lên UI, lưu PNG lossless cùng kích thước nguồn và đọc lại kiểm chứng `Keep pixel error == 0`, bảo toàn UI, kích thước, nhãn, pixel hữu hạn và trùng pixel. T chỉ lấy `b_a` theo gain thực thi của slot B3, không chạy diffusion.
+- Sửa lỗi kỹ thuật và chạy lại đúng cấu hình. Slot không có đầu ra hợp lệ và duy nhất được ghi `unfilled`. Pool được chốt theo [quy tắc khóa pool](#pilot-and-pools).
 
 ### 6. Stage 4 — Sáu metric mô tả ảnh
 
@@ -237,6 +262,8 @@ Fit bản sao 768×384 khi tính LPIPS; giữ nguyên file pool. Mỗi cặp kh�
 Keep pixel error so với `b_a` sau gain, sau khi ghi/đọc PNG, mong đợi bằng 0. T và exposure fallback không có K cho metric này, ghi NA và kiểm tra riêng ảnh bằng tham chiếu. Depth consistency dùng miền hợp lệ ngoài trời/mây nguồn, chuẩn hóa riêng P2–P98 theo mục VI; miền rỗng hoặc khoảng không dương ghi NA.
 
 Real Only không có sáu metric augmentation. Stage 4 không sửa manifest, không chọn ảnh và không kích hoạt tái sinh. Một pool chỉ tính metric một lần, không nhân theo ba seed classifier.
+
+Các chỉ số bổ sung như `LPIPS(T → Synthetic)`, `grid_residual`, `road_texture_ratio`, `strength_distribution` và `active_denoising_steps` chỉ là công cụ chẩn đoán Stage 3; chúng không thay thế sáu metric chính thức ở trên và không được dùng để lọc ảnh hay tái sinh sau khi pool đã khóa.
 
 ### 7. Stage 5 — Classifier và đánh giá
 
@@ -262,14 +289,14 @@ Giữ nguyên split, nhóm lớp trước augmentation, training protocol, check
 | Phương án | Pool train bổ sung | Vai trò |
 |---|---|---|
 | Real Only | Không có | RQ1 |
-| T | Exposure theo B3 | RQ2 |
-| B1 | Semantic prior + cờ chung | RQ2 |
-| B2 | B1 + target-only theo vùng | RQ2 |
-| B3 | Semantic prior + target–confuser theo vùng | RQ1 và RQ2 |
+| T | Exposure theo gain thực thi B3, không diffusion | RQ2 |
+| B1 | Semantic prior + cờ chung + Stage 3 R4.2 dùng chung với $s_i = s_{\max}(c_i)$ trên $R$ (không đọc $u$) | RQ2 |
+| B2 | Stage 3 R4.2 dùng chung + $u_i^{(2)}$ (target-only) cho cả phân quyền $K/L/R$ và điều biến strength | RQ2 |
+| B3 | Stage 3 R4.2 dùng chung + $u_i^{(3)}$ (target–confuser) cho cả phân quyền $K/L/R$ và điều biến strength | RQ1 và RQ2 |
 
 RQ1 dùng toàn bộ B3 hợp lệ và duy nhất. RQ2 dùng giao slot hợp lệ của T/B1/B2/B3, cùng source/class/slot. Mỗi pool cố định qua ba seed. Bảng chính có 15 lượt nếu B3 dùng chung manifest và 18 lượt nếu cần hai manifest B3. Additional Experiments thêm 9 lượt, đưa tổng lên **24–27 lượt classifier chính thức**, chưa tính benchmark SOTA và pilot.
 
-Báo tác động XAI bằng thay đổi quyền pixel K/L/R, route và fallback theo các cặp B1–B2/B2–B3 trên đầu ra hợp lệ kỹ thuật; phân tầng Tail/Medium và StreetCLIP đoán sai. Lưu dữ liệu theo từng phương pháp để phân tích trên tập slot hợp lệ tương ứng, kể cả ngoài giao RQ2.
+Báo chẩn đoán tác động XAI trên cùng slot giữa B1–B2, B2–B3 và B1–B3 trên đầu ra hợp lệ kỹ thuật (kể cả ngoài giao RQ2, không tạo thêm lượt train classifier): thay đổi quyền pixel `K/L/R`, thay đổi strength và tỷ lệ pixel `R` có điều biến strength thực sự ($s_i < s_{\max}(c_i)$), số bước khử nhiễu hiệu dụng (`latent_active_steps`, `inpaint_mean_steps`), phân bố strength theo lớp ngữ nghĩa (`sky`, `cloud`, `road`, `sidewalk`), tỷ lệ đổi `executed_condition`, đổi `gain` và chuyển sang `exposure_only` fallback; phân tầng đầy đủ theo **Tail / Medium** và theo nhóm **StreetCLIP đoán đúng / đoán sai**. Lưu ý: `B1 → B2` đo đóng góp tổng hợp của bằng chứng target-only qua cả phân quyền và strength modulation; biến thể thực nghiệm `R4.1` không tương đương `B1`.
 
 #### Chẩn đoán bổ sung khi cùng điều kiện và global gain
 
@@ -333,14 +360,15 @@ Các trường dưới đây là tối thiểu, không phải ví dụ dữ li�
 | Prototype/confuser | `class_id`, `prototype_path`, `embedding_config_hash`, top 5 ID/cosine, `confuser_id`, `gap`, `weak_flag`, lý do |
 | Region scores | `source_id`, `region_id`, mask hiệu lực, vị trí dịch và IoU của từng mask đối chứng với mask gốc, cosine gốc/blur, `I_b2`, `I_b3`, `tau_b2`, `tau_b3`, `u_b2`, `u_b3`, evidence level và lý do không tính |
 | Source flags | `source_id`, top 1 StreetCLIP, margin, `caution_flags`, `all_scores_uninformative`, lý do |
-| Generation | `output_id`, `slot_id`, `method`, `phase`, source hash, requested/executed condition, route, gain, seed, prompt, resolved config, mask paths/hashes/areas, depth reference, output path/hash, trạng thái kỹ thuật và số lần chạy |
+| Proposal cache | `proposal_key`, `algorithm_version`, `generation_mode`, `method`, `model_revisions`, `depth_sha256`, `noise_seed`, `executed_condition`, `gain`, `base_pixel_hash`, `strength_map_hash` (hoặc `edit_mask_hash` ở G0 legacy), `strength_policy`, `smoothing_config`, `differential_config`, `scheduler_config`, `resolved_prompt`, `resolved_negative`, `proposal_sha256`, `observed` (`latent_active_steps`, `unet_input`, `controlnet_input`, `token_lengths`, `dtypes`, `tf32`) |
+| Generation | `output_id`, `slot_id`, `method`, `phase`, `algorithm_version`, `generation_mode`, `compositing_version`, `proposal_key`, `proposal_sha256`, source hash, requested/executed condition, route, gain, seed, resolved prompt/negative, resolved config, `mask_path`/`mask_sha256`/areas, `strength_map_hash`, `pixel_max_active_steps`, `latent_active_steps`, `inpaint_mean_steps`, `zero_effective_support`, depth reference, `keep_pixel_error`, output path/hash/pixel hash, trạng thái kỹ thuật và số lần chạy |
 | Eligible augmentation | output/slot/source/class ID, hash ảnh, gain/route/condition, hash kết quả kiểm tra kỹ thuật và lock hash. Chỉ chứa đầu ra hợp lệ và duy nhất |
 | Training manifest | `sample_id`, `class_id`, `sample_type`, đường dẫn/hash ảnh, source/slot nếu là augmentation; bao gồm toàn bộ train thật |
 | LA prior lock | Hash train manifest, thứ tự 124 class ID, số bản ghi từng lớp, tổng số bản ghi, vector prior, `tau` và loss config hash |
 | Photometric pool lock | Hash pool B3 của RQ1, khóa layout UI, danh sách class/source/slot thực nhận, hash đầu vào/PNG, seed và phép biến đổi theo thứ tự, kết quả kiểm tra kỹ thuật và train-manifest hash |
 | Image metric record | metric name/version, pool hash, source/output hoặc pair ID, value, `na_reason`, group/class/source và aggregation unit |
 | Pilot comparison | `round_id`, `parameter_group`, `baseline_config_hash`, candidate IDs, hashes của các pool hợp lệ, matched slot IDs/hash, per-class counts/lost slots, train-manifest hashes, classifier seed và tử số và mẫu số tỷ lệ hoàn thành |
-| Ablation diagnostic subset | method pair hoặc all-three, input hashes, matched slot IDs/hash, executed condition, global gain, phạm vi pool và giao slot, route, counts/coverage và lý do không ghép |
+| Ablation diagnostic subset | method pair hoặc all-three, input hashes, matched slot IDs/hash, executed condition, global gain, phạm vi pool và giao slot, route, permission/strength/active-step deltas, phân bố strength theo lớp ngữ nghĩa, tỷ lệ pixel điều biến, Tail/Medium và trạng thái StreetCLIP, counts/coverage và lý do không ghép |
 | Train run | phase, seed, hashes split/train/config/environment, epoch/step, checkpoint references, best score/epoch, run status |
 | Test result | run ID, best-checkpoint hash, test-manifest hash, confusion matrix, F1/support, evaluation ID và trạng thái hoàn tất |
 | Computational cost | `event_id`, phase/stage/method/candidate/run/shard, job ID/attempt, parent event, start/end/status, wall/model-load/compute/I/O seconds, device count/model/MIG profile, peak allocated/reserved VRAM bytes, generated/attempted image counts, allocated GPU-seconds và cách đo/missing reason |
@@ -365,9 +393,9 @@ Mỗi artifact có khóa từ hash đầu vào trực tiếp đã xác minh, rev
 | Ngưỡng bằng chứng hoặc cờ | Cosine và đối chứng thô nếu vùng không đổi | Stage 2 suy lại mức bằng chứng/cờ, Stage 3 tính lại quyền liên quan từng phương án |
 | Ngưỡng diện tích, điều kiện khả thi | Stage 1–2 và depth nguồn | Stage 3 tính lại route, mask và gain thực thi cho từng slot |
 | Depth model hoặc chuẩn hóa depth | Stage 1–2 và route độc lập | Depth, diffusion phụ thuộc, depth consistency Stage 4 |
-| Prompt sinh, strength, CFG, depth scale, scheduler, noise hoặc model sinh | Stage 1–2, depth, route không đổi | Stage 3 sinh lại đề xuất bị ảnh hưởng. Đổi gain phải tính lại ảnh tham chiếu, đầu vào diffusion và T nếu gain B3 đổi |
-| Quy tắc phân xử giữa các vùng cùng Light only | Stage 1–2, quyền K/L/R và đề xuất diffusion nếu mask E, route và toàn bộ khóa proposal giữ nguyên | Phân tách lại các mask $L_i$, tính lại $h_i$, ghép và kiểm tra PNG |
-| Chỉ thay ghép/feather | Đề xuất đã lưu nếu đúng khóa | Ghép và kiểm tra lại PNG ở Stage 3 |
+| Prompt sinh, negative, strength policy (`s_min`/`s_max`/`gamma`/`tau_light`), thuật toán/phiên bản Stage 3 (`generation_mode`), cấu hình smoothing, cấu hình Differential Diffusion, CFG, depth scale, scheduler, noise hoặc model sinh | Stage 1–2, depth, route không đổi; trên từng slot, nếu `strength_map_hash` ($S_{\mathrm{smooth}}$) cùng mọi phụ thuộc proposal khác trùng khớp tuyệt đối thì tái sử dụng proposal đã xác minh | Tính lại Strength Map; sinh lại proposal bị ảnh hưởng dưới `proposal_key` mới và ghép lại PNG. Đổi `gain` phải tính lại ảnh tham chiếu $b_a$, đầu vào diffusion và T nếu gain B3 đổi. Cache proposal của G0 và R4.2 tách khóa tuyệt đối và không bao giờ nhận nhầm |
+| Quy tắc phân xử giữa các vùng cùng Light only | Stage 1–2, quyền K/L/R, $S_{\mathrm{smooth}}$ và proposal `.npz` đã lưu khi toàn bộ khóa proposal giữ nguyên | Phân tách lại các mask $L_i$, tính lại $h_i$, ghép và kiểm tra PNG |
+| Chỉ thay compositing (`compositing_version`, bán kính feather địa lý/lưới 24px, `light_aware`) | Toàn bộ Stage 1–2, depth, $S_{\mathrm{smooth}}$ và proposal `.npz` đã lưu đúng `proposal_key` | Chỉ chạy lại bước ghép, kiểm tra `Keep pixel error == 0`, UI và hash PNG ở Stage 3 (0 lượt diffusion mới) |
 | Kết quả hoặc cấu hình kiểm tra kỹ thuật | PNG, nếu identity sinh không đổi | Danh sách slot hợp lệ, giao slot, tỷ lệ hoàn thành, manifest và báo cáo phụ thuộc |
 | Metric hoặc bộ lọc chẩn đoán | Pool, classifier và metric độc lập | Stage 4 hoặc báo cáo tương ứng, không sinh hay train lại |
 | Seed hoặc cấu hình classifier | Stage 0–4 | Stage 5 của run bị ảnh hưởng, không resume checkpoint sai khóa |
@@ -431,20 +459,23 @@ Test evaluation được khóa bởi run ID, best-checkpoint hash, test-manifest
 
 ## 03 — Pilot, khóa cấu hình và pool
 
-### 1. Mục tiêu pilot
+### 1. Mục tiêu pilot và phân biệt với Generation Refinement đã hoàn tất
 
-Kiểm chứng các tham số đề xuất của kiến trúc trên Train và Validation trước khi chạy chính thức. Pilot được thử ngưỡng bằng chứng, diện tích chỉnh sửa và tham số diffusion; không thay kiến trúc hoặc định nghĩa B1/B2/B3.
+**Phân biệt bắt buộc:**
+
+- **Completed Generation Refinement (G0 và Round 1–4):** là chuỗi thí nghiệm phát triển phương pháp và chẩn đoán định tính/định lượng trên đúng **40 slot B3 Train đã khóa** trong namespace thử nghiệm (`experimental/`). Chuỗi này **không** phải official classification pilot, **không** dùng để tuyên bố cải thiện Tail F1 hoặc Medium F1, và **không** được tự chuyển artifact thử nghiệm thành official pool.
+- **Official Pilot:** kiểm chứng các tham số đề xuất của kiến trúc GeoCERA mới (baseline khởi đầu là kiến trúc **R4.2 đã tích hợp và xác minh vào core**, không mặc định G0; G0 chỉ giữ để truy vết lịch sử) trên Train và Validation trước khi chạy chính thức. Pilot được thử tuần tự ba nhóm tham số gồm (1) ngưỡng bằng chứng, (2) diện tích/điều kiện khả thi vùng sửa, và (3) tham số diffusion/generation của kiến trúc mới; không thay đổi định nghĩa khoa học của RQ1/RQ2 hoặc B1/B2/B3.
 
 Train cung cấp ảnh nguồn, prototype, scoring và dữ liệu huấn luyện. Validation chỉ cung cấp đánh giá phân loại và chọn checkpoint/candidate. Không sinh ảnh từ Validation. Test không được nạp trong pilot, kể cả để xem ảnh hoặc chọn ngưỡng.
 
 ### 2. Kế hoạch pilot trước khi chạy
 
-Tạo artifact `pilot_plan` theo các đợt tuần tự, mỗi đợt chỉ thử một nhóm tham số: (1) ngưỡng bằng chứng, (2) diện tích/điều kiện khả thi vùng sửa, (3) tham số diffusion. Candidate đầu tiên của đợt đầu là bộ tham số gốc. Sau mỗi đợt, lựa chọn được người dùng xác nhận trở thành baseline cố định cho đợt kế; các nhóm chưa thử giữ nguyên giá trị gốc. Trong mỗi đợt có baseline và danh sách candidate hữu hạn, ghi các tham số thay đổi, lý do, tổng số slot, số run classifier và ước lượng tài nguyên. Không sinh Cartesian Product toàn bộ nhóm; các candidate trong một nhóm phải được liệt kê tường minh thay vì tự mở rộng tổ hợp. Các giá trị thử được chốt khi chuẩn bị pilot, không phải các giá trị đã được chứng minh trong specs.
+Tạo artifact `pilot_plan` theo các đợt tuần tự, mỗi đợt chỉ thử một nhóm tham số: (1) ngưỡng bằng chứng, (2) diện tích/điều kiện khả thi vùng sửa, (3) tham số diffusion/generation. Candidate đầu tiên của đợt đầu là bộ tham số baseline của kiến trúc GeoCERA tích hợp R4.2 (với `CFG`, `ControlNet Depth scale` và `gain` theo từng condition đúng code thực thi R4.2). Trong Nhóm 3, thay thế các giả định về global strength cố định bằng không gian tham số phù hợp với kiến trúc mới — **giữ mở không gian hiệu chuẩn `CFG` và `Road Strength` theo từng condition** bên cạnh các tham số thích hợp khác (`sky/cloud` bounds, `gamma`, `ControlNet depth scale`, `exposure gain`, `prompt`, `smoothing`, `compositing`), tận dụng kết quả Round 1–4 để thu hẹp phạm vi tìm kiếm; **chưa chốt thêm siêu tham số** ngoài baseline R4.2, không mặc định phải tuning toàn bộ danh sách này và không tự chốt candidate list cụ thể trước khi có số đo classifier throughput và ngân sách pilot được người dùng xác nhận. Sau mỗi đợt, lựa chọn được người dùng xác nhận trở thành baseline cố định cho đợt kế; các nhóm chưa thử giữ nguyên baseline. Không sinh Cartesian Product toàn bộ nhóm; các candidate trong một nhóm phải được liệt kê tường minh thay vì tự mở rộng tổ hợp.
 
 Kế hoạch phải quy định:
 
 - Thứ tự nhóm tham số, round ID, baseline config hash, tên tham số được phép thay và giá trị đầy đủ từng candidate của đợt. Mọi tham số ngoài nhóm hiện tại giữ nguyên baseline.
-- Chốt số lượng slot và danh sách cụ thể sau khi đo throughput GPU trên UIT, cùng lúc xác nhận ngân sách pilot. Ưu tiên tập con cố định từ slot manifest Train đã khóa. Bao phủ Tail/Medium, cố gắng đại diện mọi lớp đủ điều kiện, bao phủ bốn mã yêu cầu A/B/C/D và cả hai trạng thái cờ thận trọng. Xét thêm các nhánh mask quan trọng và báo độ phủ thực tế, gồm các lớp hoặc tình huống còn thiếu. Kết quả trên tập con có thể khác khi tăng lên toàn ngân sách.
+- Chốt số lượng slot và danh sách cụ thể sau khi đo throughput GPU (cả generation R4.2 và classifier) trên UIT, cùng lúc xác nhận ngân sách pilot; không tự quy định trước số lượng slot cố định. Ưu tiên tập con cố định từ slot manifest Train đã khóa có độ phủ thực tế cho kiến trúc mới: bao phủ **Tail và Medium**, đủ bốn điều kiện **A/B/C/D**, cả hai kích thước ảnh (`1536×662` và `1030×703`), cả hai trạng thái cờ thận trọng C2 (bật/tắt), nhánh **exposure fallback**, cả vùng **`sky`/`cloud`** lẫn **`road`/`sidewalk`**, cả vùng có **$u$ thấp và $u$ cao**, các nguồn có nhiều augmentation slot và các lớp có nhiều mẫu synthetic để có support tính Intra-class và Intra-source Pairwise LPIPS khi khả thi. Báo độ phủ thực tế, gồm mọi nhóm hoặc tình huống còn thiếu. Kết quả trên tập con có thể khác khi tăng lên toàn ngân sách.
 - Cùng nguồn, yêu cầu, seed noise và ngân sách yêu cầu cho các candidate so sánh. Sau khi chốt kết quả kỹ thuật, classifier của các candidate trong cùng đợt chỉ dùng giao slot hợp lệ kỹ thuật theo class/source/slot và cùng toàn bộ train thật; số augmentation và số lượng từng lớp phải bằng nhau giữa candidate. Không lấy giao hash ảnh giữa candidate.
 - Có thể dùng một seed classifier pilot cố định, ghi một lần và dùng chung cho mọi candidate/đợt. Experiment chính thức vẫn ba seed theo kiến trúc; một-seed pilot không được diễn giải là ước lượng độ ổn định qua seed.
 - Tiêu chí chọn cấu hình: ưu tiên đồng thời Tail F1 và Medium F1, xem thêm chất lượng ảnh, fallback và metric bảo toàn. Không tự tạo một điểm trung bình hai F1 để quyết định đánh đổi chưa được người dùng chấp nhận.
@@ -484,7 +515,7 @@ Validation đã tham gia lựa chọn nên không được diễn giải là t�
 
 ### 4. Nội dung khóa sau pilot
 
-Khóa cấu hình đầy đủ: model/revision, preprocessing, threshold, morphology, lưới, điểm vùng, cờ thận trọng, route feasibility, strength/CFG/depth scale/gain, scheduler, prompt, ghép pixel, metric, classifier và quy tắc seed. Ghi tham số nào đã thử, tham số nào giữ nguyên giá trị gốc.
+Khóa cấu hình đầy đủ: phiên bản thuật toán Stage 3 (`generation_mode`), model/revision, preprocessing, threshold, morphology, lưới, điểm vùng, cờ thận trọng, route feasibility, semantic strength bounds, `gamma`, cấu hình Neumann smoothing, cấu hình Differential Diffusion, CFG/depth scale/gain, scheduler, prompt/negative, phiên bản và tham số Light-aware compositing, metric, classifier và quy tắc seed. Ghi tham số nào đã thử, tham số nào giữ nguyên giá trị baseline R4.2.
 
 B1/B2/B3 dùng cùng cấu hình khóa, chỉ khác chính sách bằng chứng được định nghĩa trong kiến trúc. T theo gain thực thi của B3. Không tinh chỉnh riêng ablation vì ảnh khó sinh, metric thấp hoặc F1 kém.
 
@@ -553,9 +584,9 @@ Code triển khai cần có CLI, cấu hình, test, script Slurm và hướng d�
 
 #### Kiểm tra sớm diffusion ở P06
 
-Chạy thật SD1.5 Inpainting kết hợp ControlNet Depth trên GPU UIT ngay tại P06. Có thể dùng mask nhị phân và depth fixture hợp lệ, cùng kích thước nguồn, có vùng sửa và giữ. Ghi shape quan sát khi chạy U-Net 9 kênh và ControlNet 4 kênh, FP16 cho U-Net/ControlNet/text encoder, FP32 cho VAE, tắt TF32. Kiểm tra DPM-Solver++ theo cấu hình gốc và số bước hoạt động A/B/C/D lần lượt 30/32/35/40.
+Chạy thật SD1.5 Inpainting kết hợp ControlNet Depth trên GPU UIT ngay tại P06 (đã hoàn tất và xác minh ở Phase 2 cho đường ống G0 global strength 30/32/35/40 bước). Có thể dùng mask nhị phân và depth fixture hợp lệ, cùng kích thước nguồn, có vùng sửa và giữ. Ghi shape quan sát khi chạy U-Net 9 kênh và ControlNet 4 kênh, FP16 cho U-Net/ControlNet/text encoder, FP32 cho VAE, tắt TF32. Kiểm tra DPM-Solver++ theo cấu hình gốc và số bước hoạt động.
 
-Kiểm cả 1536×662 và 1030×703 với pad/crop đúng Stage 3, không resize. Lưu đầu ra hữu hạn đúng kích thước, job ID, revision, profile, peak VRAM và runtime đồng bộ GPU theo mục 04.9. Nếu lỗi, ghi nguyên nhân và chặn nhánh diffusion phụ thuộc. P10 vẫn phải kiểm thử tích hợp đầy đủ với mask, route, depth và ghép ảnh của pipeline thật. Chi phí P06 thuộc smoke.
+Kiểm cả 1536×662 và 1030×703 với pad/crop đúng Stage 3, không resize. Lưu đầu ra hữu hạn đúng kích thước, job ID, revision, profile, peak VRAM và runtime đồng bộ GPU theo mục 04.9. Nếu lỗi, ghi nguyên nhân và chặn nhánh diffusion phụ thuộc. P10 đã kiểm thử tích hợp đường ống G0; sau Architecture Revision, `P22` bổ sung GPU smoke trên UIT cho kiến trúc R4.2 tích hợp (B1/B2/B3, A/B/C/D + Exposure Only, hai kích thước) và kiểm chứng parity 40 slot khóa trước official pilot. Chi phí smoke được tách riêng với pilot và chính thức.
 
 ### 4. Tài nguyên Slurm
 
@@ -673,8 +704,15 @@ Kiến trúc gốc là nguồn công thức và giá trị ban đầu; fixture e
 | GEN-03 | Gain và Light only | Gain và Light only dùng RGB tuyến tính. Tính tỷ lệ sáng trên từng vùng L đã phân tách, bỏ qua mask rỗng, giữ texture và chặn tỷ lệ đúng |
 | GEN-04 | Giữ K | Sau lưu/đọc PNG, max sai lệch byte trên K so với b_a bằng 0 |
 | GEN-05 | Pad/kích thước | Hai kích thước mẫu ra đúng 1536×662 và 1030×703; không resize nguồn; pad mask đúng |
-| GEN-06 | Model thật | Inpaint 9 kênh + ControlNet depth chạy được; prompt không bị truncate; dtype và bước scheduler đúng |
+| GEN-06 | Model thật | Inpaint 9 kênh + ControlNet depth chạy được; prompt không bị truncate (≤77 token cả positive và negative); dtype và lịch bước scheduler đúng cho cả G0 legacy và R4.2 |
 | GEN-07 | T theo B3 | Mỗi slot T đúng gain B3 kể cả fallback; không gọi diffusion cho T |
+| GEN-09 | Bounded Strength B1/B2/B3 | B1 gán $s_i=s_{\max}(c_i)$ trên $R$ và không truy cập $u_{B2}/u_{B3}$; B2 chỉ đọc $u_{B2}$; B3 chỉ đọc $u_{B3}$; đúng khoảng chặn bất đối xứng (`sky/cloud [0.45, 0.80]`, `road [0, 0.35]`, `sidewalk [0, 0.30]`); `K/L/UI/unlisted = 0`; chồng lấn lấy `min`; missing có `na_reason` hợp lệ không mặc định $u=0$ ($s=0$); `NaN`/`Inf` hoặc thiếu $u$ không lý do trên `R` của B2/B3 phải ném lỗi thực thi |
+| GEN-10 | Neumann Smoothing | Stencil 5 điểm 4-liên thông, $\alpha=0.24$, `sky_steps=600` trên $(\text{sky}\cup\text{cloud})\cap R^{(m)}$, `road_steps=160` theo `parent_region_id` trên road/sidewalk của đúng phương pháp $m \in \{\text{B1}, \text{B2}, \text{B3}\}$; regression test xác minh smoothing dùng đúng permission của từng method B1/B2/B3 (không hard-code B3); biên Neumann zero-flux không rò rỉ sang `K/L/T1/UI` ($\max_{p\notin R^{(m)}} S_{\mathrm{smooth}}(p)=0$) |
+| GEN-11 | Differential Diffusion | Hạ $S_{\mathrm{smooth}}$ về $S_{\mathrm{lat}}$ bằng `area` và cắt $\le 10^{-5}$; đúng công thức $N_{\mathrm{act}}=\max(1,\lfloor 50 s_{\mathrm{top}}\rfloor)$ (`0.45` đồng nhất = 22 bước) và mask $A_k=(S_{\mathrm{lat}}\ge\tau_k-10^{-6})$; regression test trường hợp biên $0 < S_{\mathrm{lat}} < 1/N$ đối chiếu tường minh `mask_any` và `active_k` tại bước denoising cuối cùng; một tensor nhiễu $\epsilon$ dùng chung; clamping `add_noise(z0, eps, t_{k+1})` và `z0`; xử lý đúng edge case zero-effective-support ($\max(S_{\mathrm{lat}})\le 0 \Rightarrow b_a$, `effective_active_steps=0`); giữ pad/crop native 1536×662 và 1030×703 |
+| GEN-12 | Light-aware Compositing | Biên địa lý `r=3px`, biên lưới XAI $3\times 3$ `r_grid=24px` geodesic trong cùng `parent_region_id` thuộc `R`; `R–K` về `b_a`, `R–L` về $\operatorname{clip}(h_{\mathrm{prop}}\, b_a, 0, 1)$; không rò rỉ qua biên địa lý/T1/K/UI; `L` không nhận texture sinh trực tiếp; giữ nguyên hành vi `Light-only` R4.2 làm baseline và kiểm chứng/báo cáo phân bố illumination ratio $h_i$ trong integration; sau lưu/đọc PNG: `Keep pixel error == 0` và byte UI trùng nguồn 100% |
+| GEN-13 | Cache tách biệt & G0 legacy | Cấu hình G0 legacy vẫn tái lập được dưới `generation_mode=legacy_global_g0`; cache proposal G0 và R4.2 không bao giờ trùng khóa; chỉ đổi compositing tái sử dụng `.npz` proposal đã xác minh (0 diffusion mới); cùng seed và đầu vào tái lập được |
+| GEN-14 | Smoke R4.2 B1/B2/B3 trên UIT | Chạy thành công trên CUDA UIT phủ đủ `B1/B2/B3/T`, bốn điều kiện `A/B/C/D`, nhánh `Exposure Only` và cả hai kích thước `1536×662`, `1030×703`; xác minh 9-ch U-Net, 4-ch ControlNet, Keep=0, UI intact và telemetry |
+| GEN-15 | Parity R4.2 (Exp vs Core) | Đối chiếu trên đúng 40 slot B3 khóa: (1) **CPU parity bắt buộc bit-exact** (0 sai lệch cho mask `K/L/R`, $S_{\mathrm{raw}}$, $S_{\mathrm{smooth}}$, $S_{\mathrm{lat}}$, lịch bước kích hoạt, và ảnh final composite từ cùng `.npz` proposal); (2) **GPU parity ưu tiên bit-exact** trên cùng phần cứng/môi trường UIT — nếu phát sinh bất kỳ khác biệt nào, bắt buộc điều tra nguyên nhân, định lượng mức ảnh hưởng và báo cáo người dùng trước khi xác nhận `PASS` (tuyệt đối không tự đặt tolerance tùy ý) |
 | POOL-02 | Đầu vào pool | Đầu ra lỗi, trùng pixel hoặc sai hash không vào manifest |
 | POOL-03 | Thiếu ngân sách | Slot thiếu được báo cáo theo lớp và method. Cần quyết định trước pool lock chính thức khi thiếu |
 | POOL-01 | RQ manifests | RQ1 dùng toàn bộ B3 hợp lệ và duy nhất; RQ2 giao class/source/slot; tất cả có đầy đủ train thật |
@@ -697,6 +735,7 @@ Kiến trúc gốc là nguồn công thức và giá trị ban đầu; fixture e
 | PILOT-01 | Giao slot candidate | `{a,b}` và `{b,c}` là các slot hợp lệ của hai candidate → chỉ train với `{b}` cộng cùng train thật; giao rỗng chặn so sánh; tỷ lệ hoàn thành kỹ thuật tính riêng trước giao |
 | PILOT-02 | Tuning tuần tự | Mỗi đợt chỉ thay nhóm hiện tại; baseline từ lựa chọn đợt trước; không Cartesian Product, một seed cố định pilot và ba seed chính thức |
 | DIAG-01 | Condition/gain matched | Cùng slot nhưng khác executed condition hoặc global gain bị loại đúng khỏi tập chẩn đoán; báo coverage/pair/all-three, không đổi pool chính và không thêm classifier run |
+| DIAG-02 | RQ2 Strength & Steps | Đối chiếu B1–B2, B2–B3 và B1–B3 trên cùng slot báo đúng thay đổi quyền `K/L/R`, phân bố strength theo nhãn ngữ nghĩa, tỷ lệ pixel `R` có điều biến strength thực sự, `latent_active_steps`/`inpaint_mean_steps`, đổi condition/gain/fallback, tách Tail/Medium và StreetCLIP đúng/sai; không thêm lượt train classifier |
 | COST-01 | Thời gian và VRAM | Có đồng bộ GPU tại đoạn đo, phân biệt load/queue/compute, tách diffusion/fallback; peak gộp bằng max, thiếu telemetry không thành 0 |
 | COST-02 | GPU-hours thực chi | Hai job GPU 1800s và 3600s, mỗi job 1 MIG device → 1,5 MIG-device-hours; job step không cộng đôi, retry/continuation/shared cost được tính đúng |
 | TEST-01 | Cô lập Test | Pilot/generation/selection không nhận test input; test evaluator chỉ nhận final-run best checkpoint |
