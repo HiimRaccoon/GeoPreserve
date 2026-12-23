@@ -126,3 +126,24 @@ def test_round2_publish_aggregates_all_twelve_variants_and_g7_subset(tmp_path, m
         g7_rows = {(r["variant"], r["metric"]): r for r in csv.DictReader(stream)}
     assert g7_rows["G0", "grid_residual_near"]["mean"] == "0.4"
     assert g7_rows["G7_G0_24", "grid_residual_near"]["mean"] == "0.2"
+
+
+def test_native_gallery_build_html_rejects_non_native_images(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    module = import_module("export_round2_native_gallery")
+    (tmp_path / "native" / "A01").mkdir(parents=True)
+    bad = tmp_path / "native" / "A01" / "Original.jpg"
+    Image.new("RGB", (492, 222)).save(bad, format="JPEG")
+    manifest = {
+        "native_size": [1536, 662], "missing": [], "highlights": {},
+        "slots": {"A01": {v: {"path": "native/A01/Original.jpg", "width": 492, "height": 222, "dedup_of": None}
+                          for v in module.ALL_GALLERY_VARIANTS}},
+    }
+    (tmp_path / "native-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    (tmp_path / "observations.jsonl").write_text("", encoding="utf-8")
+    try:
+        module.build_html(tmp_path)
+    except ValueError as exc:
+        assert "Non-native image" in str(exc)
+    else:
+        raise AssertionError("Expected build_html to reject non-native image size")

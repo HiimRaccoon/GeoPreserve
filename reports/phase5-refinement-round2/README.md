@@ -1,6 +1,62 @@
 # GeoCERA Phase 5 — Generation Refinement Round 2 (G3, G6 và G7 trên 40 slot khóa)
 
-[Gallery 40 nguồn (16-panel + 7 cận cảnh XAI 1:1)](index.html) · [Bảng tổng hợp 12 biến thể](summary.csv) · [Tổng hợp riêng 7 slot biên XAI-R (G7)](g7-grid-subset.csv) · [Số đo từng slot (480 dòng)](per-slot.csv) · [Ghi chú xem trực tiếp 40 ảnh](visual-review.csv)
+[Gallery tương tác 40 nguồn native 1536×662 (có kéo so sánh Trước/Sau)](index.html) · [Bảng tổng hợp 12 biến thể](summary.csv) · [Tổng hợp riêng 7 slot biên XAI-R (G7)](g7-grid-subset.csv) · [Số đo từng slot (480 dòng)](per-slot.csv) · [Ghi chú xem trực tiếp 40 ảnh](visual-review.csv) · [Manifest ảnh native 1536×662](native-manifest.json)
+
+> **Kiểm kê artifact native `1536×662`:** Đủ **40/40 nguồn khóa** (`missing = 0`), gồm **341 file JPEG native `1536×662`** trong `native/<ID>/` (đủ `Original`, `T`, `G0`, `G1`, `G2`, `G3`, `G4`, `G6` cho cả 40 nguồn và `G7_G0_24`, `G7_G2_24`, `G7_G6_24` riêng cho 7 nguồn có biên XAI-R; 33 nguồn còn lại đã kiểm chứng trùng từng bit với bản 3px gốc `G0`/`G2`/`G6`). Mọi ảnh đều xuất trực tiếp từ PNG gốc đã xác minh pixel hash, **không upscale từ board**.
+
+## Ảnh minh họa kích thước lớn tiêu biểu (Native 1536×662 + Cận cảnh 1:1)
+
+Click trực tiếp vào từng ảnh bên dưới để phóng to full-resolution trên GitHub, hoặc mở từng phiên bản `1536×662` trong thư mục `native/<ID>/`.
+
+### 1. Thời tiết âm u — `A03` (Greenland · G6 phủ mây nhiều lớp tốt nhất từ trời xanh)
+
+![A03 Greenland — Original, T, G2, G6 native 1536x662](highlights/highlight-A03.jpg)
+
+Ảnh native `1536×662`: [Original](native/A03/Original.jpg) · [T](native/A03/T.jpg) · [G0](native/A03/G0.jpg) · [G1](native/A03/G1.jpg) · [G2](native/A03/G2.jpg) · [G3](native/A03/G3.jpg) · [G4](native/A03/G4.jpg) · [G6](native/A03/G6.jpg)
+
+### 2. Biên chữ nhật XAI 3×3 (R↔L) — `A05` (Luxembourg · G7-24px làm mềm cạnh sắc & lộ dải màu T)
+
+![A05 Luxembourg — Biên lưới XAI 3x3 trước/sau G7 12px/24px](highlights/highlight-A05.jpg)
+
+Ảnh native `1536×662`: [Original](native/A05/Original.jpg) · [T](native/A05/T.jpg) · [G0](native/A05/G0.jpg) · [G6 (3px)](native/A05/G6.jpg) · [G7-G0 (24px)](native/A05/G7_G0_24.jpg) · [G7-G2 (24px)](native/A05/G7_G2_24.jpg) · [G7-G6 (24px)](native/A05/G7_G6_24.jpg)
+
+### 3. Texture mặt đường sỏi bất thường — `B08` (Slovenia · G1 sạch hơn G2/G6)
+
+![B08 Slovenia — Đốm tối bất thường trên đường sỏi trắng](highlights/highlight-B08.jpg)
+
+Ảnh native `1536×662`: [Original](native/B08/Original.jpg) · [T](native/B08/T.jpg) · [G0](native/B08/G0.jpg) · [G1](native/B08/G1.jpg) · [G2](native/B08/G2.jpg) · [G3](native/B08/G3.jpg) · [G4](native/B08/G4.jpg) · [G6](native/B08/G6.jpg)
+
+### 4. Vạch đường giả & Biên XAI — `B09` (Åland · G6 xóa sạch vạch giả của G2, G7-24px mượt biên trời)
+
+![B09 Aland — G6 xóa vạch trắng giả của G2 và G7-24px mượt biên trời](highlights/highlight-B09.jpg)
+
+Ảnh native `1536×662`: [Original](native/B09/Original.jpg) · [T](native/B09/T.jpg) · [G1](native/B09/G1.jpg) · [G2](native/B09/G2.jpg) · [G6 (3px)](native/B09/G6.jpg) · [G7-G2 (24px)](native/B09/G7_G2_24.jpg) · [G7-G6 (24px)](native/B09/G7_G6_24.jpg)
+
+### 5. Hạt mặt đường ở chạng vạng — `C05` (Northern Mariana Islands · G1 giữ đường sạch hơn G2/G6)
+
+![C05 Northern Mariana Islands — Hạt trắng mặt đường ở G2 và G6](highlights/highlight-C05.jpg)
+
+Ảnh native `1536×662`: [Original](native/C05/Original.jpg) · [T](native/C05/T.jpg) · [G0](native/C05/G0.jpg) · [G1](native/C05/G1.jpg) · [G2](native/C05/G2.jpg) · [G3](native/C05/G3.jpg) · [G4](native/C05/G4.jpg) · [G6](native/C05/G6.jpg)
+
+### 6. Vạch đường giả cảnh đêm — `D02` (UAE · G1 triệt tiêu tốt nhất, G6 tái xuất hiện một phần)
+
+![D02 UAE — Vạch trắng giả trên đường đua ở G0/G6 so với G1](highlights/highlight-D02.jpg)
+
+Ảnh native `1536×662`: [Original](native/D02/Original.jpg) · [T](native/D02/T.jpg) · [G0](native/D02/G0.jpg) · [G1](native/D02/G1.jpg) · [G2](native/D02/G2.jpg) · [G6](native/D02/G6.jpg) · [G7-G0 (24px)](native/D02/G7_G0_24.jpg) · [G7-G6 (24px)](native/D02/G7_G6_24.jpg)
+
+### 7. Biên chữ nhật XAI (R↔K) cảnh đêm — `D07` (Pakistan · G7-24px xóa gần hết biên trời, giữ Keep = 0)
+
+![D07 Pakistan — G7-24px xóa gần hoàn toàn biên chữ nhật R-K trên trời đêm](highlights/highlight-D07.jpg)
+
+Ảnh native `1536×662`: [Original](native/D07/Original.jpg) · [T](native/D07/T.jpg) · [G0 (3px)](native/D07/G0.jpg) · [G1](native/D07/G1.jpg) · [G7-G0 (24px)](native/D07/G7_G0_24.jpg) · [G7-G2 (24px)](native/D07/G7_G2_24.jpg) · [G7-G6 (24px)](native/D07/G7_G6_24.jpg)
+
+### 8. Hallucination địa lý nghiêm trọng ở G6 — `D10` (Ecuador · G6 bịa dãy núi tuyết giả, G1 sạch)
+
+![D10 Ecuador — G6 bịa dãy núi tuyết giả trên vùng trời phải](highlights/highlight-D10.jpg)
+
+Ảnh native `1536×662`: [Original](native/D10/Original.jpg) · [T](native/D10/T.jpg) · [G0](native/D10/G0.jpg) · [G1](native/D10/G1.jpg) · [G2](native/D10/G2.jpg) · [G3](native/D10/G3.jpg) · [G4](native/D10/G4.jpg) · [G6](native/D10/G6.jpg)
+
+---
 
 ## 1. Thiết kế thí nghiệm và đối chiếu khóa
 
