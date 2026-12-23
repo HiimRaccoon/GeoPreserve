@@ -1,0 +1,6 @@
+condition,slots,cpu_bit_exact,gpu_bit_exact,gpu_compared,gpu_max_pixel_error,gpu_max_proposal_error
+All,40,40,40,40,0.0,0.0
+A,10,10,10,10,0.0,0.0
+B,10,10,10,10,0.0,0.0
+C,10,10,10,10,0.0,0.0
+D,10,10,10,10,0.0,0.0

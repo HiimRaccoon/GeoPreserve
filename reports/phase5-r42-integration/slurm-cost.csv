@@ -1,0 +1,7 @@
+"job_id","job_id_raw","name","state","exit_code","elapsed_seconds","allocation","node","gpu_allocated_seconds","mig_device_hours"
+"484463","484463","r42-routing","COMPLETED","0:0","157","cpu=4,mem=8G,node=1","h200node01","0","0"
+"484464","484464","r42-smoke","COMPLETED","0:0","795","billing=1,cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=16G,node=1","h200node01","795","0.220833"
+"484475_0","484607","r42-parity","COMPLETED","0:0","363","billing=1,cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=16G,node=1","h200node01","363","0.100833"
+"484475_1","484608","r42-parity","COMPLETED","0:0","280","billing=1,cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=16G,node=1","h200node01","280","0.077778"
+"484475_2","484665","r42-parity","COMPLETED","0:0","342","billing=1,cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=16G,node=1","h200node01","342","0.095"
+"484475_3","484475","r42-parity","COMPLETED","0:0","353","billing=1,cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=16G,node=1","h200node01","353","0.098056"

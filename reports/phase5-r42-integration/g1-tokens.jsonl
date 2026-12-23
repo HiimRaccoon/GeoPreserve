@@ -1,0 +1,4 @@
+{"condition":"A","limit":77,"negative":49,"positive":56,"prompt_and_counts_match_g1":true}
+{"condition":"B","limit":77,"negative":58,"positive":62,"prompt_and_counts_match_g1":true}
+{"condition":"C","limit":77,"negative":55,"positive":59,"prompt_and_counts_match_g1":true}
+{"condition":"D","limit":77,"negative":59,"positive":59,"prompt_and_counts_match_g1":true}

@@ -166,3 +166,19 @@ Mỗi ô dưới đây ghi số vùng có quyền B2 khác B3 trên số vùng c
 | Medium | `storefront` | 8/30 (26,67%) | 8/30 (26,67%) | 8/30 (26,67%) | 8/30 (26,67%) |
 | Medium | `tree` | 657/3.539 (18,56%) | 657/3.539 (18,56%) | 657/3.539 (18,56%) | 657/3.539 (18,56%) |
 | Medium | `vegetation` | 15/58 (25,86%) | 15/58 (25,86%) | 15/58 (25,86%) | 15/58 (25,86%) |
+
+## Phase 5 Refinement Integration — R4.2
+
+Dùng `--config configs/r42.json` để chạy Stage 3 adaptive. Profile kế thừa các khóa từ `configs/base.json`. Lệnh chạy lại G0 vẫn dùng `--config configs/base.json`. Chỉ thay profile Stage 3 giữ nguyên đầu vào và fingerprint Stage 1–2. T chỉ dùng gain B3 cùng slot và trả Exposure Only.
+
+Trên UIT, triển khai snapshot mã nguồn từ commit đã xác minh. Đặt `GEOCERA_UIT_PROJECT`, `GEOCERA_UIT_DATASET`, `GEOCERA_R42_SNAPSHOT` và `GEOCERA_R42_EVIDENCE` theo vị trí thực tế. Dùng `scripts/uit_r42_verify.sh routing` cho CPU suite và dry routing, `scripts/uit_r42_verify.sh smoke` trên worker H200 MIG `1g.18gb`, rồi Slurm array 0–3 chạy `scripts/uit_r42_verify.sh parity`. Smoke và parity dùng model index do `phase5-handoff/check_index.py` xác minh trong môi trường UIT đã khóa. Đặt `GEOCERA_R42_ROUND3` và `GEOCERA_R42_ROUND4` nếu reference được lưu ngoài thư mục tạm mặc định. Kiểm tra trước rằng worker có thể đọc proposal FP32 gốc của Round 3–4.
+
+Lượt kiểm chứng dùng snapshot `a6a17724d44d`, shared manifest C2 `6c0d0337...` và model lock `4b53e188...`. Quota filesystem dùng chung chặn ghi snapshot, nên job chuyển sang giải nén mã và ghi output trên vùng tạm của worker. Kết quả nhỏ và ảnh đối chiếu được xuất sau job. Giữ các khóa và artifact lịch sử ở chế độ chỉ đọc.
+
+- `484463` exit `0:0`. Suite sạch trên UIT có 164 test CPU đạt. Dry routing khớp từng byte 9.508 dòng với SHA-256 khóa `e2ef31d7...` và T theo đúng gain B3 trên 2.377/2.377 slot.
+- `484464` exit `0:0`. GPU smoke có 24 ca inference phủ đủ B1/B2/B3, A/B/C/D và hai kích thước, cùng bốn ca Exposure Only/T. Hậu kiểm đạt `1 passed`, toàn bộ Keep bằng 0 và UI nguyên byte. Peak allocated 5,94 GiB. [Bảng từng ca](../../reports/phase5-r42-integration/smoke.csv)
+- `484475_0`–`484475_3` đều exit `0:0`. CPU parity 40/40 cho mask, Light ownership, strength pixel/latent, lịch hoạt động và PNG ghép từ proposal chung. GPU parity 40/40 chạy inference core mới, trùng byte tensor proposal và byte pixel đầu ra. Kiểm tra hồ sơ parity đạt `1 passed`. [Per-slot](../../reports/phase5-r42-integration/parity-per-slot.csv) · [SHA-256 tensor](../../reports/phase5-r42-integration/gpu-proposal-byte-parity.jsonl)
+- Light-only khớp map `h_i` trên 37/37 slot có L. Trên cùng nhóm B/D với Round 5, `h_i` trung bình theo pixel là `0.94187` và Final–T lệch tuyệt đối trung bình `1.4384` RGB. Đây là mức nhất quán với độ lệch VAE đã đo. [Light-only](../../reports/phase5-r42-integration/light-only-summary.csv)
+- Tổng cấp phát smoke và parity là 2.133 giây H200 MIG `1g.18gb`, tương đương 0,5925 MIG-device-hour. Bàn giao T102 chờ người dùng review. [Accounting](../../reports/phase5-r42-integration/slurm-cost.csv)
+
+Xem cấu hình đã resolve, bảng routing, chi phí, kiểm chứng Light-only và đầu ra so sánh ảnh trong [báo cáo tích hợp](../../reports/phase5-r42-integration/README.md).
