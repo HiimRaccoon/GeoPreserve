@@ -1,0 +1,23 @@
+{
+  "job_id": "501541",
+  "slots": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10"
+  ],
+  "new_diffusion_runs": 0,
+  "reused_proposals": 120,
+  "diffusion_compute_seconds": 0.0,
+  "diffusion_peak_vram_bytes": 0,
+  "metrics_compute_seconds": 80.9689159099944,
+  "metrics_peak_vram_bytes": 3860628992,
+  "unique_images_scored": 120,
+  "metric_dedup_hits": 0
+}

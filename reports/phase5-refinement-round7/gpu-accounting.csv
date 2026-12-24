@@ -1,0 +1,17 @@
+job_id,job_name,qos,state,exit_code,elapsed_hms,elapsed_seconds,mig_18gb_hours,category,new_diffusion_runs,reused_proposals,peak_vram_gb,notes
+500965,r7-prep,mig1-18,FAILED,2:0,00:00:01,1,0.0003,failed_attempt,0,0,0.00,Datastore staging truncated at 48KB quota limit
+500999,r7-prep,mig1-18,FAILED,2:0,00:00:01,1,0.0003,failed_attempt,0,0,0.00,Confirmed datastore 48KB quota limit; moved all staging and logs to /tmp
+501034,bash,mig1-18,FAILED,2:0,00:00:03,3,0.0008,diagnostic_helper,0,0,0.00,Diagnosed EOF on truncated /datastore tarball
+501045,bash,mig1-18,COMPLETED,0:0,00:00:02,2,0.0006,staging_helper,0,0,0.00,Unpacked clean 2.7MB tarball to /tmp/geocera-r7-659443856/code
+501046,bash,mig1-18,FAILED,1:0,00:04:27,267,0.0742,failed_attempt,0,0,0.00,Verified SD1.5 tokens (all <=66/77) and protocol; 1 test failed due to missing matplotlib on UIT
+501097,bash,mig1-18,COMPLETED,0:0,00:00:02,2,0.0006,staging_helper,0,0,0.00,Re-unpacked tarball with matplotlib-optional test guard
+501108,bash,mig1-18,COMPLETED,0:0,00:04:42,282,0.0783,prep_and_cpu_tests,0,0,0.00,Tokens OK + protocol locked + 7/7 Round 7 tests + 182/182 unit/integration tests passed
+501163,r7-run-1,mig1-18,FAILED,1:0,00:28:32,1712,0.4756,diffusion_generation,60,0,6.40,Completed 60/60 diffusion runs (C01-C05, 1131.2s compute, 5/5 R7.0 s0 parity=True) and cached all 60 proposals; exited at Phase B Models() signature
+501164,r7-run-2,mig1-18,FAILED,1:0,00:28:24,1704,0.4733,diffusion_generation,60,0,6.40,Completed 60/60 diffusion runs (C06-C10, 1187.9s compute, 5/5 R7.0 s0 parity=True) and cached all 60 proposals; exited at Phase B Models() signature
+501518,bash,mig1-18,COMPLETED,0:0,00:00:02,2,0.0006,diagnostic_helper,0,0,0.00,Fetched Phase B traceback logs from h200node01
+501529,bash,mig1-18,COMPLETED,0:0,00:00:02,2,0.0006,staging_helper,0,0,0.00,Patched Models(SimpleNamespace) in refinement_round7.py and verified 120/120 cached proposals
+501541,r7-met-exp,mig1-18,COMPLETED,0:0,00:13:29,809,0.2247,metrics_and_export,0,120,3.86,Reused 120/120 cached proposals (0 new diffusion), verified 10/10 R7.0 s0 bit-exact parity, scored 120 unique outputs (LPIPS/DINOv3/Depth/StreetCLIP, 81.0s GPU), exported native/boards/highlights/tar.gz
+501693,cat,mig1-18,COMPLETED,0:0,00:00:02,2,0.0006,transfer_helper,0,0,0.00,Streamed export.tar.gz (46.55 MB) from h200node01 to login /tmp
+501694,cat,mig1-18,COMPLETED,0:0,00:00:01,1,0.0003,transfer_helper,0,0,0.00,Verified bit-exact SHA-256 checksum
+TOTAL_ALL_JOBS,14_jobs,mig1-18,MIXED,NA,01:19:50,4790,1.3306,total_allocated,120,120,6.40,Includes all failed attempts and helper jobs; 0 bytes left on /datastore; Phase 6 jobs untouched
+TOTAL_PRODUCTIVE_RUN,3_jobs,mig1-18,COMPLETED_PIPELINE,NA,01:10:25,4225,1.1736,productive_diffusion_metrics_export,120,120,6.40,501163 + 501164 + 501541: 120 unique diffusion runs (2319.1s) + 120 GPU metric evaluations (81.0s) + gallery export

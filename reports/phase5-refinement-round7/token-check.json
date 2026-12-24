@@ -1,0 +1,73 @@
+{
+  "all_within_limit": true,
+  "sd15_variants": {
+    "R7.0": {
+      "positive_tokens": 59,
+      "negative_tokens": 55,
+      "token_limit": 77,
+      "within_limit": true,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Atmospheric blue hour immediately after sunset, deep blue and violet sky, subtle warm horizon glow, soft fading ambient light, realistic evening shadows, natural twilight color temperature. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings"
+    },
+    "R7.1": {
+      "positive_tokens": 66,
+      "negative_tokens": 55,
+      "token_limit": 77,
+      "within_limit": true,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Atmospheric blue hour immediately after sunset, deep blue and violet sky, soft golden light illuminating the undersides of scattered clouds, delicate amber cloud edges, subtle warm horizon glow, natural fading evening light. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings"
+    },
+    "R7.2": {
+      "positive_tokens": 63,
+      "negative_tokens": 55,
+      "token_limit": 77,
+      "within_limit": true,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Natural evening twilight at sunset, a warm golden glow near the horizon, soft amber light filtering through layered clouds, warm illuminated cloud edges, cool blue upper sky, realistic fading daylight. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings"
+    },
+    "R7.3": {
+      "positive_tokens": 63,
+      "negative_tokens": 63,
+      "token_limit": 77,
+      "within_limit": true,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Natural evening twilight at sunset, a warm golden glow near the horizon, soft amber light filtering through layered clouds, warm illuminated cloud edges, cool blue upper sky, realistic fading daylight. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, midday sunlight, bright daytime, harsh shadows, oversaturated colors, unnatural orange tint, fantasy sky, new road markings"
+    }
+  },
+  "streetclip_eval_prompts": {
+    "twilight_natural": {
+      "lengths": [
+        14,
+        11,
+        15
+      ],
+      "max": 15,
+      "within_77": true
+    },
+    "daytime_midday": {
+      "lengths": [
+        10,
+        11,
+        8
+      ],
+      "max": 11,
+      "within_77": true
+    },
+    "artificial_orange": {
+      "lengths": [
+        11,
+        10
+      ],
+      "max": 11,
+      "within_77": true
+    },
+    "blue_hour_cool": {
+      "lengths": [
+        13,
+        11
+      ],
+      "max": 13,
+      "within_77": true
+    }
+  }
+}

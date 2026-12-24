@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round7-twilight-prompt-seed",
+  "title": "GeoCERA Phase 5 Generation Refinement Round 7 — Twilight Prompt Conditioning & Seed Robustness",
+  "status": "experimental_locked_protocol",
+  "base_config": "configs/base.json",
+  "r42_config": "configs/r42.json",
+  "sample_manifest": "reports/phase5-qualitative-b3/sample.jsonl",
+  "r42_parity_csv": "reports/phase5-r42-integration/parity-per-slot.csv",
+  "slots": [
+    "C01", "C02", "C03", "C04", "C05",
+    "C06", "C07", "C08", "C09", "C10"
+  ],
+  "hypothesis_origin_slot": "C01",
+  "expected_no_sky_slots": ["C03", "C06"],
+  "fixed_r42_condition_c": {
+    "method": "B3",
+    "condition": "C",
+    "cfg": 7.0,
+    "depth_scale": 0.90,
+    "gain": 0.42,
+    "steps": 50,
+    "token_limit": 77,
+    "relighting_enabled": false,
+    "bounds": {
+      "sky": [0.45, 0.80],
+      "cloud": [0.45, 0.80],
+      "road": [0.00, 0.35],
+      "sidewalk": [0.00, 0.30]
+    },
+    "gamma": 1.0,
+    "tau_light": 0.5,
+    "smoothing": {
+      "alpha": 0.24,
+      "sky_steps": 600,
+      "road_steps": 160
+    },
+    "grid_feather_px": 24
+  },
+  "seeds": {
+    "replicates": [0, 1, 2],
+    "root_seed": 42,
+    "stream": "round7-twilight-seed",
+    "seed_0_policy": "locked_r42_slot_noise_seed",
+    "seed_k_policy": "geocera.randomness.child_seed(root_seed, stream, [sample_id, slot_id, replicate])"
+  },
+  "variants": {
+    "R7.0": {
+      "label": "Baseline (G1 / R4.2)",
+      "description": "Exact R4.2 / G1 condition-C positive and negative prompts.",
+      "positive": "Atmospheric blue hour immediately after sunset, deep blue and violet sky, subtle warm horizon glow, soft fading ambient light, realistic evening shadows, natural twilight color temperature.",
+      "negative": "midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings"
+    },
+    "R7.1": {
+      "label": "Warm Cloud Illumination",
+      "description": "Blue hour base extended with soft golden illumination on scattered cloud undersides and delicate amber edges; R7.0 negative.",
+      "positive": "Atmospheric blue hour immediately after sunset, deep blue and violet sky, soft golden light illuminating the undersides of scattered clouds, delicate amber cloud edges, subtle warm horizon glow, natural fading evening light.",
+      "negative": "midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings"
+    },
+    "R7.2": {
+      "label": "Sunset Transition",
+      "description": "Shifts from post-sunset blue hour to natural evening twilight at sunset with warm horizon glow, layered cloud edges, and cool blue upper sky; R7.0 negative.",
+      "positive": "Natural evening twilight at sunset, a warm golden glow near the horizon, soft amber light filtering through layered clouds, warm illuminated cloud edges, cool blue upper sky, realistic fading daylight.",
+      "negative": "midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings"
+    },
+    "R7.3": {
+      "label": "Negative Prompt Ablation",
+      "description": "R7.2 Sunset Transition positive paired with refined negative suppressing oversaturated colors, unnatural orange tint, and fantasy sky.",
+      "positive": "Natural evening twilight at sunset, a warm golden glow near the horizon, soft amber light filtering through layered clouds, warm illuminated cloud edges, cool blue upper sky, realistic fading daylight.",
+      "negative": "midday sunlight, bright daytime, harsh shadows, oversaturated colors, unnatural orange tint, fantasy sky, new road markings"
+    }
+  },
+  "twilight_evaluation": {
+    "locked_before_generation": true,
+    "cielab_thresholds": {
+      "warm_b_min": 10.0,
+      "warm_L_min": 30.0,
+      "cool_b_max": -5.0,
+      "oversat_chroma_min": 45.0,
+      "orange_cast_a_min": 15.0,
+      "orange_cast_b_min": 25.0
+    },
+    "independent_clip_prompts": {
+      "model_key": "streetclip",
+      "disjoint_from_generation_prompts": true,
+      "twilight_natural": [
+        "a street photograph taken at dusk with soft sunset light on clouds",
+        "an outdoor road scene during evening twilight after sundown",
+        "a photograph of a street under a twilight sky with subtle golden clouds"
+      ],
+      "daytime_midday": [
+        "a street photograph taken in bright midday sunshine",
+        "an outdoor road scene under a bright daytime sky",
+        "a clear sunny afternoon street photograph"
+      ],
+      "artificial_orange": [
+        "an overly saturated orange and neon sky street photograph",
+        "a heavily edited surreal bright orange sunset photograph"
+      ],
+      "blue_hour_cool": [
+        "a dark blue evening sky over a quiet street after sunset",
+        "a cool blue twilight photograph of an outdoor street"
+      ]
+    }
+  }
+}
