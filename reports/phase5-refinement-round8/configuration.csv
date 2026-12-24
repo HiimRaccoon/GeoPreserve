@@ -1,0 +1,11 @@
+variant,label,cfg,sky_depth_scale,non_sky_depth_scale,rho,spatial_policy,in_factorial_3x3,gain,steps
+R8.0,"Baseline (R7.2, CFG=7, Sky=0.90, Non-sky=0.90)",7.0,0.9,0.9,1.0,baseline_r72,True,0.42,50
+R8.1,"CFG=4, Sky=0.90, Non-sky=0.90",4.0,0.9,0.9,1.0,uniform,True,0.42,50
+R8.2,"CFG=4, Sky=0.45 (rho=0.5), Non-sky=0.90",4.0,0.45,0.9,0.5,spatial_sky,True,0.42,50
+R8.3,"CFG=4, Sky=0.00 (rho=0.0), Non-sky=0.90",4.0,0.0,0.9,0.0,spatial_sky,True,0.42,50
+R8.4,"CFG=7, Sky=0.45 (rho=0.5), Non-sky=0.90",7.0,0.45,0.9,0.5,spatial_sky,True,0.42,50
+R8.5,"CFG=7, Sky=0.00 (rho=0.0), Non-sky=0.90",7.0,0.0,0.9,0.0,spatial_sky,True,0.42,50
+R8.6,"CFG=10, Sky=0.90, Non-sky=0.90",10.0,0.9,0.9,1.0,uniform,True,0.42,50
+R8.7,"CFG=10, Sky=0.45 (rho=0.5), Non-sky=0.90",10.0,0.45,0.9,0.5,spatial_sky,True,0.42,50
+R8.8,"CFG=10, Sky=0.00 (rho=0.0), Non-sky=0.90",10.0,0.0,0.9,0.0,spatial_sky,True,0.42,50
+R8.9,"Global ControlNet Reduction (CFG=7, Sky=0.45, Non-sky=0.45)",7.0,0.45,0.45,1.0,global_reduction,False,0.42,50

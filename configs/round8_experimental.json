@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round8-cfg-spatial-controlnet",
+  "title": "GeoCERA Phase 5 Generation Refinement Round 8 — CFG Sensitivity & Spatial ControlNet Conditioning",
+  "status": "experimental_locked_protocol",
+  "base_config": "configs/base.json",
+  "r42_config": "configs/r42.json",
+  "r7_config": "configs/round7_experimental.json",
+  "sample_manifest": "reports/phase5-qualitative-b3/sample.jsonl",
+  "r7_seed_manifest": "reports/phase5-refinement-round7/seed-manifest.json",
+  "r7_results_json": "reports/phase5-refinement-round7/all-slot-results.json",
+  "r42_parity_csv": "reports/phase5-r42-integration/parity-per-slot.csv",
+  "slots": [
+    "C01", "C02", "C03", "C04", "C05",
+    "C06", "C07", "C08", "C09", "C10"
+  ],
+  "expected_no_sky_slots": ["C03", "C06"],
+  "dominant_r7_slots": ["C01", "C04"],
+  "fixed_condition_c": {
+    "method": "B3",
+    "condition": "C",
+    "prompt_source": "R7.2",
+    "positive": "Natural evening twilight at sunset, a warm golden glow near the horizon, soft amber light filtering through layered clouds, warm illuminated cloud edges, cool blue upper sky, realistic fading daylight.",
+    "negative": "midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings",
+    "gain": 0.42,
+    "steps": 50,
+    "token_limit": 77,
+    "base_controlnet_scale": 0.90,
+    "relighting_enabled": false,
+    "bounds": {
+      "sky": [0.45, 0.80],
+      "cloud": [0.45, 0.80],
+      "road": [0.00, 0.35],
+      "sidewalk": [0.00, 0.30]
+    },
+    "gamma": 1.0,
+    "tau_light": 0.5,
+    "smoothing": {
+      "alpha": 0.24,
+      "sky_steps": 600,
+      "road_steps": 160
+    },
+    "grid_feather_px": 24
+  },
+  "replicates": [0, 1, 2],
+  "variants": {
+    "R8.0": {
+      "label": "Baseline (R7.2, CFG=7, Sky=0.90, Non-sky=0.90)",
+      "cfg": 7.0,
+      "sky_depth_scale": 0.90,
+      "non_sky_depth_scale": 0.90,
+      "rho": 1.0,
+      "spatial_policy": "baseline_r72",
+      "in_factorial_3x3": true
+    },
+    "R8.1": {
+      "label": "CFG=4, Sky=0.90, Non-sky=0.90",
+      "cfg": 4.0,
+      "sky_depth_scale": 0.90,
+      "non_sky_depth_scale": 0.90,
+      "rho": 1.0,
+      "spatial_policy": "uniform",
+      "in_factorial_3x3": true
+    },
+    "R8.2": {
+      "label": "CFG=4, Sky=0.45 (rho=0.5), Non-sky=0.90",
+      "cfg": 4.0,
+      "sky_depth_scale": 0.45,
+      "non_sky_depth_scale": 0.90,
+      "rho": 0.5,
+      "spatial_policy": "spatial_sky",
+      "in_factorial_3x3": true
+    },
+    "R8.3": {
+      "label": "CFG=4, Sky=0.00 (rho=0.0), Non-sky=0.90",
+      "cfg": 4.0,
+      "sky_depth_scale": 0.00,
+      "non_sky_depth_scale": 0.90,
+      "rho": 0.0,
+      "spatial_policy": "spatial_sky",
+      "in_factorial_3x3": true
+    },
+    "R8.4": {
+      "label": "CFG=7, Sky=0.45 (rho=0.5), Non-sky=0.90",
+      "cfg": 7.0,
+      "sky_depth_scale": 0.45,
+      "non_sky_depth_scale": 0.90,
+      "rho": 0.5,
+      "spatial_policy": "spatial_sky",
+      "in_factorial_3x3": true
+    },
+    "R8.5": {
+      "label": "CFG=7, Sky=0.00 (rho=0.0), Non-sky=0.90",
+      "cfg": 7.0,
+      "sky_depth_scale": 0.00,
+      "non_sky_depth_scale": 0.90,
+      "rho": 0.0,
+      "spatial_policy": "spatial_sky",
+      "in_factorial_3x3": true
+    },
+    "R8.6": {
+      "label": "CFG=10, Sky=0.90, Non-sky=0.90",
+      "cfg": 10.0,
+      "sky_depth_scale": 0.90,
+      "non_sky_depth_scale": 0.90,
+      "rho": 1.0,
+      "spatial_policy": "uniform",
+      "in_factorial_3x3": true
+    },
+    "R8.7": {
+      "label": "CFG=10, Sky=0.45 (rho=0.5), Non-sky=0.90",
+      "cfg": 10.0,
+      "sky_depth_scale": 0.45,
+      "non_sky_depth_scale": 0.90,
+      "rho": 0.5,
+      "spatial_policy": "spatial_sky",
+      "in_factorial_3x3": true
+    },
+    "R8.8": {
+      "label": "CFG=10, Sky=0.00 (rho=0.0), Non-sky=0.90",
+      "cfg": 10.0,
+      "sky_depth_scale": 0.00,
+      "non_sky_depth_scale": 0.90,
+      "rho": 0.0,
+      "spatial_policy": "spatial_sky",
+      "in_factorial_3x3": true
+    },
+    "R8.9": {
+      "label": "Global ControlNet Reduction (CFG=7, Sky=0.45, Non-sky=0.45)",
+      "cfg": 7.0,
+      "sky_depth_scale": 0.45,
+      "non_sky_depth_scale": 0.45,
+      "rho": 1.0,
+      "spatial_policy": "global_reduction",
+      "in_factorial_3x3": false
+    }
+  },
+  "primary_comparisons": [
+    ["R8.1", "R8.0"],
+    ["R8.6", "R8.0"],
+    ["R8.4", "R8.0"],
+    ["R8.5", "R8.0"],
+    ["R8.4", "R8.9"]
+  ],
+  "exploratory_comparisons": [
+    ["R8.2", "R8.0"],
+    ["R8.3", "R8.0"],
+    ["R8.7", "R8.0"],
+    ["R8.8", "R8.0"],
+    ["R8.9", "R8.0"],
+    ["R8.5", "R8.4"],
+    ["R8.3", "R8.1"],
+    ["R8.8", "R8.6"]
+  ]
+}

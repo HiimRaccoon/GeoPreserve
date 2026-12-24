@@ -1,0 +1,19 @@
+{
+  "job_id": "502190",
+  "slots": [
+    "C08",
+    "C09",
+    "C10"
+  ],
+  "new_diffusion_runs": 81,
+  "reused_r7_proposals": 9,
+  "reused_r8_dedup_proposals": 0,
+  "diffusion_compute_seconds": 1783.9471572488546,
+  "diag_overhead_seconds": 1062.730769309681,
+  "diffusion_peak_vram_bytes": 6357102592,
+  "metrics_compute_seconds": 54.01887166593224,
+  "metrics_peak_vram_bytes": 3865307648,
+  "unique_gpu_images_scored": 81,
+  "r7_metric_cache_hits": 9,
+  "r8_metric_dedup_hits": 0
+}

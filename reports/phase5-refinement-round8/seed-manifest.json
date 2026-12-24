@@ -1,0 +1,272 @@
+[
+  {
+    "sample_id": "C01",
+    "source_id": "Curacao/canvas_1629860095.jpg",
+    "slot_id": "25:8",
+    "group": "Tail",
+    "replicate": 0,
+    "noise_seed": 4550724004875124989,
+    "seed_origin": "locked_r42_slot_noise_seed"
+  },
+  {
+    "sample_id": "C01",
+    "source_id": "Curacao/canvas_1629860095.jpg",
+    "slot_id": "25:8",
+    "group": "Tail",
+    "replicate": 1,
+    "noise_seed": 3427861276713036126,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C01,25:8,1])"
+  },
+  {
+    "sample_id": "C01",
+    "source_id": "Curacao/canvas_1629860095.jpg",
+    "slot_id": "25:8",
+    "group": "Tail",
+    "replicate": 2,
+    "noise_seed": 4275508121954415541,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C01,25:8,2])"
+  },
+  {
+    "sample_id": "C02",
+    "source_id": "Serbia/canvas_1629864411.jpg",
+    "slot_id": "97:2",
+    "group": "Medium",
+    "replicate": 0,
+    "noise_seed": 2974103627233640042,
+    "seed_origin": "locked_r42_slot_noise_seed"
+  },
+  {
+    "sample_id": "C02",
+    "source_id": "Serbia/canvas_1629864411.jpg",
+    "slot_id": "97:2",
+    "group": "Medium",
+    "replicate": 1,
+    "noise_seed": 2966924848387180720,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C02,97:2,1])"
+  },
+  {
+    "sample_id": "C02",
+    "source_id": "Serbia/canvas_1629864411.jpg",
+    "slot_id": "97:2",
+    "group": "Medium",
+    "replicate": 2,
+    "noise_seed": 3321892506370183768,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C02,97:2,2])"
+  },
+  {
+    "sample_id": "C03",
+    "source_id": "Lebanon/canvas_1629481913.jpg",
+    "slot_id": "60:0",
+    "group": "Tail",
+    "replicate": 0,
+    "noise_seed": 5217281385546535899,
+    "seed_origin": "locked_r42_slot_noise_seed"
+  },
+  {
+    "sample_id": "C03",
+    "source_id": "Lebanon/canvas_1629481913.jpg",
+    "slot_id": "60:0",
+    "group": "Tail",
+    "replicate": 1,
+    "noise_seed": 4743217712882659807,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C03,60:0,1])"
+  },
+  {
+    "sample_id": "C03",
+    "source_id": "Lebanon/canvas_1629481913.jpg",
+    "slot_id": "60:0",
+    "group": "Tail",
+    "replicate": 2,
+    "noise_seed": 1972619022147211475,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C03,60:0,2])"
+  },
+  {
+    "sample_id": "C04",
+    "source_id": "Albania/canvas_1629838267.jpg",
+    "slot_id": "1:50",
+    "group": "Medium",
+    "replicate": 0,
+    "noise_seed": 236223272715239212,
+    "seed_origin": "locked_r42_slot_noise_seed"
+  },
+  {
+    "sample_id": "C04",
+    "source_id": "Albania/canvas_1629838267.jpg",
+    "slot_id": "1:50",
+    "group": "Medium",
+    "replicate": 1,
+    "noise_seed": 321510966033360958,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C04,1:50,1])"
+  },
+  {
+    "sample_id": "C04",
+    "source_id": "Albania/canvas_1629838267.jpg",
+    "slot_id": "1:50",
+    "group": "Medium",
+    "replicate": 2,
+    "noise_seed": 3735408368024843065,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C04,1:50,2])"
+  },
+  {
+    "sample_id": "C05",
+    "source_id": "Northern Mariana Islands/canvas_1629702321.jpg",
+    "slot_id": "80:3",
+    "group": "Tail",
+    "replicate": 0,
+    "noise_seed": 3888822127800162110,
+    "seed_origin": "locked_r42_slot_noise_seed"
+  },
+  {
+    "sample_id": "C05",
+    "source_id": "Northern Mariana Islands/canvas_1629702321.jpg",
+    "slot_id": "80:3",
+    "group": "Tail",
+    "replicate": 1,
+    "noise_seed": 2359102925716765287,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C05,80:3,1])"
+  },
+  {
+    "sample_id": "C05",
+    "source_id": "Northern Mariana Islands/canvas_1629702321.jpg",
+    "slot_id": "80:3",
+    "group": "Tail",
+    "replicate": 2,
+    "noise_seed": 2778385351254382601,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C05,80:3,2])"
+  },
+  {
+    "sample_id": "C06",
+    "source_id": "Puerto Rico/canvas_1630141942.jpg",
+    "slot_id": "90:25",
+    "group": "Medium",
+    "replicate": 0,
+    "noise_seed": 6460848470762506734,
+    "seed_origin": "locked_r42_slot_noise_seed"
+  },
+  {
+    "sample_id": "C06",
+    "source_id": "Puerto Rico/canvas_1630141942.jpg",
+    "slot_id": "90:25",
+    "group": "Medium",
+    "replicate": 1,
+    "noise_seed": 3657040141902528798,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C06,90:25,1])"
+  },
+  {
+    "sample_id": "C06",
+    "source_id": "Puerto Rico/canvas_1630141942.jpg",
+    "slot_id": "90:25",
+    "group": "Medium",
+    "replicate": 2,
+    "noise_seed": 4085924705038232532,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C06,90:25,2])"
+  },
+  {
+    "sample_id": "C07",
+    "source_id": "Dominican Republic/canvas_1629425790.jpg",
+    "slot_id": "28:12",
+    "group": "Tail",
+    "replicate": 0,
+    "noise_seed": 8239785955463464812,
+    "seed_origin": "locked_r42_slot_noise_seed"
+  },
+  {
+    "sample_id": "C07",
+    "source_id": "Dominican Republic/canvas_1629425790.jpg",
+    "slot_id": "28:12",
+    "group": "Tail",
+    "replicate": 1,
+    "noise_seed": 2186735579961375669,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C07,28:12,1])"
+  },
+  {
+    "sample_id": "C07",
+    "source_id": "Dominican Republic/canvas_1629425790.jpg",
+    "slot_id": "28:12",
+    "group": "Tail",
+    "replicate": 2,
+    "noise_seed": 1876802692087754196,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C07,28:12,2])"
+  },
+  {
+    "sample_id": "C08",
+    "source_id": "Egypt/canvas_1630068756.jpg",
+    "slot_id": "30:6",
+    "group": "Medium",
+    "replicate": 0,
+    "noise_seed": 7869115010452232643,
+    "seed_origin": "locked_r42_slot_noise_seed"
+  },
+  {
+    "sample_id": "C08",
+    "source_id": "Egypt/canvas_1630068756.jpg",
+    "slot_id": "30:6",
+    "group": "Medium",
+    "replicate": 1,
+    "noise_seed": 505286808102031862,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C08,30:6,1])"
+  },
+  {
+    "sample_id": "C08",
+    "source_id": "Egypt/canvas_1630068756.jpg",
+    "slot_id": "30:6",
+    "group": "Medium",
+    "replicate": 2,
+    "noise_seed": 843910272292047125,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C08,30:6,2])"
+  },
+  {
+    "sample_id": "C09",
+    "source_id": "Isle of Man/canvas_1629395310.jpg",
+    "slot_id": "50:27",
+    "group": "Tail",
+    "replicate": 0,
+    "noise_seed": 3973808810020188448,
+    "seed_origin": "locked_r42_slot_noise_seed"
+  },
+  {
+    "sample_id": "C09",
+    "source_id": "Isle of Man/canvas_1629395310.jpg",
+    "slot_id": "50:27",
+    "group": "Tail",
+    "replicate": 1,
+    "noise_seed": 5671708015625131626,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C09,50:27,1])"
+  },
+  {
+    "sample_id": "C09",
+    "source_id": "Isle of Man/canvas_1629395310.jpg",
+    "slot_id": "50:27",
+    "group": "Tail",
+    "replicate": 2,
+    "noise_seed": 2665994655783684398,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C09,50:27,2])"
+  },
+  {
+    "sample_id": "C10",
+    "source_id": "Laos/canvas_1629830200.jpg",
+    "slot_id": "58:35",
+    "group": "Medium",
+    "replicate": 0,
+    "noise_seed": 6535878735751478481,
+    "seed_origin": "locked_r42_slot_noise_seed"
+  },
+  {
+    "sample_id": "C10",
+    "source_id": "Laos/canvas_1629830200.jpg",
+    "slot_id": "58:35",
+    "group": "Medium",
+    "replicate": 1,
+    "noise_seed": 6339049418850077454,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C10,58:35,1])"
+  },
+  {
+    "sample_id": "C10",
+    "source_id": "Laos/canvas_1629830200.jpg",
+    "slot_id": "58:35",
+    "group": "Medium",
+    "replicate": 2,
+    "noise_seed": 6985999673112274887,
+    "seed_origin": "child_seed(42,round7-twilight-seed,[C10,58:35,2])"
+  }
+]

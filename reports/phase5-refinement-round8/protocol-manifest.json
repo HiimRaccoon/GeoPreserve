@@ -1,0 +1,270 @@
+{
+  "experiment_id": "phase5-refinement-round8-cfg-spatial-controlnet",
+  "algorithm_version": "r8-cfg-spatial-controlnet-v1",
+  "locked_before_generation": true,
+  "slots": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10"
+  ],
+  "n_slots": 10,
+  "n_variants": 10,
+  "n_replicates": 3,
+  "total_logical_outputs": 300,
+  "fixed_condition_c": {
+    "method": "B3",
+    "condition": "C",
+    "prompt_source": "R7.2",
+    "positive": "Natural evening twilight at sunset, a warm golden glow near the horizon, soft amber light filtering through layered clouds, warm illuminated cloud edges, cool blue upper sky, realistic fading daylight.",
+    "negative": "midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings",
+    "gain": 0.42,
+    "steps": 50,
+    "token_limit": 77,
+    "base_controlnet_scale": 0.9,
+    "relighting_enabled": false,
+    "bounds": {
+      "sky": [
+        0.45,
+        0.8
+      ],
+      "cloud": [
+        0.45,
+        0.8
+      ],
+      "road": [
+        0.0,
+        0.35
+      ],
+      "sidewalk": [
+        0.0,
+        0.3
+      ]
+    },
+    "gamma": 1.0,
+    "tau_light": 0.5,
+    "smoothing": {
+      "alpha": 0.24,
+      "sky_steps": 600,
+      "road_steps": 160
+    },
+    "grid_feather_px": 24
+  },
+  "variants": {
+    "R8.0": {
+      "label": "Baseline (R7.2, CFG=7, Sky=0.90, Non-sky=0.90)",
+      "cfg": 7.0,
+      "sky_depth_scale": 0.9,
+      "non_sky_depth_scale": 0.9,
+      "rho": 1.0,
+      "spatial_policy": "baseline_r72",
+      "in_factorial_3x3": true,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Natural evening twilight at sunset, a warm golden glow near the horizon, soft amber light filtering through layered clouds, warm illuminated cloud edges, cool blue upper sky, realistic fading daylight. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings",
+      "steps": 50
+    },
+    "R8.1": {
+      "label": "CFG=4, Sky=0.90, Non-sky=0.90",
+      "cfg": 4.0,
+      "sky_depth_scale": 0.9,
+      "non_sky_depth_scale": 0.9,
+      "rho": 1.0,
+      "spatial_policy": "uniform",
+      "in_factorial_3x3": true,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Natural evening twilight at sunset, a warm golden glow near the horizon, soft amber light filtering through layered clouds, warm illuminated cloud edges, cool blue upper sky, realistic fading daylight. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings",
+      "steps": 50
+    },
+    "R8.2": {
+      "label": "CFG=4, Sky=0.45 (rho=0.5), Non-sky=0.90",
+      "cfg": 4.0,
+      "sky_depth_scale": 0.45,
+      "non_sky_depth_scale": 0.9,
+      "rho": 0.5,
+      "spatial_policy": "spatial_sky",
+      "in_factorial_3x3": true,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Natural evening twilight at sunset, a warm golden glow near the horizon, soft amber light filtering through layered clouds, warm illuminated cloud edges, cool blue upper sky, realistic fading daylight. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings",
+      "steps": 50
+    },
+    "R8.3": {
+      "label": "CFG=4, Sky=0.00 (rho=0.0), Non-sky=0.90",
+      "cfg": 4.0,
+      "sky_depth_scale": 0.0,
+      "non_sky_depth_scale": 0.9,
+      "rho": 0.0,
+      "spatial_policy": "spatial_sky",
+      "in_factorial_3x3": true,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Natural evening twilight at sunset, a warm golden glow near the horizon, soft amber light filtering through layered clouds, warm illuminated cloud edges, cool blue upper sky, realistic fading daylight. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings",
+      "steps": 50
+    },
+    "R8.4": {
+      "label": "CFG=7, Sky=0.45 (rho=0.5), Non-sky=0.90",
+      "cfg": 7.0,
+      "sky_depth_scale": 0.45,
+      "non_sky_depth_scale": 0.9,
+      "rho": 0.5,
+      "spatial_policy": "spatial_sky",
+      "in_factorial_3x3": true,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Natural evening twilight at sunset, a warm golden glow near the horizon, soft amber light filtering through layered clouds, warm illuminated cloud edges, cool blue upper sky, realistic fading daylight. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings",
+      "steps": 50
+    },
+    "R8.5": {
+      "label": "CFG=7, Sky=0.00 (rho=0.0), Non-sky=0.90",
+      "cfg": 7.0,
+      "sky_depth_scale": 0.0,
+      "non_sky_depth_scale": 0.9,
+      "rho": 0.0,
+      "spatial_policy": "spatial_sky",
+      "in_factorial_3x3": true,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Natural evening twilight at sunset, a warm golden glow near the horizon, soft amber light filtering through layered clouds, warm illuminated cloud edges, cool blue upper sky, realistic fading daylight. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings",
+      "steps": 50
+    },
+    "R8.6": {
+      "label": "CFG=10, Sky=0.90, Non-sky=0.90",
+      "cfg": 10.0,
+      "sky_depth_scale": 0.9,
+      "non_sky_depth_scale": 0.9,
+      "rho": 1.0,
+      "spatial_policy": "uniform",
+      "in_factorial_3x3": true,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Natural evening twilight at sunset, a warm golden glow near the horizon, soft amber light filtering through layered clouds, warm illuminated cloud edges, cool blue upper sky, realistic fading daylight. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings",
+      "steps": 50
+    },
+    "R8.7": {
+      "label": "CFG=10, Sky=0.45 (rho=0.5), Non-sky=0.90",
+      "cfg": 10.0,
+      "sky_depth_scale": 0.45,
+      "non_sky_depth_scale": 0.9,
+      "rho": 0.5,
+      "spatial_policy": "spatial_sky",
+      "in_factorial_3x3": true,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Natural evening twilight at sunset, a warm golden glow near the horizon, soft amber light filtering through layered clouds, warm illuminated cloud edges, cool blue upper sky, realistic fading daylight. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings",
+      "steps": 50
+    },
+    "R8.8": {
+      "label": "CFG=10, Sky=0.00 (rho=0.0), Non-sky=0.90",
+      "cfg": 10.0,
+      "sky_depth_scale": 0.0,
+      "non_sky_depth_scale": 0.9,
+      "rho": 0.0,
+      "spatial_policy": "spatial_sky",
+      "in_factorial_3x3": true,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Natural evening twilight at sunset, a warm golden glow near the horizon, soft amber light filtering through layered clouds, warm illuminated cloud edges, cool blue upper sky, realistic fading daylight. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings",
+      "steps": 50
+    },
+    "R8.9": {
+      "label": "Global ControlNet Reduction (CFG=7, Sky=0.45, Non-sky=0.45)",
+      "cfg": 7.0,
+      "sky_depth_scale": 0.45,
+      "non_sky_depth_scale": 0.45,
+      "rho": 1.0,
+      "spatial_policy": "global_reduction",
+      "in_factorial_3x3": false,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Natural evening twilight at sunset, a warm golden glow near the horizon, soft amber light filtering through layered clouds, warm illuminated cloud edges, cool blue upper sky, realistic fading daylight. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, midday sunlight, bright daytime, harsh shadows, oversaturated sunset, new road markings",
+      "steps": 50
+    }
+  },
+  "twilight_evaluation_inherited_from_r7": {
+    "locked_before_generation": true,
+    "cielab_thresholds": {
+      "warm_b_min": 10.0,
+      "warm_L_min": 30.0,
+      "cool_b_max": -5.0,
+      "oversat_chroma_min": 45.0,
+      "orange_cast_a_min": 15.0,
+      "orange_cast_b_min": 25.0
+    },
+    "independent_clip_prompts": {
+      "model_key": "streetclip",
+      "disjoint_from_generation_prompts": true,
+      "twilight_natural": [
+        "a street photograph taken at dusk with soft sunset light on clouds",
+        "an outdoor road scene during evening twilight after sundown",
+        "a photograph of a street under a twilight sky with subtle golden clouds"
+      ],
+      "daytime_midday": [
+        "a street photograph taken in bright midday sunshine",
+        "an outdoor road scene under a bright daytime sky",
+        "a clear sunny afternoon street photograph"
+      ],
+      "artificial_orange": [
+        "an overly saturated orange and neon sky street photograph",
+        "a heavily edited surreal bright orange sunset photograph"
+      ],
+      "blue_hour_cool": [
+        "a dark blue evening sky over a quiet street after sunset",
+        "a cool blue twilight photograph of an outdoor street"
+      ]
+    }
+  },
+  "input_checksums": {
+    "configs/base.json": "3ee3ce0404a998237cd90091960a98484c2b7564009865fa2df67839ba2748d3",
+    "configs/r42.json": "324584aba9ff122af76a9eb8d61bafa3f49889704d792f634e7656c058fa14a2",
+    "configs/round7_experimental.json": "273a31d57badb178ce3416779491cb680a69c19e245e23a7d8d3ce54d5f3259b",
+    "configs/round8_experimental.json": "090f8a8f9af679b0d8d3f76fc18d69e4e360589865e286c5ec16684690e00709",
+    "sample.jsonl": "bfa6336857924426823233ad7d4132ecf94ae49c7ca09aeb0701176f5ed61e18",
+    "r7_seed_manifest": "adafb9f23b9f883a4b34cb3d6b72cd9d9271efa11c4fcbc9ade4e420b87c9474",
+    "r7_results_json": "3460247d9305e0421d156586b3418c9e64405fc6117781cac7156ceac1313b46",
+    "model_lock": "4b53e188973bdbbf188920a4971dece1e11777bef724db2e041d137501baa29d",
+    "shared_manifest_sha256": "6c0d0337e46694651713cd76e44dc43591b485b3b131abcd721bb88ff797f233"
+  },
+  "r72_reference_pixel_hashes": {
+    "C01_s0": "3e1617a12cc0a00f5c3371b9702d962778f3666390ae21813a69cfeeb9b462f0",
+    "C01_s1": "8c933cb448fc7936740d56017c4cd7cb20c27cf9b0c6c43e606a18d452452465",
+    "C01_s2": "2c9d8389ede995210cedcf1572d4353cb0f7860280bbe3baecc58e108b6f2936",
+    "C02_s0": "44f8489bce3072dbff72404b93bb152944da179eada9dddd9bdddc271d914fe1",
+    "C02_s1": "9e1611efc8a83589a65ab8d7ca50bfa1ac25945fa46f2949afa880d02b1c1fd8",
+    "C02_s2": "9fbbe62e13a06b719c987b1414e6586e6e16b02c7601f83ff8a554de1eee9a0a",
+    "C03_s0": "0d2950f69af19706c23e79042258f921ad528c75943a9ff17f2ede7023a1dc46",
+    "C03_s1": "99e1c969a07483c77d91ec4699b9e3b4b209ed6efaf6ebaf95471a79aeca12d4",
+    "C03_s2": "804b8951a849f533eddf08b799670617183f811c850c5e509ff07471b091a37c",
+    "C04_s0": "e76580510f3dd32529e9c26e6f1f2e81a05b947bf9bb878753677395219ffbe9",
+    "C04_s1": "3292dc814c6aa2f9ee15f6c8ec7160bee9501800f6c86f8d2cc3cbfeb251c950",
+    "C04_s2": "a00f4d06874a6c6a5c8a940d533330ff30333187fece4275f936c89eefd2ec26",
+    "C05_s0": "0c589cf893a7be8f1dbb9c756a998e432c83b0a80ca4d90a1ef8e17c714037b0",
+    "C05_s1": "eb668b4550f803e363027bb405446e7c28574b9504c13e80680c3f8b2e501ed7",
+    "C05_s2": "d0fcb71c293756f13891d34d9d404accc02ee77eaba2ef03ed6039396970f0b9",
+    "C06_s0": "5e92544935b2116e4db1ba64936807a3c44c80463adec551f90c33ac036d1562",
+    "C06_s1": "0d6c3bb48e183cd9f0bafe76d4fd11efafa1f992157675979317ea4f4652b825",
+    "C06_s2": "343b7636d5a39e9f1a0f9a89d92fcfd43d7dc3e5230cc7281f4658619cc54eb0",
+    "C07_s0": "d8c8f320ca9888d9a02b4b38519f854dc6c72b7c832e3c15a6a9f94218002221",
+    "C07_s1": "533b24fbf6e4f734b4ffce7e69f72b3605a5167fa02dd290859c2c765b8848b4",
+    "C07_s2": "d985eaa99e41f342391de499ff803b3537d3fef635b9bda04352f792b28f9580",
+    "C08_s0": "c72b28c5d15c3aacd3eda04d450d0d81066d711687a71022f4d29b0907b068a2",
+    "C08_s1": "997848d19936b8e95eda46b9de974694b09ce345be802e0d2b63cf8ff25244ba",
+    "C08_s2": "53d6ff634606798d579126484236940dc3206208937abc1696ea17dcb87fc5eb",
+    "C09_s0": "e96e4d98d8046c953e6d3f2e071cccdbe5cfa3e90a11b9f051d8e6be45a0367c",
+    "C09_s1": "5c2a4190d687b4c39165137d74cc6c873b516c5a8216ea13bf51d6ba3c81f10d",
+    "C09_s2": "e3a9abf23ab153bf53c4f826381b9b6534148011344fb67c7048312c1edb2520",
+    "C10_s0": "d7edf7fbdf74f9724c922b75af31274a12d6be1ba308beb63c404e563cb2d9b5",
+    "C10_s1": "fb109bb3a39f97538806f2bb35a738024aaf003e9575b46e31a094557fed4aac",
+    "C10_s2": "8909923f0f901e3dce5c73998a1767fb2744590efbb4c00b79bd5b0572fd62c0"
+  },
+  "r42_reference_pixel_hashes": {
+    "C01": "c5e7524b355a7a8efab01aa8e212f813711fb2a4f9516a4897477ea0c49fec41",
+    "C02": "c46827188641954a02d892d49fb6eb6dc2972361f38d1570f4b89b319e739731",
+    "C03": "346466412a61843700799ae2eecb1ee7c6d25bf7ed3123502d42082d697ad088",
+    "C04": "fd1ad8fb6d7ea1573ba9e5caa3d0f224bc70f1dde0a16b8243517ee5f50e9930",
+    "C05": "6172a031f952a939ef43130288ee1ea8b4c2f8a6e82a0a11a13e2ff508fdfa01",
+    "C06": "4cd84177f513abc3fa70a6172c1cf191043f1ec1d2e7c3354a807f4d234ac9e2",
+    "C07": "49880d3942eb9bd1396ee53aa255390e85c857090aca2cea8b98050a1dcfeb3a",
+    "C08": "e28d7ae4247bfbca3175e79052ac83d192f36a9e923ec345b8e7137e4db99cf6",
+    "C09": "eed0e118564ca1a41e3ca5c5138d124b13936773129b4179d49ba8b3a2a5e59e",
+    "C10": "695a85c9cbe51ea16613b174926d9b6f070074c217f79f310e71ba943a797a5b"
+  },
+  "seed_manifest_sha256": "29143be065903bbd36e68f0ce6c804293989dc61b0840297432939d330669058"
+}
