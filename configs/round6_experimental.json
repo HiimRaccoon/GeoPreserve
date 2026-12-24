@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "protocol_version": "geocera-round6-ac-v1",
+  "note": "Locked starting hyperparameters proposed by the team before inspecting Round 6 outputs; not tuned per image and not copied from reference papers.",
+  "reference_baseline": {
+    "config": "configs/r42.json",
+    "sample_manifest": "reports/phase5-qualitative-b3/sample.jsonl",
+    "sample_manifest_sha256": "ea2a1fba73da9628db641eee4f6bcfeb2e5588e4d5a9ee59dfe7004a78df681a",
+    "parity_reference_csv": "reports/phase5-r42-integration/parity-per-slot.csv",
+    "method": "B3",
+    "conditions": ["A", "C"],
+    "slots": [
+      "A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08", "A09", "A10",
+      "C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10"
+    ]
+  },
+  "color_math": {
+    "eps": 0.01,
+    "luma_weights": [0.2126, 0.7152, 0.0722],
+    "y_min_eps": 1e-6
+  },
+  "domains": {
+    "sky_labels": ["sky", "cloud"],
+    "foreground_labels": [
+      "building", "house", "storefront", "tree", "vegetation", "road", "sidewalk"
+    ],
+    "edge_feather_radius_px": 3.0,
+    "xai_tile_geodesic_radius_px": 24.0,
+    "grid": 3
+  },
+  "r61_sky": {
+    "erosion_radius_px": 3,
+    "erosion_border_value": 0,
+    "min_luminance": 0.02,
+    "max_channel": 0.99,
+    "min_valid_sky_fraction": 0.01,
+    "strength_scale": 0.25,
+    "b_ratio_bound": 1.15,
+    "c_ratio_bound": 1.08
+  },
+  "r62_albedo": {
+    "repo_url": "https://github.com/nv-tlabs/diffusion-renderer",
+    "checkpoint_id": "nexuslrf/diffusion_renderer-inverse-svd",
+    "checkpoint_revision": "54243c27ad6299e43159410188403f7136b2dcba",
+    "checkpoint_license": "NVIDIA License (non-commercial research and evaluation)",
+    "svd_aux_repo_id": "stabilityai/stable-video-diffusion-img2vid",
+    "svd_aux_revision": "9cf024d5bfa8f56622af86c884f26a52f6676f2e",
+    "pass_name": "diffuse_albedo",
+    "denoising_steps": 20,
+    "num_frames": 24,
+    "inference_res": [512, 512],
+    "cond_mode": "skip",
+    "min_guidance_scale": 1.0,
+    "max_guidance_scale": 1.0,
+    "decode_chunk_size": 8,
+    "weight_dtype": "fp16",
+    "pad_mode": "reflect",
+    "resample_filter": "bicubic",
+    "seed": 42,
+    "albedo_encoding": "srgb_uint8_decoded_via_repo_srgb_linear",
+    "min_luminance": 0.02,
+    "max_channel": 0.99,
+    "sigma_fine_px": 3.0,
+    "sigma_local_factor": 0.04,
+    "min_gaussian_mass": 0.10,
+    "attenuation_scale": 0.50,
+    "d_ratio_bound": 1.20
+  },
+  "combiner": {
+    "a_ratio_bound": 1.20,
+    "l_luminance_bounds": [0.80, 1.20]
+  },
+  "r64_photometric_evidence": {
+    "min_region_fraction": 0.0025,
+    "controls_max": 8,
+    "controls_min": 4,
+    "control_quantile": 0.90,
+    "threshold_floor": 0.0001,
+    "root_seed": 42,
+    "control_seed_namespace": "r6-photometric-control"
+  },
+  "variants": {
+    "main": ["R6.0", "R6.1", "R6.2", "R6.3", "R6.4"],
+    "diagnostics": ["R6.4-Uniform", "R6.3-Lstar"],
+    "lstar_conditions": ["C"]
+  },
+  "blind_review_seed": 20261224
+}

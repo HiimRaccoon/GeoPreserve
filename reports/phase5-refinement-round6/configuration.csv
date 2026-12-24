@@ -1,0 +1,22 @@
+section,key,value
+protocol,protocol_version,geocera-round6-ac-v1
+protocol,r6_config_sha256,f54c59d76e7bc6d0c2db1db32b975be26a61dbe5d8b9cd2c1fdd241483ac10a3
+r61_sky,erosion_radius_px,3
+r61_sky,strength_scale,0.25
+r61_sky,b_ratio_bound,1.15
+r61_sky,c_ratio_bound,1.08
+r62_albedo,checkpoint_id,nexuslrf/diffusion_renderer-inverse-svd
+r62_albedo,checkpoint_revision,54243c27ad6299e43159410188403f7136b2dcba
+r62_albedo,pass_name,diffuse_albedo
+r62_albedo,denoising_steps,20
+r62_albedo,num_frames,24
+r62_albedo,sigma_fine_px,3.0
+r62_albedo,sigma_local_factor,0.04
+r62_albedo,attenuation_scale,0.5
+r62_albedo,d_ratio_bound,1.2
+combiner,a_ratio_bound,1.2
+combiner,l_luminance_bounds,"[0.8, 1.2]"
+r64_evidence,min_region_fraction,0.0025
+r64_evidence,controls_min_max,4/8
+r64_evidence,control_quantile,0.9
+r64_evidence,threshold_floor,0.0001

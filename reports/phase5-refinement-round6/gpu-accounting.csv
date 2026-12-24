@@ -1,0 +1,29 @@
+job_id,job_name,stage,qos,mig_profile,billing_weight,node,state,exit_code,elapsed_seconds,mig_device_hours,peak_vram_alloc_gib,notes
+496974,r6-probe,probe,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,0,0.000000,NA,Worker environment and R4.2 lossless PNG cache probe
+497087,r6-preflight,preflight_cancelled,mig2-35,2g.35gb,2,h200node01,CANCELLED,0:0,2,0.000556,NA,Cancelled after 2s to switch to idle mig1-18 (lower billing)
+497088,r6-preflight,preflight_cancelled,mig1-18,none,0,None assigned,CANCELLED,0:0,0,0.000000,NA,Cancelled while pending (32G RAM queued; resubmitted with 16G RAM)
+497099,r6-preflight,preflight_failed,mig1-18,1g.18gb,1,h200node01,FAILED,1:0,3,0.000833,NA,Failed attempt: Registry import name mismatch in round6 script
+497130,tail,log_inspect,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,1,0.000278,NA,Inspect failed preflight log on worker /tmp
+497141,r6-preflight,preflight_failed,mig1-18,1g.18gb,1,h200node01,FAILED,1:0,112,0.031111,NA,Downloaded DiffusionRenderer/SVD weights (6.3 GB) + isolated pydeps; failed on --config Path arg
+497172,tail,log_inspect,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,2,0.000556,NA,Inspect failed preflight log on worker /tmp
+497183,r6-preflight3,preflight_failed,mig1-18,1g.18gb,1,h200node01,FAILED,1:0,29,0.008056,NA,Failed attempt: DiffusionRenderer pipeline kwarg signature (cond_images/cond_labels)
+497214,tail,log_inspect,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,2,0.000556,NA,Inspect failed preflight3 log on worker /tmp
+497225,r6-preflight4,preflight_failed,mig1-18,1g.18gb,1,h200node01,FAILED,1:0,35,0.009722,15.9,Failed attempt: CUDA OOM on unsliced 24-frame VAE encode; fixed via vae.enable_slicing()+cpu_offload
+497257,tail,log_inspect,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,2,0.000556,NA,Inspect failed preflight4 log on worker /tmp
+497268,r6-preflight5,preflight_partial,mig1-18,1g.18gb,1,h200node01,FAILED,1:0,167,0.046389,12.28,FIXTURE_VERIFY_OK (34.28s 12.25 GiB) + A01/C01 albedo cached (33.56s/32.91s); failed in run stage on label_map key
+497299,tail,log_inspect,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,2,0.000556,NA,Inspect failed preflight5 log on worker /tmp
+497310,r6-pf-run,preflight_run,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,103,0.028611,4.8,Completed A01/C01 relight+evidence+Stage4 metrics + full 171/171 CPU regression pytest
+497311,r6-alb-A,albedo_A,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,367,0.101944,12.28,DiffusionRenderer diffuse_albedo for A02-A10 (9 slots cached; ~33.5s/slot)
+497312,r6-alb-C,albedo_C,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,361,0.100278,12.28,DiffusionRenderer diffuse_albedo for C02-C10 (9 slots cached; ~33.5s/slot)
+497313,r6-run-A,run_A_partial,mig1-18,1g.18gb,1,h200node01,FAILED,1:0,65,0.018056,4.8,Completed A02; failed on empty-M slot A03 (a_map key)
+497314,r6-run-C,run_C_partial,mig1-18,1g.18gb,1,h200node01,FAILED,1:0,211,0.058611,4.8,Completed C02-C07; failed on empty-M slot C08 (a_map key)
+497470,bash,log_inspect,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,2,0.000556,NA,Inspect empty-M KeyError log on worker /tmp
+497471,r6-sync,code_sync_test,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,5,0.001389,NA,Sync empty-M fix + verify 7/7 Round 6 unit tests on worker
+497472,r6-run-A,run_A_complete,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,181,0.050278,4.8,Resumed and completed A01-A10 (A01-A02 reused, A03-A10 executed)
+497473,r6-run-C,run_C_complete,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,96,0.026667,4.8,Resumed and completed C01-C10 (C01-C07 reused, C08-C10 executed)
+497474,r6-export,export_bundle,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,25,0.006944,NA,Exported 383 native/board/map/highlight/manifest files (69 MB)
+497536,cat,bundle_transfer_retry,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,4,0.001111,NA,Transfer attempt (corrupted by multi-task default srun)
+497547,base64,bundle_transfer_retry,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,6,0.001667,NA,Transfer attempt (corrupted by multi-task default srun)
+497568,bash,bundle_verify,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,2,0.000556,NA,Verify gzip -t and SHA-256 of export tarball on worker
+497577,cat,bundle_transfer,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,3,0.000833,NA,Clean single-task (-N 1 -n 1) download verified against SHA-256
+TOTAL,all_27_jobs,summary,mixed,mostly_1g.18gb,NA,h200node01,SUMMARY,NA,1788,0.496667,12.28,Successful compute=1133s (0.3147h); failed/partial compute=622s (0.1728h); helper/transfer=31s (0.0086h); cancelled mig2-35=2s (0.000556h)
