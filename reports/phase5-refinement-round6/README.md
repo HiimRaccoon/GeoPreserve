@@ -58,7 +58,7 @@ Round 6 kiểm chứng giả thuyết **hậu xử lý relighting có dẫn hư�
 1. **R6.1 — Sky-guided Harmonization:** Co vùng trời $S' = \operatorname{erosion}(S, r=3\text{ px})$, loại pixel $\min(Y(F), Y(T)) < 0.02$ hoặc $\max(F, T) \ge 0.99$. Nếu $|S'| < 1\%$ diện tích ảnh đặt $b=0, c=0$ và gắn cờ `sky_unavailable`. Đặt $q_j(V) = \ln(V_j + \varepsilon) - \ln(Y(V) + \varepsilon)$:
    $$b = \operatorname{clip}\!\Big(0.25 \cdot \operatorname{median}_{S'}[\ln(Y(F)+\varepsilon) - \ln(Y(T)+\varepsilon)],\; -\ln 1.15,\; \ln 1.15\Big)$$
    $$v_j = \operatorname{median}_{S'}[q_j(F) - q_j(T)], \qquad c_j = \operatorname{clip}\!\Big(0.25 \cdot (v_j - \bar{v}),\; -\ln 1.08,\; \ln 1.08\Big)$$
-2. **R6.2 — Albedo-guided Local Shading Attenuation:** Ước lượng $\hat{A}$ từ ảnh nguồn $X$ (không phải $F$) bằng **NVIDIA DiffusionRenderer inverse** (`nexuslrf/diffusion_renderer-inverse-svd`, pass `diffuse_albedo`, 20 bước, 24 frame lặp ảnh tĩnh, pad đối xứng giữ tỷ lệ vào `512×512`, bỏ pad và bicubic resample về `1536×662`). Trên từng thành phần liên thông của đối tượng cha thuộc lớp bóng đổ trong $M$ (`building, house, storefront, road, sidewalk`, loại `tree`/`vegetation`), tạo mask hợp lệ $m$ ($Y(X), Y(\hat{A}) \ge 0.02$ và $\max(X) < 0.99$) và tính Gaussian chuẩn hóa theo mask $G_\sigma(f) = \text{Gaussian}_\sigma(m f) / (\text{Gaussian}_\sigma(m) + 10^{-6})$:
+2. **R6.2 — Albedo-guided Local Shading Attenuation:** Ước lượng $\hat{A}$ từ ảnh nguồn $X$ (không phải $F$) bằng **NVIDIA DiffusionRenderer inverse** (`nexuslrf/diffusion_renderer-inverse-svd`, pass `diffuse_albedo`, 20 bước, 24 frame lặp ảnh tĩnh, pad đối xứng giữ tỷ lệ vào `512×512`, bỏ pad và bicubic resample về `1536×662`). Trên từng thành phần liên thông của đối tượng cha trong $M$, tạo mask hợp lệ $m$ ($Y(X), Y(\hat{A}) \ge 0.02$ và $\max(X) < 0.99$) và tính Gaussian chuẩn hóa theo mask $G_\sigma(f) = \text{Gaussian}_\sigma(m f) / (\text{Gaussian}_\sigma(m) + 10^{-6})$:
    $$s = \ln(Y(X)+\varepsilon) - \ln(Y(\hat{A})+\varepsilon), \quad s_{\text{fine}} = G_3(s), \quad s_{\text{local}} = G_{0.04 \min(H,W)}(s_{\text{fine}})$$
    $$d = \operatorname{clip}\!\Big(0.50 \cdot (s_{\text{local}} - s_{\text{fine}}),\; -\ln 1.20,\; \ln 1.20\Big)$$
    Đặt $d = 0$ ngoài $m$ hoặc khi khối lượng Gaussian của $m$ ở một trong hai thang $< 0.10$ ($\sigma_{\text{local}} = 26.48\text{ px}$).
@@ -90,7 +90,7 @@ Trước khi chạy đủ 20 slot, checkpoint công khai được kiểm chứng
 | SHA-256 `unet/diffusion_pytorch_model.safetensors` | `f9552d85fcac9d32ef643ba9f8ed663386706a3797162c1e844e26b19983ee84` |
 | SHA-256 `vae/diffusion_pytorch_model.safetensors` | `af602cd0eb4ad6086ec94fbf1438dfb1be5ec9ac03fd0215640854e90d6463a3` |
 | Cấu hình chạy thực tế | `pass_name = diffuse_albedo`, `fp16`, `20 steps`, `24 frames`, `seed = 42`, `512×512` reflect pad (`top=145, bottom=146`), `vae.enable_slicing()` + `enable_model_cpu_offload()` |
-| Kiểm định encoding & kênh RGB trên fixture | Đỏ `(231.6, 25.3, 16.9)`, Xanh lá `(51.0, 176.8, 75.3)`, Xanh dương `(19.6, 53.8, 233.2)`; xám sáng `200 → 191.2` (`0.525` linear), xám tối `80 → 80.8` (`0.083` linear) ⇒ **xác nhận sRGB uint8**, giải mã về phản xạ tuyến tính bằng `srgb_to_linear` của repo |
+| Kiểm định encoding & kênh RGB trên fixture | Đỏ `(231.6, 25.3, 16.9)`, Xanh lá `(51.0, 176.8, 75.3)`, Xanh dương `(19.6, 53.8, 233.2)`; xám sáng `200 → 191.2` (`0.525` linear), xám tối `80 → 80.8` (`0.083` linear) ⇒ **xác nhận encoding sRGB uint8, thứ tự kênh RGB và căn chỉnh tọa độ** (giải mã bằng `srgb_to_linear` của repo). *Lưu ý:* phép kiểm fixture chỉ xác minh định dạng/encoding và alignment, **không** xác minh độ chính xác vật lý của diffuse albedo trên cảnh Street View thật do không có ground-truth intrinsic albedo |
 | Hình học & tài nguyên trên H200 MIG `1g.18gb` | Khớp đúng `662×1536`, toàn bộ hữu hạn (`finite=True`), thời gian `34.28s`, đỉnh VRAM cấp phát `12.25 GiB` (tối đa `12.28 GiB` trên 20 ảnh thực) |
 | Kiểm thử đơn vị & hồi quy CPU trên UIT | **7/7 PASS** (`tests/unit/test_round6_experimental.py`) và **171/171 PASS, 0 FAIL** toàn bộ `tests/unit tests/integration` (job `497310` & `497471`) |
 
@@ -110,33 +110,35 @@ Các hệ quả trực tiếp cần ghi nhận trung thực:
 1. **3/20 slot có $M = 0.0\%$ (`A03` Greenland, `A10` Mongolia, `C08` Egypt):** Toàn bộ nền đá, thảo nguyên, sa mạc thuộc $K$ hoặc nằm ngoài 7 lớp tiền cảnh của $M$, nên mọi biến thể Round 6 đều trả nguyên byte $F$ (no-op hợp lệ theo đặc tả).
 2. **Nhánh đổi màu $c$ trên $P$ hoàn toàn không chạy ở Condition A (`0/10`):** Theo chính sách C2 hiện hành, mặt đường ở A bị giữ ở `Light only`, nên $P = M \cap R = \emptyset$ trên cả 10 ảnh Overcast.
 3. **Ở Condition C, nhánh màu $c$ chỉ hoạt động trên đúng 3/10 slot (`C04`, `C05`, `C07`):** 5/10 slot có $P = 0\%$ (`C01, C02, C08, C09, C10`), còn 2 slot có $P > 0\%$ (`C03` với $P=21.5\%$ và `C06` với $P=8.0\%$) lại rơi vào `sky_unavailable` ($|S'| = 0.0\% < 1\%$) nên $b = 0, c = 0$.
-4. **Cả `C01` (Curaçao) không nhận `R6.2`:** Dù $M = 13.8\%$, toàn bộ mặt đường và tường nhà nằm trong $K$ (`45.8%`), chỉ còn bụi cây `vegetation` nằm trong $M$ (lớp không thuộc tập nén bóng đổ `{building, house, storefront, road, sidewalk}`), nên $d \equiv 0$ và chỉ có $b = -0.0211$ tác động rất yếu lên bụi cây.
+4. **Cả `C01` (Curaçao) không nhận `R6.2`:** Dù $M = 13.8\%$, toàn bộ mặt đường và tường nhà nằm trong $K$ (`45.8%`), chỉ còn bụi cây `vegetation` nằm trong $M$; trên bụi cây tối này, DiffusionRenderer dự đoán `Y(Ahat) < 0.02` nên bị mask hợp lệ `m` loại khỏi ước lượng `R6.2` ($d \equiv 0$), chỉ còn $b = -0.0211$ tác động rất yếu lên bụi cây.
 
 ---
 
 ## 5. Kết quả định lượng
 
-### 5.1. Kiểm chứng bất biến và an toàn kỹ thuật (`n=20`)
+### 5.1. Kiểm chứng bất biến và an toàn kỹ thuật (`130` kết quả slot × biến thể)
 
-Trên **100% các slot và toàn bộ 7 biến thể** (`R6.0–R6.4`, `R6.4-Uniform`, `R6.3-Lstar`):
+Tổng cộng có **130 kết quả** trong [per-slot.csv](per-slot.csv) (`6 biến thể × 20 slot` cho `R6.0–R6.4`, `R6.4-Uniform` cộng `1 biến thể × 10 slot` cho `R6.3-Lstar` chỉ chạy trên `C01–C10`). Trên toàn bộ 130 kết quả này:
 - `R6.0` khớp `R4.2` **20/20 bit-exact** (`output_pixel_hash`).
-- `keep_pixel_error = 0.0000`, `ui_pixel_error = 0.0000`, `outside_M_pixel_error = 0.0000`.
-- `pre_clip_fraction = 0.0000` (không có pixel nào bão hòa `0`/`1` trước khi giới hạn $L$); tỷ lệ chạm giới hạn $[0.80, 1.20]\,Y(T)$ trên $L$ rất thấp (`0.58%` trung bình ở `R6.4`, `1.18%` ở `R6.3`).
-- Bảo toàn kết cấu cao tần xuất sắc trên $M$: `M_highpass_corr >= 0.9944` và `M_lap_ratio` trong khoảng `0.992–1.012` trên tất cả các biến thể.
+- `keep_pixel_error = 0.0000`, `ui_pixel_error = 0.0000`, `outside_M_pixel_error = 0.0000` (kiểm chứng các bất biến pixel theo thiết kế, không đồng nghĩa an toàn địa lý tuyệt đối).
+- `pre_clip_fraction = 0.0000` (không có pixel nào vượt `[0, 1]` trước khi giới hạn $L$); tỷ lệ chạm giới hạn $[0.80, 1.20]\,Y(T)$ trên $L$ ở mức thấp (`mean = 0.58%` ở `R6.4`, `1.18%` ở `R6.3`).
+- Bảo toàn kết cấu cao tần trên miền $M$ (`n = 111` dòng hợp lệ có $M > 0$ trong 130 kết quả; `n = 17` mỗi biến thể chính, `n = 9` cho `R6.3-Lstar`):
+  - `M_highpass_corr`: trên toàn bộ `111` dòng hợp lệ có **min = `0.983636`** (`A07`, `R6.2`), max = `1.000000`; riêng `R6.4` (`n = 17`) có `mean = 0.996985`, `median = 0.997989`, **min = `0.987758`** (`C10`), `max = 1.000000`.
+  - `M_lap_ratio`: trên toàn bộ `111` dòng hợp lệ nằm trong khoảng **`[0.976728, 1.036937]`** (`min` tại `C09/R6.1`, `max` tại `A07/R6.2`); riêng `R6.4` (`n = 17`) có `mean = 0.997678`, `median = 0.995835`, `min = 0.985287` (`C04`), `max = 1.020990` (`A07`).
 
 ### 5.2. Bảng tổng hợp các biến thể chính (`R6.0–R6.4`)
 
-> Ghi chú: `mean ± std (median)`. Các chỉ số `M_*` tính trên các slot có $M > 0$ (`n=17` All, `n=8` A, `n=9` C). `Internal Shading Local` là **chẩn đoán nội bộ** tính từ chính bản đồ albedo của DiffusionRenderer (`n=14` All, `n=6` A, `n=8` C), không phải thước đo độc lập. `Sky–FG Chroma Dist` tính trên các slot có cả $S'$ hợp lệ và $M > 0$ (`n=15` All, `n=8` A, `n=7` C).
+> Ghi chú thống kê: `mean ± std (median)`. Cột **Slot đổi (hash)** đếm chính xác số slot có `output_pixel_hash != R6.0` (trùng số slot có `changed_fraction > 0`); cần phân biệt thay đổi cấp pixel (kể cả thay đổi siêu nhỏ như `A01` ở `R6.4` chỉ đổi `0.0043%` pixel, `M_rgb_mae = 3.46e-5`, `LPIPS_F = 4.5e-8`, hay `C06` đổi `0.066%` pixel) với thay đổi có thể nhận biết bằng mắt thường. Các chỉ số `M_*` tính trên `n = 17` slot có $M > 0$ (`n = 8` ở A, `n = 9` ở C). `Internal Shading Local` là **chẩn đoán nội bộ** tính từ chính bản đồ albedo của DiffusionRenderer (`n = 14` All, `n = 6` A, `n = 8` C), không phải thước đo độc lập. `Sky–FG Chroma Dist` tính trên `n = 15` slot có cả $S'$ hợp lệ và $M > 0$ (`n = 8` A, `n = 7` C).
 
 #### Toàn bộ 20 slot (`All`, `n=20`)
 
-| Biến thể | Slot đổi | LPIPS `X→Syn` | LPIPS `T→Syn` | LPIPS `F→Syn` | DINOv3 Cosine | Depth Consist. | `M` RGB MAE | `M` Highpass Corr | Sky–FG Chroma Dist | Internal Shading Local *(nội bộ)* |
+| Biến thể | Slot đổi (hash) | LPIPS `X→Syn` | LPIPS `T→Syn` | LPIPS `F→Syn` | DINOv3 Cosine | Depth Consist. | `M` RGB MAE (`n=17`) | `M` Highpass Corr mean / min (`n=17`) | Sky–FG Chroma Dist (`n=15`) | Internal Shading Local *(nội bộ, `n=14`)* |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **R6.0** (`R4.2`) | 0/20 | `0.0865±0.0570` (`0.0788`) | `0.0293±0.0272` (`0.0154`) | `0.0000` | `0.9890±0.0077` (`0.9918`) | `0.9909±0.0059` (`0.9914`) | `0.000` | `1.0000` | `0.3865` | `0.2186` |
-| **R6.1** (Sky) | 11/20 | `0.0868±0.0573` (`0.0789`) | `0.0295±0.0274` (`0.0155`) | `0.0001` (`0.0000`) | `0.9887±0.0081` (`0.9918`) | `0.9909±0.0059` (`0.9916`) | `0.257` | `0.9999` | `0.3865` | `0.2186` |
-| **R6.2** (Albedo) | 14/20 | `0.0878±0.0572` (`0.0803`) | `0.0304±0.0272` (`0.0161`) | `0.0012` (`0.0005`) | `0.9887±0.0074` (`0.9904`) | `0.9906±0.0060` (`0.9912`) | `0.803` | `0.9951` | `0.3865` | `0.1847` (`-15.5%`) |
-| **R6.3** (`R6.1+R6.2`) | 17/20 | `0.0880±0.0575` (`0.0805`) | `0.0306±0.0274` (`0.0162`) | `0.0012` (`0.0005`) | `0.9885±0.0077` (`0.9904`) | `0.9906±0.0060` (`0.9914`) | `0.989` | `0.9951` | `0.3865` | `0.1848` (`-15.5%`) |
-| **R6.4** (`R6.3+Gate`) | 15/20 | `0.0876±0.0575` (`0.0805`) | `0.0302±0.0274` (`0.0157`) | `0.0008` (`0.0003`) | **`0.9889±0.0076`** (`0.9918`) | `0.9906±0.0060` (`0.9913`) | `0.747` | **`0.9970`** | `0.3865` | `0.1947` (`-10.9%`) |
+| **R6.0** (`R4.2`) | 0/20 | `0.0865±0.0570` (`0.0788`) | `0.0293±0.0272` (`0.0154`) | `0.0000` | `0.9890±0.0077` (`0.9918`) | `0.9909±0.0059` (`0.9914`) | `0.000` | `1.0000` / `1.0000` | `0.3865` | `0.2186` |
+| **R6.1** (Sky) | 11/20 | `0.0868±0.0573` (`0.0789`) | `0.0295±0.0274` (`0.0155`) | `0.0001` (`0.0000`) | `0.9887±0.0081` (`0.9918`) | `0.9909±0.0059` (`0.9916`) | `0.257` | `0.9999` / `0.9993` | `0.3865` | `0.2186` |
+| **R6.2** (Albedo) | 14/20 | `0.0878±0.0572` (`0.0803`) | `0.0304±0.0272` (`0.0161`) | `0.0012` (`0.0005`) | `0.9887±0.0074` (`0.9904`) | `0.9906±0.0060` (`0.9912`) | `0.803` | `0.9951` / `0.9836` | `0.3865` | `0.1847` (`-15.5%`) |
+| **R6.3** (`R6.1+R6.2`) | 17/20 | `0.0880±0.0575` (`0.0805`) | `0.0306±0.0274` (`0.0162`) | `0.0012` (`0.0005`) | `0.9885±0.0077` (`0.9904`) | `0.9906±0.0060` (`0.9914`) | `0.989` | `0.9951` / `0.9838` | `0.3865` | `0.1848` (`-15.5%`) |
+| **R6.4** (`R6.3+Gate`) | **16/20** | `0.0876±0.0575` (`0.0805`) | `0.0302±0.0274` (`0.0157`) | `0.0008` (`0.0003`) | `0.9889±0.0076` (`0.9918`) | `0.9906±0.0060` (`0.9913`) | `0.747` | `0.9970` / `0.9878` | `0.3865` | `0.1947` (`-10.9%`) |
 
 #### Tách riêng Condition A (`Overcast`, `n=10`) và Condition C (`Twilight`, `n=10`)
 
@@ -171,10 +173,10 @@ Trên **100% các slot và toàn bộ 7 biến thể** (`R6.0–R6.4`, `R6.4-Uni
 | **`R6.4 − R6.4-Uniform`** | A (`n=10`) | `+0.000021` / `0.000000` (`+4/-0/=6`) | `+0.000020` / `0.000000` (`+2/-2/=6`) | `-0.000005` (`+3/-1/=6`) | `-0.028` (`+0/-4/=4`) | `+0.0016` (`+2/-2/=2`) |
 | **`R6.4 − R6.4-Uniform`** | C (`n=10`) | **`+0.000149`** / `+0.000010` (`+5/-3/=2`) | `-0.000091` / `0.000000` (`+4/-4/=2`) | `+0.000031` (`+6/-2/=2`) | `-0.023` (`+3/-5/=1`) | `+0.0006` (`+5/-2/=1`) |
 
-- **Độ lệch ngân sách thực tế của `R6.4-Uniform` sau clipping và lượng tử hóa (`n=16` slot có hiệu chỉnh):** `mean |Uni_MAE − R6.4_MAE| = 0.0327 RGB` (max `0.1410` ở `A01`), `mean |Δ|logY|| = 0.00048` (max `0.00259`). Ngân sách chỉnh sửa giữa hai biến thể khớp rất sát.
-- **Đánh giá trung thực:**
-  - So với `R6.3`, `R6.4` phục hồi rõ DINOv3 (`+0.00037`, thắng `11/16` slot thay đổi; điển hình `A01: 0.9869→0.9905`, `A07: 0.9829→0.9834`, `C05: 0.9735→0.9749`, `C07: 0.9857→0.9866`) nhờ giảm bớt biên độ ở các mặt tiền/vùng nhạy cảm.
-  - So với `R6.4-Uniform` ở cùng ngân sách thực tế, `R6.4` thể hiện **tín hiệu có hướng dương rất nhỏ nhưng nhất quán trên DINOv3** (`+0.000085`, `9` cải thiện / `3` giảm / `8` hòa; nổi bật ở `C07: 0.9866 vs 0.9857` và `C03: 0.9940 vs 0.9936`), trong khi Depth ngang nhau (`6` tăng / `6` giảm). Với quy mô hiệu ứng cỡ `10⁻⁴` trên `n=20`, **không thể khẳng định đây là mức cải thiện lớn**; nó chỉ cho thấy phân bổ không gian theo XAI không kém và hơi ưu thế hơn giảm đều.
+- **Độ lệch ngân sách chỉnh sửa thực tế giữa `R6.4` và `R6.4-Uniform` sau clipping & lượng tử hóa (`n = 17` slot có $M > 0$):** `mean ΔRGB_MAE(R6.4 − Uniform) = -0.0254 RGB`, `median = -0.0006 RGB`, `mean_abs = 0.0308 RGB`, `max_abs = 0.1410 RGB` (tại `A01`, nơi `R6.4_MAE = 3.5e-5` còn `Uniform_MAE = 0.1410`; ngoài ra `C07` chênh `-0.1035 RGB`, `A07` `-0.0821 RGB`, `C02` `-0.0813 RGB`); xét riêng `16` slot có đổi pixel, `mean_abs ΔRGB_MAE = 0.0327 RGB` và `mean_abs Δ|logY| = 0.00048`. Như vậy dù ngân sách danh nghĩa được cân bằng trước lượng tử hóa, **ngân sách RGB thực tế của `R6.4` vẫn thấp hơn nhẹ so với `Uniform` trên `9/17` slot** (so với `3` slot cao hơn và `5` slot hòa).
+- **Đánh giá thống kê và độ nhạy outlier trung thực (hiệu đính từ CSV gốc):**
+  - **`R6.4 vs R6.3` (`n = 20`):** `mean ΔDINO = +0.000367`, `median = +0.000012`, min `-0.000171`, max `+0.003651`, `+11/-5/=4`, kiểm định dấu ghép cặp hai phía chính xác (exact paired sign test) cho **`p = 0.210114`** (chưa đạt ý nghĩa thống kê). Đặc biệt, hiệu ứng trung bình bị chi phối mạnh bởi **một ngoại lệ duy nhất là `A01` (`ΔDINO = +0.003651`)**, chiếm **`49.72%`** tổng chênh lệch ròng toàn tập (`+0.007342`) và **`83.60%`** tổng chênh lệch ròng của Condition A. Khi loại `A01`, trung bình `All (n = 19)` giảm gần một nửa xuống `+0.000194` (median `+0.000003`), còn `Condition A (n = 9)` chỉ còn `+0.000080`.
+  - **`R6.4 vs R6.4-Uniform` (`n = 20`):** `mean ΔDINO = +0.000085`, `std = 0.000209`, **`median = 0.000000`** (`median = +0.000020` trên `n = 12` slot khác 0), min `-0.000069`, max `+0.000858`. Kiểm định dấu ghép cặp hai phía chính xác `+9/-3/=8` cho **`p = 0.145996`** (chưa có ý nghĩa thống kê), trong khi Depth hòa (`+6/-6/=8`, mean `-0.000035`). Đáng chú ý, riêng hai slot **`C03 (+0.000408)` và `C07 (+0.000858)` đóng góp tới `74.51%`** tổng chênh lệch ròng (`+0.001266 / +0.001699`); bỏ hai slot này, `n = 18` chỉ còn mean `+0.000024` (median `0.000000`). Kết hợp với việc `R6.4` có `M_rgb_mae` thực tế nhỏ hơn nhẹ ở chính `A01, A07, C02, C03, C07`, **không thể kết luận XAI gate đã chứng minh ưu thế độc lập so với giảm cường độ đồng đều hay bảo đảm an toàn địa lý tuyệt đối**.
 
 ### 5.4. Đối chứng ngoại lệ `R6.3-Lstar` so với `R6.3` trên Condition C (`n=10`, tách riêng khỏi bảng chính)
 
@@ -234,7 +236,7 @@ Nhận xét: `house` chịu mức chỉnh lớn nhất ở `R6.3` (`3.033 RGB`) 
 ![A03 Highlight 1:1](highlights/highlight-A03.jpg)
 ![A03 Diagnostic Maps](maps/maps-A03.jpg)
 
-- **`C01` (Twilight, Tail, `M=13.8%, P=0.0%` — đường và tường nằm trong $K$):** Ở ảnh Curaçao, **cả mặt đường nhựa lẫn tường rào/nhà màu kem đều thuộc $K$ (`45.8%`)**. Phần $M = 13.8\%$ chỉ gồm bụi cây rậm bên trái và tán cây xa (`vegetation`), vốn bị loại khỏi tập lớp nén bóng `R6.2`. Vì vậy `d_map` bằng 0 toàn ảnh, chỉ còn mức tối nhẹ `b = -0.0211` phủ lên bụi cây (`M_MAE = 0.19` ở `R6.3`, `0.04` ở `R6.4`). Ngay cả ngoại lệ `R6.3-Lstar` (`M_MAE = 0.26`) cũng không tạo được đồng bộ ánh sáng chạng vạng lên đường hay tường nhà.
+- **`C01` (Twilight, Tail, `M=13.8%, P=0.0%` — đường và tường nằm trong $K$):** Ở ảnh Curaçao, **cả mặt đường nhựa lẫn tường rào/nhà màu kem đều thuộc $K$ (`45.8%`)**. Phần $M = 13.8\%$ chỉ gồm bụi cây rậm bên trái và tán cây xa (`vegetation`), nơi bản đồ `Diffuse Albedo` có `Y(Ahat) < 0.02` nên bị mask hợp lệ `m` loại khỏi `R6.2`. Vì vậy `d_map` bằng 0 toàn ảnh, chỉ còn mức tối nhẹ `b = -0.0211` phủ lên bụi cây (`M_MAE = 0.19` ở `R6.3`, `0.04` ở `R6.4`). Ngay cả ngoại lệ `R6.3-Lstar` (`M_MAE = 0.26`) cũng không tạo được đồng bộ ánh sáng chạng vạng lên đường hay tường nhà.
 
 ![C01 Highlight 1:1](highlights/highlight-C01.jpg)
 ![C01 Diagnostic Maps](maps/maps-C01.jpg)
@@ -265,5 +267,5 @@ Toàn bộ thử nghiệm chạy trên node `h200node01` (chủ yếu profile `m
 
 ### 8.2. Đề xuất phương án tiếp theo
 1. **Giữ nguyên `R4.2` làm baseline chính thức cho core integration và official pilot — KHÔNG tích hợp Round 6 vào core.** Tỷ lệ lợi ích thị giác / chi phí GPU của Round 6 hiện tại chưa đủ thuyết phục để thêm phụ thuộc DiffusionRenderer (giấy phép non-commercial NVIDIA, cần nhánh `diffusers==0.32.0` tách biệt khỏi môi trường khóa `diffusers==0.39.0` của GeoCERA) và tăng gấp nhiều lần thời gian chạy trên 1.957 slot chính thức.
-2. **Nếu lưu giữ một cấu hình tham khảo trong nhánh experimental của Round 6, chọn `R6.4`:** `R6.4` sạch artifact (`Keep=0`, `UI=0`, `pre_clip=0%`, `highpass_corr=0.9970`), phục hồi DINOv3 tốt nhất so với `R6.3` (`+0.00037`, `11/16` slot cải thiện) và nhỉnh nhẹ theo đúng hướng so với `R6.4-Uniform` ở cùng ngân sách.
+2. **Nếu lưu giữ một cấu hình tham khảo trong nhánh experimental của Round 6, `R6.4` là lựa chọn bảo thủ hơn `R6.3`:** `R6.4` thỏa mãn các bất biến cứng đã kiểm chứng (`Keep=0`, `UI=0`, `pre_clip=0%`, `M_highpass_corr` mean `0.9970` / min `0.9878`) và hạn chế bớt mức giảm DINO của `R6.3` trên một số ca như `A01, A07, C05, C07` — nhưng **chưa chứng minh được ưu thế độc lập có ý nghĩa thống kê** so với `R6.4-Uniform` (`p = 0.146`, `74.5%` mức chênh tập trung ở `C03/C07` và ngân sách RGB thực tế của `R6.4` hơi nhỏ hơn) hay `R6.3` (`p = 0.210`, `49.7%` tập trung ở `A01`). Xem tiếp phân tích tách bạch Albedo và độ nhạy siêu tham số ở **Round 6.1** (`reports/phase5-refinement-round6-1/README.md`).
 3. **Nếu muốn nghiên cứu tiếp relighting trong tương lai (sau pilot chính thức):** Cần giải quyết trực tiếp hai nguyên nhân gốc thay vì nới nhẹ ngưỡng hậu xử lý: (i) thiết kế rõ ranh giới xem bóng đổ trên địa hình/tường trong `K` có nên chấp nhận chỉnh vô sắc siêu nhẹ hay giữ nguyên tắc bảo toàn địa lý tuyệt đối như hiện nay, và (ii) nguồn tín hiệu màu môi trường cho Twilight không thể chỉ lấy `0.25 × median` từ bầu trời ít bão hòa của SD1.5 hiện tại.

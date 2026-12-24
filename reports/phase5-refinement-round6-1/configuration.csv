@@ -1,0 +1,9 @@
+section,key,value
+protocol,protocol_version,geocera-round6-1-ac-v1
+ablation,baseline_alpha_beta,0.25/0.5
+sensitivity_grid,alphas,"[0.0, 0.25, 0.5, 1.0]"
+sensitivity_grid,betas,"[0.0, 0.25, 0.5, 0.75, 1.0]"
+clipping_ofat,d_ratio_bounds,"[1.1, 1.2, 1.4]"
+clipping_ofat,a_ratio_bounds,"[1.1, 1.2, 1.4]"
+independent_metrics,shadow_delta_threshold,0.25
+gallery,blind_review_seed,202612241

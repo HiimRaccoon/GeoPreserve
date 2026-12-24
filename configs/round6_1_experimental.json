@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "protocol_version": "geocera-round6-1-ac-v1",
+  "note": "Locked experimental Round 6.1 protocol: Albedo-free ablation + alpha/beta factorial sensitivity + OFAT clipping sensitivity on the 20 locked B3 A/C slots. Exploratory sensitivity grid, not tuned per image and not optimal parameters.",
+  "base_round6_config": "configs/round6_experimental.json",
+  "blind_review_seed": 202612241,
+  "ablation": {
+    "baseline_alpha": 0.25,
+    "baseline_beta": 0.5,
+    "baseline_d_ratio_bound": 1.2,
+    "baseline_a_ratio_bound": 1.2,
+    "matched_budget_beta_max": 4.0,
+    "matched_budget_bisect_iters": 28
+  },
+  "sensitivity_grid": {
+    "alphas": [0.0, 0.25, 0.5, 1.0],
+    "betas": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "modes": ["albedo", "free_standalone"],
+    "d_ratio_bound": 1.2,
+    "a_ratio_bound": 1.2
+  },
+  "clipping_ofat": {
+    "anchors": [
+      {"name": "orig", "alpha": 0.25, "beta": 0.5},
+      {"name": "full", "alpha": 1.0, "beta": 1.0}
+    ],
+    "modes": ["albedo", "free_standalone"],
+    "d_ratio_bounds": [1.1, 1.2, 1.4],
+    "a_ratio_bounds": [1.1, 1.2, 1.4]
+  },
+  "independent_metrics": {
+    "shadow_delta_threshold": 0.25,
+    "min_shadow_pixels": 64
+  },
+  "gallery": {
+    "export_configs": [
+      "R6.0",
+      "R6.2",
+      "R6.2-Free-Shared",
+      "R6.2-Free",
+      "R6.2-Free-Matched",
+      "R6.3",
+      "R6.3-Free-Shared",
+      "R6.3-Free",
+      "R6.3-Free-Matched",
+      "grid_albedo_a0.50_b0.50",
+      "grid_free_a0.50_b0.50",
+      "grid_albedo_a1.00_b1.00",
+      "grid_free_a1.00_b1.00",
+      "clip_albedo_full_d1.40_a1.20",
+      "clip_albedo_full_d1.20_a1.40",
+      "clip_free_full_d1.40_a1.20",
+      "clip_free_full_d1.20_a1.40"
+    ],
+    "highlight_slots": ["A03", "A07", "A08", "C01", "C05", "C07", "C10"]
+  }
+}

@@ -1,0 +1,18 @@
+job_id,job_name,stage,qos,mig_profile,billing_weight,node,state,exit_code,elapsed_seconds,mig_device_hours,peak_vram_alloc_gib,notes
+499168,bash,cache_probe,mig1-18,1g.18gb,1,h200node01,FAILED,127:0,1,0.000278,NA,Verified 20/20 cached albedo PNGs and 20 R6 slots intact (shell CR exit 127 after printout)
+499251,bash,code_sync_v1,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,1,0.000278,NA,Uploaded and unpacked clean 318 KB Round 6.1 code snapshot to /tmp
+499252,r61-all,run_cancelled,mig1-18,none,0,None assigned,CANCELLED,0:0,0,0.000000,NA,Cancelled while pending (4 CPU / 16G RAM waited on Priority; switched to 2 CPU / 12G RAM)
+499334,r61-all,run_failed,mig1-18,1g.18gb,1,h200node01,FAILED,2:0,0,0.000000,NA,Failed immediately: dash --wrap does not support set -o pipefail
+499371,tail,log_inspect,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,1,0.000278,NA,Inspected 499334 log on worker /tmp
+499372,r61-all,test_failed,mig1-18,1g.18gb,1,h200node01,FAILED,1:0,46,0.012778,NA,Synthetic UI fixture T[ui]!=X[ui] failed 2/4 new unit tests (9/11 passed)
+499414,tail,log_inspect,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,1,0.000278,NA,Inspected 499372 pytest traceback
+499426,bash,code_sync_v2,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,1,0.000278,NA,Uploaded fixed unit test snapshot to /tmp
+499437,r61-all,test_pass_run_failed,mig1-18,1g.18gb,1,h200node01,FAILED,1:0,516,0.143333,NA,PASSED 11/11 Round 6/6.1 + 175/175 full CPU regression + protocol lock; failed on metric_models.lpips_distance typo
+499550,tail,log_inspect,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,1,0.000278,NA,Inspected 499437 traceback
+499581,bash,code_sync_v3,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,1,0.000278,NA,Uploaded LPIPS/DINO/Depth signature fix + fast precomputed CPU diagnostics
+499582,r61-run-A,run_A_complete,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,497,0.138056,1.99,4/4 R6.1 tests + protocol + A01-A10 x 58 configs (375 new GPU evals 181 R6 hits 24 dedup)
+499583,r61-run-C,run_C_complete,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,564,0.156667,1.99,C01-C10 x 58 configs (392 new GPU evals 123 R6 hits 65 dedup)
+499584,r61-export,export_bundle,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,13,0.003611,NA,Exported 432 files (boards/highlights with Original X + native JPEGs + staged JSONs 96.57 MB)
+499719,bash,bundle_verify,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,2,0.000556,NA,Fetched remote SHA-256 and job summary logs
+499720,cat,bundle_transfer,mig1-18,1g.18gb,1,h200node01,COMPLETED,0:0,11,0.003056,NA,Clean single-task (-N 1 -n 1) download verified against SHA-256
+TOTAL,all_16_jobs,summary,mig1-18,1g.18gb,1,h200node01,SUMMARY,NA,1656,0.460000,1.99,Successful compute=1074s (0.2983h); failed/partial compute=562s (0.1561h incl. 175/175 pytest); helpers/transfer=20s (0.0056h). Zero SD/ControlNet/DiffusionRenderer re-runs!
