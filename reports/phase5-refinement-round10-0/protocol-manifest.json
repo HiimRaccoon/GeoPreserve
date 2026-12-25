@@ -1,0 +1,540 @@
+{
+  "experiment_id": "phase5-refinement-round10-0",
+  "algorithm_version": "round10.0-solo-feasibility-v1",
+  "locked_before_inference": true,
+  "condition": "D",
+  "method": "B3",
+  "slots": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10"
+  ],
+  "n_slots": 10,
+  "solo_reference": {
+    "paper": "Sun Off, Lights On: Photorealistic Monocular Nighttime Simulation for Robust Semantic Perception (WACV 2025, arXiv:2407.20336)",
+    "repository": "https://github.com/ktzevel/SOLO",
+    "license": "Apache-2.0 (light-source-segmentation forked from OpenMMLab MMSegmentation 1.x; checkpoint/data for research use per SOLO repo)",
+    "config_path": "light-source-segmentation/configs/segformer/segformer_mit-b5_8xb1-160k_light-1024x1024.py",
+    "checkpoint_filename": "segformer_mit-b5_8xb1-160k_light-1024x1024-iter_128000.pth",
+    "checkpoint_url": "https://mega.nz/file/wqh3FbjQ#EPlJZPTdX5qHD5M1JgHJEJXe-75BHaLkVXngJWvfJTM",
+    "checkpoint_size_bytes": 1001546677,
+    "checkpoint_sha256": "cf2b3dc2b490ac47d3dfdbe184e0bbeaef72827913dc05a1cb02d21b122a9b56",
+    "checkpoint_iter": 128000,
+    "checkpoint_experiment_name": "segformer_mit-b5_8xb1-160k_light-1024x1024_20240125_145427",
+    "model": {
+      "backbone": "MixVisionTransformer",
+      "embed_dims": 64,
+      "num_layers": [
+        3,
+        6,
+        40,
+        3
+      ],
+      "num_heads": [
+        1,
+        2,
+        5,
+        8
+      ],
+      "patch_sizes": [
+        7,
+        3,
+        3,
+        3
+      ],
+      "strides": [
+        4,
+        2,
+        2,
+        2
+      ],
+      "sr_ratios": [
+        8,
+        4,
+        2,
+        1
+      ],
+      "mlp_ratio": 4,
+      "qkv_bias": true,
+      "decode_head": "SegformerHead",
+      "in_channels": [
+        64,
+        128,
+        320,
+        512
+      ],
+      "channels": 256,
+      "num_logit_channels": 13,
+      "num_active_classes": 10,
+      "align_corners": false
+    },
+    "preprocessing": {
+      "input_color_order": "RGB (MMSeg loads BGR then SegDataPreProcessor applies bgr_to_rgb=True before normalization)",
+      "mean_rgb": [
+        123.675,
+        116.28,
+        103.53
+      ],
+      "std_rgb": [
+        58.395,
+        57.12,
+        57.375
+      ],
+      "resize_scale_wh": [
+        1920,
+        1080
+      ],
+      "keep_ratio": true,
+      "inference_mode": "slide",
+      "crop_size_hw": [
+        1024,
+        1024
+      ],
+      "stride_hw": [
+        768,
+        768
+      ]
+    },
+    "classes": [
+      {
+        "pred_id": 0,
+        "new_id": 0,
+        "name": "unlabeled",
+        "orig_ids": [
+          0,
+          14
+        ],
+        "orig_names": [
+          "unlabeled",
+          "windows_group"
+        ],
+        "is_light_source": false,
+        "color_rgb": [
+          0,
+          0,
+          0
+        ],
+        "semantic_compat_policy": "background",
+        "compatible_geocera_parents": []
+      },
+      {
+        "pred_id": 1,
+        "new_id": 1,
+        "name": "window_building",
+        "orig_ids": [
+          1
+        ],
+        "orig_names": [
+          "window_building"
+        ],
+        "is_light_source": true,
+        "color_rgb": [
+          255,
+          215,
+          0
+        ],
+        "semantic_compat_policy": "compatible_if_parent_in_L",
+        "compatible_geocera_parents": [
+          "building",
+          "house",
+          "storefront"
+        ]
+      },
+      {
+        "pred_id": 2,
+        "new_id": 2,
+        "name": "window_parked",
+        "orig_ids": [
+          2
+        ],
+        "orig_names": [
+          "window_parked"
+        ],
+        "is_light_source": true,
+        "color_rgb": [
+          255,
+          127,
+          0
+        ],
+        "semantic_compat_policy": "incompatible_vehicle_hard_keep",
+        "compatible_geocera_parents": []
+      },
+      {
+        "pred_id": 3,
+        "new_id": 3,
+        "name": "window_transport",
+        "orig_ids": [
+          3
+        ],
+        "orig_names": [
+          "window_transport"
+        ],
+        "is_light_source": true,
+        "color_rgb": [
+          204,
+          153,
+          0
+        ],
+        "semantic_compat_policy": "incompatible_vehicle_hard_keep",
+        "compatible_geocera_parents": []
+      },
+      {
+        "pred_id": 4,
+        "new_id": 4,
+        "name": "traffic_light",
+        "orig_ids": [
+          4
+        ],
+        "orig_names": [
+          "traffic_light"
+        ],
+        "is_light_source": true,
+        "color_rgb": [
+          255,
+          48,
+          48
+        ],
+        "semantic_compat_policy": "incompatible_t1_hard_keep",
+        "compatible_geocera_parents": []
+      },
+      {
+        "pred_id": 5,
+        "new_id": 5,
+        "name": "street_light",
+        "orig_ids": [
+          5,
+          6
+        ],
+        "orig_names": [
+          "street_light_HT",
+          "street_light_LT"
+        ],
+        "is_light_source": true,
+        "color_rgb": [
+          0,
+          229,
+          255
+        ],
+        "semantic_compat_policy": "incompatible_t1_pole_fixture",
+        "compatible_geocera_parents": []
+      },
+      {
+        "pred_id": 6,
+        "new_id": 9,
+        "name": "front_light",
+        "orig_ids": [
+          7,
+          9
+        ],
+        "orig_names": [
+          "parked_front",
+          "moving_front"
+        ],
+        "is_light_source": true,
+        "color_rgb": [
+          57,
+          255,
+          20
+        ],
+        "semantic_compat_policy": "incompatible_vehicle_hard_keep",
+        "compatible_geocera_parents": []
+      },
+      {
+        "pred_id": 7,
+        "new_id": 10,
+        "name": "rear_light",
+        "orig_ids": [
+          8,
+          10
+        ],
+        "orig_names": [
+          "parked_rear",
+          "moving_rear"
+        ],
+        "is_light_source": true,
+        "color_rgb": [
+          255,
+          0,
+          170
+        ],
+        "semantic_compat_policy": "incompatible_vehicle_hard_keep",
+        "compatible_geocera_parents": []
+      },
+      {
+        "pred_id": 8,
+        "new_id": 11,
+        "name": "advertisement",
+        "orig_ids": [
+          11
+        ],
+        "orig_names": [
+          "advertisement"
+        ],
+        "is_light_source": true,
+        "color_rgb": [
+          168,
+          85,
+          247
+        ],
+        "semantic_compat_policy": "incompatible_t1_sign_text",
+        "compatible_geocera_parents": []
+      },
+      {
+        "pred_id": 9,
+        "new_id": 13,
+        "name": "clock_inferred",
+        "orig_ids": [
+          12,
+          13
+        ],
+        "orig_names": [
+          "clock",
+          "inferred"
+        ],
+        "is_light_source": true,
+        "color_rgb": [
+          152,
+          251,
+          152
+        ],
+        "semantic_compat_policy": "ambiguous_unverified_class",
+        "compatible_geocera_parents": []
+      }
+    ]
+  },
+  "analysis": {
+    "coverage_thresholds_diagnostic": [
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ],
+    "experimental_area_bins_px_diagnostic": [
+      16,
+      64
+    ],
+    "r42_condition_d": {
+      "exposure_gain": 0.18,
+      "light_ratio_bounds": [
+        0.8,
+        1.2
+      ],
+      "ratio_offset": 0.01,
+      "s_light_only": 0.0,
+      "glow_target_linear_y_diagnostic": 0.35
+    },
+    "geocera_semantic_groups": {
+      "building_like": [
+        "building",
+        "house",
+        "storefront"
+      ],
+      "vehicle": [
+        "car",
+        "bus",
+        "truck",
+        "motorcycle"
+      ],
+      "sign_text": [
+        "traffic sign",
+        "street sign",
+        "shop sign",
+        "written text",
+        "license plate"
+      ],
+      "traffic_light": [
+        "traffic light"
+      ],
+      "pole_bollard": [
+        "utility pole",
+        "bollard"
+      ],
+      "road_sidewalk": [
+        "road",
+        "sidewalk"
+      ],
+      "sky_cloud": [
+        "sky",
+        "cloud"
+      ],
+      "vegetation": [
+        "tree",
+        "vegetation"
+      ]
+    }
+  },
+  "condition_d_light_only_physics": {
+    "exposure_gain": 0.18,
+    "light_ratio_bounds": [
+      0.8,
+      1.2
+    ],
+    "max_effective_linear_scale_vs_original": 0.216,
+    "max_possible_linear_output_on_white": 0.216,
+    "max_possible_srgb_255_on_white": 128.04,
+    "glow_target_linear_y_diagnostic": 0.35,
+    "glow_target_srgb_255_diagnostic": 159.68,
+    "reference_levels": [
+      {
+        "case": "dark_window_daytime",
+        "x_linear": 0.05,
+        "x_srgb_255": 63.19,
+        "t_linear": 0.009,
+        "t_srgb_255": 23.77,
+        "r42_light_min_linear": 0.0072,
+        "r42_light_max_linear": 0.0108,
+        "r42_light_max_srgb_255": 26.75,
+        "max_srgb_gain_over_t": 2.98,
+        "required_ratio_over_t_for_glow_target": 38.89,
+        "reachable_under_r42_clamp": false
+      },
+      {
+        "case": "mid_window_daytime",
+        "x_linear": 0.15,
+        "x_srgb_255": 108.01,
+        "t_linear": 0.027,
+        "t_srgb_255": 45.71,
+        "r42_light_min_linear": 0.0216,
+        "r42_light_max_linear": 0.0324,
+        "r42_light_max_srgb_255": 50.42,
+        "max_srgb_gain_over_t": 4.71,
+        "required_ratio_over_t_for_glow_target": 12.96,
+        "reachable_under_r42_clamp": false
+      },
+      {
+        "case": "bright_window_daytime",
+        "x_linear": 0.4,
+        "x_srgb_255": 169.62,
+        "t_linear": 0.072,
+        "t_srgb_255": 75.86,
+        "r42_light_min_linear": 0.0576,
+        "r42_light_max_linear": 0.0864,
+        "r42_light_max_srgb_255": 82.95,
+        "max_srgb_gain_over_t": 7.09,
+        "required_ratio_over_t_for_glow_target": 4.86,
+        "reachable_under_r42_clamp": false
+      },
+      {
+        "case": "pure_white_surface",
+        "x_linear": 1.0,
+        "x_srgb_255": 255.0,
+        "t_linear": 0.18,
+        "t_srgb_255": 117.65,
+        "r42_light_min_linear": 0.144,
+        "r42_light_max_linear": 0.216,
+        "r42_light_max_srgb_255": 128.04,
+        "max_srgb_gain_over_t": 10.39,
+        "required_ratio_over_t_for_glow_target": 1.94,
+        "reachable_under_r42_clamp": false
+      }
+    ]
+  },
+  "slot_manifest": [
+    {
+      "sample_id": "D01",
+      "slot_id": "64:27",
+      "source_id": "Macao/canvas_1630102447.jpg",
+      "class_id": 64,
+      "group": "Tail",
+      "r42_pixel_hash": "b9429c084e45a25dbaa94b2d9b25be4a8024903255e2081d9aca304a66ebc360"
+    },
+    {
+      "sample_id": "D02",
+      "slot_id": "118:40",
+      "source_id": "United Arab Emirates/canvas_1630076546.jpg",
+      "class_id": 118,
+      "group": "Medium",
+      "r42_pixel_hash": "83e65b56b9d6987c67d6e5915b96720ffb71fcf32f4a863b14535be5a56808f8"
+    },
+    {
+      "sample_id": "D03",
+      "slot_id": "13:19",
+      "source_id": "Bhutan/canvas_1629700023.jpg",
+      "class_id": 13,
+      "group": "Tail",
+      "r42_pixel_hash": "4be23f02533b0c9126005c9abce4aa2a3b58bb3145bcff2fffb5f02db72a390e"
+    },
+    {
+      "sample_id": "D04",
+      "slot_id": "72:66",
+      "source_id": "Montenegro/canvas_1629478236.jpg",
+      "class_id": 72,
+      "group": "Medium",
+      "r42_pixel_hash": "9e9eaa63a9cf6ddd05b231302d7d2a92d61d31d798e2d9361f85d2122f48ba96"
+    },
+    {
+      "sample_id": "D05",
+      "slot_id": "123:0",
+      "source_id": "Vietnam/canvas_1629415556.jpg",
+      "class_id": 123,
+      "group": "Tail",
+      "r42_pixel_hash": "ba2fb7eb3fa6c7780c5a11d3bbc9361fc6a9a8a5cf3dfe2dd994fdcc2525f4cb"
+    },
+    {
+      "sample_id": "D06",
+      "slot_id": "42:7",
+      "source_id": "Guatemala/canvas_1630001150.jpg",
+      "class_id": 42,
+      "group": "Medium",
+      "r42_pixel_hash": "8ed9bffa522def9e829fb2db5eb46e4d42bae82c5e0c83691cab5b324b4e00ba"
+    },
+    {
+      "sample_id": "D07",
+      "slot_id": "82:8",
+      "source_id": "Pakistan/canvas_1630276360.jpg",
+      "class_id": 82,
+      "group": "Tail",
+      "r42_pixel_hash": "c271b914473126065647b035ab456e1ba2a35eb6c2ad0507343c43e6803fc50e"
+    },
+    {
+      "sample_id": "D08",
+      "slot_id": "121:15",
+      "source_id": "Uruguay/canvas_1629503020.jpg",
+      "class_id": 121,
+      "group": "Medium",
+      "r42_pixel_hash": "d57e89bb15e32fd574d1752a5ff5e9a3370e4d1fcc565e7dc5ca79e3930dbcd1"
+    },
+    {
+      "sample_id": "D09",
+      "slot_id": "41:21",
+      "source_id": "Guam/canvas_1630037703.jpg",
+      "class_id": 41,
+      "group": "Tail",
+      "r42_pixel_hash": "5f309236c56fe4bf16d788490570992bd7e2ec3507cdc3398028489babeb061e"
+    },
+    {
+      "sample_id": "D10",
+      "slot_id": "29:16",
+      "source_id": "Ecuador/canvas_1630141714.jpg",
+      "class_id": 29,
+      "group": "Medium",
+      "r42_pixel_hash": "0821b33857574af76fffd3500f922736c48fa412b5cabc1e1403778753871739"
+    }
+  ],
+  "software_versions": {
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.39",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pillow": "13.0.0",
+    "torch": "2.8.0+cu128",
+    "cuda_available": "True",
+    "cuda_device": "NVIDIA H200 MIG 1g.18gb"
+  },
+  "input_checksums": {
+    "configs/base.json": "3ee3ce0404a998237cd90091960a98484c2b7564009865fa2df67839ba2748d3",
+    "configs/r42.json": "324584aba9ff122af76a9eb8d61bafa3f49889704d792f634e7656c058fa14a2",
+    "configs/round10_0_experimental.json": "98220dad2f7a27cdb75e0f16bbb874b855e22b561213e772849fa3e5c3328bba",
+    "sample.jsonl": "bfa6336857924426823233ad7d4132ecf94ae49c7ca09aeb0701176f5ed61e18",
+    "parity_per_slot_csv": "dbc0ea66a67431b82e1946ffe8d1e8db708fe3c66ef22eccf0b44cd6af04b435",
+    "model_lock": "4b53e188973bdbbf188920a4971dece1e11777bef724db2e041d137501baa29d",
+    "shared_manifest_sha256": "6c0d0337e46694651713cd76e44dc43591b485b3b131abcd721bb88ff797f233"
+  }
+}

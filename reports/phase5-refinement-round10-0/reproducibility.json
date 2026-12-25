@@ -1,0 +1,409 @@
+{
+  "experiment_id": "phase5-refinement-round10-0",
+  "algorithm_version": "round10.0-solo-feasibility-v1",
+  "worker": {
+    "job_id": "518467",
+    "mig_profile": null,
+    "attempt": 1,
+    "python": "3.12.16",
+    "executable": "/datastore/binhvp/BuiTrongTan/GeoCERA/env/bin/python",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.39"
+  },
+  "software_versions": {
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.39",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pillow": "13.0.0",
+    "torch": "2.8.0+cu128",
+    "cuda_available": "True",
+    "cuda_device": "NVIDIA H200 MIG 1g.18gb"
+  },
+  "solo_checkpoint": {
+    "checkpoint_path": "/tmp/geocera-r10-659443856/checkpoints/segformer_mit-b5_8xb1-160k_light-1024x1024-iter_128000.pth",
+    "checkpoint_size_bytes": 1001546677,
+    "checkpoint_sha256": "cf2b3dc2b490ac47d3dfdbe184e0bbeaef72827913dc05a1cb02d21b122a9b56",
+    "iter": 128000,
+    "experiment_name": "segformer_mit-b5_8xb1-160k_light-1024x1024_20240125_145427",
+    "dataset_classes": [
+      "unlabeled",
+      "window_building",
+      "window_parked",
+      "window_transport",
+      "traffic_light",
+      "street_light",
+      "front_light",
+      "rear_light",
+      "advertisement",
+      "clock_inferred"
+    ],
+    "num_logit_channels": 13,
+    "state_dict_tensor_count": 980,
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "conv_seg_bias": [
+      -0.185553,
+      0.086474,
+      0.002891,
+      0.02479,
+      -0.05081,
+      0.083929,
+      -0.171399,
+      0.00931,
+      0.024451,
+      0.024195,
+      -1.273919,
+      -1.272464,
+      -1.271178
+    ]
+  },
+  "cache_hits": 0,
+  "cache_misses": 10,
+  "new_sd15_inferences": 0,
+  "new_controlnet_inferences": 0,
+  "new_segmentation_inferences": 0,
+  "new_depth_inferences": 0,
+  "new_solo_inferences": 10,
+  "model_load_seconds": 2.6668,
+  "total_solo_compute_seconds": 6.3921,
+  "peak_allocated_bytes": 1090565120,
+  "peak_reserved_bytes": 1172307968,
+  "condition_d_light_only_physics": {
+    "exposure_gain": 0.18,
+    "light_ratio_bounds": [
+      0.8,
+      1.2
+    ],
+    "max_effective_linear_scale_vs_original": 0.216,
+    "max_possible_linear_output_on_white": 0.216,
+    "max_possible_srgb_255_on_white": 128.04,
+    "glow_target_linear_y_diagnostic": 0.35,
+    "glow_target_srgb_255_diagnostic": 159.68,
+    "reference_levels": [
+      {
+        "case": "dark_window_daytime",
+        "x_linear": 0.05,
+        "x_srgb_255": 63.19,
+        "t_linear": 0.009,
+        "t_srgb_255": 23.77,
+        "r42_light_min_linear": 0.0072,
+        "r42_light_max_linear": 0.0108,
+        "r42_light_max_srgb_255": 26.75,
+        "max_srgb_gain_over_t": 2.98,
+        "required_ratio_over_t_for_glow_target": 38.89,
+        "reachable_under_r42_clamp": false
+      },
+      {
+        "case": "mid_window_daytime",
+        "x_linear": 0.15,
+        "x_srgb_255": 108.01,
+        "t_linear": 0.027,
+        "t_srgb_255": 45.71,
+        "r42_light_min_linear": 0.0216,
+        "r42_light_max_linear": 0.0324,
+        "r42_light_max_srgb_255": 50.42,
+        "max_srgb_gain_over_t": 4.71,
+        "required_ratio_over_t_for_glow_target": 12.96,
+        "reachable_under_r42_clamp": false
+      },
+      {
+        "case": "bright_window_daytime",
+        "x_linear": 0.4,
+        "x_srgb_255": 169.62,
+        "t_linear": 0.072,
+        "t_srgb_255": 75.86,
+        "r42_light_min_linear": 0.0576,
+        "r42_light_max_linear": 0.0864,
+        "r42_light_max_srgb_255": 82.95,
+        "max_srgb_gain_over_t": 7.09,
+        "required_ratio_over_t_for_glow_target": 4.86,
+        "reachable_under_r42_clamp": false
+      },
+      {
+        "case": "pure_white_surface",
+        "x_linear": 1.0,
+        "x_srgb_255": 255.0,
+        "t_linear": 0.18,
+        "t_srgb_255": 117.65,
+        "r42_light_min_linear": 0.144,
+        "r42_light_max_linear": 0.216,
+        "r42_light_max_srgb_255": 128.04,
+        "max_srgb_gain_over_t": 10.39,
+        "required_ratio_over_t_for_glow_target": 1.94,
+        "reachable_under_r42_clamp": false
+      }
+    ]
+  },
+  "per_slot_runtime": [
+    {
+      "sample_id": "D01",
+      "country": "Macao",
+      "from_cache": false,
+      "infer_seconds": 1.4423,
+      "cache_sha256": "98909b244ee6306b66319ef8fb665053daf6127b61dcc3e3eeb5b163835170e9",
+      "preprocess": {
+        "native_hw": [
+          662,
+          1536
+        ],
+        "resized_hw": [
+          828,
+          1920
+        ],
+        "scale_factor_w": 1.25,
+        "scale_factor_h": 1.2507552870090635,
+        "aspect_native": 2.3202416918429005,
+        "aspect_resized": 2.318840579710145,
+        "aspect_rel_error": 0.0006038647342995756
+      },
+      "n_A": 57,
+      "n_B": 49,
+      "n_C": 49,
+      "n_D": 0,
+      "unused_px": 0
+    },
+    {
+      "sample_id": "D02",
+      "country": "United Arab Emirates",
+      "from_cache": false,
+      "infer_seconds": 0.552,
+      "cache_sha256": "08bd880092b506ce76b234c48db33072036001edfab4b06aba2ca0c3a2a844db",
+      "preprocess": {
+        "native_hw": [
+          662,
+          1536
+        ],
+        "resized_hw": [
+          828,
+          1920
+        ],
+        "scale_factor_w": 1.25,
+        "scale_factor_h": 1.2507552870090635,
+        "aspect_native": 2.3202416918429005,
+        "aspect_resized": 2.318840579710145,
+        "aspect_rel_error": 0.0006038647342995756
+      },
+      "n_A": 3,
+      "n_B": 0,
+      "n_C": 0,
+      "n_D": 0,
+      "unused_px": 0
+    },
+    {
+      "sample_id": "D03",
+      "country": "Bhutan",
+      "from_cache": false,
+      "infer_seconds": 0.55,
+      "cache_sha256": "59f7189e3b83f494866077b30b8703fae9f810ff526dee270ddae475c50d2578",
+      "preprocess": {
+        "native_hw": [
+          662,
+          1536
+        ],
+        "resized_hw": [
+          828,
+          1920
+        ],
+        "scale_factor_w": 1.25,
+        "scale_factor_h": 1.2507552870090635,
+        "aspect_native": 2.3202416918429005,
+        "aspect_resized": 2.318840579710145,
+        "aspect_rel_error": 0.0006038647342995756
+      },
+      "n_A": 0,
+      "n_B": 0,
+      "n_C": 0,
+      "n_D": 0,
+      "unused_px": 0
+    },
+    {
+      "sample_id": "D04",
+      "country": "Montenegro",
+      "from_cache": false,
+      "infer_seconds": 0.5493,
+      "cache_sha256": "e25bfeb57e1b766f797f387928d8c2a7ec423f69879ccc947e66315317434a7e",
+      "preprocess": {
+        "native_hw": [
+          662,
+          1536
+        ],
+        "resized_hw": [
+          828,
+          1920
+        ],
+        "scale_factor_w": 1.25,
+        "scale_factor_h": 1.2507552870090635,
+        "aspect_native": 2.3202416918429005,
+        "aspect_resized": 2.318840579710145,
+        "aspect_rel_error": 0.0006038647342995756
+      },
+      "n_A": 12,
+      "n_B": 2,
+      "n_C": 2,
+      "n_D": 0,
+      "unused_px": 0
+    },
+    {
+      "sample_id": "D05",
+      "country": "Vietnam",
+      "from_cache": false,
+      "infer_seconds": 0.5575,
+      "cache_sha256": "b65a02169c41774172f0018df4a54d39f80c781106e448d1c06b80999f168d16",
+      "preprocess": {
+        "native_hw": [
+          662,
+          1536
+        ],
+        "resized_hw": [
+          828,
+          1920
+        ],
+        "scale_factor_w": 1.25,
+        "scale_factor_h": 1.2507552870090635,
+        "aspect_native": 2.3202416918429005,
+        "aspect_resized": 2.318840579710145,
+        "aspect_rel_error": 0.0006038647342995756
+      },
+      "n_A": 28,
+      "n_B": 1,
+      "n_C": 0,
+      "n_D": 0,
+      "unused_px": 0
+    },
+    {
+      "sample_id": "D06",
+      "country": "Guatemala",
+      "from_cache": false,
+      "infer_seconds": 0.5547,
+      "cache_sha256": "674e5284adab76bad397b16855557256cc46b388ee995f34e399e7093d5b0751",
+      "preprocess": {
+        "native_hw": [
+          662,
+          1536
+        ],
+        "resized_hw": [
+          828,
+          1920
+        ],
+        "scale_factor_w": 1.25,
+        "scale_factor_h": 1.2507552870090635,
+        "aspect_native": 2.3202416918429005,
+        "aspect_resized": 2.318840579710145,
+        "aspect_rel_error": 0.0006038647342995756
+      },
+      "n_A": 32,
+      "n_B": 23,
+      "n_C": 23,
+      "n_D": 0,
+      "unused_px": 0
+    },
+    {
+      "sample_id": "D07",
+      "country": "Pakistan",
+      "from_cache": false,
+      "infer_seconds": 0.5499,
+      "cache_sha256": "400c8a673ee5a022bc3f9c0007c432912748279fcf724e561d4a7396221ed12a",
+      "preprocess": {
+        "native_hw": [
+          662,
+          1536
+        ],
+        "resized_hw": [
+          828,
+          1920
+        ],
+        "scale_factor_w": 1.25,
+        "scale_factor_h": 1.2507552870090635,
+        "aspect_native": 2.3202416918429005,
+        "aspect_resized": 2.318840579710145,
+        "aspect_rel_error": 0.0006038647342995756
+      },
+      "n_A": 5,
+      "n_B": 0,
+      "n_C": 0,
+      "n_D": 0,
+      "unused_px": 0
+    },
+    {
+      "sample_id": "D08",
+      "country": "Uruguay",
+      "from_cache": false,
+      "infer_seconds": 0.5485,
+      "cache_sha256": "eea5bd88b941508e408de52220ad33d3a80db68201ad0a9bd5446aac6f0302d5",
+      "preprocess": {
+        "native_hw": [
+          662,
+          1536
+        ],
+        "resized_hw": [
+          828,
+          1920
+        ],
+        "scale_factor_w": 1.25,
+        "scale_factor_h": 1.2507552870090635,
+        "aspect_native": 2.3202416918429005,
+        "aspect_resized": 2.318840579710145,
+        "aspect_rel_error": 0.0006038647342995756
+      },
+      "n_A": 15,
+      "n_B": 5,
+      "n_C": 5,
+      "n_D": 0,
+      "unused_px": 0
+    },
+    {
+      "sample_id": "D09",
+      "country": "Guam",
+      "from_cache": false,
+      "infer_seconds": 0.5467,
+      "cache_sha256": "d8cfc0b59a28812db462caa39fdd3bbe41c73c0444e84c2be45858e505e9bd8e",
+      "preprocess": {
+        "native_hw": [
+          662,
+          1536
+        ],
+        "resized_hw": [
+          828,
+          1920
+        ],
+        "scale_factor_w": 1.25,
+        "scale_factor_h": 1.2507552870090635,
+        "aspect_native": 2.3202416918429005,
+        "aspect_resized": 2.318840579710145,
+        "aspect_rel_error": 0.0006038647342995756
+      },
+      "n_A": 25,
+      "n_B": 3,
+      "n_C": 3,
+      "n_D": 0,
+      "unused_px": 0
+    },
+    {
+      "sample_id": "D10",
+      "country": "Ecuador",
+      "from_cache": false,
+      "infer_seconds": 0.5411,
+      "cache_sha256": "4e67660649f5fed20ea710349708b6b90d9c2a2cf4cc0bb4f0d2c5775b39c51f",
+      "preprocess": {
+        "native_hw": [
+          662,
+          1536
+        ],
+        "resized_hw": [
+          828,
+          1920
+        ],
+        "scale_factor_w": 1.25,
+        "scale_factor_h": 1.2507552870090635,
+        "aspect_native": 2.3202416918429005,
+        "aspect_resized": 2.318840579710145,
+        "aspect_rel_error": 0.0006038647342995756
+      },
+      "n_A": 6,
+      "n_B": 0,
+      "n_C": 0,
+      "n_D": 0,
+      "unused_px": 0
+    }
+  ]
+}

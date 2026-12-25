@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round10-0",
+  "title": "SOLO Light Source Detection & Geographic Permission Feasibility Study",
+  "condition": "D",
+  "method": "B3",
+  "slots": ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10"],
+  "solo_reference": {
+    "paper": "Sun Off, Lights On: Photorealistic Monocular Nighttime Simulation for Robust Semantic Perception (WACV 2025, arXiv:2407.20336)",
+    "repository": "https://github.com/ktzevel/SOLO",
+    "license": "Apache-2.0 (light-source-segmentation forked from OpenMMLab MMSegmentation 1.x; checkpoint/data for research use per SOLO repo)",
+    "config_path": "light-source-segmentation/configs/segformer/segformer_mit-b5_8xb1-160k_light-1024x1024.py",
+    "checkpoint_filename": "segformer_mit-b5_8xb1-160k_light-1024x1024-iter_128000.pth",
+    "checkpoint_url": "https://mega.nz/file/wqh3FbjQ#EPlJZPTdX5qHD5M1JgHJEJXe-75BHaLkVXngJWvfJTM",
+    "checkpoint_size_bytes": 1001546677,
+    "checkpoint_sha256": "cf2b3dc2b490ac47d3dfdbe184e0bbeaef72827913dc05a1cb02d21b122a9b56",
+    "checkpoint_iter": 128000,
+    "checkpoint_experiment_name": "segformer_mit-b5_8xb1-160k_light-1024x1024_20240125_145427",
+    "model": {
+      "backbone": "MixVisionTransformer",
+      "embed_dims": 64,
+      "num_layers": [3, 6, 40, 3],
+      "num_heads": [1, 2, 5, 8],
+      "patch_sizes": [7, 3, 3, 3],
+      "strides": [4, 2, 2, 2],
+      "sr_ratios": [8, 4, 2, 1],
+      "mlp_ratio": 4,
+      "qkv_bias": true,
+      "decode_head": "SegformerHead",
+      "in_channels": [64, 128, 320, 512],
+      "channels": 256,
+      "num_logit_channels": 13,
+      "num_active_classes": 10,
+      "align_corners": false
+    },
+    "preprocessing": {
+      "input_color_order": "RGB (MMSeg loads BGR then SegDataPreProcessor applies bgr_to_rgb=True before normalization)",
+      "mean_rgb": [123.675, 116.28, 103.53],
+      "std_rgb": [58.395, 57.12, 57.375],
+      "resize_scale_wh": [1920, 1080],
+      "keep_ratio": true,
+      "inference_mode": "slide",
+      "crop_size_hw": [1024, 1024],
+      "stride_hw": [768, 768]
+    },
+    "classes": [
+      {
+        "pred_id": 0,
+        "new_id": 0,
+        "name": "unlabeled",
+        "orig_ids": [0, 14],
+        "orig_names": ["unlabeled", "windows_group"],
+        "is_light_source": false,
+        "color_rgb": [0, 0, 0],
+        "semantic_compat_policy": "background",
+        "compatible_geocera_parents": []
+      },
+      {
+        "pred_id": 1,
+        "new_id": 1,
+        "name": "window_building",
+        "orig_ids": [1],
+        "orig_names": ["window_building"],
+        "is_light_source": true,
+        "color_rgb": [255, 215, 0],
+        "semantic_compat_policy": "compatible_if_parent_in_L",
+        "compatible_geocera_parents": ["building", "house", "storefront"]
+      },
+      {
+        "pred_id": 2,
+        "new_id": 2,
+        "name": "window_parked",
+        "orig_ids": [2],
+        "orig_names": ["window_parked"],
+        "is_light_source": true,
+        "color_rgb": [255, 127, 0],
+        "semantic_compat_policy": "incompatible_vehicle_hard_keep",
+        "compatible_geocera_parents": []
+      },
+      {
+        "pred_id": 3,
+        "new_id": 3,
+        "name": "window_transport",
+        "orig_ids": [3],
+        "orig_names": ["window_transport"],
+        "is_light_source": true,
+        "color_rgb": [204, 153, 0],
+        "semantic_compat_policy": "incompatible_vehicle_hard_keep",
+        "compatible_geocera_parents": []
+      },
+      {
+        "pred_id": 4,
+        "new_id": 4,
+        "name": "traffic_light",
+        "orig_ids": [4],
+        "orig_names": ["traffic_light"],
+        "is_light_source": true,
+        "color_rgb": [255, 48, 48],
+        "semantic_compat_policy": "incompatible_t1_hard_keep",
+        "compatible_geocera_parents": []
+      },
+      {
+        "pred_id": 5,
+        "new_id": 5,
+        "name": "street_light",
+        "orig_ids": [5, 6],
+        "orig_names": ["street_light_HT", "street_light_LT"],
+        "is_light_source": true,
+        "color_rgb": [0, 229, 255],
+        "semantic_compat_policy": "incompatible_t1_pole_fixture",
+        "compatible_geocera_parents": []
+      },
+      {
+        "pred_id": 6,
+        "new_id": 9,
+        "name": "front_light",
+        "orig_ids": [7, 9],
+        "orig_names": ["parked_front", "moving_front"],
+        "is_light_source": true,
+        "color_rgb": [57, 255, 20],
+        "semantic_compat_policy": "incompatible_vehicle_hard_keep",
+        "compatible_geocera_parents": []
+      },
+      {
+        "pred_id": 7,
+        "new_id": 10,
+        "name": "rear_light",
+        "orig_ids": [8, 10],
+        "orig_names": ["parked_rear", "moving_rear"],
+        "is_light_source": true,
+        "color_rgb": [255, 0, 170],
+        "semantic_compat_policy": "incompatible_vehicle_hard_keep",
+        "compatible_geocera_parents": []
+      },
+      {
+        "pred_id": 8,
+        "new_id": 11,
+        "name": "advertisement",
+        "orig_ids": [11],
+        "orig_names": ["advertisement"],
+        "is_light_source": true,
+        "color_rgb": [168, 85, 247],
+        "semantic_compat_policy": "incompatible_t1_sign_text",
+        "compatible_geocera_parents": []
+      },
+      {
+        "pred_id": 9,
+        "new_id": 13,
+        "name": "clock_inferred",
+        "orig_ids": [12, 13],
+        "orig_names": ["clock", "inferred"],
+        "is_light_source": true,
+        "color_rgb": [152, 251, 152],
+        "semantic_compat_policy": "ambiguous_unverified_class",
+        "compatible_geocera_parents": []
+      }
+    ]
+  },
+  "analysis": {
+    "coverage_thresholds_diagnostic": [0.25, 0.5, 0.75, 0.9],
+    "experimental_area_bins_px_diagnostic": [16, 64],
+    "r42_condition_d": {
+      "exposure_gain": 0.18,
+      "light_ratio_bounds": [0.8, 1.2],
+      "ratio_offset": 0.01,
+      "s_light_only": 0.0,
+      "glow_target_linear_y_diagnostic": 0.35
+    },
+    "geocera_semantic_groups": {
+      "building_like": ["building", "house", "storefront"],
+      "vehicle": ["car", "bus", "truck", "motorcycle"],
+      "sign_text": ["traffic sign", "street sign", "shop sign", "written text", "license plate"],
+      "traffic_light": ["traffic light"],
+      "pole_bollard": ["utility pole", "bollard"],
+      "road_sidewalk": ["road", "sidewalk"],
+      "sky_cloud": ["sky", "cloud"],
+      "vegetation": ["tree", "vegetation"]
+    }
+  }
+}

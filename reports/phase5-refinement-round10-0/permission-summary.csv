@@ -1,0 +1,9 @@
+level,description,n_slots_with_ge1,slots_with_ge1,n_instances,frac_of_A_instances,usable_px,frac_of_A_px
+A,Detected SOLO light sources (all foreground classes 1..9),9,D01;D02;D04;D05;D06;D07;D08;D09;D10,183,1.0,87306,1.0
+B,"Spatially editable sources (coverage_edit > 0, outside K/UI)",6,D01;D04;D05;D06;D08;D09,83,0.453551912568306,63960,0.7325956978901794
+C,Semantically compatible sources (building windows inside building/house/storefront in L),5,D01;D04;D06;D08;D09,82,0.44808743169398907,63946,0.7324353423590589
+D,"R4.2-compatible illumination (Level C reachable to diagnostic glow target under h in [0.80, 1.20], gain=0.18)",0,,0,0.0,0,0.0
+E,Potential experimental illumination (Level C preserving Hard Keep via expanded Light-only),5,D01;D04;D06;D08;D09,82,0.44808743169398907,63946,0.7324353423590589
+E_area_ge_16,Diagnostic subset of Level E with compatible editable area >= 16 px,5,D01;D04;D06;D08;D09,66,0.36065573770491804,63838,0.7311983139761299
+E_area_ge_64,Diagnostic subset of Level E with compatible editable area >= 64 px,5,D01;D04;D06;D08;D09,46,0.25136612021857924,63088,0.7226078390946785
+Diag_streetlight_protrusion,Diagnostic: street_light instances with pixels protruding into L or R (not promoted to Level C),0,,0,0.0,0,0.0
