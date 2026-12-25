@@ -1,0 +1,60 @@
+{
+  "all_within_limit": true,
+  "sd15_prompts": {
+    "P0": {
+      "prompt_name": "Baseline G1",
+      "positive_tokens": 56,
+      "negative_tokens": 49,
+      "token_limit": 77,
+      "within_limit": true,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Dense overcast sky completely covered by layered grey clouds, soft diffuse daylight, muted natural colors, soft shadows, atmospheric depth, realistic cloud texture. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, blue sky, direct sunlight, bright sunshine, hard shadows"
+    },
+    "P1": {
+      "prompt_name": "Cloud Coverage",
+      "positive_tokens": 70,
+      "negative_tokens": 49,
+      "token_limit": 77,
+      "within_limit": true,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Dense overcast sky completely covered by a continuous blanket of layered grey stratiform clouds extending to the horizon, subtle variations in cloud thickness, soft diffuse daylight, muted natural colors, soft shadows, realistic cloud texture. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, blue sky, direct sunlight, bright sunshine, hard shadows"
+    },
+    "P2": {
+      "prompt_name": "Diffuse Illumination",
+      "positive_tokens": 68,
+      "negative_tokens": 49,
+      "token_limit": 77,
+      "within_limit": true,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Dense overcast sky completely covered by layered grey clouds, uniform diffuse daylight from the entire sky, evenly illuminated surfaces, low directional contrast, soft indistinct shadows, muted natural colors, realistic cloud texture. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, blue sky, direct sunlight, bright sunshine, hard shadows"
+    }
+  },
+  "streetclip_eval_prompts": {
+    "overcast_natural": {
+      "lengths": [
+        12,
+        11,
+        10
+      ],
+      "max": 12,
+      "within_77": true
+    },
+    "sunny_clear": {
+      "lengths": [
+        12,
+        11,
+        12
+      ],
+      "max": 12,
+      "within_77": true
+    },
+    "artificial_overcast": {
+      "lengths": [
+        13,
+        11
+      ],
+      "max": 13,
+      "within_77": true
+    }
+  }
+}

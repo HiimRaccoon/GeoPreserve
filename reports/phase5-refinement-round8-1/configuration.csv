@@ -1,0 +1,10 @@
+variant,label,prompt_id,prompt_name,cfg,depth_scale,gain,steps
+A8.0,"Baseline R4.2 (P0, CFG=6.5)",P0,Baseline G1,6.5,0.85,0.8,50
+A8.1,"P0, CFG=4.0",P0,Baseline G1,4.0,0.85,0.8,50
+A8.2,"P0, CFG=9.0",P0,Baseline G1,9.0,0.85,0.8,50
+A8.3,"P1 Cloud Coverage, CFG=4.0",P1,Cloud Coverage,4.0,0.85,0.8,50
+A8.4,"P1 Cloud Coverage, CFG=6.5",P1,Cloud Coverage,6.5,0.85,0.8,50
+A8.5,"P1 Cloud Coverage, CFG=9.0",P1,Cloud Coverage,9.0,0.85,0.8,50
+A8.6,"P2 Diffuse Illum, CFG=4.0",P2,Diffuse Illumination,4.0,0.85,0.8,50
+A8.7,"P2 Diffuse Illum, CFG=6.5",P2,Diffuse Illumination,6.5,0.85,0.8,50
+A8.8,"P2 Diffuse Illum, CFG=9.0",P2,Diffuse Illumination,9.0,0.85,0.8,50

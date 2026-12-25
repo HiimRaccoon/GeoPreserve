@@ -1,0 +1,166 @@
+{
+  "job_id": "504287",
+  "all_passed": true,
+  "cases": [
+    {
+      "sample_id": "A01",
+      "variant": "A8.0",
+      "prompt_id": "P0",
+      "cfg": 6.5,
+      "description": "Fresh live A8.0 (P0, CFG=6.5) bit-exact parity with R4.2 on A01 s0",
+      "expect_r42_parity": true,
+      "bit_exact_with_r42": true,
+      "output_pixel_hash": "1d7764191159cf75dad2d18c5e4e61c16b868ea3d806f5536c1b99aceefed8f7",
+      "r42_pixel_hash": "1d7764191159cf75dad2d18c5e4e61c16b868ea3d806f5536c1b99aceefed8f7",
+      "keep_error": 0,
+      "ui_error": 0,
+      "active_steps": 39,
+      "token_lengths": [
+        49,
+        56
+      ],
+      "runtime_seconds": 22.22102015884593,
+      "peak_vram_bytes": 6353153536
+    },
+    {
+      "sample_id": "A03",
+      "variant": "A8.0",
+      "prompt_id": "P0",
+      "cfg": 6.5,
+      "description": "Fresh live A8.0 (P0, CFG=6.5) bit-exact parity with R4.2 on A03 s0 (harsh shadows)",
+      "expect_r42_parity": true,
+      "bit_exact_with_r42": true,
+      "output_pixel_hash": "ef631ae25fc6cf1a8e714405ab3fcdef57ad1dca2eb31ee02bd2e389f8a776e8",
+      "r42_pixel_hash": "ef631ae25fc6cf1a8e714405ab3fcdef57ad1dca2eb31ee02bd2e389f8a776e8",
+      "keep_error": 0,
+      "ui_error": 0,
+      "active_steps": 39,
+      "token_lengths": [
+        49,
+        56
+      ],
+      "runtime_seconds": 22.118338090367615,
+      "peak_vram_bytes": 6366553088
+    },
+    {
+      "sample_id": "A04",
+      "variant": "A8.0",
+      "prompt_id": "P0",
+      "cfg": 6.5,
+      "description": "Fresh live A8.0 (P0, CFG=6.5) bit-exact parity with R4.2 on A04 s0 (24 active steps)",
+      "expect_r42_parity": true,
+      "bit_exact_with_r42": true,
+      "output_pixel_hash": "23b4f8827c1a91ce066b903f5c7d836555e926a0eb14a42bfdc56ce348da5848",
+      "r42_pixel_hash": "23b4f8827c1a91ce066b903f5c7d836555e926a0eb14a42bfdc56ce348da5848",
+      "keep_error": 0,
+      "ui_error": 0,
+      "active_steps": 24,
+      "token_lengths": [
+        49,
+        56
+      ],
+      "runtime_seconds": 14.702739379834384,
+      "peak_vram_bytes": 6380952064
+    },
+    {
+      "sample_id": "A05",
+      "variant": "A8.0",
+      "prompt_id": "P0",
+      "cfg": 6.5,
+      "description": "Fresh live A8.0 (P0, CFG=6.5) bit-exact parity with R4.2 on A05 s0",
+      "expect_r42_parity": true,
+      "bit_exact_with_r42": true,
+      "output_pixel_hash": "4249f23613fa784979a280125746dd364f0e007f1d358504d61eb0fff2fa1ae4",
+      "r42_pixel_hash": "4249f23613fa784979a280125746dd364f0e007f1d358504d61eb0fff2fa1ae4",
+      "keep_error": 0,
+      "ui_error": 0,
+      "active_steps": 39,
+      "token_lengths": [
+        49,
+        56
+      ],
+      "runtime_seconds": 22.11935468763113,
+      "peak_vram_bytes": 6393581568
+    },
+    {
+      "sample_id": "A03",
+      "variant": "A8.1",
+      "prompt_id": "P0",
+      "cfg": 4.0,
+      "description": "Fresh live CFG=4.0 (P0) divergence & Keep/UI check on A03 s0",
+      "expect_r42_parity": false,
+      "bit_exact_with_r42": false,
+      "output_pixel_hash": "ac17461aba0a9124ac1cd7140b2d39a93fe2ca17b3e94be6c0c97e79683639cd",
+      "r42_pixel_hash": "ef631ae25fc6cf1a8e714405ab3fcdef57ad1dca2eb31ee02bd2e389f8a776e8",
+      "keep_error": 0,
+      "ui_error": 0,
+      "active_steps": 39,
+      "token_lengths": [
+        49,
+        56
+      ],
+      "runtime_seconds": 22.118834727909416,
+      "peak_vram_bytes": 6393581568
+    },
+    {
+      "sample_id": "A03",
+      "variant": "A8.2",
+      "prompt_id": "P0",
+      "cfg": 9.0,
+      "description": "Fresh live CFG=9.0 (P0) divergence & Keep/UI check on A03 s0",
+      "expect_r42_parity": false,
+      "bit_exact_with_r42": false,
+      "output_pixel_hash": "2ca622ee511dc8060543b633c5e0ae900a9d8481dda43fe4569e19faefce44fb",
+      "r42_pixel_hash": "ef631ae25fc6cf1a8e714405ab3fcdef57ad1dca2eb31ee02bd2e389f8a776e8",
+      "keep_error": 0,
+      "ui_error": 0,
+      "active_steps": 39,
+      "token_lengths": [
+        49,
+        56
+      ],
+      "runtime_seconds": 22.123085280880332,
+      "peak_vram_bytes": 6393581568
+    },
+    {
+      "sample_id": "A03",
+      "variant": "A8.4",
+      "prompt_id": "P1",
+      "cfg": 6.5,
+      "description": "Fresh live P1 Cloud Coverage (CFG=6.5) divergence & Keep/UI check on A03 s0",
+      "expect_r42_parity": false,
+      "bit_exact_with_r42": false,
+      "output_pixel_hash": "42b5cffa2e819ec50a458f215eaa70665e548d7ea80bfdd33463f6effb0ed770",
+      "r42_pixel_hash": "ef631ae25fc6cf1a8e714405ab3fcdef57ad1dca2eb31ee02bd2e389f8a776e8",
+      "keep_error": 0,
+      "ui_error": 0,
+      "active_steps": 39,
+      "token_lengths": [
+        49,
+        70
+      ],
+      "runtime_seconds": 22.12186503689736,
+      "peak_vram_bytes": 6393581568
+    },
+    {
+      "sample_id": "A03",
+      "variant": "A8.7",
+      "prompt_id": "P2",
+      "cfg": 6.5,
+      "description": "Fresh live P2 Diffuse Illumination (CFG=6.5) divergence & Keep/UI check on A03 s0",
+      "expect_r42_parity": false,
+      "bit_exact_with_r42": false,
+      "output_pixel_hash": "979427e3f4d31a2717840f10514a9b76367c5c9e2bd508934f9b879fc76811fe",
+      "r42_pixel_hash": "ef631ae25fc6cf1a8e714405ab3fcdef57ad1dca2eb31ee02bd2e389f8a776e8",
+      "keep_error": 0,
+      "ui_error": 0,
+      "active_steps": 39,
+      "token_lengths": [
+        49,
+        68
+      ],
+      "runtime_seconds": 22.12186444690451,
+      "peak_vram_bytes": 6393581568
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "job_id": "510033",
+  "slots": [
+    "A07"
+  ],
+  "new_diffusion_runs": 26,
+  "reused_r42_proposals": 0,
+  "reused_r81_proposals": 1,
+  "diffusion_compute_seconds": 574.1652365955524,
+  "diffusion_peak_vram_bytes": 6353153536,
+  "metrics_compute_seconds": 15.304616650100797,
+  "metrics_peak_vram_bytes": 3861580288,
+  "unique_gpu_images_scored": 27,
+  "metric_dedup_hits": 0
+}

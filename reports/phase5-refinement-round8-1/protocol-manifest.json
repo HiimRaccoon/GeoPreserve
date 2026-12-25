@@ -1,0 +1,288 @@
+{
+  "experiment_id": "phase5-refinement-round8-1-overcast-prompt-cfg",
+  "algorithm_version": "r8.1-overcast-prompt-cfg-v1",
+  "locked_before_generation": true,
+  "slots": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10"
+  ],
+  "n_slots": 10,
+  "n_variants": 9,
+  "n_replicates": 3,
+  "total_logical_outputs": 270,
+  "fixed_r42_condition_a": {
+    "method": "B3",
+    "condition": "A",
+    "gain": 0.8,
+    "depth_scale": 0.85,
+    "steps": 50,
+    "token_limit": 77,
+    "negative": "blue sky, direct sunlight, bright sunshine, hard shadows",
+    "relighting_enabled": false,
+    "spatial_controlnet_enabled": false,
+    "bounds": {
+      "sky": [
+        0.45,
+        0.8
+      ],
+      "cloud": [
+        0.45,
+        0.8
+      ],
+      "road": [
+        0.0,
+        0.35
+      ],
+      "sidewalk": [
+        0.0,
+        0.3
+      ]
+    },
+    "gamma": 1.0,
+    "tau_light": 0.5,
+    "smoothing": {
+      "alpha": 0.24,
+      "sky_steps": 600,
+      "road_steps": 160
+    },
+    "grid_feather_px": 24
+  },
+  "prompts": {
+    "P0": {
+      "name": "Baseline G1",
+      "positive": "Dense overcast sky completely covered by layered grey clouds, soft diffuse daylight, muted natural colors, soft shadows, atmospheric depth, realistic cloud texture."
+    },
+    "P1": {
+      "name": "Cloud Coverage",
+      "positive": "Dense overcast sky completely covered by a continuous blanket of layered grey stratiform clouds extending to the horizon, subtle variations in cloud thickness, soft diffuse daylight, muted natural colors, soft shadows, realistic cloud texture."
+    },
+    "P2": {
+      "name": "Diffuse Illumination",
+      "positive": "Dense overcast sky completely covered by layered grey clouds, uniform diffuse daylight from the entire sky, evenly illuminated surfaces, low directional contrast, soft indistinct shadows, muted natural colors, realistic cloud texture."
+    }
+  },
+  "variants": {
+    "A8.0": {
+      "label": "Baseline R4.2 (P0, CFG=6.5)",
+      "prompt_id": "P0",
+      "cfg": 6.5,
+      "prompt_clause": "Dense overcast sky completely covered by layered grey clouds, soft diffuse daylight, muted natural colors, soft shadows, atmospheric depth, realistic cloud texture.",
+      "depth_scale": 0.85,
+      "gain": 0.8,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Dense overcast sky completely covered by layered grey clouds, soft diffuse daylight, muted natural colors, soft shadows, atmospheric depth, realistic cloud texture. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, blue sky, direct sunlight, bright sunshine, hard shadows",
+      "steps": 50
+    },
+    "A8.1": {
+      "label": "P0, CFG=4.0",
+      "prompt_id": "P0",
+      "cfg": 4.0,
+      "prompt_clause": "Dense overcast sky completely covered by layered grey clouds, soft diffuse daylight, muted natural colors, soft shadows, atmospheric depth, realistic cloud texture.",
+      "depth_scale": 0.85,
+      "gain": 0.8,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Dense overcast sky completely covered by layered grey clouds, soft diffuse daylight, muted natural colors, soft shadows, atmospheric depth, realistic cloud texture. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, blue sky, direct sunlight, bright sunshine, hard shadows",
+      "steps": 50
+    },
+    "A8.2": {
+      "label": "P0, CFG=9.0",
+      "prompt_id": "P0",
+      "cfg": 9.0,
+      "prompt_clause": "Dense overcast sky completely covered by layered grey clouds, soft diffuse daylight, muted natural colors, soft shadows, atmospheric depth, realistic cloud texture.",
+      "depth_scale": 0.85,
+      "gain": 0.8,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Dense overcast sky completely covered by layered grey clouds, soft diffuse daylight, muted natural colors, soft shadows, atmospheric depth, realistic cloud texture. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, blue sky, direct sunlight, bright sunshine, hard shadows",
+      "steps": 50
+    },
+    "A8.3": {
+      "label": "P1 Cloud Coverage, CFG=4.0",
+      "prompt_id": "P1",
+      "cfg": 4.0,
+      "prompt_clause": "Dense overcast sky completely covered by a continuous blanket of layered grey stratiform clouds extending to the horizon, subtle variations in cloud thickness, soft diffuse daylight, muted natural colors, soft shadows, realistic cloud texture.",
+      "depth_scale": 0.85,
+      "gain": 0.8,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Dense overcast sky completely covered by a continuous blanket of layered grey stratiform clouds extending to the horizon, subtle variations in cloud thickness, soft diffuse daylight, muted natural colors, soft shadows, realistic cloud texture. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, blue sky, direct sunlight, bright sunshine, hard shadows",
+      "steps": 50
+    },
+    "A8.4": {
+      "label": "P1 Cloud Coverage, CFG=6.5",
+      "prompt_id": "P1",
+      "cfg": 6.5,
+      "prompt_clause": "Dense overcast sky completely covered by a continuous blanket of layered grey stratiform clouds extending to the horizon, subtle variations in cloud thickness, soft diffuse daylight, muted natural colors, soft shadows, realistic cloud texture.",
+      "depth_scale": 0.85,
+      "gain": 0.8,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Dense overcast sky completely covered by a continuous blanket of layered grey stratiform clouds extending to the horizon, subtle variations in cloud thickness, soft diffuse daylight, muted natural colors, soft shadows, realistic cloud texture. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, blue sky, direct sunlight, bright sunshine, hard shadows",
+      "steps": 50
+    },
+    "A8.5": {
+      "label": "P1 Cloud Coverage, CFG=9.0",
+      "prompt_id": "P1",
+      "cfg": 9.0,
+      "prompt_clause": "Dense overcast sky completely covered by a continuous blanket of layered grey stratiform clouds extending to the horizon, subtle variations in cloud thickness, soft diffuse daylight, muted natural colors, soft shadows, realistic cloud texture.",
+      "depth_scale": 0.85,
+      "gain": 0.8,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Dense overcast sky completely covered by a continuous blanket of layered grey stratiform clouds extending to the horizon, subtle variations in cloud thickness, soft diffuse daylight, muted natural colors, soft shadows, realistic cloud texture. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, blue sky, direct sunlight, bright sunshine, hard shadows",
+      "steps": 50
+    },
+    "A8.6": {
+      "label": "P2 Diffuse Illum, CFG=4.0",
+      "prompt_id": "P2",
+      "cfg": 4.0,
+      "prompt_clause": "Dense overcast sky completely covered by layered grey clouds, uniform diffuse daylight from the entire sky, evenly illuminated surfaces, low directional contrast, soft indistinct shadows, muted natural colors, realistic cloud texture.",
+      "depth_scale": 0.85,
+      "gain": 0.8,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Dense overcast sky completely covered by layered grey clouds, uniform diffuse daylight from the entire sky, evenly illuminated surfaces, low directional contrast, soft indistinct shadows, muted natural colors, realistic cloud texture. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, blue sky, direct sunlight, bright sunshine, hard shadows",
+      "steps": 50
+    },
+    "A8.7": {
+      "label": "P2 Diffuse Illum, CFG=6.5",
+      "prompt_id": "P2",
+      "cfg": 6.5,
+      "prompt_clause": "Dense overcast sky completely covered by layered grey clouds, uniform diffuse daylight from the entire sky, evenly illuminated surfaces, low directional contrast, soft indistinct shadows, muted natural colors, realistic cloud texture.",
+      "depth_scale": 0.85,
+      "gain": 0.8,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Dense overcast sky completely covered by layered grey clouds, uniform diffuse daylight from the entire sky, evenly illuminated surfaces, low directional contrast, soft indistinct shadows, muted natural colors, realistic cloud texture. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, blue sky, direct sunlight, bright sunshine, hard shadows",
+      "steps": 50
+    },
+    "A8.8": {
+      "label": "P2 Diffuse Illum, CFG=9.0",
+      "prompt_id": "P2",
+      "cfg": 9.0,
+      "prompt_clause": "Dense overcast sky completely covered by layered grey clouds, uniform diffuse daylight from the entire sky, evenly illuminated surfaces, low directional contrast, soft indistinct shadows, muted natural colors, realistic cloud texture.",
+      "depth_scale": 0.85,
+      "gain": 0.8,
+      "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Dense overcast sky completely covered by layered grey clouds, uniform diffuse daylight from the entire sky, evenly illuminated surfaces, low directional contrast, soft indistinct shadows, muted natural colors, realistic cloud texture. Natural textures, consistent exposure, documentary photography.",
+      "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, blue sky, direct sunlight, bright sunshine, hard shadows",
+      "steps": 50
+    }
+  },
+  "overcast_evaluation": {
+    "locked_before_generation": true,
+    "cielab_thresholds": {
+      "blue_sky_b_max": -8.0,
+      "blue_sky_chroma_min": 10.0,
+      "cloud_chroma_max": 12.0,
+      "cloud_b_min": -8.0,
+      "dark_shadow_L_max": 25.0,
+      "shadow_block_px": 64
+    },
+    "proxy_caveats": {
+      "cloud_coverage_proxy": "Colorimetric proxy (achromatic non-blue sky pixel fraction: C*<=12 & b*>=-8), not physical meteorological cloud fraction; must be interpreted jointly with cloud_structure_energy (mean |grad L*|), sky_L_std, and direct visual review.",
+      "fg_shadow_contrast_proxy": "Luminance dynamic range proxy (P90-P10 of L* globally and across 64x64 foreground blocks), not direct physical shadow removal proof."
+    },
+    "independent_clip_prompts": {
+      "model_key": "streetclip",
+      "disjoint_from_generation_prompts": true,
+      "overcast_natural": [
+        "a street photo taken on a cloudy grey overcast day",
+        "an outdoor road scene beneath heavy gloomy overcast skies",
+        "a documentary street view under dull cloudy weather"
+      ],
+      "sunny_clear": [
+        "a street photo taken under bright clear blue sunny skies",
+        "an outdoor road scene in strong direct afternoon sunlight",
+        "a sunny clear day street view with crisp dark shadows"
+      ],
+      "artificial_overcast": [
+        "a heavily desaturated flat washed-out fake grey photo",
+        "a surreal artificial painting of dramatic CGI storm clouds"
+      ]
+    }
+  },
+  "token_check": {
+    "all_within_limit": true,
+    "sd15_prompts": {
+      "P0": {
+        "prompt_name": "Baseline G1",
+        "positive_tokens": 56,
+        "negative_tokens": 49,
+        "token_limit": 77,
+        "within_limit": true,
+        "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Dense overcast sky completely covered by layered grey clouds, soft diffuse daylight, muted natural colors, soft shadows, atmospheric depth, realistic cloud texture. Natural textures, consistent exposure, documentary photography.",
+        "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, blue sky, direct sunlight, bright sunshine, hard shadows"
+      },
+      "P1": {
+        "prompt_name": "Cloud Coverage",
+        "positive_tokens": 70,
+        "negative_tokens": 49,
+        "token_limit": 77,
+        "within_limit": true,
+        "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Dense overcast sky completely covered by a continuous blanket of layered grey stratiform clouds extending to the horizon, subtle variations in cloud thickness, soft diffuse daylight, muted natural colors, soft shadows, realistic cloud texture. Natural textures, consistent exposure, documentary photography.",
+        "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, blue sky, direct sunlight, bright sunshine, hard shadows"
+      },
+      "P2": {
+        "prompt_name": "Diffuse Illumination",
+        "positive_tokens": 68,
+        "negative_tokens": 49,
+        "token_limit": 77,
+        "within_limit": true,
+        "resolved_positive": "Realistic street-level photograph of the same place, same viewpoint and road layout. Dense overcast sky completely covered by layered grey clouds, uniform diffuse daylight from the entire sky, evenly illuminated surfaces, low directional contrast, soft indistinct shadows, muted natural colors, realistic cloud texture. Natural textures, consistent exposure, documentary photography.",
+        "resolved_negative": "illustration, painting, CGI, oversaturation, distorted perspective, warped road, new signs, invented text, watermark, fog wall, snow, flood, heavy blur, blue sky, direct sunlight, bright sunshine, hard shadows"
+      }
+    },
+    "streetclip_eval_prompts": {
+      "overcast_natural": {
+        "lengths": [
+          12,
+          11,
+          10
+        ],
+        "max": 12,
+        "within_77": true
+      },
+      "sunny_clear": {
+        "lengths": [
+          12,
+          11,
+          12
+        ],
+        "max": 12,
+        "within_77": true
+      },
+      "artificial_overcast": {
+        "lengths": [
+          13,
+          11
+        ],
+        "max": 13,
+        "within_77": true
+      }
+    }
+  },
+  "input_checksums": {
+    "configs/base.json": "3ee3ce0404a998237cd90091960a98484c2b7564009865fa2df67839ba2748d3",
+    "configs/r42.json": "324584aba9ff122af76a9eb8d61bafa3f49889704d792f634e7656c058fa14a2",
+    "configs/round8_1_experimental.json": "ab5f67e0681b83271d78985530f7c14216beb0b9feccb1fad7b425f55314e972",
+    "sample.jsonl": "bfa6336857924426823233ad7d4132ecf94ae49c7ca09aeb0701176f5ed61e18",
+    "parity_per_slot_csv": "dbc0ea66a67431b82e1946ffe8d1e8db708fe3c66ef22eccf0b44cd6af04b435",
+    "model_lock": "4b53e188973bdbbf188920a4971dece1e11777bef724db2e041d137501baa29d",
+    "shared_manifest_sha256": "6c0d0337e46694651713cd76e44dc43591b485b3b131abcd721bb88ff797f233"
+  },
+  "r42_reference_pixel_hashes": {
+    "A01": "1d7764191159cf75dad2d18c5e4e61c16b868ea3d806f5536c1b99aceefed8f7",
+    "A02": "15aa7fa048f268fad38417f40de27dc99dd98c4ab9088de2bf15c5b6fb62632b",
+    "A03": "ef631ae25fc6cf1a8e714405ab3fcdef57ad1dca2eb31ee02bd2e389f8a776e8",
+    "A04": "23b4f8827c1a91ce066b903f5c7d836555e926a0eb14a42bfdc56ce348da5848",
+    "A05": "4249f23613fa784979a280125746dd364f0e007f1d358504d61eb0fff2fa1ae4",
+    "A06": "2b296f2fe3ab4aefc6b2d46be7efe4fc6057b7fed169c1e6e67be4b0a3aad710",
+    "A07": "3fdbb3f36da87a24263b7b7f690b44b830b713db6a39c76bce97544c5b6c7216",
+    "A08": "c2c25f576944aba4d4eb7798962528f7f61df47e84b0597c22f91933dfb13cb4",
+    "A09": "dda69d4688378089c12a660a7a0c60ea38c993bb2ca89f6198c0774bc2f6eea3",
+    "A10": "3f8957895ebdad06b2512f5ababa74edab4aa3835d33c0cf057e10d924a3581b"
+  },
+  "seed_manifest_sha256": "200f984d0d91d6f20b98b19a2e82a9908943e904310c1c7ee18abeffa35f9d38"
+}
