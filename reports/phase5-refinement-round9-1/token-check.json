@@ -1,0 +1,165 @@
+{
+  "all_within_77": true,
+  "streetclip_eval_prompts": {
+    "rainy_weather": {
+      "prompts": [
+        "a street photograph taken during active rainfall",
+        "an outdoor road scene in wet rainy weather",
+        "a documentary street view with falling rain and wet pavement"
+      ],
+      "lengths": [
+        9,
+        10,
+        12
+      ],
+      "max": 12,
+      "within_77": true
+    },
+    "clear_dry": {
+      "prompts": [
+        "a street photograph taken on a dry clear day",
+        "an outdoor road scene with completely dry asphalt in fair weather",
+        "a documentary street view on a dry rainless day"
+      ],
+      "lengths": [
+        11,
+        13,
+        12
+      ],
+      "max": 13,
+      "within_77": true
+    },
+    "wet_road": {
+      "prompts": [
+        "a close view of wet rain-soaked asphalt road with water reflections",
+        "dark glistening wet pavement surface during rain"
+      ],
+      "lengths": [
+        15,
+        10
+      ],
+      "max": 15,
+      "within_77": true
+    },
+    "dry_road": {
+      "prompts": [
+        "a close view of dry matte road pavement with no water",
+        "completely dry unreflective road surface in dry weather"
+      ],
+      "lengths": [
+        13,
+        11
+      ],
+      "max": 13,
+      "within_77": true
+    },
+    "natural_photo": {
+      "prompts": [
+        "an authentic real-world documentary street photograph",
+        "a natural unedited candid outdoor road photograph"
+      ],
+      "lengths": [
+        10,
+        10
+      ],
+      "max": 10,
+      "within_77": true
+    },
+    "artificial_filter": {
+      "prompts": [
+        "a fake synthetic rain overlay filter added on top of a photo",
+        "an unnatural CGI image with artificial white rain lines and fake glare"
+      ],
+      "lengths": [
+        14,
+        15
+      ],
+      "max": 15,
+      "within_77": true
+    },
+    "natural_rainy_photo": {
+      "prompts": [
+        "a real outdoor street photograph taken naturally during rainy weather",
+        "an authentic unedited documentary road photo captured in natural rain",
+        "a genuine real-world camera photograph of a street scene in the rain"
+      ],
+      "lengths": [
+        12,
+        13,
+        16
+      ],
+      "max": 16,
+      "within_77": true
+    },
+    "artificial_rainy_photo": {
+      "prompts": [
+        "a digitally altered street image with synthetic computer-generated rain effects",
+        "a synthetic CGI rendering or artificially edited photo of rainy weather",
+        "an unrealistic digitally composited image simulating rainy street weather"
+      ],
+      "lengths": [
+        15,
+        15,
+        14
+      ],
+      "max": 15,
+      "within_77": true
+    },
+    "natural_generic_photo": {
+      "prompts": [
+        "an authentic real-world outdoor photograph captured by a physical camera",
+        "a natural unedited documentary street-level photograph",
+        "a genuine candid real photograph with natural optical appearance"
+      ],
+      "lengths": [
+        14,
+        11,
+        11
+      ],
+      "max": 14,
+      "within_77": true
+    },
+    "synthetic_generic_photo": {
+      "prompts": [
+        "a synthetic computer-generated or digitally manipulated image",
+        "an artificial CGI image or heavily post-processed digital composite",
+        "a fake digitally edited picture with unnatural synthetic appearance"
+      ],
+      "lengths": [
+        13,
+        13,
+        12
+      ],
+      "max": 13,
+      "within_77": true
+    },
+    "outdoor_street_scene": {
+      "prompts": [
+        "an outdoor street-level photograph of a road or open public thoroughfare",
+        "an exterior open-air view of an outdoor street scene under the sky",
+        "an outside urban or rural roadway scene in an open exterior environment"
+      ],
+      "lengths": [
+        16,
+        16,
+        14
+      ],
+      "max": 16,
+      "within_77": true
+    },
+    "indoor_enclosed_scene": {
+      "prompts": [
+        "an indoor photograph taken inside an enclosed building interior with a ceiling",
+        "an interior room corridor or hall inside a closed indoor structure",
+        "an enclosed indoor space photographed from inside a building"
+      ],
+      "lengths": [
+        14,
+        13,
+        11
+      ],
+      "max": 14,
+      "within_77": true
+    }
+  }
+}

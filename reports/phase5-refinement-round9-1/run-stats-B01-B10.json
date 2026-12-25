@@ -1,0 +1,135 @@
+{
+  "job_id": "517352",
+  "slots": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10"
+  ],
+  "new_diffusion_runs": 0,
+  "new_segmentation_runs": 0,
+  "new_depth_runs": 0,
+  "r42_lossless_png_cache_hits": 10,
+  "r9_heavy_gpu_metric_cache_hits": 124,
+  "new_full_gpu_images_scored": 363,
+  "within_run_metric_dedup_hits": 313,
+  "total_table_logical_outputs": 750,
+  "total_c2_permutation_outputs": 72,
+  "cpu_render_new": 512,
+  "cpu_det_reuse_hits": 280,
+  "cpu_render_seconds": 411.5355073562823,
+  "gpu_metrics_seconds": 271.2061107181944,
+  "gpu_peak_vram_bytes": 3847086080,
+  "streetclip_eval_tokens": {
+    "rainy_weather": {
+      "lengths": [
+        9,
+        10,
+        12
+      ],
+      "max": 12,
+      "within_77": true
+    },
+    "clear_dry": {
+      "lengths": [
+        11,
+        13,
+        12
+      ],
+      "max": 13,
+      "within_77": true
+    },
+    "wet_road": {
+      "lengths": [
+        15,
+        10
+      ],
+      "max": 15,
+      "within_77": true
+    },
+    "dry_road": {
+      "lengths": [
+        13,
+        11
+      ],
+      "max": 13,
+      "within_77": true
+    },
+    "natural_photo": {
+      "lengths": [
+        10,
+        10
+      ],
+      "max": 10,
+      "within_77": true
+    },
+    "artificial_filter": {
+      "lengths": [
+        14,
+        15
+      ],
+      "max": 15,
+      "within_77": true
+    },
+    "natural_rainy_photo": {
+      "lengths": [
+        12,
+        13,
+        16
+      ],
+      "max": 16,
+      "within_77": true
+    },
+    "artificial_rainy_photo": {
+      "lengths": [
+        15,
+        15,
+        14
+      ],
+      "max": 15,
+      "within_77": true
+    },
+    "natural_generic_photo": {
+      "lengths": [
+        14,
+        11,
+        11
+      ],
+      "max": 14,
+      "within_77": true
+    },
+    "synthetic_generic_photo": {
+      "lengths": [
+        13,
+        13,
+        12
+      ],
+      "max": 13,
+      "within_77": true
+    },
+    "outdoor_street_scene": {
+      "lengths": [
+        16,
+        16,
+        14
+      ],
+      "max": 16,
+      "within_77": true
+    },
+    "indoor_enclosed_scene": {
+      "lengths": [
+        14,
+        13,
+        11
+      ],
+      "max": 14,
+      "within_77": true
+    }
+  }
+}

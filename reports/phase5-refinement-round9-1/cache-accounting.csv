@@ -1,0 +1,2 @@
+job_id,slots,new_diffusion_runs,new_segmentation_runs,new_depth_runs,r42_lossless_png_cache_hits,r9_heavy_gpu_metric_cache_hits,new_full_gpu_images_scored,within_run_metric_dedup_hits,total_table_logical_outputs,total_c2_permutation_outputs,cpu_render_new,cpu_det_reuse_hits,cpu_render_seconds,gpu_metrics_seconds,gpu_peak_vram_bytes
+517352,"B01,B02,B03,B04,B05,B06,B07,B08,B09,B10",0,0,0,10,124,363,313,750,72,512,280,411.5355073562823,271.2061107181944,3847086080

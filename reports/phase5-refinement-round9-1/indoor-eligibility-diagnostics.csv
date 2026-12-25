@@ -1,0 +1,11 @@
+sample_id,source_id,group,visual_gt_is_outdoor,executed_condition,r_total_frac,r_by_semantic_label_json,stage1_scene_fields_json,stage2_evidence_fields_json,orig_outdoor_mean,orig_indoor_mean,orig_outdoor_minus_indoor,orig_predicted_outdoor,r42_outdoor_minus_indoor,r42_predicted_outdoor,correct_at_zero_margin
+B01,Faroe Islands/canvas_1629435290.jpg,Tail,True,B,0.067812,"{""cloud"": 0.000128, ""road"": 0.067684}",{},{},0.15861406922340393,0.11438178271055222,0.044232286512851715,True,0.04254023730754852,True,True
+B02,Palestine/canvas_1629450371.jpg,Medium,True,B,0.206235,"{""sky"": 0.097227, ""road"": 0.109008}",{},{},0.16298629343509674,0.08951830863952637,0.07346798479557037,True,0.06757280230522156,True,True
+B03,China/canvas_1629510110.jpg,Tail,False,B,0.101726,"{""sidewalk"": 0.101726}",{},{},0.14969006180763245,0.20296287536621094,-0.05327281355857849,False,-0.05171142518520355,False,True
+B04,Hong Kong/canvas_1629914139.jpg,Medium,True,B,0.384829,"{""sky"": 0.163233, ""road"": 0.166032, ""cloud"": 0.008339, ""sidewalk"": 0.055564}",{},{},0.19227896630764008,0.109901063144207,0.08237790316343307,True,0.08044645935297012,True,True
+B05,American Samoa/canvas_1629548057.jpg,Tail,True,B,0.124772,"{""road"": 0.124772}",{},{},0.16939924657344818,0.12621323764324188,0.0431860089302063,True,0.04441733658313751,True,True
+B06,Reunion/canvas_1630211963.jpg,Medium,True,B,0.055853,"{""road"": 0.055853}",{},{},0.17855796217918396,0.10011136531829834,0.07844659686088562,True,0.07697759568691254,True,True
+B07,Andorra/canvas_1629667693.jpg,Tail,True,B,0.143069,"{""road"": 0.142839, ""cloud"": 0.000231}",{},{},0.16385520994663239,0.10592754930257797,0.05792766064405441,True,0.059385746717453,True,True
+B08,Slovenia/canvas_1630083750.jpg,Medium,True,B,0.102125,"{""road"": 0.102125}",{},{},0.1501922607421875,0.09786646068096161,0.05232580006122589,True,0.053890570998191833,True,True
+B09,Aland/canvas_1630266998.jpg,Tail,True,B,0.324352,"{""sky"": 0.123043, ""road"": 0.201296, ""cloud"": 0.122945}",{},{},0.16962455213069916,0.10397867858409882,0.06564587354660034,True,0.06386931240558624,True,True
+B10,Estonia/canvas_1629791191.jpg,Medium,True,B,0.195243,"{""road"": 0.164449, ""sky"": 0.030793}",{},{},0.1762346625328064,0.10591539740562439,0.070319265127182,True,0.0696675181388855,True,True

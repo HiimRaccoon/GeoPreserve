@@ -1,0 +1,26 @@
+variant,group,label,wet_mode,lambda_w,rain_mode,intensity,deterministic,candidate_eligible
+R9.1-0,main,R4.2 Baseline (Reuse R9.0),none,0.0,none,0,True,True
+R9.1-1,main,Bounded Wet Only (λ=0.50),bounded,0.5,none,0,True,True
+R9.1-2,main,Bounded Wet + Mask Support C(p) (λ=0.50),bounded_support,0.5,none,0,True,True
+R9.1-3,main,"Soft Rain Streaks Only (S1: 0.5× Opacity, r=20)",none,0.0,S1_soft,20,False,True
+R9.1-4,main,"Thin Rain Streaks Only (S2: 1px All Layers, r=20)",none,0.0,S2_thin,20,False,True
+R9.1-5,main,Thin Matched Streaks Only (S3: 1px Matched to S0),none,0.0,S3_thin_match,20,False,True
+R9.1-6,main,Bounded Wet + Support + S1 Soft Streaks,bounded_support,0.5,S1_soft,20,False,True
+R9.1-7,main,Bounded Wet + Support + S2 Thin Streaks,bounded_support,0.5,S2_thin,20,False,True
+R9.1-8,main,Bounded Wet + Support + S3 Thin Matched Streaks,bounded_support,0.5,S3_thin_match,20,False,True
+R91-BW25,sensitivity,Sensitivity: Bounded Wet (λ=0.25),bounded,0.25,none,0,True,True
+R91-BW75,sensitivity,Sensitivity: Bounded Wet (λ=0.75),bounded,0.75,none,0,True,True
+R91-BWS25,sensitivity,Sensitivity: Bounded Wet + Support (λ=0.25),bounded_support,0.25,none,0,True,True
+R91-BWS75,sensitivity,Sensitivity: Bounded Wet + Support (λ=0.75),bounded_support,0.75,none,0,True,True
+R91-CascRS-Corr,audit,"Audit: CascadeRS Faithful (BGR2GRAY on RGB, λ=0.75)",cascaders_corr,0.75,none,0,True,False
+R91-C1,control,Control C1: Global Uniform XAI (1 Global λ across n=9),global_uniform_q,0.5,none,0,True,False
+R91-C2,control,Control C2: Shuffled XAI Evidence (8 Cyclic Shifts Agg),shuffled_q_8shift,0.5,none,0,True,False
+R91-C3,control,Control C3: Brightness-Only Matched to R9.1-2,brightness_r91_2,0.5,none,0,True,False
+R91-C4,diagnostic,Diagnostic C4: Full-Frame Matched-Opacity S0 (Violates Keep),none,0.0,full_matched,20,False,False
+R91-C5,control,Control C5: Bounded Wet No-Support (Slot Alpha-Matched to R9.1-2),no_supp_matched,0.5,none,0,True,False
+R9.1,r9_ref,Ref R9.1: Round 9 Unbounded Wet (λ=0.50),r9_unbounded,0.5,none,0,True,False
+R9.2,r9_ref,"Ref R9.2: Round 9 Original Streaks (S0, r=20)",none,0.0,S0_orig,20,False,True
+R9.3,r9_ref,Ref R9.3: Round 9 Unbounded Wet + Original Streaks,r9_unbounded,0.5,S0_orig,20,False,False
+R9-C1,r9_ref,Ref R9-C1: Round 9 CascadeRS RGB-Grayscale Wet (λ=0.75),r9_cascaders_rgb,0.75,none,0,True,False
+R9-W75,r9_ref,Ref R9-W75: Round 9 Unbounded Wet (λ=0.75),r9_unbounded,0.75,none,0,True,False
+R9-C6,r9_ref,Ref R9-C6: Round 9 Full-Frame Unscaled Diagnostic,r9_unbounded,0.5,full_unscaled,20,False,False
