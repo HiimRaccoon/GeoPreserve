@@ -1,0 +1,755 @@
+{
+  "experiment_id": "phase5-refinement-round10-1",
+  "algorithm_version": "round10.1-ambient-window-hard-keep-v1",
+  "locked_before_render": true,
+  "slots": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "variants": [
+    {
+      "id": "R10.1-0",
+      "group": "main",
+      "ambient": false,
+      "kappa": 1.0,
+      "window": false,
+      "delta_ev": 0.0,
+      "control": null,
+      "deterministic": true
+    },
+    {
+      "id": "R10.1-1",
+      "group": "main",
+      "ambient": true,
+      "kappa": 0.5,
+      "window": false,
+      "delta_ev": 0.0,
+      "control": null,
+      "deterministic": true
+    },
+    {
+      "id": "R10.1-2",
+      "group": "main",
+      "ambient": false,
+      "kappa": 1.0,
+      "window": true,
+      "delta_ev": 2.0,
+      "control": null,
+      "deterministic": false
+    },
+    {
+      "id": "R10.1-3",
+      "group": "main",
+      "ambient": true,
+      "kappa": 0.5,
+      "window": true,
+      "delta_ev": 2.0,
+      "control": null,
+      "deterministic": false
+    },
+    {
+      "id": "C1",
+      "group": "control",
+      "ambient": false,
+      "kappa": 0.5,
+      "window": false,
+      "delta_ev": 0.0,
+      "control": "ambient_brightness_matched",
+      "deterministic": true
+    },
+    {
+      "id": "C2",
+      "group": "control",
+      "ambient": false,
+      "kappa": 1.0,
+      "window": true,
+      "delta_ev": 2.0,
+      "control": "spatially_shuffled_window",
+      "deterministic": false
+    },
+    {
+      "id": "C3",
+      "group": "control",
+      "ambient": false,
+      "kappa": 1.0,
+      "window": true,
+      "delta_ev": 2.0,
+      "control": "uniform_window_matched",
+      "deterministic": false
+    },
+    {
+      "id": "C4",
+      "group": "control",
+      "ambient": false,
+      "kappa": 1.0,
+      "window": true,
+      "delta_ev": 2.0,
+      "control": "neutral_window_matched",
+      "deterministic": false
+    },
+    {
+      "id": "R10.1-A00",
+      "group": "sensitivity",
+      "ambient": true,
+      "kappa": 0.0,
+      "window": false,
+      "delta_ev": 0.0,
+      "control": null,
+      "deterministic": true
+    },
+    {
+      "id": "R10.1-A10",
+      "group": "sensitivity",
+      "ambient": true,
+      "kappa": 1.0,
+      "window": false,
+      "delta_ev": 0.0,
+      "control": null,
+      "deterministic": true
+    },
+    {
+      "id": "R10.1-W10",
+      "group": "sensitivity",
+      "ambient": false,
+      "kappa": 1.0,
+      "window": true,
+      "delta_ev": 1.0,
+      "control": null,
+      "deterministic": false
+    },
+    {
+      "id": "R10.1-W30",
+      "group": "sensitivity",
+      "ambient": false,
+      "kappa": 1.0,
+      "window": true,
+      "delta_ev": 3.0,
+      "control": null,
+      "deterministic": false
+    }
+  ],
+  "solo_illuminants_meta": {
+    "used_fallback": false,
+    "reason": null,
+    "n_samples": 14,
+    "dataset_sha256": "119881bff41cb40154fddc9e1f4b19fc85aec110ca3e3cd7b68b2eec9a9d6d79",
+    "categories": [
+      "window_building"
+    ]
+  },
+  "solo_illuminants_samples": [
+    {
+      "name": "IMGB_0054",
+      "cat": "window_building",
+      "source": "SOLO_nighttime_illuminants",
+      "cct": 4313.0,
+      "xy": [
+        0.3812066949744361,
+        0.43286926322588154
+      ],
+      "xyz_e": [
+        0.13183400342627444,
+        0.14970064451537687,
+        0.06429874156667122
+      ],
+      "xyz_d65": [
+        0.1232169017327138,
+        0.14958069036827104,
+        0.06992740282197854
+      ],
+      "rgb_linear_raw": [
+        0.1344914826819062,
+        0.16409094027914203,
+        0.05026688480881308
+      ],
+      "rgb_linear_norm": [
+        0.8991274475673565,
+        1.0970112408609918,
+        0.33605351754658674
+      ],
+      "clipped_negative_channel": false,
+      "luminance_check": 1.0,
+      "conversion_method": "bradford_CIE_E_to_D65_then_IEC61966_XYZ_to_linear_sRGB_normY1"
+    },
+    {
+      "name": "IMGB_0055",
+      "cat": "window_building",
+      "source": "SOLO_nighttime_illuminants",
+      "cct": 4492.0,
+      "xy": [
+        0.3671702486196701,
+        0.3980907142932906
+      ],
+      "xyz_e": [
+        0.04459269322937264,
+        0.04834797254592029,
+        0.028508970727155736
+      ],
+      "xyz_d65": [
+        0.041900193022773057,
+        0.048304993045369865,
+        0.031023172620073095
+      ],
+      "rgb_linear_raw": [
+        0.04605816623045867,
+        0.05129745511802737,
+        0.025274479397759345
+      ],
+      "rgb_linear_norm": [
+        0.9534919757000883,
+        1.06195525857755,
+        0.5232299778323316
+      ],
+      "clipped_negative_channel": false,
+      "luminance_check": 1.0,
+      "conversion_method": "bradford_CIE_E_to_D65_then_IEC61966_XYZ_to_linear_sRGB_normY1"
+    },
+    {
+      "name": "IMGB_0057",
+      "cat": "window_building",
+      "source": "SOLO_nighttime_illuminants",
+      "cct": 4327.0,
+      "xy": [
+        0.37397418486415346,
+        0.40112384177416954
+      ],
+      "xyz_e": [
+        0.12921990406604592,
+        0.13860096886497775,
+        0.07771074207332535
+      ],
+      "xyz_d65": [
+        0.12134050850117432,
+        0.1383870275226995,
+        0.0845633648937358
+      ],
+      "rgb_linear_raw": [
+        0.13832083980788007,
+        0.14551844409110637,
+        0.06791978097454351
+      ],
+      "rgb_linear_norm": [
+        0.9995319588100559,
+        1.051543177928919,
+        0.4908008931533967
+      ],
+      "clipped_negative_channel": false,
+      "luminance_check": 0.9999999999999998,
+      "conversion_method": "bradford_CIE_E_to_D65_then_IEC61966_XYZ_to_linear_sRGB_normY1"
+    },
+    {
+      "name": "IMGB_0058",
+      "cat": "window_building",
+      "source": "SOLO_nighttime_illuminants",
+      "cct": 4144.0,
+      "xy": [
+        0.38847676121572194,
+        0.431172100006128
+      ],
+      "xyz_e": [
+        0.15450127927445717,
+        0.17148166296981818,
+        0.07172753801959374
+      ],
+      "xyz_d65": [
+        0.14442124303433554,
+        0.17119281491563068,
+        0.078012288687264
+      ],
+      "rgb_linear_raw": [
+        0.16595178133317726,
+        0.1844188477818939,
+        0.05558487836781219
+      ],
+      "rgb_linear_norm": [
+        0.9693958353167411,
+        1.077269924778681,
+        0.32469521666756734
+      ],
+      "clipped_negative_channel": false,
+      "luminance_check": 1.0,
+      "conversion_method": "bradford_CIE_E_to_D65_then_IEC61966_XYZ_to_linear_sRGB_normY1"
+    },
+    {
+      "name": "IMGB_0059",
+      "cat": "window_building",
+      "source": "SOLO_nighttime_illuminants",
+      "cct": 4461.0,
+      "xy": [
+        0.3689921110688577,
+        0.4015822128921989
+      ],
+      "xyz_e": [
+        0.17429464380075235,
+        0.18968868616191684,
+        0.1083699767133838
+      ],
+      "xyz_d65": [
+        0.16367866437460898,
+        0.18951257004910343,
+        0.11792167266545404
+      ],
+      "rgb_linear_raw": [
+        0.18029849120241773,
+        0.20177981687344043,
+        0.09511192869574993
+      ],
+      "rgb_linear_norm": [
+        0.9513856620692371,
+        1.064736722909267,
+        0.5018795479064703
+      ],
+      "clipped_negative_channel": false,
+      "luminance_check": 0.9999999999999999,
+      "conversion_method": "bradford_CIE_E_to_D65_then_IEC61966_XYZ_to_linear_sRGB_normY1"
+    },
+    {
+      "name": "IMGB_0060",
+      "cat": "window_building",
+      "source": "SOLO_nighttime_illuminants",
+      "cct": 3821.0,
+      "xy": [
+        0.3983678808035286,
+        0.4134886244511829
+      ],
+      "xyz_e": [
+        0.18573579220592068,
+        0.19278571624717344,
+        0.08772037789397281
+      ],
+      "xyz_d65": [
+        0.17400890045012474,
+        0.19206710385019318,
+        0.09544939388613757
+      ],
+      "rgb_linear_raw": [
+        0.2210496124261508,
+        0.19562554525632575,
+        0.0714072876690279
+      ],
+      "rgb_linear_norm": [
+        1.150927550718832,
+        1.0185533789846313,
+        0.37179262066268465
+      ],
+      "clipped_negative_channel": false,
+      "luminance_check": 1.0,
+      "conversion_method": "bradford_CIE_E_to_D65_then_IEC61966_XYZ_to_linear_sRGB_normY1"
+    },
+    {
+      "name": "IMGB_0061",
+      "cat": "window_building",
+      "source": "SOLO_nighttime_illuminants",
+      "cct": 4530.0,
+      "xy": [
+        0.36476028825943124,
+        0.39209440986179117
+      ],
+      "xyz_e": [
+        0.5898907816778486,
+        0.6340955563681936,
+        0.39321487783384
+      ],
+      "xyz_d65": [
+        0.5548027880813599,
+        0.633520508706276,
+        0.4279261943012805
+      ],
+      "rgb_linear_raw": [
+        0.6106696155962611,
+        0.6685227380923844,
+        0.35403087785648063
+      ],
+      "rgb_linear_norm": [
+        0.9639358659649111,
+        1.0552564398199304,
+        0.5588341913682626
+      ],
+      "clipped_negative_channel": false,
+      "luminance_check": 1.0,
+      "conversion_method": "bradford_CIE_E_to_D65_then_IEC61966_XYZ_to_linear_sRGB_normY1"
+    },
+    {
+      "name": "IMGB_0062",
+      "cat": "window_building",
+      "source": "SOLO_nighttime_illuminants",
+      "cct": 4272.0,
+      "xy": [
+        0.3800117500160496,
+        0.4190397383010793
+      ],
+      "xyz_e": [
+        0.08365536063549958,
+        0.09224693822415131,
+        0.044236580088082816
+      ],
+      "xyz_d65": [
+        0.07834240528415859,
+        0.09212395015194617,
+        0.048123244041106794
+      ],
+      "rgb_linear_raw": [
+        0.08826675746616193,
+        0.09889070515292964,
+        0.036440672258890534
+      ],
+      "rgb_linear_norm": [
+        0.9581386045866458,
+        1.073461912069686,
+        0.395564716215137
+      ],
+      "clipped_negative_channel": false,
+      "luminance_check": 0.9999999999999999,
+      "conversion_method": "bradford_CIE_E_to_D65_then_IEC61966_XYZ_to_linear_sRGB_normY1"
+    },
+    {
+      "name": "IMG_0013",
+      "cat": "window_building",
+      "source": "SOLO_nighttime_illuminants",
+      "cct": 4482.0,
+      "xy": [
+        0.36761967298804027,
+        0.3984563413633634
+      ],
+      "xyz_e": [
+        0.04392483444033596,
+        0.04760933680134447,
+        0.02795027876969032
+      ],
+      "xyz_d65": [
+        0.04126990143527933,
+        0.04756534287676297,
+        0.030415113296801216
+      ],
+      "rgb_linear_raw": [
+        0.04545581662495089,
+        0.05049551510610482,
+        0.02474745998251699
+      ],
+      "rgb_linear_norm": [
+        0.955655500436957,
+        1.0616092799894485,
+        0.5202864673902752
+      ],
+      "clipped_negative_channel": false,
+      "luminance_check": 0.9999999999999999,
+      "conversion_method": "bradford_CIE_E_to_D65_then_IEC61966_XYZ_to_linear_sRGB_normY1"
+    },
+    {
+      "name": "IMG_0014",
+      "cat": "window_building",
+      "source": "SOLO_nighttime_illuminants",
+      "cct": 4330.0,
+      "xy": [
+        0.37469029322806197,
+        0.40520852472034946
+      ],
+      "xyz_e": [
+        0.09144767711715134,
+        0.0988960189347348,
+        0.05371834337087002
+      ],
+      "xyz_d65": [
+        0.08581950003813331,
+        0.09875595023309888,
+        0.05845146057746309
+      ],
+      "rgb_linear_raw": [
+        0.09715269765936146,
+        0.10451431457335178,
+        0.04642287424105918
+      ],
+      "rgb_linear_norm": [
+        0.9837746476672541,
+        1.0583188678515947,
+        0.4700810975967644
+      ],
+      "clipped_negative_channel": false,
+      "luminance_check": 0.9999999999999998,
+      "conversion_method": "bradford_CIE_E_to_D65_then_IEC61966_XYZ_to_linear_sRGB_normY1"
+    },
+    {
+      "name": "IMG_0025",
+      "cat": "window_building",
+      "source": "SOLO_nighttime_illuminants",
+      "cct": 3776.0,
+      "xy": [
+        0.40391809168826254,
+        0.42445838535093816
+      ],
+      "xyz_e": [
+        0.16410940033505517,
+        0.17245479348542983,
+        0.06972956650385365
+      ],
+      "xyz_d65": [
+        0.15350600925092764,
+        0.1718077396231302,
+        0.07585807972300794
+      ],
+      "rgb_linear_raw": [
+        0.19551926654409563,
+        0.1766773778549399,
+        0.05368744107835128
+      ],
+      "rgb_linear_norm": [
+        1.1380414588730294,
+        1.0283701672875836,
+        0.3124936731193552
+      ],
+      "clipped_negative_channel": false,
+      "luminance_check": 1.0,
+      "conversion_method": "bradford_CIE_E_to_D65_then_IEC61966_XYZ_to_linear_sRGB_normY1"
+    },
+    {
+      "name": "IMG_0030",
+      "cat": "window_building",
+      "source": "SOLO_nighttime_illuminants",
+      "cct": 3863.0,
+      "xy": [
+        0.3926245906255662,
+        0.4006190244879102
+      ],
+      "xyz_e": [
+        0.2211614791584783,
+        0.22566466326931964,
+        0.1164637900904459
+      ],
+      "xyz_d65": [
+        0.20758814547272872,
+        0.22480974759417696,
+        0.1267509584627662
+      ],
+      "rgb_linear_raw": [
+        0.2639268268912383,
+        0.22580464585205887,
+        0.09968820654311214
+      ],
+      "rgb_linear_norm": [
+        1.1740318005757189,
+        1.004452022064817,
+        0.443445351889916
+      ],
+      "clipped_negative_channel": false,
+      "luminance_check": 1.0000000000000002,
+      "conversion_method": "bradford_CIE_E_to_D65_then_IEC61966_XYZ_to_linear_sRGB_normY1"
+    },
+    {
+      "name": "IMG_0033",
+      "cat": "window_building",
+      "source": "SOLO_nighttime_illuminants",
+      "cct": 3461.0,
+      "xy": [
+        0.4243499842503898,
+        0.43606405502532913
+      ],
+      "xyz_e": [
+        0.014762340792884899,
+        0.015169851364982837,
+        0.00485593401341617
+      ],
+      "xyz_d65": [
+        0.013783829003268867,
+        0.01508842419765794,
+        0.005281825727674111
+      ],
+      "rgb_linear_raw": [
+        0.01883971287259939,
+        0.015165341497044453,
+        0.0032726290455569584
+      ],
+      "rgb_linear_norm": [
+        1.2486670835475124,
+        1.0051354214457209,
+        0.2169048006985186
+      ],
+      "clipped_negative_channel": false,
+      "luminance_check": 0.9999999999999999,
+      "conversion_method": "bradford_CIE_E_to_D65_then_IEC61966_XYZ_to_linear_sRGB_normY1"
+    },
+    {
+      "name": "IMG_0035",
+      "cat": "window_building",
+      "source": "SOLO_nighttime_illuminants",
+      "cct": 3806.0,
+      "xy": [
+        0.403456071049858,
+        0.42764170242505034
+      ],
+      "xyz_e": [
+        0.07840793496301454,
+        0.0831081874761839,
+        0.032824576807151756
+      ],
+      "xyz_d65": [
+        0.07331118930074453,
+        0.08281498693558596,
+        0.03570668682630773
+      ],
+      "rgb_linear_raw": [
+        0.09246254190802569,
+        0.08578759376199678,
+        0.024932890708996434
+      ],
+      "rgb_linear_norm": [
+        1.1165223617896352,
+        1.0359196797193009,
+        0.30107467787704434
+      ],
+      "clipped_negative_channel": false,
+      "luminance_check": 1.0,
+      "conversion_method": "bradford_CIE_E_to_D65_then_IEC61966_XYZ_to_linear_sRGB_normY1"
+    }
+  ],
+  "streetclip_prompt_token_check": {
+    "night_vs_day": [
+      {
+        "pair": 0,
+        "pos": "a street photograph taken at night",
+        "pos_tokens": 8,
+        "neg": "a street photograph taken during the day",
+        "neg_tokens": 9,
+        "within_77": true
+      },
+      {
+        "pair": 1,
+        "pos": "a nighttime urban street view photo",
+        "pos_tokens": 8,
+        "neg": "a daytime urban street view photo",
+        "neg_tokens": 8,
+        "within_77": true
+      },
+      {
+        "pair": 2,
+        "pos": "an outdoor street scene photographed after dark",
+        "pos_tokens": 9,
+        "neg": "an outdoor street scene photographed in daylight",
+        "neg_tokens": 9,
+        "within_77": true
+      },
+      {
+        "pair": 3,
+        "pos": "a night street photograph with dark sky",
+        "pos_tokens": 9,
+        "neg": "a day street photograph with daytime sky",
+        "neg_tokens": 9,
+        "within_77": true
+      }
+    ],
+    "night_vs_darkened_day": [
+      {
+        "pair": 0,
+        "pos": "a realistic nighttime street photograph",
+        "pos_tokens": 7,
+        "neg": "a daytime street photograph with artificially reduced exposure",
+        "neg_tokens": 12,
+        "within_77": true
+      },
+      {
+        "pair": 1,
+        "pos": "a genuine night street scene photograph",
+        "pos_tokens": 8,
+        "neg": "a darkened daytime street scene photograph",
+        "neg_tokens": 10,
+        "within_77": true
+      },
+      {
+        "pair": 2,
+        "pos": "an authentic photograph captured at night",
+        "pos_tokens": 8,
+        "neg": "a daytime photograph dimmed to look like night",
+        "neg_tokens": 11,
+        "within_77": true
+      },
+      {
+        "pair": 3,
+        "pos": "a real night street view with natural low light",
+        "pos_tokens": 11,
+        "neg": "an underexposed daytime street view photo",
+        "neg_tokens": 10,
+        "within_77": true
+      }
+    ],
+    "natural_vs_artificial_night": [
+      {
+        "pair": 0,
+        "pos": "a natural nighttime street photograph",
+        "pos_tokens": 7,
+        "neg": "an artificially edited nighttime street photograph",
+        "neg_tokens": 10,
+        "within_77": true
+      },
+      {
+        "pair": 1,
+        "pos": "an unedited realistic night street photo",
+        "pos_tokens": 9,
+        "neg": "a digitally relit synthetic night street photo",
+        "neg_tokens": 10,
+        "within_77": true
+      },
+      {
+        "pair": 2,
+        "pos": "a documentary night street photograph",
+        "pos_tokens": 7,
+        "neg": "a computer-edited night street photograph",
+        "neg_tokens": 10,
+        "within_77": true
+      },
+      {
+        "pair": 3,
+        "pos": "an authentic low-light street photograph",
+        "pos_tokens": 9,
+        "neg": "a fake over-processed night street photograph",
+        "neg_tokens": 10,
+        "within_77": true
+      }
+    ]
+  },
+  "all_prompts_within_77": true,
+  "software_versions": {
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.39",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pillow": "13.0.0",
+    "torch": "2.8.0+cu128",
+    "cuda_available": "True",
+    "cuda_device": "NVIDIA H200 MIG 1g.18gb"
+  },
+  "input_checksums": {
+    "configs/base.json": "3ee3ce0404a998237cd90091960a98484c2b7564009865fa2df67839ba2748d3",
+    "configs/r42.json": "324584aba9ff122af76a9eb8d61bafa3f49889704d792f634e7656c058fa14a2",
+    "configs/round10_0_experimental.json": "5f032a45e86e370e972cfeb0ec7ac39734499f84653f2d23da64833351241e4c",
+    "configs/round10_1_experimental.json": "b62a28eb35f65e4b93a71ebf73040d94205b5e63621cbd7a63e8ded849b6c45e",
+    "sample.jsonl": "bfa6336857924426823233ad7d4132ecf94ae49c7ca09aeb0701176f5ed61e18",
+    "parity_per_slot_csv": "dbc0ea66a67431b82e1946ffe8d1e8db708fe3c66ef22eccf0b44cd6af04b435",
+    "model_lock": "4b53e188973bdbbf188920a4971dece1e11777bef724db2e041d137501baa29d",
+    "shared_manifest_sha256": "6c0d0337e46694651713cd76e44dc43591b485b3b131abcd721bb88ff797f233",
+    "solo_illuminants_sha256": "119881bff41cb40154fddc9e1f4b19fc85aec110ca3e3cd7b68b2eec9a9d6d79"
+  },
+  "r42_reference_pixel_hashes": {
+    "D01": "b9429c084e45a25dbaa94b2d9b25be4a8024903255e2081d9aca304a66ebc360",
+    "D02": "83e65b56b9d6987c67d6e5915b96720ffb71fcf32f4a863b14535be5a56808f8",
+    "D03": "4be23f02533b0c9126005c9abce4aa2a3b58bb3145bcff2fffb5f02db72a390e",
+    "D04": "9e9eaa63a9cf6ddd05b231302d7d2a92d61d31d798e2d9361f85d2122f48ba96",
+    "D05": "ba2fb7eb3fa6c7780c5a11d3bbc9361fc6a9a8a5cf3dfe2dd994fdcc2525f4cb",
+    "D06": "8ed9bffa522def9e829fb2db5eb46e4d42bae82c5e0c83691cab5b324b4e00ba",
+    "D07": "c271b914473126065647b035ab456e1ba2a35eb6c2ad0507343c43e6803fc50e",
+    "D08": "d57e89bb15e32fd574d1752a5ff5e9a3370e4d1fcc565e7dc5ca79e3930dbcd1",
+    "D09": "5f309236c56fe4bf16d788490570992bd7e2ec3507cdc3398028489babeb061e",
+    "D10": "0821b33857574af76fffd3500f922736c48fa412b5cabc1e1403778753871739"
+  }
+}

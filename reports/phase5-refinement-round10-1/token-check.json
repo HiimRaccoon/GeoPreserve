@@ -1,0 +1,107 @@
+{
+  "all_within_77": true,
+  "families": {
+    "night_vs_day": [
+      {
+        "pair": 0,
+        "pos": "a street photograph taken at night",
+        "pos_tokens": 8,
+        "neg": "a street photograph taken during the day",
+        "neg_tokens": 9,
+        "within_77": true
+      },
+      {
+        "pair": 1,
+        "pos": "a nighttime urban street view photo",
+        "pos_tokens": 8,
+        "neg": "a daytime urban street view photo",
+        "neg_tokens": 8,
+        "within_77": true
+      },
+      {
+        "pair": 2,
+        "pos": "an outdoor street scene photographed after dark",
+        "pos_tokens": 9,
+        "neg": "an outdoor street scene photographed in daylight",
+        "neg_tokens": 9,
+        "within_77": true
+      },
+      {
+        "pair": 3,
+        "pos": "a night street photograph with dark sky",
+        "pos_tokens": 9,
+        "neg": "a day street photograph with daytime sky",
+        "neg_tokens": 9,
+        "within_77": true
+      }
+    ],
+    "night_vs_darkened_day": [
+      {
+        "pair": 0,
+        "pos": "a realistic nighttime street photograph",
+        "pos_tokens": 7,
+        "neg": "a daytime street photograph with artificially reduced exposure",
+        "neg_tokens": 12,
+        "within_77": true
+      },
+      {
+        "pair": 1,
+        "pos": "a genuine night street scene photograph",
+        "pos_tokens": 8,
+        "neg": "a darkened daytime street scene photograph",
+        "neg_tokens": 10,
+        "within_77": true
+      },
+      {
+        "pair": 2,
+        "pos": "an authentic photograph captured at night",
+        "pos_tokens": 8,
+        "neg": "a daytime photograph dimmed to look like night",
+        "neg_tokens": 11,
+        "within_77": true
+      },
+      {
+        "pair": 3,
+        "pos": "a real night street view with natural low light",
+        "pos_tokens": 11,
+        "neg": "an underexposed daytime street view photo",
+        "neg_tokens": 10,
+        "within_77": true
+      }
+    ],
+    "natural_vs_artificial_night": [
+      {
+        "pair": 0,
+        "pos": "a natural nighttime street photograph",
+        "pos_tokens": 7,
+        "neg": "an artificially edited nighttime street photograph",
+        "neg_tokens": 10,
+        "within_77": true
+      },
+      {
+        "pair": 1,
+        "pos": "an unedited realistic night street photo",
+        "pos_tokens": 9,
+        "neg": "a digitally relit synthetic night street photo",
+        "neg_tokens": 10,
+        "within_77": true
+      },
+      {
+        "pair": 2,
+        "pos": "a documentary night street photograph",
+        "pos_tokens": 7,
+        "neg": "a computer-edited night street photograph",
+        "neg_tokens": 10,
+        "within_77": true
+      },
+      {
+        "pair": 3,
+        "pos": "an authentic low-light street photograph",
+        "pos_tokens": 9,
+        "neg": "a fake over-processed night street photograph",
+        "neg_tokens": 10,
+        "within_77": true
+      }
+    ]
+  }
+}

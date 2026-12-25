@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round10-1",
+  "title": "Ambient Night Relighting & Semantic Window Emission under Hard Geographic Preservation",
+  "condition": "D",
+  "method": "B3",
+  "slots": ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10"],
+  "seeds": [0, 1, 2],
+  "root_seed": 42,
+  "fixed_r42_condition_d": {
+    "cfg": 7.5,
+    "depth_scale": 1.0,
+    "exposure_gain": 0.18,
+    "light_ratio_bounds": [0.8, 1.2],
+    "s_light_only": 0.0
+  },
+  "solo_illuminants": {
+    "dataset_url": "https://mega.nz/file/FqoSCABC#KuX3-Di-F6SSl9Y1Ji_bmjbDB3SeQSUUVJmHK_yyqks",
+    "filename": "nighttime-illuminants.json",
+    "expected_sha256": "119881bff41cb40154fddc9e1f4b19fc85aec110ca3e3cd7b68b2eec9a9d6d79",
+    "allowed_categories": ["window_building"],
+    "source_white_point": "CIE_E",
+    "target_white_point": "CIE_D65",
+    "adaptation": "bradford",
+    "fallback_illuminant": "CIE_A_2856K"
+  },
+  "module_a_ambient": {
+    "allowed_semantic_labels": ["building", "house", "storefront", "road", "sidewalk", "tree", "vegetation"],
+    "sigma_s_factor": 0.02,
+    "sigma_r_ev": 1.0,
+    "kernel_radius_sigmas": 3.0,
+    "bilateral_range_step_ev": 0.05,
+    "kappa_main": 0.5,
+    "kappa_sensitivity": [0.0, 0.5, 1.0],
+    "light_ratio_bounds": [0.8, 1.2],
+    "feather_radius_factor": 0.004,
+    "feather_radius_min": 2,
+    "epsilon": 1e-6
+  },
+  "module_w_window": {
+    "allowed_solo_pred_id": 1,
+    "allowed_solo_class_name": "window_building",
+    "compatible_geocera_parents": ["building", "house", "storefront"],
+    "expected_round10_0_instances": 82,
+    "expected_round10_0_compat_px": 63946,
+    "expected_round10_0_slots": ["D01", "D04", "D06", "D08", "D09"],
+    "feather_radius_factor": 0.004,
+    "feather_radius_min": 2,
+    "bernoulli_p_range": [0.3, 0.6],
+    "delta_ev_main": 2.0,
+    "delta_ev_sensitivity": [1.0, 2.0, 3.0],
+    "epsilon": 1e-6
+  },
+  "controls": {
+    "c1_bisection_iters": 60,
+    "c2_max_shifts": 8,
+    "c2_max_search_trials": 200,
+    "c3_bisection_iters": 60,
+    "c4_bisection_iters": 60
+  },
+  "variants": [
+    {"id": "R10.1-0",   "group": "main",        "ambient": false, "kappa": 1.0, "window": false, "delta_ev": 0.0, "control": null, "deterministic": true},
+    {"id": "R10.1-1",   "group": "main",        "ambient": true,  "kappa": 0.5, "window": false, "delta_ev": 0.0, "control": null, "deterministic": true},
+    {"id": "R10.1-2",   "group": "main",        "ambient": false, "kappa": 1.0, "window": true,  "delta_ev": 2.0, "control": null, "deterministic": false},
+    {"id": "R10.1-3",   "group": "main",        "ambient": true,  "kappa": 0.5, "window": true,  "delta_ev": 2.0, "control": null, "deterministic": false},
+    {"id": "C1",        "group": "control",     "ambient": false, "kappa": 0.5, "window": false, "delta_ev": 0.0, "control": "ambient_brightness_matched", "deterministic": true},
+    {"id": "C2",        "group": "control",     "ambient": false, "kappa": 1.0, "window": true,  "delta_ev": 2.0, "control": "spatially_shuffled_window",  "deterministic": false},
+    {"id": "C3",        "group": "control",     "ambient": false, "kappa": 1.0, "window": true,  "delta_ev": 2.0, "control": "uniform_window_matched",     "deterministic": false},
+    {"id": "C4",        "group": "control",     "ambient": false, "kappa": 1.0, "window": true,  "delta_ev": 2.0, "control": "neutral_window_matched",     "deterministic": false},
+    {"id": "R10.1-A00", "group": "sensitivity", "ambient": true,  "kappa": 0.0, "window": false, "delta_ev": 0.0, "control": null, "deterministic": true},
+    {"id": "R10.1-A10", "group": "sensitivity", "ambient": true,  "kappa": 1.0, "window": false, "delta_ev": 0.0, "control": null, "deterministic": true},
+    {"id": "R10.1-W10", "group": "sensitivity", "ambient": false, "kappa": 1.0, "window": true,  "delta_ev": 1.0, "control": null, "deterministic": false},
+    {"id": "R10.1-W30", "group": "sensitivity", "ambient": false, "kappa": 1.0, "window": true,  "delta_ev": 3.0, "control": null, "deterministic": false}
+  ],
+  "evaluation": {
+    "streetclip_prompt_pairs": {
+      "night_vs_day": [
+        ["a street photograph taken at night", "a street photograph taken during the day"],
+        ["a nighttime urban street view photo", "a daytime urban street view photo"],
+        ["an outdoor street scene photographed after dark", "an outdoor street scene photographed in daylight"],
+        ["a night street photograph with dark sky", "a day street photograph with daytime sky"]
+      ],
+      "night_vs_darkened_day": [
+        ["a realistic nighttime street photograph", "a daytime street photograph with artificially reduced exposure"],
+        ["a genuine night street scene photograph", "a darkened daytime street scene photograph"],
+        ["an authentic photograph captured at night", "a daytime photograph dimmed to look like night"],
+        ["a real night street view with natural low light", "an underexposed daytime street view photo"]
+      ],
+      "natural_vs_artificial_night": [
+        ["a natural nighttime street photograph", "an artificially edited nighttime street photograph"],
+        ["an unedited realistic night street photo", "a digitally relit synthetic night street photo"],
+        ["a documentary night street photograph", "a computer-edited night street photograph"],
+        ["an authentic low-light street photograph", "a fake over-processed night street photograph"]
+      ]
+    }
+  }
+}

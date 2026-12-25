@@ -1,0 +1,44 @@
+{
+  "experiment_id": "phase5-refinement-round10-1",
+  "r42_10_of_10_parity_ok": true,
+  "solo_cache_10_of_10_ok": true,
+  "level_c_windows_count": 82,
+  "level_c_compat_px": 63946,
+  "window_eligible_slots": [
+    "D01",
+    "D04",
+    "D06",
+    "D08",
+    "D09"
+  ],
+  "ambient_eligible_slots": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D08",
+    "D09",
+    "D10"
+  ],
+  "kappa_1_identity_bit_exact": true,
+  "d07_empty_identity_bit_exact": true,
+  "illuminants_meta": {
+    "used_fallback": false,
+    "reason": null,
+    "n_samples": 14,
+    "dataset_sha256": "119881bff41cb40154fddc9e1f4b19fc85aec110ca3e3cd7b68b2eec9a9d6d79",
+    "categories": [
+      "window_building"
+    ]
+  },
+  "d08_seed0_smoke": {
+    "ambient_clamped_frac": 0.2514103854516278,
+    "n_active_windows": 1,
+    "c1_abs_err": 0.0,
+    "c2_n_valid_shifts": 8,
+    "c3_rel_err": 0.0,
+    "c4_rel_err": 9.131310991450353e-08
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "experiment_id": "phase5-refinement-round10-1",
+  "algorithm_version": "round10.1-ambient-window-hard-keep-v1",
+  "worker": {
+    "job_id": "518752",
+    "mig_profile": null,
+    "attempt": 1,
+    "python": "3.12.16",
+    "executable": "/datastore/binhvp/BuiTrongTan/GeoCERA/env/bin/python",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.39"
+  },
+  "software_versions": {
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.39",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pillow": "13.0.0",
+    "torch": "2.8.0+cu128",
+    "cuda_available": "True",
+    "cuda_device": "NVIDIA H200 MIG 1g.18gb"
+  },
+  "solo_illuminants_meta": {
+    "used_fallback": false,
+    "reason": null,
+    "n_samples": 14,
+    "dataset_sha256": "119881bff41cb40154fddc9e1f4b19fc85aec110ca3e3cd7b68b2eec9a9d6d79",
+    "categories": [
+      "window_building"
+    ]
+  },
+  "new_sd15_inferences": 0,
+  "new_controlnet_inferences": 0,
+  "new_segmentation_inferences": 0,
+  "new_depth_source_inferences": 0,
+  "new_solo_inferences": 0,
+  "logical_outputs": 360,
+  "c2_total_valid_shifts": 120,
+  "unique_pixel_hashes_evaluated_gpu": 236,
+  "dedup_ratio": 0.4917,
+  "ambient_eligible_slots": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D08",
+    "D09",
+    "D10"
+  ],
+  "window_eligible_slots": [
+    "D01",
+    "D04",
+    "D06",
+    "D08",
+    "D09"
+  ],
+  "cpu_render_seconds": 594.8307,
+  "gpu_model_load_seconds": 24.5198,
+  "gpu_metric_eval_seconds": 149.0423,
+  "peak_allocated_bytes": 3848175616,
+  "peak_reserved_bytes": 4884267008,
+  "activation_manifest_sha256": "4d0ef5d510f61ef8c051f7670952fdda46c0a5e90220e939b9733f7cc244562f"
+}
