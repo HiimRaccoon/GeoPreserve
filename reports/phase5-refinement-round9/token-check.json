@@ -1,0 +1,81 @@
+{
+  "all_within_77": true,
+  "streetclip_eval_prompts": {
+    "rainy_weather": {
+      "prompts": [
+        "a street photograph taken during active rainfall",
+        "an outdoor road scene in wet rainy weather",
+        "a documentary street view with falling rain and wet pavement"
+      ],
+      "lengths": [
+        9,
+        10,
+        12
+      ],
+      "max": 12,
+      "within_77": true
+    },
+    "clear_dry": {
+      "prompts": [
+        "a street photograph taken on a dry clear day",
+        "an outdoor road scene with completely dry asphalt in fair weather",
+        "a documentary street view on a dry rainless day"
+      ],
+      "lengths": [
+        11,
+        13,
+        12
+      ],
+      "max": 13,
+      "within_77": true
+    },
+    "wet_road": {
+      "prompts": [
+        "a close view of wet rain-soaked asphalt road with water reflections",
+        "dark glistening wet pavement surface during rain"
+      ],
+      "lengths": [
+        15,
+        10
+      ],
+      "max": 15,
+      "within_77": true
+    },
+    "dry_road": {
+      "prompts": [
+        "a close view of dry matte road pavement with no water",
+        "completely dry unreflective road surface in dry weather"
+      ],
+      "lengths": [
+        13,
+        11
+      ],
+      "max": 13,
+      "within_77": true
+    },
+    "natural_photo": {
+      "prompts": [
+        "an authentic real-world documentary street photograph",
+        "a natural unedited candid outdoor road photograph"
+      ],
+      "lengths": [
+        10,
+        10
+      ],
+      "max": 10,
+      "within_77": true
+    },
+    "artificial_filter": {
+      "prompts": [
+        "a fake synthetic rain overlay filter added on top of a photo",
+        "an unnatural CGI image with artificial white rain lines and fake glare"
+      ],
+      "lengths": [
+        14,
+        15
+      ],
+      "max": 15,
+      "within_77": true
+    }
+  }
+}

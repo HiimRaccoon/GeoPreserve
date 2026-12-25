@@ -1,0 +1,21 @@
+variant,group,label,wet_mode,lambda_w,rain_mode,intensity,deterministic,candidate_eligible
+R9.0,main,Baseline R4.2,none,0.0,none,0,True,True
+R9.1,main,Wet Only (lambda=0.50),geocera,0.5,none,0,True,True
+R9.2,main,Rain Streaks Only (r=20),none,0.0,exposure,20,False,True
+R9.3,main,Wet (0.50) + Streaks (r=20),geocera,0.5,exposure,20,False,True
+R9-C1,control,C1: CascadeRS Original Wet (in M_W),cascaders_orig,0.75,none,0,True,False
+R9-C2,control,C2: Uniform Wet Matched-Budget,uniform_matched,0.5,none,0,True,False
+R9-C3,control,C3: Brightness-only Control,brightness_matched,0.5,none,0,True,False
+R9-C4,control,C4: Depth-free Streaks Matched (r=20),none,0.0,depth_free,20,False,False
+R9-C5,control,C5: Additive Streaks Linear (r=20),none,0.0,additive,20,False,False
+R9-C6,diagnostic,"C6: Full-frame Streaks (Diag, ~UI)",geocera,0.5,full_frame,20,False,False
+R9-W25,sensitivity,Wet Only (lambda=0.25),geocera,0.25,none,0,True,True
+R9-W75,sensitivity,Wet Only (lambda=0.75),geocera,0.75,none,0,True,True
+R9-S25-10,sensitivity,Wet 0.25 + Streaks r=10,geocera,0.25,exposure,10,False,True
+R9-S25-20,sensitivity,Wet 0.25 + Streaks r=20,geocera,0.25,exposure,20,False,True
+R9-S25-30,sensitivity,Wet 0.25 + Streaks r=30,geocera,0.25,exposure,30,False,True
+R9-S50-10,sensitivity,Wet 0.50 + Streaks r=10,geocera,0.5,exposure,10,False,True
+R9-S50-30,sensitivity,Wet 0.50 + Streaks r=30,geocera,0.5,exposure,30,False,True
+R9-S75-10,sensitivity,Wet 0.75 + Streaks r=10,geocera,0.75,exposure,10,False,True
+R9-S75-20,sensitivity,Wet 0.75 + Streaks r=20,geocera,0.75,exposure,20,False,True
+R9-S75-30,sensitivity,Wet 0.75 + Streaks r=30,geocera,0.75,exposure,30,False,True

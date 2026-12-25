@@ -1,0 +1,534 @@
+{
+  "experiment_id": "phase5-refinement-round9-wet-rain-rendering",
+  "algorithm_version": "r9-evidence-wet-rain-v1",
+  "locked_before_generation": true,
+  "reference_repository": {
+    "name": "CascadeRS (CascadeRainSynthesis)",
+    "paper": "https://arxiv.org/abs/2611.07793",
+    "url": "https://github.com/nis-research/CascadeRainSynthesis",
+    "commit": "7c480e11f93fc008dc824ed272cddec8522bb135",
+    "license": "MIT"
+  },
+  "slots": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10"
+  ],
+  "n_slots": 10,
+  "n_variants": 20,
+  "n_replicates": 3,
+  "total_logical_outputs": 600,
+  "fixed_r42_condition_b": {
+    "method": "B3",
+    "condition": "B",
+    "cfg": 7.0,
+    "depth_scale": 0.9,
+    "gain": 0.68,
+    "steps": 50,
+    "bounds": {
+      "sky": [
+        0.45,
+        0.8
+      ],
+      "cloud": [
+        0.45,
+        0.8
+      ],
+      "road": [
+        0.0,
+        0.35
+      ],
+      "sidewalk": [
+        0.0,
+        0.3
+      ]
+    },
+    "gamma": 1.0,
+    "tau_light": 0.5,
+    "smoothing": {
+      "alpha": 0.24,
+      "sky_steps": 600,
+      "road_steps": 160
+    },
+    "grid_feather_px": 24,
+    "geo_feather_min_px": 3,
+    "geo_feather_factor": 0.005
+  },
+  "wet_surface": {
+    "road_s_max": 0.35,
+    "lambda_levels": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "main_lambda": 0.5,
+    "num_strips": 20,
+    "reference_width": 2048,
+    "reference_height": 1024,
+    "vertical_blur_ref_px": 200,
+    "gaussian_ksize_ref_px": 25,
+    "gaussian_sigma_ref": 33.0,
+    "eps": 1e-06,
+    "cascaders_original_alpha": 0.75,
+    "cascaders_mask_blur_ksize": 201
+  },
+  "rain_streaks": {
+    "intensity_levels": [
+      10,
+      20,
+      30
+    ],
+    "main_intensity": 20,
+    "default_intensity_denom": 80.0,
+    "angle_range_deg": [
+      55.0,
+      125.0
+    ],
+    "angle_jitter_deg": [
+      -5.0,
+      5.0
+    ],
+    "depth_percentiles": [
+      2.0,
+      98.0
+    ],
+    "gaussian_ksize": 5,
+    "mid_trans_scale": 1.5,
+    "brightness_threshold": 0.7,
+    "brightness_cap": 0.5,
+    "transparency_brightness_max": 0.35,
+    "layers": [
+      {
+        "layer": 1,
+        "density": 0.1,
+        "l_min": 50,
+        "l_max": 120,
+        "thickness": 6,
+        "blur_sigma": 0.35,
+        "depth_threshold": 1.0,
+        "gamma_min": 20,
+        "gamma_max": 45
+      },
+      {
+        "layer": 2,
+        "density": 0.8,
+        "l_min": 45,
+        "l_max": 100,
+        "thickness": 1,
+        "blur_sigma": 0.35,
+        "depth_threshold": 1.0,
+        "gamma_min": 35,
+        "gamma_max": 45
+      },
+      {
+        "layer": 3,
+        "density": 0.15,
+        "l_min": 40,
+        "l_max": 90,
+        "thickness": 5,
+        "blur_sigma": 0.5,
+        "depth_threshold": 0.9,
+        "gamma_min": 25,
+        "gamma_max": 55
+      },
+      {
+        "layer": 4,
+        "density": 1.25,
+        "l_min": 35,
+        "l_max": 80,
+        "thickness": 1,
+        "blur_sigma": 0.5,
+        "depth_threshold": 0.8,
+        "gamma_min": 50,
+        "gamma_max": 55
+      },
+      {
+        "layer": 5,
+        "density": 0.2,
+        "l_min": 30,
+        "l_max": 65,
+        "thickness": 4,
+        "blur_sigma": 0.65,
+        "depth_threshold": 0.7,
+        "gamma_min": 40,
+        "gamma_max": 65
+      },
+      {
+        "layer": 6,
+        "density": 2.0,
+        "l_min": 25,
+        "l_max": 50,
+        "thickness": 1,
+        "blur_sigma": 0.65,
+        "depth_threshold": 0.6,
+        "gamma_min": 65,
+        "gamma_max": 70
+      },
+      {
+        "layer": 7,
+        "density": 0.4,
+        "l_min": 20,
+        "l_max": 35,
+        "thickness": 3,
+        "blur_sigma": 0.8,
+        "depth_threshold": 0.5,
+        "gamma_min": 70,
+        "gamma_max": 75
+      },
+      {
+        "layer": 8,
+        "density": 3.0,
+        "l_min": 15,
+        "l_max": 25,
+        "thickness": 1,
+        "blur_sigma": 0.8,
+        "depth_threshold": 0.4,
+        "gamma_min": 75,
+        "gamma_max": 80
+      },
+      {
+        "layer": 9,
+        "density": 3.0,
+        "l_min": 10,
+        "l_max": 10,
+        "thickness": 1,
+        "blur_sigma": 1.0,
+        "depth_threshold": 0.3,
+        "gamma_min": 80,
+        "gamma_max": 80
+      },
+      {
+        "layer": 10,
+        "density": 4.0,
+        "l_min": 4,
+        "l_max": 4,
+        "thickness": 1,
+        "blur_sigma": 1.0,
+        "depth_threshold": 0.2,
+        "gamma_min": 90,
+        "gamma_max": 95
+      }
+    ]
+  },
+  "variants": {
+    "R9.0": {
+      "group": "main",
+      "label": "Baseline R4.2",
+      "wet_mode": "none",
+      "lambda_w": 0.0,
+      "rain_mode": "none",
+      "intensity": 0,
+      "deterministic": true,
+      "candidate_eligible": true
+    },
+    "R9.1": {
+      "group": "main",
+      "label": "Wet Only (lambda=0.50)",
+      "wet_mode": "geocera",
+      "lambda_w": 0.5,
+      "rain_mode": "none",
+      "intensity": 0,
+      "deterministic": true,
+      "candidate_eligible": true
+    },
+    "R9.2": {
+      "group": "main",
+      "label": "Rain Streaks Only (r=20)",
+      "wet_mode": "none",
+      "lambda_w": 0.0,
+      "rain_mode": "exposure",
+      "intensity": 20,
+      "deterministic": false,
+      "candidate_eligible": true
+    },
+    "R9.3": {
+      "group": "main",
+      "label": "Wet (0.50) + Streaks (r=20)",
+      "wet_mode": "geocera",
+      "lambda_w": 0.5,
+      "rain_mode": "exposure",
+      "intensity": 20,
+      "deterministic": false,
+      "candidate_eligible": true
+    },
+    "R9-C1": {
+      "group": "control",
+      "label": "C1: CascadeRS Original Wet (in M_W)",
+      "wet_mode": "cascaders_orig",
+      "lambda_w": 0.75,
+      "rain_mode": "none",
+      "intensity": 0,
+      "deterministic": true,
+      "candidate_eligible": false
+    },
+    "R9-C2": {
+      "group": "control",
+      "label": "C2: Uniform Wet Matched-Budget",
+      "wet_mode": "uniform_matched",
+      "lambda_w": 0.5,
+      "rain_mode": "none",
+      "intensity": 0,
+      "deterministic": true,
+      "candidate_eligible": false
+    },
+    "R9-C3": {
+      "group": "control",
+      "label": "C3: Brightness-only Control",
+      "wet_mode": "brightness_matched",
+      "lambda_w": 0.5,
+      "rain_mode": "none",
+      "intensity": 0,
+      "deterministic": true,
+      "candidate_eligible": false
+    },
+    "R9-C4": {
+      "group": "control",
+      "label": "C4: Depth-free Streaks Matched (r=20)",
+      "wet_mode": "none",
+      "lambda_w": 0.0,
+      "rain_mode": "depth_free",
+      "intensity": 20,
+      "deterministic": false,
+      "candidate_eligible": false
+    },
+    "R9-C5": {
+      "group": "control",
+      "label": "C5: Additive Streaks Linear (r=20)",
+      "wet_mode": "none",
+      "lambda_w": 0.0,
+      "rain_mode": "additive",
+      "intensity": 20,
+      "deterministic": false,
+      "candidate_eligible": false
+    },
+    "R9-C6": {
+      "group": "diagnostic",
+      "label": "C6: Full-frame Streaks (Diag, ~UI)",
+      "wet_mode": "geocera",
+      "lambda_w": 0.5,
+      "rain_mode": "full_frame",
+      "intensity": 20,
+      "deterministic": false,
+      "candidate_eligible": false
+    },
+    "R9-W25": {
+      "group": "sensitivity",
+      "label": "Wet Only (lambda=0.25)",
+      "wet_mode": "geocera",
+      "lambda_w": 0.25,
+      "rain_mode": "none",
+      "intensity": 0,
+      "deterministic": true,
+      "candidate_eligible": true
+    },
+    "R9-W75": {
+      "group": "sensitivity",
+      "label": "Wet Only (lambda=0.75)",
+      "wet_mode": "geocera",
+      "lambda_w": 0.75,
+      "rain_mode": "none",
+      "intensity": 0,
+      "deterministic": true,
+      "candidate_eligible": true
+    },
+    "R9-S25-10": {
+      "group": "sensitivity",
+      "label": "Wet 0.25 + Streaks r=10",
+      "wet_mode": "geocera",
+      "lambda_w": 0.25,
+      "rain_mode": "exposure",
+      "intensity": 10,
+      "deterministic": false,
+      "candidate_eligible": true
+    },
+    "R9-S25-20": {
+      "group": "sensitivity",
+      "label": "Wet 0.25 + Streaks r=20",
+      "wet_mode": "geocera",
+      "lambda_w": 0.25,
+      "rain_mode": "exposure",
+      "intensity": 20,
+      "deterministic": false,
+      "candidate_eligible": true
+    },
+    "R9-S25-30": {
+      "group": "sensitivity",
+      "label": "Wet 0.25 + Streaks r=30",
+      "wet_mode": "geocera",
+      "lambda_w": 0.25,
+      "rain_mode": "exposure",
+      "intensity": 30,
+      "deterministic": false,
+      "candidate_eligible": true
+    },
+    "R9-S50-10": {
+      "group": "sensitivity",
+      "label": "Wet 0.50 + Streaks r=10",
+      "wet_mode": "geocera",
+      "lambda_w": 0.5,
+      "rain_mode": "exposure",
+      "intensity": 10,
+      "deterministic": false,
+      "candidate_eligible": true
+    },
+    "R9-S50-30": {
+      "group": "sensitivity",
+      "label": "Wet 0.50 + Streaks r=30",
+      "wet_mode": "geocera",
+      "lambda_w": 0.5,
+      "rain_mode": "exposure",
+      "intensity": 30,
+      "deterministic": false,
+      "candidate_eligible": true
+    },
+    "R9-S75-10": {
+      "group": "sensitivity",
+      "label": "Wet 0.75 + Streaks r=10",
+      "wet_mode": "geocera",
+      "lambda_w": 0.75,
+      "rain_mode": "exposure",
+      "intensity": 10,
+      "deterministic": false,
+      "candidate_eligible": true
+    },
+    "R9-S75-20": {
+      "group": "sensitivity",
+      "label": "Wet 0.75 + Streaks r=20",
+      "wet_mode": "geocera",
+      "lambda_w": 0.75,
+      "rain_mode": "exposure",
+      "intensity": 20,
+      "deterministic": false,
+      "candidate_eligible": true
+    },
+    "R9-S75-30": {
+      "group": "sensitivity",
+      "label": "Wet 0.75 + Streaks r=30",
+      "wet_mode": "geocera",
+      "lambda_w": 0.75,
+      "rain_mode": "exposure",
+      "intensity": 30,
+      "deterministic": false,
+      "candidate_eligible": true
+    }
+  },
+  "streetclip_eval_tokens": {
+    "rainy_weather": {
+      "prompts": [
+        "a street photograph taken during active rainfall",
+        "an outdoor road scene in wet rainy weather",
+        "a documentary street view with falling rain and wet pavement"
+      ],
+      "lengths": [
+        9,
+        10,
+        12
+      ],
+      "max": 12,
+      "within_77": true
+    },
+    "clear_dry": {
+      "prompts": [
+        "a street photograph taken on a dry clear day",
+        "an outdoor road scene with completely dry asphalt in fair weather",
+        "a documentary street view on a dry rainless day"
+      ],
+      "lengths": [
+        11,
+        13,
+        12
+      ],
+      "max": 13,
+      "within_77": true
+    },
+    "wet_road": {
+      "prompts": [
+        "a close view of wet rain-soaked asphalt road with water reflections",
+        "dark glistening wet pavement surface during rain"
+      ],
+      "lengths": [
+        15,
+        10
+      ],
+      "max": 15,
+      "within_77": true
+    },
+    "dry_road": {
+      "prompts": [
+        "a close view of dry matte road pavement with no water",
+        "completely dry unreflective road surface in dry weather"
+      ],
+      "lengths": [
+        13,
+        11
+      ],
+      "max": 13,
+      "within_77": true
+    },
+    "natural_photo": {
+      "prompts": [
+        "an authentic real-world documentary street photograph",
+        "a natural unedited candid outdoor road photograph"
+      ],
+      "lengths": [
+        10,
+        10
+      ],
+      "max": 10,
+      "within_77": true
+    },
+    "artificial_filter": {
+      "prompts": [
+        "a fake synthetic rain overlay filter added on top of a photo",
+        "an unnatural CGI image with artificial white rain lines and fake glare"
+      ],
+      "lengths": [
+        14,
+        15
+      ],
+      "max": 15,
+      "within_77": true
+    }
+  },
+  "all_eval_tokens_within_77": true,
+  "software_versions": {
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.39",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "scipy": "1.18.1",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "diffusers": "0.39.0",
+    "lpips": "installed"
+  },
+  "input_checksums": {
+    "configs/base.json": "3ee3ce0404a998237cd90091960a98484c2b7564009865fa2df67839ba2748d3",
+    "configs/r42.json": "324584aba9ff122af76a9eb8d61bafa3f49889704d792f634e7656c058fa14a2",
+    "configs/round9_experimental.json": "3a0c5dc0fe0e1e28bc67014177fd63678d612aa9dc56fbe1ba51be25c2aa9494",
+    "sample.jsonl": "bfa6336857924426823233ad7d4132ecf94ae49c7ca09aeb0701176f5ed61e18",
+    "parity_per_slot_csv": "dbc0ea66a67431b82e1946ffe8d1e8db708fe3c66ef22eccf0b44cd6af04b435",
+    "model_lock": "4b53e188973bdbbf188920a4971dece1e11777bef724db2e041d137501baa29d",
+    "shared_manifest_sha256": "6c0d0337e46694651713cd76e44dc43591b485b3b131abcd721bb88ff797f233"
+  },
+  "r42_reference_pixel_hashes": {
+    "B01": "0ad9e03bf8aaa0e741a9564f8eb0d348e2ecc2aa98df4bf370ceab2e91fc4801",
+    "B02": "2bd215cafd97f7ab06ee7211404b3873f979e8c2ac54faa3b3d17e5f85b2291c",
+    "B03": "e28cc26e9a565f2ee96db675f7efcb10aa7ab63b6cb2729be32c02c2630c8293",
+    "B04": "38c059943de045067b64f77e4618dbe0501fa711622e082d8ab010a4d5e5473b",
+    "B05": "a46b1de51b9d2e13e03473035e818c8739a894908f6794839c24306e159b2de3",
+    "B06": "563788c0df3ea447aa23568705e49790eaa6c15be5edf5d1717cfe7f41a0aea4",
+    "B07": "4088e3895e1044492d9195ac563d40eac76acf3f61339f55c4224640d4f65b3c",
+    "B08": "11fe94327236eba41eee566cf2dfd0f2006980cf4a1c146e35fd49de129c3dbe",
+    "B09": "dd2c9fb3fe3f3830637342b233d0475ac5a40fa0787e4c2921d7ac2f719d6fc4",
+    "B10": "c0868be87676855ed9b5a38b9f31d67e8df92d645b7a09033b1aafab416a7f7e"
+  },
+  "seed_manifest_sha256": "66a3a2b80b2e6c09759e1b24ca8260b8176cede9c64d3e8d9879a0d6211ae4ee"
+}

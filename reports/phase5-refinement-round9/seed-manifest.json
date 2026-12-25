@@ -1,0 +1,122 @@
+[
+  {
+    "sample_id": "B01",
+    "source_id": "Faroe Islands/canvas_1629435290.jpg",
+    "slot_id": "33:22",
+    "group": "Tail",
+    "r42_diffusion_noise_seed": 3620108971548343271,
+    "procedural_rain_seeds": {
+      "s0": 1304467592532469086,
+      "s1": 671170265522892053,
+      "s2": 3710937586351133734
+    }
+  },
+  {
+    "sample_id": "B02",
+    "source_id": "Palestine/canvas_1629450371.jpg",
+    "slot_id": "83:14",
+    "group": "Medium",
+    "r42_diffusion_noise_seed": 8327073077766595852,
+    "procedural_rain_seeds": {
+      "s0": 3527711629276614696,
+      "s1": 1785896728767373954,
+      "s2": 365789823497656869
+    }
+  },
+  {
+    "sample_id": "B03",
+    "source_id": "China/canvas_1629510110.jpg",
+    "slot_id": "21:25",
+    "group": "Tail",
+    "r42_diffusion_noise_seed": 6193274453763909501,
+    "procedural_rain_seeds": {
+      "s0": 3380844180843943380,
+      "s1": 1879651461965022054,
+      "s2": 8351348157320445052
+    }
+  },
+  {
+    "sample_id": "B04",
+    "source_id": "Hong Kong/canvas_1629914139.jpg",
+    "slot_id": "43:10",
+    "group": "Medium",
+    "r42_diffusion_noise_seed": 2732086568294465456,
+    "procedural_rain_seeds": {
+      "s0": 9027883635578623379,
+      "s1": 9150282039240805124,
+      "s2": 1327592377409183025
+    }
+  },
+  {
+    "sample_id": "B05",
+    "source_id": "American Samoa/canvas_1629548057.jpg",
+    "slot_id": "2:33",
+    "group": "Tail",
+    "r42_diffusion_noise_seed": 6907276235789382022,
+    "procedural_rain_seeds": {
+      "s0": 2194351673255278621,
+      "s1": 3898468703099717858,
+      "s2": 912927629512862556
+    }
+  },
+  {
+    "sample_id": "B06",
+    "source_id": "Reunion/canvas_1630211963.jpg",
+    "slot_id": "92:39",
+    "group": "Medium",
+    "r42_diffusion_noise_seed": 5114875994035733704,
+    "procedural_rain_seeds": {
+      "s0": 7415804957650080618,
+      "s1": 6854721200062536330,
+      "s2": 1844109858747249406
+    }
+  },
+  {
+    "sample_id": "B07",
+    "source_id": "Andorra/canvas_1629667693.jpg",
+    "slot_id": "3:20",
+    "group": "Tail",
+    "r42_diffusion_noise_seed": 1523376877382650862,
+    "procedural_rain_seeds": {
+      "s0": 633830342875796460,
+      "s1": 533919438536537537,
+      "s2": 4232027816752436865
+    }
+  },
+  {
+    "sample_id": "B08",
+    "source_id": "Slovenia/canvas_1630083750.jpg",
+    "slot_id": "100:33",
+    "group": "Medium",
+    "r42_diffusion_noise_seed": 1275194671400074873,
+    "procedural_rain_seeds": {
+      "s0": 6803395541621537005,
+      "s1": 5089936236947761100,
+      "s2": 3789274351541603209
+    }
+  },
+  {
+    "sample_id": "B09",
+    "source_id": "Aland/canvas_1630266998.jpg",
+    "slot_id": "0:13",
+    "group": "Tail",
+    "r42_diffusion_noise_seed": 8294677995831683613,
+    "procedural_rain_seeds": {
+      "s0": 1832311820836275068,
+      "s1": 5229919354398184630,
+      "s2": 8583922225400943003
+    }
+  },
+  {
+    "sample_id": "B10",
+    "source_id": "Estonia/canvas_1629791191.jpg",
+    "slot_id": "31:2",
+    "group": "Medium",
+    "r42_diffusion_noise_seed": 6427746650934740077,
+    "procedural_rain_seeds": {
+      "s0": 7533369609506845398,
+      "s1": 6877636529171701120,
+      "s2": 8231950336787664837
+    }
+  }
+]

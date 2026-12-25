@@ -1,0 +1,17 @@
+job_id,job_name,stage,partition,qos,node,gpu_profile,cpus,state,exit_code,elapsed_seconds,mig_18gb_device_hours,new_diffusion_runs,cpu_render_seconds,gpu_metrics_seconds,peak_vram_gb,notes
+512092,bash,cache_probe_1,normal,mig1-18,h200node01,1g.18gb,2,FAILED,127:0,11,0.003056,0,0.0,0.0,0.0,Probe /tmp caches on h200node01 (printed full listing then exited 127 on trailing CR)
+512103,bash,cache_probe_2,normal,mig1-18,h200node01,1g.18gb,2,FAILED,127:0,1,0.000278,0,0.0,0.0,0.0,Verified all 10 lossless R4.2 B01-B10 PNGs exist under /tmp/geocera-r42-484608-fcQVwB/B
+512226,r9-prep-smoke,prep_smoke_attempt1,normal,mig1-18,h200node01,1g.18gb,4,FAILED,0:53,0,0.000000,0,0.0,0.0,0.0,Failed immediately at 0s because /home/binhvp user disk quota was full for Slurm log output
+512257,r9-stage,stage_bundle_1,normal,mig1-18,h200node01,1g.18gb,2,COMPLETED,0:0,2,0.000556,0,0.0,0.0,0.0,Staged clean HEAD + Round 9 code bundle directly into /tmp/geocera-r9-659443856/code (0 bytes on /home and /datastore)
+512258,r9-prep-smoke,prep_smoke_attempt2,normal,mig1-18,h200node01,1g.18gb,4,FAILED,1:0,35,0.009722,0,0.0,0.0,0.0,Full tests/unit + tests/integration passed (204 passed 1 skipped); failed in cmd_protocol on model_index dict path extraction
+512280,r9-readlog,read_log_512258,normal,mig1-18,h200node01,1g.18gb,2,COMPLETED,0:0,1,0.000278,0,0.0,0.0,0.0,Read /tmp/geocera-r9-659443856/prep-smoke-512258.log
+512291,r9-stage,stage_bundle_2,normal,mig1-18,h200node01,1g.18gb,2,COMPLETED,0:0,2,0.000556,0,0.0,0.0,0.0,Re-staged fixed refinement_round9.py into /tmp/geocera-r9-659443856/code
+512292,r9-prep-smoke,prep_smoke_final,normal,mig1-18,h200node01,1g.18gb,4,COMPLETED,0:0,52,0.014444,0,0.0,0.0,0.0,PASSED 100%: 204 passed 1 skipped + StreetCLIP eval tokens <=15/77 + 10/10 R4.2 cache bit-exact + 10/10 depth near=1/far=0 + B03/B04 smoke OK
+512313,r9-readlog,read_log_512292,normal,mig1-18,h200node01,1g.18gb,2,COMPLETED,0:0,1,0.000278,0,0.0,0.0,0.0,Read /tmp/geocera-r9-659443856/prep-smoke-512292.log
+512314,r9-run-export,full_run_and_export_attempt1,normal,mig1-18,h200node01,1g.18gb,4,FAILED,1:0,1824,0.506667,0,1511.3139,284.6623,3.5828,Stage 1 full run COMPLETED 100% (600 logical outputs 0 diffusion runs 460 CPU renders 424 unique GPU metric scorings 176 dedup hits); failed at export KeyError output_png
+512560,r9-peek,peek_log_512314,normal,mig1-18,h200node01,1g.18gb,2,COMPLETED,0:0,2,0.000556,0,0.0,0.0,0.0,Mid-run progress check on 512314
+512641,r9-readlog,read_log_512314,normal,mig1-18,h200node01,1g.18gb,2,COMPLETED,0:0,2,0.000556,0,0.0,0.0,0.0,Read tail of 512314 log to diagnose export KeyError
+512652,r9-export,export_final,normal,mig1-18,h200node01,1g.18gb,4,COMPLETED,0:0,34,0.009444,0,0.0,0.0,0.0,Patched gallery pop order and exported 550 files into export.tar.gz (131082113 bytes SHA256 6610c394...)
+512667,r9-download,download_attempt1,normal,mig1-18,h200node01,1g.18gb,2,COMPLETED,0:0,49,0.013611,0,0.0,0.0,0.0,Download rejected by SHA-256 verification because default srun launched 2 tasks and doubled stream
+512680,r9-download,download_final,normal,mig1-18,h200node01,1g.18gb,2,COMPLETED,0:0,26,0.007222,0,0.0,0.0,0.0,Clean --ntasks=1 download; SHA-256 matched bit-exact (6610c394...)
+TOTAL_ALL_JOBS,all_15_jobs,total_including_probes_failed_helpers,normal,mig1-18,h200node01,1g.18gb,NA,MIXED,NA,2042,0.567222,0,1511.3139,284.6623,3.5828,Total walltime 2042s (34.03 min = 0.5672 MIG-18GB-device-hours); 0 new SD1.5/ControlNet/seg/depth runs; GPU metric inference only = 284.7s (0.0791 MIG-h)

@@ -1,0 +1,79 @@
+{
+  "job_id": "512314",
+  "slots": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10"
+  ],
+  "new_diffusion_runs": 0,
+  "new_segmentation_runs": 0,
+  "new_depth_runs": 0,
+  "r42_lossless_png_cache_hits": 10,
+  "total_logical_outputs": 600,
+  "cpu_render_new": 460,
+  "cpu_det_reuse_hits": 140,
+  "cpu_render_seconds": 1511.3139228499494,
+  "unique_gpu_images_scored": 424,
+  "metric_dedup_hits": 176,
+  "gpu_metrics_seconds": 284.66229320829734,
+  "gpu_peak_vram_bytes": 3847030784,
+  "streetclip_eval_tokens": {
+    "rainy_weather": {
+      "lengths": [
+        9,
+        10,
+        12
+      ],
+      "max": 12,
+      "within_77": true
+    },
+    "clear_dry": {
+      "lengths": [
+        11,
+        13,
+        12
+      ],
+      "max": 13,
+      "within_77": true
+    },
+    "wet_road": {
+      "lengths": [
+        15,
+        10
+      ],
+      "max": 15,
+      "within_77": true
+    },
+    "dry_road": {
+      "lengths": [
+        13,
+        11
+      ],
+      "max": 13,
+      "within_77": true
+    },
+    "natural_photo": {
+      "lengths": [
+        10,
+        10
+      ],
+      "max": 10,
+      "within_77": true
+    },
+    "artificial_filter": {
+      "lengths": [
+        14,
+        15
+      ],
+      "max": 15,
+      "within_77": true
+    }
+  }
+}
