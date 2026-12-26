@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-1-stage1-coverage-audit",
+  "algorithm_version": "round11-1-v1",
+  "parent_round11_0_commit": "f1552efb374b088837568652dd42cc59b811ae3a",
+  "protocol_note": "Locked BEFORE full audit and visual point annotation. CPU-only Stage 1 segmentation coverage, failure attribution, mask quality, taxonomy, and counterfactual recoverability audit on all 40 locked B3 slots (A01-D10). Zero new generative, embedding, or segmentation model inferences. Does NOT modify core pipeline, R4.2 baseline, Hard Keep, K/L/R, or historical artifacts.",
+  "root_seed": 42,
+  "sample_manifest": "reports/phase5-qualitative-b3/sample.jsonl",
+  "round11_0_report_dir": "reports/phase5-refinement-round11-0",
+  "conditions": ["A", "B", "C", "D"],
+  "slots_by_condition": {
+    "A": ["A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08", "A09", "A10"],
+    "B": ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B09", "B10"],
+    "C": ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10"],
+    "D": ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10"]
+  },
+  "e4_focus_slots": [
+    "B02", "B04", "B06", "B08", "B09", "B10", "C01", "C05", "D01", "D08"
+  ],
+  "e2_failure_attribution": {
+    "unsegmented_disjoint_priority": [
+      "unseg_internal_hole_editable",
+      "unseg_inside_editable_box_outside_mask",
+      "unseg_inside_noneditable_box_outside_mask",
+      "unseg_scene_box_only",
+      "unseg_outside_all_boxes"
+    ]
+  },
+  "e3_unsegmented_sampling": {
+    "seed_stream": "round11-1-e3-stratified-points",
+    "points_per_slot": 12,
+    "large_stratum_min_px": 2000,
+    "large_stratum_points": 9,
+    "small_stratum_points": 3,
+    "crop_size_px": 192,
+    "crosshair_open_radius_px": 4,
+    "categories": [
+      "sky_cloud",
+      "road_asphalt",
+      "sidewalk_pavement",
+      "building_house_storefront",
+      "wall_fence",
+      "tree_vegetation",
+      "mountain_rock_soil",
+      "grass_field",
+      "water",
+      "vehicle_person",
+      "sign_text_marking_geo",
+      "indoor_surface",
+      "other_ambiguous"
+    ],
+    "conservative_editable_categories": {
+      "sky_cloud": "sky",
+      "road_asphalt": "road",
+      "sidewalk_pavement": "sidewalk",
+      "building_house_storefront": "building",
+      "tree_vegetation": "tree"
+    },
+    "optimistic_extra_light_categories": [
+      "wall_fence",
+      "grass_field"
+    ],
+    "semantic_keep_categories": [
+      "mountain_rock_soil",
+      "water"
+    ],
+    "absolute_keep_categories": [
+      "vehicle_person",
+      "sign_text_marking_geo",
+      "indoor_surface",
+      "other_ambiguous"
+    ]
+  },
+  "e4_mask_quality": {
+    "morphology_multipliers": [1, 2, 4],
+    "hole_small_max_px": 2500,
+    "hole_overlap_majority_threshold": 0.5,
+    "abnormal_cc_count_threshold": 10,
+    "abnormal_largest_cc_ratio_threshold": 0.8
+  },
+  "e5_taxonomy": {
+    "known_editable_light": ["building", "house", "storefront", "tree", "vegetation"],
+    "known_editable_road": ["road", "sidewalk"],
+    "known_editable_sky": ["sky", "cloud"],
+    "known_semantic_keep": ["mountain", "soil"],
+    "known_person_vehicle": ["car", "bus", "truck", "motorcycle", "pedestrian"],
+    "known_t1": [
+      "traffic sign", "street sign", "bollard", "utility pole",
+      "license plate", "traffic light", "written text", "shop sign",
+      "road marking", "lane marking"
+    ],
+    "synonym_map_deterministic": {
+      "text": "written text",
+      "traffic sign street sign": "street sign"
+    }
+  },
+  "statistics": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 42
+  }
+}

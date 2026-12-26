@@ -1,0 +1,1601 @@
+sample_id,condition,group,country,parent_region_id,semantic_label,hole_index,hole_px,protected_overlap_frac,other_semantic_overlap_frac,hole_category
+A01,A,Tail,Madagascar,r0001,sky,1,15842,0.9216639313218028,0.0,hole_protected_object
+A01,A,Tail,Madagascar,r0001,sky,2,3,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,3,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,4,7,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,5,4,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,6,3,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,7,4,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,8,3,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,9,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,10,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,11,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,12,4,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,13,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,14,4,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,15,4,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,16,6,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,17,11,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,18,1,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,19,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,20,7,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,21,1,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,22,3,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,23,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,24,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,25,1,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,26,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,27,1,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,28,4,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,29,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,30,6,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,31,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,32,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,33,6,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,34,4,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,35,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,36,1,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,37,3,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,38,3,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,39,6,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,40,1,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,41,6,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,42,1,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,43,4,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,44,3,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,45,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,46,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,47,21,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,48,10,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,49,4,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,50,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,51,5,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,52,4,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,53,22,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,54,1,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0001,sky,55,8,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0003,road,1,39,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0003,road,2,3,0.3333333333333333,0.0,hole_uncertain
+A01,A,Tail,Madagascar,r0003,road,3,16,0.625,0.0,hole_protected_object
+A01,A,Tail,Madagascar,r0003,road,4,6,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0003,road,5,6,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0003,road,6,3,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0003,road,7,163,0.0736196319018405,0.0,hole_uncertain
+A01,A,Tail,Madagascar,r0003,road,8,5,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0003,road,9,6,0.6666666666666666,0.0,hole_protected_object
+A01,A,Tail,Madagascar,r0003,road,10,3,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0003,road,11,1,1.0,0.0,hole_protected_object
+A01,A,Tail,Madagascar,r0003,road,12,4,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0003,road,13,13,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0003,road,14,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0003,road,15,9,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0004,tree,1,23,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0004,tree,2,4,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0004,tree,3,1,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0004,tree,4,1,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0004,tree,5,39,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0004,tree,6,12,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0004,tree,7,2,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0004,tree,8,7,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0004,tree,9,7,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0004,tree,10,18,0.0,0.0,hole_suspected_sam2_miss
+A01,A,Tail,Madagascar,r0004,tree,11,5,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0000,sky,1,15213,0.9589167159666075,0.0,hole_protected_object
+A02,A,Medium,Kyrgyzstan,r0002,road,1,5,0.8,0.0,hole_protected_object
+A02,A,Medium,Kyrgyzstan,r0002,road,2,40,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,3,40,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,4,47,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,5,58,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,6,645,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,7,9,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,8,13,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,9,47,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,10,47,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,11,61,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,12,2,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,13,3,1.0,0.0,hole_protected_object
+A02,A,Medium,Kyrgyzstan,r0002,road,14,2,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,15,5,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,16,57,0.15789473684210525,0.0,hole_uncertain
+A02,A,Medium,Kyrgyzstan,r0002,road,17,7,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,18,9,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,19,8,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,20,2,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,21,6,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,22,1,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,23,2,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,24,5,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,25,11,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,26,4,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,27,1,1.0,0.0,hole_protected_object
+A02,A,Medium,Kyrgyzstan,r0002,road,28,2,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,29,6,1.0,0.0,hole_protected_object
+A02,A,Medium,Kyrgyzstan,r0002,road,30,7,0.5714285714285714,0.0,hole_protected_object
+A02,A,Medium,Kyrgyzstan,r0002,road,31,4,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,32,260,0.13846153846153847,0.0,hole_uncertain
+A02,A,Medium,Kyrgyzstan,r0002,road,33,6,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,34,2,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0002,road,35,2,0.5,0.0,hole_protected_object
+A02,A,Medium,Kyrgyzstan,r0004,tree,1,2,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0004,tree,2,2,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0004,tree,3,6,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0004,tree,4,6,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0004,tree,5,6,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0004,tree,6,24,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0004,tree,7,1,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0004,tree,8,4,0.0,0.0,hole_suspected_sam2_miss
+A02,A,Medium,Kyrgyzstan,r0014,house,1,2,0.0,0.0,hole_suspected_sam2_miss
+A03,A,Tail,Greenland,r0000,sky,1,15026,0.9714494875549048,0.0,hole_protected_object
+A05,A,Tail,Luxembourg,r0000,sky,1,15211,0.9603576359213727,0.0,hole_protected_object
+A05,A,Tail,Luxembourg,r0003,road,1,1,1.0,0.0,hole_protected_object
+A05,A,Tail,Luxembourg,r0003,road,2,222,0.8783783783783784,0.0,hole_protected_object
+A05,A,Tail,Luxembourg,r0003,road,3,10,1.0,0.0,hole_protected_object
+A05,A,Tail,Luxembourg,r0003,road,4,4,1.0,0.0,hole_protected_object
+A05,A,Tail,Luxembourg,r0003,road,5,2,1.0,0.0,hole_protected_object
+A05,A,Tail,Luxembourg,r0003,road,6,13,1.0,0.0,hole_protected_object
+A05,A,Tail,Luxembourg,r0003,road,7,2,1.0,0.0,hole_protected_object
+A05,A,Tail,Luxembourg,r0003,road,8,1,1.0,0.0,hole_protected_object
+A05,A,Tail,Luxembourg,r0003,road,9,108,0.9537037037037037,0.0,hole_protected_object
+A05,A,Tail,Luxembourg,r0003,road,10,6,1.0,0.0,hole_protected_object
+A05,A,Tail,Luxembourg,r0003,road,11,3,1.0,0.0,hole_protected_object
+A05,A,Tail,Luxembourg,r0007,cloud,1,15215,0.9601051593821887,0.0002628984554715741,hole_protected_object
+A05,A,Tail,Luxembourg,r0009,vegetation,1,8,0.0,0.0,hole_suspected_sam2_miss
+A05,A,Tail,Luxembourg,r0009,vegetation,2,510,0.0,0.0,hole_suspected_sam2_miss
+A05,A,Tail,Luxembourg,r0009,vegetation,3,3594,0.9760712298274903,0.0,hole_protected_object
+A05,A,Tail,Luxembourg,r0009,vegetation,4,1523,0.9395929087327642,0.0,hole_protected_object
+A05,A,Tail,Luxembourg,r0009,vegetation,5,1456,0.978021978021978,0.0,hole_protected_object
+A05,A,Tail,Luxembourg,r0009,vegetation,6,2,0.0,0.0,hole_suspected_sam2_miss
+A05,A,Tail,Luxembourg,r0009,vegetation,7,3240,0.9833333333333333,0.0,hole_protected_object
+A06,A,Medium,North Macedonia,r0001,sky,1,3,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,2,5,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,3,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,4,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,5,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,6,2,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,7,2,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,8,2,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,9,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,10,3,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,11,8,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,12,3,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,13,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,14,3,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,15,5,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,16,7,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,17,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,18,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,19,4,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,20,4,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,21,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,22,2,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,23,2,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,24,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,25,15,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,26,2,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,27,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,28,6,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,29,8,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,30,2,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,31,2,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,32,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0001,sky,33,2,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0009,tree,1,173,0.0,0.1676300578034682,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0009,tree,2,25,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0009,tree,3,198,0.0,0.18686868686868688,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0009,tree,4,18,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0009,tree,5,32,0.0,0.25,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0009,tree,6,7,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0009,tree,7,14,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0009,tree,8,35,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0009,tree,9,12,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0009,tree,10,6,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0009,tree,11,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0009,tree,12,2,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0009,tree,13,10,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0009,tree,14,2,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,1,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,2,3,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,3,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,4,566,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,5,24,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,6,7,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,7,3,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,8,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,9,2,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,10,14,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,11,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,12,2,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,13,7,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,14,2,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,15,32,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,16,18,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,17,8,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,18,1,0.0,0.0,hole_suspected_sam2_miss
+A06,A,Medium,North Macedonia,r0010,tree,19,8,0.0,0.0,hole_suspected_sam2_miss
+A07,A,Tail,Jersey,r0001,sky,1,15326,0.9532167558397494,0.0,hole_protected_object
+A07,A,Tail,Jersey,r0005,road,1,15016,0.9463905167820991,0.0,hole_protected_object
+A07,A,Tail,Jersey,r0005,road,2,1,1.0,0.0,hole_protected_object
+A07,A,Tail,Jersey,r0005,road,3,1,1.0,0.0,hole_protected_object
+A07,A,Tail,Jersey,r0005,road,4,2,1.0,0.0,hole_protected_object
+A07,A,Tail,Jersey,r0005,road,5,31,0.967741935483871,0.0,hole_protected_object
+A07,A,Tail,Jersey,r0005,road,6,8,1.0,0.0,hole_protected_object
+A07,A,Tail,Jersey,r0005,road,7,2,1.0,0.0,hole_protected_object
+A07,A,Tail,Jersey,r0005,road,8,8,1.0,0.0,hole_protected_object
+A07,A,Tail,Jersey,r0005,road,9,10,1.0,0.0,hole_protected_object
+A07,A,Tail,Jersey,r0007,house,1,4,0.0,0.0,hole_suspected_sam2_miss
+A07,A,Tail,Jersey,r0007,house,2,27,0.0,0.0,hole_suspected_sam2_miss
+A07,A,Tail,Jersey,r0007,house,3,24,0.0,0.0,hole_suspected_sam2_miss
+A07,A,Tail,Jersey,r0007,house,4,8,0.0,0.0,hole_suspected_sam2_miss
+A07,A,Tail,Jersey,r0007,house,5,9,0.0,0.0,hole_suspected_sam2_miss
+A07,A,Tail,Jersey,r0007,house,6,1656,0.8605072463768116,0.0,hole_protected_object
+A07,A,Tail,Jersey,r0010,house,1,186,0.0,1.0,hole_other_semantic_occluder
+A07,A,Tail,Jersey,r0010,house,2,10,0.0,1.0,hole_other_semantic_occluder
+A07,A,Tail,Jersey,r0010,house,3,53,0.0,1.0,hole_other_semantic_occluder
+A08,A,Medium,Costa Rica,r0002,sky,1,14887,0.9809901256129508,0.0,hole_protected_object
+A08,A,Medium,Costa Rica,r0003,road,1,38272,0.9943561872909699,0.0,hole_protected_object
+A08,A,Medium,Costa Rica,r0003,road,2,1833,0.9830878341516639,0.0,hole_protected_object
+A08,A,Medium,Costa Rica,r0003,road,3,2198,0.7420382165605095,0.0,hole_protected_object
+A08,A,Medium,Costa Rica,r0003,road,4,2,0.0,0.0,hole_suspected_sam2_miss
+A08,A,Medium,Costa Rica,r0003,road,5,20,1.0,0.0,hole_protected_object
+A08,A,Medium,Costa Rica,r0003,road,6,10,1.0,0.0,hole_protected_object
+A08,A,Medium,Costa Rica,r0003,road,7,9,1.0,0.0,hole_protected_object
+A08,A,Medium,Costa Rica,r0003,road,8,2,1.0,0.0,hole_protected_object
+A08,A,Medium,Costa Rica,r0003,road,9,682,0.998533724340176,0.0,hole_protected_object
+A08,A,Medium,Costa Rica,r0003,road,10,3321,0.9566395663956639,0.0,hole_protected_object
+A08,A,Medium,Costa Rica,r0013,tree,1,7,0.0,0.0,hole_suspected_sam2_miss
+A08,A,Medium,Costa Rica,r0013,tree,2,2,0.0,0.0,hole_suspected_sam2_miss
+A08,A,Medium,Costa Rica,r0013,tree,3,2,0.0,0.0,hole_suspected_sam2_miss
+A09,A,Tail,San Marino,r0002,sky,1,3,1.0,0.0,hole_protected_object
+A09,A,Tail,San Marino,r0002,sky,2,10,1.0,0.0,hole_protected_object
+A09,A,Tail,San Marino,r0004,road,1,21,1.0,0.0,hole_protected_object
+A09,A,Tail,San Marino,r0004,road,2,2866,1.0,0.0,hole_protected_object
+A09,A,Tail,San Marino,r0006,tree,1,1,0.0,0.0,hole_suspected_sam2_miss
+A09,A,Tail,San Marino,r0006,tree,2,3,0.0,0.0,hole_suspected_sam2_miss
+A09,A,Tail,San Marino,r0006,tree,3,3,0.0,0.0,hole_suspected_sam2_miss
+A09,A,Tail,San Marino,r0006,tree,4,10,0.0,0.0,hole_suspected_sam2_miss
+A09,A,Tail,San Marino,r0006,tree,5,4,0.0,0.0,hole_suspected_sam2_miss
+A10,A,Medium,Mongolia,r0000,sky,1,15444,0.945998445998446,0.0,hole_protected_object
+A10,A,Medium,Mongolia,r0002,cloud,1,15445,0.9459371965037229,6.474587245063128e-05,hole_protected_object
+B01,B,Tail,Faroe Islands,r0000,sky,1,14953,0.9758576874205845,0.0,hole_protected_object
+B01,B,Tail,Faroe Islands,r0000,sky,2,1,0.0,0.0,hole_suspected_sam2_miss
+B01,B,Tail,Faroe Islands,r0000,sky,3,2,0.0,0.0,hole_suspected_sam2_miss
+B01,B,Tail,Faroe Islands,r0011,road,1,1384,0.9985549132947977,0.0,hole_protected_object
+B01,B,Tail,Faroe Islands,r0011,road,2,2,1.0,0.0,hole_protected_object
+B01,B,Tail,Faroe Islands,r0011,road,3,2913,0.9989701338825953,0.0,hole_protected_object
+B01,B,Tail,Faroe Islands,r0011,road,4,4,1.0,0.0,hole_protected_object
+B02,B,Medium,Palestine,r0003,sky,1,48,1.0,0.0,hole_protected_object
+B02,B,Medium,Palestine,r0013,road,1,1,1.0,0.0,hole_protected_object
+B02,B,Medium,Palestine,r0013,road,2,4,0.75,0.0,hole_protected_object
+B02,B,Medium,Palestine,r0013,road,3,2,0.0,0.0,hole_suspected_sam2_miss
+B02,B,Medium,Palestine,r0013,road,4,3,0.0,0.0,hole_suspected_sam2_miss
+B02,B,Medium,Palestine,r0013,road,5,2,0.0,0.0,hole_suspected_sam2_miss
+B02,B,Medium,Palestine,r0013,road,6,633,0.30963665086887837,0.0,hole_uncertain
+B02,B,Medium,Palestine,r0013,road,7,596,1.0,0.0,hole_protected_object
+B02,B,Medium,Palestine,r0013,road,8,1,0.0,0.0,hole_suspected_sam2_miss
+B02,B,Medium,Palestine,r0013,road,9,56,0.44642857142857145,0.0,hole_uncertain
+B02,B,Medium,Palestine,r0013,road,10,58,0.5862068965517241,0.0,hole_protected_object
+B02,B,Medium,Palestine,r0013,road,11,8,0.75,0.0,hole_protected_object
+B02,B,Medium,Palestine,r0013,road,12,15,0.0,0.0,hole_suspected_sam2_miss
+B02,B,Medium,Palestine,r0013,road,13,114,0.3157894736842105,0.0,hole_uncertain
+B02,B,Medium,Palestine,r0013,road,14,5,0.0,0.0,hole_suspected_sam2_miss
+B02,B,Medium,Palestine,r0013,road,15,5,0.0,0.0,hole_suspected_sam2_miss
+B02,B,Medium,Palestine,r0013,road,16,3,1.0,0.0,hole_protected_object
+B02,B,Medium,Palestine,r0013,road,17,10,1.0,0.0,hole_protected_object
+B02,B,Medium,Palestine,r0013,road,18,129,0.0,0.0,hole_suspected_sam2_miss
+B02,B,Medium,Palestine,r0013,road,19,1,0.0,0.0,hole_suspected_sam2_miss
+B02,B,Medium,Palestine,r0013,road,20,39,0.1282051282051282,0.0,hole_uncertain
+B02,B,Medium,Palestine,r0013,road,21,6,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0002,sky,1,47,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0002,sky,2,84,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,1,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,2,70,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,3,8,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,4,7,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,5,6,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,6,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,7,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,8,18,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,9,5,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,10,8,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,11,6,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,12,4,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,13,7,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,14,18,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,15,62,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,16,84,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,17,63,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,18,3,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,19,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,20,21,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,21,6,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,22,4,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,23,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,24,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,25,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,26,20,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,27,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,28,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,29,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,30,3,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,31,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,32,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,33,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,34,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,35,8,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,36,7,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,37,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,38,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,39,4,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,40,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,41,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,42,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,43,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,44,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,45,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,46,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,47,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,48,4,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,49,4,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,50,3,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,51,5,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,52,4,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,53,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,54,3,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,55,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,56,6,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,57,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,58,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,59,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,60,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,61,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,62,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,63,133,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,64,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,65,52,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,66,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,67,85,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,68,101,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,69,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,70,23,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,71,6,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,72,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,73,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,74,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,75,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,76,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,77,6,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,78,19,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,79,4,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,80,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,81,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,82,3,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,83,3,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,84,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,85,37,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,86,57,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,87,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,88,7,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,89,22,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,90,3,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,91,57,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,92,27,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,93,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,94,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,95,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,96,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,97,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,98,4,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,99,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,100,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,101,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,102,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,103,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,104,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,105,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,106,3,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,107,6,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,108,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,109,3,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,110,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,111,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,112,3,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,113,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,114,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,115,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,116,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,117,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,118,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,119,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,120,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,121,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,122,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,123,5,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,124,9,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,125,8,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,126,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,127,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,128,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,129,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,130,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,131,140,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,132,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,133,3,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,134,6,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,135,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,136,3,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,137,166,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,138,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,139,3,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,140,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,141,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,142,7,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,143,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,144,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,145,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,146,4,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,147,6,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,148,191,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,149,23,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,150,9,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,151,100,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,152,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,153,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,154,9,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,155,6,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,156,4,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,157,15,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,158,20,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,159,5,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,160,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,161,3,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,162,4,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,163,3,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,164,18,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,165,9,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,166,4,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,167,4,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,168,12,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,169,9,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,170,6,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,171,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,172,4,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,173,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,174,12,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,175,14,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,176,7,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,177,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,178,4,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,179,6,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,180,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,181,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,182,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,183,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,184,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,185,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,186,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,187,11,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,188,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,189,2,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0003,building,190,1,0.0,0.0,hole_suspected_sam2_miss
+B03,B,Tail,China,r0005,sidewalk,1,808,1.0,0.0,hole_protected_object
+B04,B,Medium,Hong Kong,r0001,sky,1,59,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0001,sky,2,20,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0001,sky,3,39,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0001,sky,4,47,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0001,sky,5,64,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0004,tree,1,357,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0004,tree,2,1,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0005,road,1,38908,0.9856584764058806,0.0,hole_protected_object
+B04,B,Medium,Hong Kong,r0005,road,2,19,0.3157894736842105,0.0,hole_uncertain
+B04,B,Medium,Hong Kong,r0005,road,3,7,1.0,0.0,hole_protected_object
+B04,B,Medium,Hong Kong,r0005,road,4,54,0.35185185185185186,0.0,hole_uncertain
+B04,B,Medium,Hong Kong,r0005,road,5,34,0.9705882352941176,0.0,hole_protected_object
+B04,B,Medium,Hong Kong,r0005,road,6,115,0.8,0.0,hole_protected_object
+B04,B,Medium,Hong Kong,r0005,road,7,4,0.25,0.0,hole_uncertain
+B04,B,Medium,Hong Kong,r0005,road,8,60,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0005,road,9,97,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0005,road,10,3,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0005,road,11,11,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0005,road,12,21,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0005,road,13,6,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0005,road,14,10,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0005,road,15,1,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0005,road,16,2,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0005,road,17,9,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0005,road,18,3,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0019,sidewalk,1,15,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0019,sidewalk,2,17,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0019,sidewalk,3,31,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0019,sidewalk,4,5,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0019,sidewalk,5,3,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0019,sidewalk,6,4,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0019,sidewalk,7,4,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0019,sidewalk,8,6,0.0,0.0,hole_suspected_sam2_miss
+B04,B,Medium,Hong Kong,r0019,sidewalk,9,14,0.0,0.0,hole_suspected_sam2_miss
+B05,B,Tail,American Samoa,r0002,house,1,5,0.0,0.0,hole_suspected_sam2_miss
+B05,B,Tail,American Samoa,r0002,house,2,75,0.0,0.0,hole_suspected_sam2_miss
+B05,B,Tail,American Samoa,r0005,house,1,3,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0005,house,2,3,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0012,house,1,10,0.0,1.0,hole_other_semantic_occluder
+B05,B,Tail,American Samoa,r0013,road,1,3583,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,2,4,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,3,2,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,4,3,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,5,2,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,6,2,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,7,4,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,8,4,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,9,6,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,10,2,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,11,2,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,12,191,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,13,2,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,14,2,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,15,4,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,16,5,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,17,4,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,18,3,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,19,4,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,20,4,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,21,4,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,22,4,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,23,2,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,24,2,1.0,0.0,hole_protected_object
+B05,B,Tail,American Samoa,r0013,road,25,3,1.0,0.0,hole_protected_object
+B06,B,Medium,Reunion,r0002,sky,1,20,0.0,0.0,hole_suspected_sam2_miss
+B06,B,Medium,Reunion,r0002,sky,2,13,0.0,0.0,hole_suspected_sam2_miss
+B06,B,Medium,Reunion,r0002,sky,3,76,0.0,0.0,hole_suspected_sam2_miss
+B06,B,Medium,Reunion,r0002,sky,4,190,0.0,0.0,hole_suspected_sam2_miss
+B06,B,Medium,Reunion,r0002,sky,5,36,0.0,0.0,hole_suspected_sam2_miss
+B06,B,Medium,Reunion,r0002,sky,6,3,0.0,0.0,hole_suspected_sam2_miss
+B06,B,Medium,Reunion,r0002,sky,7,16,0.0,0.0,hole_suspected_sam2_miss
+B06,B,Medium,Reunion,r0002,sky,8,43,0.0,0.0,hole_suspected_sam2_miss
+B06,B,Medium,Reunion,r0002,sky,9,42,0.0,0.0,hole_suspected_sam2_miss
+B06,B,Medium,Reunion,r0002,sky,10,3,0.0,0.0,hole_suspected_sam2_miss
+B06,B,Medium,Reunion,r0002,sky,11,65,0.0,0.0,hole_suspected_sam2_miss
+B06,B,Medium,Reunion,r0002,sky,12,2,0.0,0.0,hole_suspected_sam2_miss
+B06,B,Medium,Reunion,r0006,road,1,1,0.0,0.0,hole_suspected_sam2_miss
+B06,B,Medium,Reunion,r0006,road,2,38,1.0,0.0,hole_protected_object
+B06,B,Medium,Reunion,r0006,road,3,1,1.0,0.0,hole_protected_object
+B06,B,Medium,Reunion,r0006,road,4,154,1.0,0.0,hole_protected_object
+B07,B,Tail,Andorra,r0000,road,1,29,1.0,0.0,hole_protected_object
+B07,B,Tail,Andorra,r0000,road,2,20,1.0,0.0,hole_protected_object
+B07,B,Tail,Andorra,r0000,road,3,2,1.0,0.0,hole_protected_object
+B07,B,Tail,Andorra,r0000,road,4,38170,0.9953104532355252,0.0,hole_protected_object
+B07,B,Tail,Andorra,r0000,road,5,24,0.5416666666666666,0.0,hole_protected_object
+B07,B,Tail,Andorra,r0000,road,6,3,1.0,0.0,hole_protected_object
+B07,B,Tail,Andorra,r0000,road,7,66,0.5606060606060606,0.0,hole_protected_object
+B07,B,Tail,Andorra,r0000,road,8,13,1.0,0.0,hole_protected_object
+B07,B,Tail,Andorra,r0000,road,9,36,0.7222222222222222,0.0,hole_protected_object
+B07,B,Tail,Andorra,r0010,sky,1,6,0.0,0.0,hole_suspected_sam2_miss
+B07,B,Tail,Andorra,r0016,house,1,64,0.0,0.0,hole_suspected_sam2_miss
+B08,B,Medium,Slovenia,r0002,road,1,11,0.09090909090909091,0.0,hole_uncertain
+B09,B,Tail,Aland,r0003,sky,1,14821,0.9811753592874974,0.0006747183051076176,hole_protected_object
+B09,B,Tail,Aland,r0005,tree,1,4,0.0,0.0,hole_suspected_sam2_miss
+B09,B,Tail,Aland,r0008,road,1,2,0.0,0.0,hole_suspected_sam2_miss
+B09,B,Tail,Aland,r0008,road,2,2,0.0,0.0,hole_suspected_sam2_miss
+B09,B,Tail,Aland,r0008,road,3,5,1.0,0.0,hole_protected_object
+B09,B,Tail,Aland,r0008,road,4,102,0.8823529411764706,0.0,hole_protected_object
+B09,B,Tail,Aland,r0008,road,5,4,1.0,0.0,hole_protected_object
+B09,B,Tail,Aland,r0008,road,6,5,1.0,0.0,hole_protected_object
+B09,B,Tail,Aland,r0008,road,7,1,0.0,0.0,hole_suspected_sam2_miss
+B09,B,Tail,Aland,r0008,road,8,40,0.95,0.0,hole_protected_object
+B09,B,Tail,Aland,r0008,road,9,84,0.9285714285714286,0.0,hole_protected_object
+B09,B,Tail,Aland,r0008,road,10,15,0.0,0.0,hole_suspected_sam2_miss
+B09,B,Tail,Aland,r0008,road,11,9,0.0,0.0,hole_suspected_sam2_miss
+B09,B,Tail,Aland,r0008,road,12,59,0.0,0.0,hole_suspected_sam2_miss
+B09,B,Tail,Aland,r0008,road,13,10,0.0,0.0,hole_suspected_sam2_miss
+B09,B,Tail,Aland,r0008,road,14,19,0.0,0.0,hole_suspected_sam2_miss
+B09,B,Tail,Aland,r0008,road,15,2,0.0,0.0,hole_suspected_sam2_miss
+B09,B,Tail,Aland,r0008,road,16,48,0.0,0.0,hole_suspected_sam2_miss
+B09,B,Tail,Aland,r0008,road,17,9,0.0,0.0,hole_suspected_sam2_miss
+B09,B,Tail,Aland,r0009,cloud,1,14812,0.9817040237645153,0.00013502565487442613,hole_protected_object
+B09,B,Tail,Aland,r0010,tree,1,74,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0003,house,1,1,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0005,tree,1,67,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0006,house,1,17,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0006,house,2,19,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0007,tree,1,17,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0007,tree,2,51,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0007,tree,3,3,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0014,tree,1,36,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0014,tree,2,27,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0014,tree,3,1,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0014,tree,4,13,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0014,tree,5,5,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0014,tree,6,2,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0014,tree,7,2,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0014,tree,8,1,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0014,tree,9,2,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0014,tree,10,76,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0015,road,1,5,0.0,0.0,hole_suspected_sam2_miss
+B10,B,Medium,Estonia,r0015,road,2,1420,0.9816901408450704,0.0,hole_protected_object
+B10,B,Medium,Estonia,r0015,road,3,91,0.6593406593406593,0.0,hole_protected_object
+B10,B,Medium,Estonia,r0015,road,4,133,0.8796992481203008,0.0,hole_protected_object
+B10,B,Medium,Estonia,r0015,road,5,1274,0.9882260596546311,0.0,hole_protected_object
+B10,B,Medium,Estonia,r0015,road,6,19,0.3157894736842105,0.0,hole_uncertain
+B10,B,Medium,Estonia,r0015,road,7,498,0.39759036144578314,0.0,hole_uncertain
+B10,B,Medium,Estonia,r0015,road,8,3004,0.9976697736351531,0.0,hole_protected_object
+B10,B,Medium,Estonia,r0015,road,9,3,1.0,0.0,hole_protected_object
+B10,B,Medium,Estonia,r0015,road,10,10,0.0,0.0,hole_suspected_sam2_miss
+C01,C,Tail,Curacao,r0005,road,1,899,0.9911012235817576,0.0,hole_protected_object
+C01,C,Tail,Curacao,r0015,vegetation,1,3522,0.9826802952867689,0.0,hole_protected_object
+C01,C,Tail,Curacao,r0015,vegetation,2,1396,0.9906876790830945,0.0,hole_protected_object
+C01,C,Tail,Curacao,r0015,vegetation,3,3,0.0,0.0,hole_suspected_sam2_miss
+C02,C,Medium,Serbia,r0001,tree,1,14689,0.9927156375519096,0.0,hole_protected_object
+C02,C,Medium,Serbia,r0001,tree,2,1,0.0,0.0,hole_suspected_sam2_miss
+C02,C,Medium,Serbia,r0001,tree,3,1,0.0,0.0,hole_suspected_sam2_miss
+C02,C,Medium,Serbia,r0001,tree,4,1,0.0,0.0,hole_suspected_sam2_miss
+C02,C,Medium,Serbia,r0007,road,1,1465,0.9754266211604096,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,1,12,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0001,road,2,20,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0001,road,3,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0001,road,4,3,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0001,road,5,396,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0001,road,6,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0001,road,7,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0001,road,8,6,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0001,road,9,3,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,10,1,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,11,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0001,road,12,38862,0.9902475425865884,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,13,1416,0.9774011299435028,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,14,1312,0.9916158536585366,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,15,685,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,16,3025,0.9993388429752066,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,17,556,0.7428057553956835,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,18,18,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,19,49,0.9183673469387755,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,20,106,0.8113207547169812,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,21,67,0.9552238805970149,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,22,16,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,23,8,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,24,65,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,25,18,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,26,58,0.9655172413793104,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,27,10,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,28,30,0.5333333333333333,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,29,4,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,30,28,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,31,5,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,32,54,0.6111111111111112,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,33,4,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,34,14,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,35,8,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,36,8,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0001,road,37,5,1.0,0.0,hole_protected_object
+C03,C,Tail,Lebanon,r0006,sky,1,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0006,sky,2,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0006,sky,3,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0006,sky,4,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0006,sky,5,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0011,tree,1,6,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0014,house,1,11,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0021,cloud,1,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0021,cloud,2,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0021,cloud,3,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0021,cloud,4,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0021,cloud,5,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,1,77,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,2,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,3,11,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,4,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,5,5,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,6,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,7,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,8,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,9,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,10,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,11,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,12,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,13,14,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,14,19,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,15,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,16,5,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,17,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,18,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,19,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,20,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,21,20,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,22,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,23,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,24,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,25,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,26,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,27,6,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,28,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,29,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,30,38,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,31,8,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,32,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,33,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,34,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,35,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,36,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,37,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,38,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,39,28,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,40,5,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,41,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,42,12,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,43,5,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,44,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,45,8,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,46,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,47,63,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,48,8,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,49,9,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,50,17,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,51,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,52,3,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,53,3,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,54,45,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,55,5,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,56,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,57,5,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,58,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,59,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,60,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,61,20,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,62,10,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,63,16,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,64,6,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,65,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,66,7,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,67,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,68,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,69,8,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,70,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,71,6,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,72,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,73,126,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,74,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,75,6,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,76,64,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,77,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,78,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,79,10,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,80,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,81,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,82,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,83,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,84,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,85,10,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,86,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,87,9,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,88,8,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,89,133,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,90,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,91,3,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,92,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,93,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,94,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,95,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,96,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,97,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,98,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,99,3,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,100,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,101,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,102,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,103,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,104,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,105,7,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,106,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,107,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,108,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,109,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,110,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,111,13,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,112,23,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,113,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,114,3,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,115,10,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,116,5,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,117,7,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,118,180,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,119,3,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,120,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,121,5,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,122,11,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,123,5,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,124,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,125,8,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,126,5,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,127,6,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,128,8,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,129,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,130,5,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,131,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,132,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,133,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,134,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,135,12,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,136,10,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,137,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,138,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,139,8,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,140,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,141,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,142,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,143,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,144,142,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,145,9,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,146,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,147,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,148,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,149,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,150,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,151,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,152,6,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,153,46,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,154,12,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,155,12,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,156,12,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,157,6,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,158,7,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,159,50,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,160,13,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,161,6,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,162,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,163,6,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,164,6,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,165,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,166,6,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,167,39,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,168,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,169,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,170,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,171,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,172,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,173,8,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,174,8,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,175,5,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,176,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,177,698,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,178,7,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,179,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,180,5,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,181,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,182,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,183,26,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,184,6,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,185,10,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,186,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,187,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,188,3,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,189,22,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,190,10,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,191,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,192,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,193,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,194,48,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,195,3,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,196,10,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,197,3,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,198,6,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,199,17,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,200,14,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,201,261,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,202,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,203,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,204,5,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,205,5,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,206,8,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,207,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,208,6,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,209,10,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,210,6,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,211,5,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,212,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,213,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,214,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,215,16,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,216,10,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,217,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,218,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,219,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,220,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,221,6,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,222,7,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,223,93,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,224,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,225,6,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,226,6,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,227,5,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,228,12,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,229,72,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,230,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,231,6,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,232,23,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,233,10,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,234,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,235,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,236,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,237,5,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,238,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,239,3,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,240,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,241,10,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,242,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,243,9,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,244,5,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,245,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,246,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,247,3,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,248,13,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,249,5,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,250,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,251,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,252,11,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,253,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,254,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,255,48,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,256,3,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,257,7,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,258,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,259,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,260,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,261,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,262,10,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,263,21,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,264,8206,0.0,0.9775773824031196,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,265,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,266,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,267,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,268,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,269,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,270,5,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,271,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,272,9,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,273,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,274,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,275,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,276,15,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,277,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,278,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,279,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,280,10,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,281,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,282,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,283,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,284,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,285,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,286,73,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,287,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,288,22,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,289,10,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,290,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,291,10,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,292,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,293,13,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,294,76,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,295,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,296,35,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,297,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,298,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,299,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,300,5,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,301,5,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,302,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,303,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,304,3,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,305,2,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,306,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,307,6,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,308,7,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,309,8,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,310,12,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,311,3,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,312,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,313,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,314,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,315,86,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,316,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,317,4,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,318,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,319,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,320,8,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,321,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0022,building,322,23,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,323,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,324,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,325,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,326,5,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,327,27,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,328,7,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,329,4,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,330,6,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,331,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,332,62,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,333,50,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,334,15,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,335,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0022,building,336,1,0.0,0.0,hole_suspected_sam2_miss
+C03,C,Tail,Lebanon,r0023,tree,1,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0023,tree,2,2,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0023,tree,3,1,0.0,1.0,hole_other_semantic_occluder
+C03,C,Tail,Lebanon,r0023,tree,4,1,0.0,1.0,hole_other_semantic_occluder
+C04,C,Medium,Albania,r0005,road,1,4,1.0,0.0,hole_protected_object
+C04,C,Medium,Albania,r0005,road,2,10,0.0,0.0,hole_suspected_sam2_miss
+C04,C,Medium,Albania,r0005,road,3,7,0.0,0.0,hole_suspected_sam2_miss
+C04,C,Medium,Albania,r0005,road,4,5,0.0,0.0,hole_suspected_sam2_miss
+C04,C,Medium,Albania,r0005,road,5,1343,0.9947877885331348,0.0,hole_protected_object
+C04,C,Medium,Albania,r0005,road,6,3,0.0,0.0,hole_suspected_sam2_miss
+C04,C,Medium,Albania,r0005,road,7,5,0.0,0.0,hole_suspected_sam2_miss
+C04,C,Medium,Albania,r0005,road,8,4,0.0,0.0,hole_suspected_sam2_miss
+C04,C,Medium,Albania,r0005,road,9,1361,0.9955914768552535,0.0,hole_protected_object
+C04,C,Medium,Albania,r0005,road,10,3126,0.9939219449776072,0.0,hole_protected_object
+C04,C,Medium,Albania,r0005,road,11,4,0.0,0.0,hole_suspected_sam2_miss
+C04,C,Medium,Albania,r0008,tree,1,6,0.0,0.0,hole_suspected_sam2_miss
+C05,C,Tail,Northern Mariana Islands,r0002,tree,1,7,0.0,0.0,hole_suspected_sam2_miss
+C05,C,Tail,Northern Mariana Islands,r0002,tree,2,29,0.0,0.0,hole_suspected_sam2_miss
+C05,C,Tail,Northern Mariana Islands,r0002,tree,3,2,0.0,0.0,hole_suspected_sam2_miss
+C05,C,Tail,Northern Mariana Islands,r0003,sky,1,15056,0.9696466524973433,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0003,sky,2,3,0.0,0.0,hole_suspected_sam2_miss
+C05,C,Tail,Northern Mariana Islands,r0003,sky,3,7,0.0,0.0,hole_suspected_sam2_miss
+C05,C,Tail,Northern Mariana Islands,r0003,sky,4,2,0.0,0.0,hole_suspected_sam2_miss
+C05,C,Tail,Northern Mariana Islands,r0003,sky,5,2,0.0,0.0,hole_suspected_sam2_miss
+C05,C,Tail,Northern Mariana Islands,r0003,sky,6,2,0.0,0.0,hole_suspected_sam2_miss
+C05,C,Tail,Northern Mariana Islands,r0007,road,1,894,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,2,1,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,3,2,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,4,2,0.0,0.0,hole_suspected_sam2_miss
+C05,C,Tail,Northern Mariana Islands,r0007,road,5,1237,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,6,34,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,7,2,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,8,3,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,9,8,0.875,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,10,8,0.875,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,11,1,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,12,2,0.0,0.0,hole_suspected_sam2_miss
+C05,C,Tail,Northern Mariana Islands,r0007,road,13,17,0.7058823529411765,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,14,4,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,15,2,0.0,0.0,hole_suspected_sam2_miss
+C05,C,Tail,Northern Mariana Islands,r0007,road,16,12,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,17,475,0.6757894736842105,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,18,16,0.75,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,19,1,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,20,36,0.2777777777777778,0.0,hole_uncertain
+C05,C,Tail,Northern Mariana Islands,r0007,road,21,9,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,22,7,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,23,12,0.75,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,24,4,0.0,0.0,hole_suspected_sam2_miss
+C05,C,Tail,Northern Mariana Islands,r0007,road,25,9,0.4444444444444444,0.0,hole_uncertain
+C05,C,Tail,Northern Mariana Islands,r0007,road,26,22,0.0,0.0,hole_suspected_sam2_miss
+C05,C,Tail,Northern Mariana Islands,r0007,road,27,7,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,28,22,0.09090909090909091,0.0,hole_uncertain
+C05,C,Tail,Northern Mariana Islands,r0007,road,29,12,0.9166666666666666,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,30,3,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,31,6,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,32,2,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,33,11,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,34,1,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,35,4,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,36,11,0.8181818181818182,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,37,5,0.2,0.0,hole_uncertain
+C05,C,Tail,Northern Mariana Islands,r0007,road,38,1968,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,39,3,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,40,3,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,41,2,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,42,5,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,43,7,0.5714285714285714,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,44,1,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,45,2,0.0,0.0,hole_suspected_sam2_miss
+C05,C,Tail,Northern Mariana Islands,r0007,road,46,3,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,47,4,1.0,0.0,hole_protected_object
+C05,C,Tail,Northern Mariana Islands,r0007,road,48,2,0.0,0.0,hole_suspected_sam2_miss
+C06,C,Medium,Puerto Rico,r0004,road,1,7,1.0,0.0,hole_protected_object
+C06,C,Medium,Puerto Rico,r0004,road,2,3,1.0,0.0,hole_protected_object
+C06,C,Medium,Puerto Rico,r0005,tree,1,14423,1.0,0.0,hole_protected_object
+C07,C,Tail,Dominican Republic,r0000,sky,1,1481,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0000,sky,2,14,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0000,sky,3,121,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0000,sky,4,2,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0000,sky,5,1,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0000,sky,6,2,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0000,sky,7,11,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0000,sky,8,224,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0000,sky,9,69,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0000,sky,10,20,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0000,sky,11,4,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0003,road,1,755,0.40264900662251657,0.0,hole_uncertain
+C07,C,Tail,Dominican Republic,r0003,road,2,466,0.5944206008583691,0.0,hole_protected_object
+C07,C,Tail,Dominican Republic,r0007,house,1,3,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,2,1,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,3,85,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,4,2,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,5,26,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,6,1,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,7,1,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,8,2,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,9,9,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,10,2,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,11,5,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,12,8,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,13,2,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,14,2,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,15,1,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,16,11,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,17,41,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0007,house,18,5,0.0,0.0,hole_suspected_sam2_miss
+C07,C,Tail,Dominican Republic,r0014,house,1,3415,0.9806734992679356,0.0,hole_protected_object
+C07,C,Tail,Dominican Republic,r0015,tree,1,1,0.0,0.0,hole_suspected_sam2_miss
+C08,C,Medium,Egypt,r0000,sky,1,15615,0.9357668908101184,0.0,hole_protected_object
+C09,C,Tail,Isle of Man,r0013,road,1,1,1.0,0.0,hole_protected_object
+C09,C,Tail,Isle of Man,r0013,road,2,73,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,3,136,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,4,3,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,5,2,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,6,3,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,7,4,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,8,10,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,9,59,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,10,8,0.875,0.0,hole_protected_object
+C09,C,Tail,Isle of Man,r0013,road,11,4,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,12,6,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,13,7,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,14,28,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,15,27,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,16,3074,0.9977228366948602,0.0,hole_protected_object
+C09,C,Tail,Isle of Man,r0013,road,17,21,0.3333333333333333,0.0,hole_uncertain
+C09,C,Tail,Isle of Man,r0013,road,18,60,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,19,2,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,20,12,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,21,37,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,22,240,0.0625,0.0,hole_uncertain
+C09,C,Tail,Isle of Man,r0013,road,23,2,1.0,0.0,hole_protected_object
+C09,C,Tail,Isle of Man,r0013,road,24,10,0.3,0.0,hole_uncertain
+C09,C,Tail,Isle of Man,r0013,road,25,4,0.75,0.0,hole_protected_object
+C09,C,Tail,Isle of Man,r0013,road,26,1,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,27,3,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,28,22,0.3181818181818182,0.0,hole_uncertain
+C09,C,Tail,Isle of Man,r0013,road,29,2,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,30,2,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,31,30,0.23333333333333334,0.0,hole_uncertain
+C09,C,Tail,Isle of Man,r0013,road,32,6,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,33,110,0.14545454545454545,0.0,hole_uncertain
+C09,C,Tail,Isle of Man,r0013,road,34,2,1.0,0.0,hole_protected_object
+C09,C,Tail,Isle of Man,r0013,road,35,27,0.7777777777777778,0.0,hole_protected_object
+C09,C,Tail,Isle of Man,r0013,road,36,2,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,37,3,0.0,0.0,hole_suspected_sam2_miss
+C09,C,Tail,Isle of Man,r0013,road,38,40,0.575,0.0,hole_protected_object
+C09,C,Tail,Isle of Man,r0013,road,39,44,0.022727272727272728,0.0,hole_uncertain
+C09,C,Tail,Isle of Man,r0013,road,40,3,1.0,0.0,hole_protected_object
+C09,C,Tail,Isle of Man,r0013,road,41,9,0.8888888888888888,0.0,hole_protected_object
+C09,C,Tail,Isle of Man,r0013,road,42,2,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0006,building,1,13973,0.9982824017748515,0.0,hole_protected_object
+C10,C,Medium,Laos,r0006,building,2,4,1.0,0.0,hole_protected_object
+C10,C,Medium,Laos,r0006,building,3,1,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0006,building,4,24,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0006,building,5,6,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0006,building,6,16,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0006,building,7,350,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0006,building,8,7,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0006,building,9,3,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0006,building,10,3,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0021,road,1,5,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0021,road,2,5,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0021,road,3,2,0.5,0.0,hole_protected_object
+C10,C,Medium,Laos,r0021,road,4,3,1.0,0.0,hole_protected_object
+C10,C,Medium,Laos,r0021,road,5,11,1.0,0.0,hole_protected_object
+C10,C,Medium,Laos,r0021,road,6,1,1.0,0.0,hole_protected_object
+C10,C,Medium,Laos,r0021,road,7,5,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0021,road,8,2,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0021,road,9,11,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0021,road,10,5,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0021,road,11,24,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0021,road,12,2,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0021,road,13,4,0.0,0.0,hole_suspected_sam2_miss
+C10,C,Medium,Laos,r0021,road,14,27,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,1,13931,1.0,0.0,hole_protected_object
+D01,D,Tail,Macao,r0008,building,2,24,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,3,7,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,4,55,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,5,3,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,6,48,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,7,15,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,8,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,9,10,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,10,2697,0.0,0.0,hole_uncertain
+D01,D,Tail,Macao,r0008,building,11,49,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,12,187,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,13,17,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,14,107,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,15,5,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,16,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,17,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,18,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,19,1,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,20,1,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,21,3,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,22,1,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,23,47,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,24,11,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,25,1,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,26,3,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,27,1,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,28,9,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,29,27,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,30,32,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,31,24,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,32,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,33,830,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,34,8,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,35,192,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,36,18,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,37,5,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,38,6,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,39,3,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,40,6,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,41,18,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,42,24,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,43,31,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,44,4,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,45,106,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,46,26,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,47,6,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,48,33,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,49,8,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,50,22,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,51,7,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,52,3,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,53,5,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,54,1,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,55,1,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,56,4,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,57,54,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,58,4,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,59,8,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,60,6,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,61,35,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,62,12,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,63,1,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,64,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,65,1,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,66,3,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,67,16,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,68,6,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,69,5,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,70,14,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,71,4,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,72,18,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,73,127,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,74,6,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,75,4,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,76,3,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,77,8,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,78,5,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,79,72,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,80,6,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,81,7,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,82,5,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,83,3,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,84,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,85,6,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,86,4,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,87,78,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,88,24,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,89,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,90,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,91,370,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,92,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,93,47,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,94,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,95,4,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,96,1,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,97,15,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,98,1,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,99,6,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,100,6,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,101,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,102,3,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,103,5,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,104,120,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,105,16,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,106,4,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,107,13,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,108,6,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,109,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,110,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,111,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,112,35,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,113,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,114,4,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,115,4,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,116,2,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,117,28,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,118,15,0.0,0.0,hole_suspected_sam2_miss
+D01,D,Tail,Macao,r0008,building,119,6,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,1,29,0.3103448275862069,0.0,hole_uncertain
+D02,D,Medium,United Arab Emirates,r0003,road,2,8,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,3,4,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,4,12,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,5,20,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,6,81,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,7,38,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,8,34,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,9,1,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,10,28,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,11,1,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,12,50,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,13,51,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,14,12,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,15,19,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,16,659,0.07283763277693475,0.0,hole_uncertain
+D02,D,Medium,United Arab Emirates,r0003,road,17,53,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,18,4,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,19,514,0.40077821011673154,0.0,hole_uncertain
+D02,D,Medium,United Arab Emirates,r0003,road,20,3039,0.9970384995064165,0.0,hole_protected_object
+D02,D,Medium,United Arab Emirates,r0003,road,21,155,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,22,2503,0.015980823012385136,0.0,hole_uncertain
+D02,D,Medium,United Arab Emirates,r0003,road,23,1651,0.01756511205330103,0.0,hole_uncertain
+D02,D,Medium,United Arab Emirates,r0003,road,24,6,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,25,1,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,26,8,0.0,0.0,hole_suspected_sam2_miss
+D02,D,Medium,United Arab Emirates,r0003,road,27,1,0.0,0.0,hole_suspected_sam2_miss
+D03,D,Tail,Bhutan,r0003,road,1,1544,0.9902849740932642,0.0,hole_protected_object
+D03,D,Tail,Bhutan,r0003,road,2,3245,0.9922958397534669,0.0,hole_protected_object
+D04,D,Medium,Montenegro,r0001,tree,1,1,0.0,0.0,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0004,sky,1,198,0.0,0.0,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0004,sky,2,9,0.0,0.0,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0004,sky,3,8,0.0,0.0,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0004,sky,4,18,0.0,0.0,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0004,sky,5,6,0.0,0.0,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0004,sky,6,6,0.0,0.0,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0004,sky,7,11,0.0,0.0,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0004,sky,8,19,0.0,0.0,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0004,sky,9,18,0.0,0.0,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0004,sky,10,13,0.0,0.0,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0004,sky,11,4,0.0,0.0,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0004,sky,12,4,0.0,0.0,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0005,tree,1,14638,0.9954911873206722,6.831534362617844e-05,hole_protected_object
+D04,D,Medium,Montenegro,r0005,tree,2,5,0.0,0.0,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0005,tree,3,14,0.0,0.0,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0005,tree,4,1,0.0,0.0,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0005,tree,5,1,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0005,tree,6,2,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0006,road,1,3191,0.993105609526794,0.0,hole_protected_object
+D04,D,Medium,Montenegro,r0016,house,1,3,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,2,3,0.0,0.6666666666666666,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,3,1,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,4,1,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,5,6,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,6,1,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,7,4,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,8,13,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,9,2,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,10,4,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,11,3,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,12,1,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,13,2,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,14,7,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,15,10,0.0,0.1,hole_suspected_sam2_miss
+D04,D,Medium,Montenegro,r0016,house,16,2,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,17,2,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,18,3,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,19,2,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,20,2,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,21,2,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,22,1,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,23,43,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,24,7,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,25,15,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,26,5,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,27,2,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,28,5,0.0,1.0,hole_other_semantic_occluder
+D04,D,Medium,Montenegro,r0016,house,29,5,0.0,1.0,hole_other_semantic_occluder
+D05,D,Tail,Vietnam,r0019,road,1,12,1.0,0.0,hole_protected_object
+D05,D,Tail,Vietnam,r0019,road,2,3,0.0,0.0,hole_suspected_sam2_miss
+D05,D,Tail,Vietnam,r0019,road,3,1482,0.9642375168690959,0.0,hole_protected_object
+D05,D,Tail,Vietnam,r0019,road,4,3411,0.9542656112576957,0.0,hole_protected_object
+D05,D,Tail,Vietnam,r0019,road,5,2,0.0,0.0,hole_suspected_sam2_miss
+D05,D,Tail,Vietnam,r0022,sky,1,2,0.0,1.0,hole_other_semantic_occluder
+D05,D,Tail,Vietnam,r0022,sky,2,22,0.0,1.0,hole_other_semantic_occluder
+D05,D,Tail,Vietnam,r0022,sky,3,18,0.0,1.0,hole_other_semantic_occluder
+D05,D,Tail,Vietnam,r0024,tree,1,41,0.0,0.0,hole_suspected_sam2_miss
+D05,D,Tail,Vietnam,r0025,tree,1,4,0.0,0.0,hole_suspected_sam2_miss
+D05,D,Tail,Vietnam,r0025,tree,2,252,0.0,0.0,hole_suspected_sam2_miss
+D05,D,Tail,Vietnam,r0025,tree,3,254,0.0,0.0,hole_suspected_sam2_miss
+D05,D,Tail,Vietnam,r0025,tree,4,1,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0001,road,1,728,0.16346153846153846,0.0,hole_uncertain
+D06,D,Medium,Guatemala,r0001,road,2,489,0.50920245398773,0.0,hole_protected_object
+D06,D,Medium,Guatemala,r0003,sky,1,22,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0003,sky,2,204,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0003,sky,3,3,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0003,sky,4,85,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0003,sky,5,42,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0003,sky,6,5,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0003,sky,7,72,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0003,sky,8,38,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0003,sky,9,7,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0003,sky,10,72,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0003,sky,11,9,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0003,sky,12,4,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0003,sky,13,3,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0004,house,1,3382,0.9982259018332348,0.0,hole_protected_object
+D06,D,Medium,Guatemala,r0004,house,2,1254,0.9904306220095693,0.0,hole_protected_object
+D06,D,Medium,Guatemala,r0004,house,3,1427,0.9705676243868255,0.0,hole_protected_object
+D06,D,Medium,Guatemala,r0004,house,4,3047,0.9947489333770922,0.0,hole_protected_object
+D06,D,Medium,Guatemala,r0004,house,5,5,0.0,1.0,hole_other_semantic_occluder
+D06,D,Medium,Guatemala,r0004,house,6,2,0.0,1.0,hole_other_semantic_occluder
+D06,D,Medium,Guatemala,r0004,house,7,7,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0004,house,8,7,0.0,1.0,hole_other_semantic_occluder
+D06,D,Medium,Guatemala,r0004,house,9,19,0.0,1.0,hole_other_semantic_occluder
+D06,D,Medium,Guatemala,r0004,house,10,1,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0005,tree,1,14624,0.9980853391684902,0.0,hole_protected_object
+D06,D,Medium,Guatemala,r0005,tree,2,7,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0005,tree,3,2,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0006,sidewalk,1,2,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0006,sidewalk,2,5,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0006,sidewalk,3,5,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0006,sidewalk,4,2,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0006,sidewalk,5,1,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0006,sidewalk,6,1,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0006,sidewalk,7,7,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0006,sidewalk,8,1,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0006,sidewalk,9,4,0.0,0.0,hole_suspected_sam2_miss
+D06,D,Medium,Guatemala,r0007,house,1,26,0.0,0.0,hole_suspected_sam2_miss
+D07,D,Tail,Pakistan,r0000,sky,1,15469,0.9444049389100783,0.0,hole_protected_object
+D08,D,Medium,Uruguay,r0002,sky,1,1,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0002,sky,2,3,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0004,tree,1,56,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0004,tree,2,3,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0004,tree,3,54,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0007,tree,1,5,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0007,tree,2,2,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0007,tree,3,25,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0007,tree,4,20,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0007,tree,5,7,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0008,road,1,13,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0008,road,2,2,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0008,road,3,5,1.0,0.0,hole_protected_object
+D08,D,Medium,Uruguay,r0008,road,4,11,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0008,road,5,667,0.21889055472263869,0.0,hole_uncertain
+D08,D,Medium,Uruguay,r0008,road,6,11,1.0,0.0,hole_protected_object
+D08,D,Medium,Uruguay,r0008,road,7,4,1.0,0.0,hole_protected_object
+D08,D,Medium,Uruguay,r0008,road,8,651,0.11674347158218126,0.0,hole_uncertain
+D08,D,Medium,Uruguay,r0008,road,9,3187,0.9849388139315971,0.0,hole_protected_object
+D08,D,Medium,Uruguay,r0016,tree,1,2,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0016,tree,2,2,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0016,tree,3,2,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0016,tree,4,1,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0016,tree,5,4,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0016,tree,6,4,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0016,tree,7,2,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,1,13909,0.9979869149471565,0.0,hole_protected_object
+D08,D,Medium,Uruguay,r0018,building,2,5,1.0,0.0,hole_protected_object
+D08,D,Medium,Uruguay,r0018,building,3,1,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,4,2,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,5,106,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,6,59,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,7,3,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,8,22,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,9,63,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,10,3,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,11,2,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,12,26,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,13,1,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,14,3,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,15,8,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,16,2,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,17,2,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,18,28,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,19,20,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0018,building,20,10,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,21,3,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,22,12,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,23,14,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0018,building,24,10,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,25,192,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,26,15,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0018,building,27,4,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0018,building,28,4,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0018,building,29,227,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,30,3,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,31,64,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0018,building,32,9,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0018,building,33,23,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0018,building,34,88,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,35,39,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0018,building,36,1,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,37,28,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0018,building,38,38,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,39,3,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0018,building,40,11,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,41,7,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0018,building,42,15,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0018,building,43,2,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0018,building,44,80,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,45,38,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,46,2,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,47,3,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,48,1,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,49,5,0.0,1.0,hole_other_semantic_occluder
+D08,D,Medium,Uruguay,r0018,building,50,1,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,51,2,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,52,2,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,53,8,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,54,6,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,55,1,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,56,1,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,57,1,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,58,2,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,59,15,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,60,60,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,61,21,0.0,0.0,hole_suspected_sam2_miss
+D08,D,Medium,Uruguay,r0018,building,62,378,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0002,tree,1,496,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0002,tree,2,6,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0002,tree,3,207,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0002,tree,4,21,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0002,tree,5,5,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0002,tree,6,633,0.0,0.08056872037914692,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0002,tree,7,2471,0.0,0.45406717927964385,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0004,sky,1,5,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0004,sky,2,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0004,sky,3,16,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0007,cloud,1,2,0.0,1.0,hole_other_semantic_occluder
+D09,D,Tail,Guam,r0007,cloud,2,10,0.0,1.0,hole_other_semantic_occluder
+D09,D,Tail,Guam,r0010,house,1,9,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,2,5,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,3,1,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,4,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,5,3,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,6,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,7,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,8,6,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,9,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,10,5,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,11,4,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,12,4,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,13,7,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,14,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,15,1,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,16,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,17,3,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,18,1,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,19,5,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,20,9,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,21,3,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,22,5,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,23,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,24,8,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,25,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,26,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,27,5,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,28,1,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,29,50,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,30,6,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,31,8,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,32,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,33,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,34,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,35,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,36,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,37,51,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,38,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,39,5,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,40,1,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,41,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,42,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,43,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0010,house,44,2,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0015,road,1,656,1.0,0.0,hole_protected_object
+D09,D,Tail,Guam,r0015,road,2,16,1.0,0.0,hole_protected_object
+D09,D,Tail,Guam,r0017,road,1,86,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0017,road,2,4,0.0,0.0,hole_suspected_sam2_miss
+D09,D,Tail,Guam,r0017,road,3,8,0.0,0.0,hole_suspected_sam2_miss
+D10,D,Medium,Ecuador,r0000,sky,1,15043,0.9694874692548029,0.009771986970684038,hole_protected_object
+D10,D,Medium,Ecuador,r0002,road,1,1,1.0,0.0,hole_protected_object
+D10,D,Medium,Ecuador,r0002,road,2,5,1.0,0.0,hole_protected_object
+D10,D,Medium,Ecuador,r0002,road,3,3,1.0,0.0,hole_protected_object
+D10,D,Medium,Ecuador,r0002,road,4,33,1.0,0.0,hole_protected_object
+D10,D,Medium,Ecuador,r0002,road,5,4,1.0,0.0,hole_protected_object
+D10,D,Medium,Ecuador,r0002,road,6,37820,0.9995505023796932,0.0,hole_protected_object
+D10,D,Medium,Ecuador,r0002,road,7,7,1.0,0.0,hole_protected_object
+D10,D,Medium,Ecuador,r0002,road,8,8,1.0,0.0,hole_protected_object
+D10,D,Medium,Ecuador,r0002,road,9,1,1.0,0.0,hole_protected_object
+D10,D,Medium,Ecuador,r0002,road,10,3,1.0,0.0,hole_protected_object
+D10,D,Medium,Ecuador,r0002,road,11,4,1.0,0.0,hole_protected_object
+D10,D,Medium,Ecuador,r0008,cloud,1,24,0.0,1.0,hole_other_semantic_occluder

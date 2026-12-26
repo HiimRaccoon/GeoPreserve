@@ -1,0 +1,29 @@
+tier,raw_label,is_unknown,phrase_kind,matched_terms,s1_remapped_label,s1_recovers_editable,s2_remapped_label,s2_policy_group,s2_recovers_editable,conflict_reason,detection_count,slot_count,total_mask_px,score_min,score_median,score_max
+T2,tree,False,exact_prompt_match,tree,tree,False,tree,editable_light,False,none,112,30,3630292,0.3506719768047333,0.43206562101840973,0.6581509709358215
+T2,car,False,exact_prompt_match,car,car,False,car,person_vehicle_keep,False,none,77,20,665608,0.3505145013332367,0.4825446903705597,0.7150366902351379
+T3,pedestrian,False,exact_prompt_match,pedestrian,pedestrian,False,pedestrian,person_vehicle_keep,False,none,58,19,327383,0.35229477286338806,0.48617322742938995,0.7122933864593506
+T1,lane marking,False,exact_prompt_match,lane marking,lane marking,False,lane marking,T1_keep,False,none,53,35,435835,0.3570294976234436,0.4097875952720642,0.6989254355430603
+T2,house,False,exact_prompt_match,house,house,False,house,editable_light,False,none,44,17,2018482,0.3521344065666199,0.41997119784355164,0.6429585814476013
+scene,indoor room,False,scene_diagnostic,,indoor room,False,indoor room,scene_ignored,False,scene_tier_diagnostic_only,40,40,15426749,0.5093216896057129,0.6556873023509979,0.6932570934295654
+T3,sky,False,exact_prompt_match,sky,sky,False,sky,editable_sky,False,none,38,38,7429334,0.37855660915374756,0.6218871176242828,0.7762736678123474
+T2,road,False,exact_prompt_match,road,road,False,road,editable_road,False,none,34,33,5311865,0.3527505099773407,0.4770994931459427,0.7216160297393799
+T1,road marking,False,exact_prompt_match,road marking,road marking,False,road marking,T1_keep,False,none,28,27,344540,0.47513192892074585,0.637552797794342,0.8308811187744141
+T1,unknown:road,True,t1_unknown_ambiguous,road,unknown:road,False,unknown:road,T1_keep,False,t1_tier_strictest_keep_wins,28,25,457473,0.35454249382019043,0.40822525322437286,0.5206011533737183
+T3,cloud,False,exact_prompt_match,cloud,cloud,False,cloud,editable_sky,False,none,22,15,1925525,0.3560067415237427,0.41809767484664917,0.5388047695159912
+scene,covered parking lot,False,scene_diagnostic,,covered parking lot,False,covered parking lot,scene_ignored,False,scene_tier_diagnostic_only,20,20,3351084,0.37492862343788147,0.5229366719722748,0.7082924842834473
+T1,utility pole,False,exact_prompt_match,utility pole,utility pole,False,utility pole,T1_keep,False,none,18,17,59437,0.3537184000015259,0.3934400975704193,0.5849056243896484
+T2,motorcycle,False,exact_prompt_match,motorcycle,motorcycle,False,motorcycle,person_vehicle_keep,False,none,15,3,68768,0.3536760210990906,0.4836868345737457,0.6501402258872986
+scene,car interior,False,scene_diagnostic,,car interior,False,car interior,scene_ignored,False,scene_tier_diagnostic_only,15,14,760730,0.35816895961761475,0.3864375650882721,0.4785650074481964
+scene,unknown:parking lot,True,scene_diagnostic,,unknown:parking lot,False,unknown:parking lot,scene_ignored,False,scene_tier_diagnostic_only,15,15,2718460,0.36698007583618164,0.4121750593185425,0.6564437747001648
+T2,mountain,False,exact_prompt_match,mountain,mountain,False,mountain,semantic_keep,False,none,8,8,2213775,0.3528248369693756,0.3959066569805145,0.4628802239894867
+T2,unknown:building house,True,t2_compound_compatible_light,building;house,unknown:building house,False,building,editable_light,True,compatible_same_light_policy,7,4,598382,0.35610491037368774,0.40217337012290955,0.4253232479095459
+T2,building,False,exact_prompt_match,building,building,False,building,editable_light,False,none,5,5,1615756,0.3540376126766205,0.4345753490924835,0.5569036602973938
+T2,vegetation,False,exact_prompt_match,vegetation,vegetation,False,vegetation,editable_light,False,none,4,3,361996,0.35513836145401,0.3760816305875778,0.3887658417224884
+T1,street sign,False,exact_prompt_match,street sign,street sign,False,street sign,T1_keep,False,none,3,3,5475,0.35942542552948,0.39324891567230225,0.3990659713745117
+T1,unknown:text,True,t1_unknown_synonym_or_compound,,written text,False,written text,T1_keep,False,t1_tier_strictest_keep_wins,3,3,7030,0.3529120087623596,0.3566712737083435,0.3756093978881836
+T1,written text,False,exact_prompt_match,written text,written text,False,written text,T1_keep,False,none,3,3,6106,0.35571199655532837,0.35947272181510925,0.3862876892089844
+T2,bus,False,exact_prompt_match,bus,bus,False,bus,person_vehicle_keep,False,none,3,2,55115,0.3519376218318939,0.5350764393806458,0.5907588601112366
+T2,sidewalk,False,exact_prompt_match,sidewalk,sidewalk,False,sidewalk,editable_road,False,none,3,3,185728,0.3711564540863037,0.376823753118515,0.45763686299324036
+T2,soil,False,exact_prompt_match,soil,soil,False,soil,semantic_keep,False,none,2,2,626102,0.3590247929096222,0.4160267263650894,0.47302865982055664
+T2,unknown:tree vegetation,True,t2_compound_compatible_light,tree;vegetation,unknown:tree vegetation,False,tree,editable_light,True,compatible_same_light_policy,2,2,58694,0.40459638833999634,0.414655864238739,0.4247153401374817
+T1,unknown:traffic sign street sign,True,t1_unknown_synonym_or_compound,street sign;traffic sign,street sign,False,street sign,T1_keep,False,t1_tier_strictest_keep_wins,1,1,1859,0.3553137183189392,0.3553137183189392,0.3553137183189392

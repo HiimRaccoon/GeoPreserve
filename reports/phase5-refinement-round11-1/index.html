@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>GeoCERA Round 11.1 — Stage 1 Segmentation Coverage, Failure Attribution & Recoverability Audit</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: #0f1218; color: #e8ecf2; }
+  header { padding: 14px 22px; background: #171c26; border-bottom: 1px solid #2a3242; }
+  h1 { margin: 0 0 6px; font-size: 1.22rem; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:0.78rem; background:#1f6f50; color:#fff; font-weight:600; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 22px; background:#141923; border-bottom:1px solid #262e3d; }
+  select, button, input[type=range] { background:#1f2636; color:#e8ecf2; border:1px solid #364156; border-radius:6px; padding:6px 10px; font-size:0.86rem; }
+  .main { padding:16px 22px; max-width:1620px; margin:0 auto; }
+  .stats { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; font-size:0.85rem; }
+  .pill { background:#1a2130; border:1px solid #2e384d; padding:6px 12px; border-radius:6px; }
+  .slider-wrap { position:relative; overflow:auto; border:1px solid #303a4f; border-radius:8px; background:#090b10; }
+  .slider-box { position:relative; display:inline-block; width:100%; }
+  .slider-box.zoom11 { width:1536px; }
+  .slider-box img { display:block; width:100%; height:auto; user-select:none; }
+  .slider-top { position:absolute; top:0; left:0; height:100%; overflow:hidden; border-right:2px solid #f39c12; }
+  .slider-top img { width:100%; max-width:none; }
+  .grid-maps { display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:12px; margin-top:16px; }
+  .card { background:#161b26; border:1px solid #2a3347; border-radius:8px; padding:10px; }
+  .card h3 { margin:0 0 8px; font-size:0.88rem; color:#9ec5fe; }
+  .card img { width:100%; border-radius:4px; display:block; }
+  .figs { display:grid; grid-template-columns:repeat(auto-fit, minmax(560px, 1fr)); gap:14px; margin-top:20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>GeoCERA Phase 5 Round 11.1 — Stage 1 Segmentation Coverage, Failure Attribution & Recoverability Audit (40 Slots)</h1>
+  <span class="badge">CPU-ONLY CACHE AUDIT (0.0000 GPU-h) · ZERO NEW MODEL INFERENCE · R4.2 BASELINE & HARD KEEP UNCHANGED</span>
+</header>
+<div class="controls">
+  <label>Slot: <select id="slotSel"></select></label>
+  <label>Left (Before):
+    <select id="leftSel">
+      <option value="orig_X.jpg" selected>1. Original X</option>
+      <option value="r42_F.jpg">2. R4.2 Final F (Baseline)</option>
+      <option value="gdino_boxes.jpg">3. GroundingDINO Boxes & Raw Phrases</option>
+      <option value="sam2_instances.jpg">4. SAM2 Instance Masks</option>
+      <option value="semantic_map.jpg">5. Semantic Label Map</option>
+      <option value="t1_protected.jpg">6. T1 / Protected Union</option>
+      <option value="klr_map.jpg">7. Final K / L / R</option>
+      <option value="unseg_overlay.jpg">8. Unsegmented Overlay</option>
+      <option value="failure_attr.jpg">9. Failure Attribution</option>
+      <option value="holes_map.jpg">10. Internal Holes</option>
+      <option value="recoverability_s123.jpg">11. Potential Recoverability (S1-S3 + Unseg)</option>
+      <option value="shadow_edges.jpg">12. Shadow-Edge Overlay</option>
+    </select>
+  </label>
+  <label>Right (After / Layer):
+    <select id="rightSel">
+      <option value="orig_X.jpg">1. Original X</option>
+      <option value="r42_F.jpg">2. R4.2 Final F (Baseline)</option>
+      <option value="gdino_boxes.jpg">3. GroundingDINO Boxes & Raw Phrases</option>
+      <option value="sam2_instances.jpg">4. SAM2 Instance Masks</option>
+      <option value="semantic_map.jpg">5. Semantic Label Map</option>
+      <option value="t1_protected.jpg">6. T1 / Protected Union</option>
+      <option value="klr_map.jpg">7. Final K / L / R</option>
+      <option value="unseg_overlay.jpg">8. Unsegmented Overlay</option>
+      <option value="failure_attr.jpg" selected>9. Failure Attribution</option>
+      <option value="holes_map.jpg">10. Internal Holes</option>
+      <option value="recoverability_s123.jpg">11. Potential Recoverability (S1-S3 + Unseg)</option>
+      <option value="shadow_edges.jpg">12. Shadow-Edge Overlay</option>
+    </select>
+  </label>
+  <label>Split: <input id="splitRange" type="range" min="0" max="100" value="50" /></label>
+  <button id="zoomBtn" type="button">Toggle 1:1 Native (1536×662)</button>
+</div>
+<div class="main">
+  <div id="statsBar" class="stats"></div>
+  <div class="slider-wrap">
+    <div id="sliderBox" class="slider-box">
+      <img id="imgRight" src="" alt="Right layer" />
+      <div id="sliderTop" class="slider-top" style="width:50%;">
+        <img id="imgLeft" src="" alt="Left layer" />
+      </div>
+    </div>
+  </div>
+  <div class="grid-maps">
+    <div class="card"><h3>GroundingDINO Boxes & Raw Phrases</h3><img id="mGdino" src="" /></div>
+    <div class="card"><h3>SAM2 Instance Masks</h3><img id="mSam2" src="" /></div>
+    <div class="card"><h3>Semantic Label Map</h3><img id="mSem" src="" /></div>
+    <div class="card"><h3>T1 / Protected Union (Red=Raw, Yellow=3px Dilation, Orange=Veh)</h3><img id="mT1" src="" /></div>
+    <div class="card"><h3>Final K / L / R (Pink=Unseg, Red=T1, Orange=XAI, Blue=L, Green=R)</h3><img id="mKlr" src="" /></div>
+    <div class="card"><h3>Failure Attribution (Cyan=Hole, Orange=In Edit Box, Red=No Box)</h3><img id="mFail" src="" /></div>
+    <div class="card"><h3>Internal Holes (Red=Prot, Purple=Other Sem, Cyan=SAM2 Miss, Yellow=Uncert)</h3><img id="mHoles" src="" /></div>
+    <div class="card"><h3>Potential Recoverability (Yellow=S1/S2, Cyan=S3 Holes, Orange=Unseg Pending E3/XAI)</h3><img id="mRecov" src="" /></div>
+    <div class="card"><h3>Shadow-Edge Overlay (Cyan=Chromatic, Yellow=Achromatic, Red=Material)</h3><img id="mShad" src="" /></div>
+    <div class="card"><h3>Native 1:1 Crop Strip (Original X | Failure Attribution | Holes)</h3><img id="mCrop" src="" /></div>
+    <div class="card"><h3>E3 Stratified 12-Point Visual Annotation Contact Sheet</h3><img id="mE3pts" src="" /></div>
+  </div>
+  <h2 style="margin-top:24px;">Aggregate Scientific Figures (8 Required Figures, 40 Locked B3 Slots)</h2>
+  <div class="figs">
+    <div class="card"><h3>Fig 1 — Stage 1 Coverage Funnel</h3><img src="figures/fig1_stage1_coverage_funnel.png" /></div>
+    <div class="card"><h3>Fig 2 — K Decomposition by Condition & Group</h3><img src="figures/fig2_k_decomposition_by_condition.png" /></div>
+    <div class="card"><h3>Fig 3 — E3 Unsegmented Semantic Composition (Agent Annotation)</h3><img src="figures/fig3_e3_unsegmented_semantic_composition.png" /></div>
+    <div class="card"><h3>Fig 4 — Failure Attribution: Detection vs SAM2 vs Taxonomy vs Safety</h3><img src="figures/fig4_failure_attribution_det_vs_seg_vs_tax.png" /></div>
+    <div class="card"><h3>Fig 5 — E4 Fragmentation, Hole Taxonomy & Closing Sensitivity</h3><img src="figures/fig5_e4_fragmentation_and_hole_distribution.png" /></div>
+    <div class="card"><h3>Fig 6 — E6 Counterfactual Recoverability Scenarios S0-S5</h3><img src="figures/fig6_e6_recoverability_scenarios_s0_s5.png" /></div>
+    <div class="card"><h3>Fig 7 — Protection Floor vs Potential Editable Coverage</h3><img src="figures/fig7_protection_vs_potential_edit_coverage.png" /></div>
+    <div class="card"><h3>Fig 8 — E7 Cross-Round Attribution & normal_cos_sim Proof</h3><img src="figures/fig8_e7_cross_round_failure_attribution.png" /></div>
+  </div>
+</div>
+<script>
+const SLOTS = [{"sid": "A01", "cond": "A", "group": "Tail", "country": "Madagascar", "focus": false, "unseg_pct": 15.5, "s0_pct": 70.4, "s123_pct": 0.05, "s5c_pct": 80.7, "miss_holes": 75, "prot_holes": 4}, {"sid": "A02", "cond": "A", "group": "Medium", "country": "Kyrgyzstan", "focus": false, "unseg_pct": 35.6, "s0_pct": 39.3, "s123_pct": 0.12, "s5c_pct": 47.5, "miss_holes": 36, "prot_holes": 7}, {"sid": "A03", "cond": "A", "group": "Tail", "country": "Greenland", "focus": false, "unseg_pct": 62.5, "s0_pct": 31.6, "s123_pct": 0.0, "s5c_pct": 31.6, "miss_holes": 0, "prot_holes": 1}, {"sid": "A04", "cond": "A", "group": "Medium", "country": "Sri Lanka", "focus": false, "unseg_pct": 13.1, "s0_pct": 27.2, "s123_pct": 0.0, "s5c_pct": 28.7, "miss_holes": 0, "prot_holes": 0}, {"sid": "A05", "cond": "A", "group": "Tail", "country": "Luxembourg", "focus": false, "unseg_pct": 7.3, "s0_pct": 57.6, "s123_pct": 0.05, "s5c_pct": 57.6, "miss_holes": 3, "prot_holes": 17}, {"sid": "A06", "cond": "A", "group": "Medium", "country": "North Macedonia", "focus": false, "unseg_pct": 47.4, "s0_pct": 48.9, "s123_pct": 0.13, "s5c_pct": 80.7, "miss_holes": 66, "prot_holes": 0}, {"sid": "A07", "cond": "A", "group": "Tail", "country": "Jersey", "focus": false, "unseg_pct": 25.1, "s0_pct": 54.8, "s123_pct": 2.93, "s5c_pct": 66.5, "miss_holes": 5, "prot_holes": 11}, {"sid": "A08", "cond": "A", "group": "Medium", "country": "Costa Rica", "focus": false, "unseg_pct": 35.5, "s0_pct": 46.3, "s123_pct": 0.0, "s5c_pct": 73.9, "miss_holes": 4, "prot_holes": 10}, {"sid": "A09", "cond": "A", "group": "Tail", "country": "San Marino", "focus": false, "unseg_pct": 65.1, "s0_pct": 26.3, "s123_pct": 0.0, "s5c_pct": 84.2, "miss_holes": 5, "prot_holes": 4}, {"sid": "A10", "cond": "A", "group": "Medium", "country": "Mongolia", "focus": false, "unseg_pct": 2.4, "s0_pct": 27.6, "s123_pct": 0.0, "s5c_pct": 27.8, "miss_holes": 0, "prot_holes": 2}, {"sid": "B01", "cond": "B", "group": "Tail", "country": "Faroe Islands", "focus": false, "unseg_pct": 40.8, "s0_pct": 56.3, "s123_pct": 0.0, "s5c_pct": 61.0, "miss_holes": 2, "prot_holes": 5}, {"sid": "B02", "cond": "B", "group": "Medium", "country": "Palestine", "focus": true, "unseg_pct": 22.5, "s0_pct": 22.4, "s123_pct": 27.89, "s5c_pct": 58.1, "miss_holes": 10, "prot_holes": 8}, {"sid": "B03", "cond": "B", "group": "Tail", "country": "China", "focus": false, "unseg_pct": 41.6, "s0_pct": 49.2, "s123_pct": 0.24, "s5c_pct": 49.4, "miss_holes": 192, "prot_holes": 1}, {"sid": "B04", "cond": "B", "group": "Medium", "country": "Hong Kong", "focus": true, "unseg_pct": 38.2, "s0_pct": 55.5, "s123_pct": 0.1, "s5c_pct": 59.9, "miss_holes": 27, "prot_holes": 4}, {"sid": "B05", "cond": "B", "group": "Tail", "country": "American Samoa", "focus": false, "unseg_pct": 41.1, "s0_pct": 30.6, "s123_pct": 0.01, "s5c_pct": 62.4, "miss_holes": 2, "prot_holes": 27}, {"sid": "B06", "cond": "B", "group": "Medium", "country": "Reunion", "focus": true, "unseg_pct": 74.4, "s0_pct": 15.9, "s123_pct": 0.05, "s5c_pct": 90.3, "miss_holes": 13, "prot_holes": 3}, {"sid": "B07", "cond": "B", "group": "Tail", "country": "Andorra", "focus": false, "unseg_pct": 60.7, "s0_pct": 26.4, "s123_pct": 5.34, "s5c_pct": 85.6, "miss_holes": 2, "prot_holes": 9}, {"sid": "B08", "cond": "B", "group": "Medium", "country": "Slovenia", "focus": true, "unseg_pct": 87.9, "s0_pct": 10.2, "s123_pct": 0.0, "s5c_pct": 88.4, "miss_holes": 0, "prot_holes": 0}, {"sid": "B09", "cond": "B", "group": "Tail", "country": "Aland", "focus": true, "unseg_pct": 30.9, "s0_pct": 62.1, "s123_pct": 0.03, "s5c_pct": 82.8, "miss_holes": 13, "prot_holes": 8}, {"sid": "B10", "cond": "B", "group": "Medium", "country": "Estonia", "focus": true, "unseg_pct": 23.2, "s0_pct": 46.1, "s123_pct": 0.04, "s5c_pct": 64.3, "miss_holes": 19, "prot_holes": 6}, {"sid": "C01", "cond": "C", "group": "Tail", "country": "Curacao", "focus": true, "unseg_pct": 24.8, "s0_pct": 57.8, "s123_pct": 0.0, "s5c_pct": 57.9, "miss_holes": 1, "prot_holes": 3}, {"sid": "C02", "cond": "C", "group": "Medium", "country": "Serbia", "focus": false, "unseg_pct": 38.3, "s0_pct": 56.6, "s123_pct": 0.0, "s5c_pct": 69.5, "miss_holes": 3, "prot_holes": 2}, {"sid": "C03", "cond": "C", "group": "Tail", "country": "Lebanon", "focus": false, "unseg_pct": 15.6, "s0_pct": 32.1, "s123_pct": 27.03, "s5c_pct": 74.4, "miss_holes": 183, "prot_holes": 28}, {"sid": "C04", "cond": "C", "group": "Medium", "country": "Albania", "focus": false, "unseg_pct": 61.8, "s0_pct": 29.3, "s123_pct": 0.0, "s5c_pct": 29.4, "miss_holes": 8, "prot_holes": 4}, {"sid": "C05", "cond": "C", "group": "Tail", "country": "Northern Mariana Islands", "focus": true, "unseg_pct": 32.3, "s0_pct": 54.1, "s123_pct": 0.01, "s5c_pct": 71.7, "miss_holes": 15, "prot_holes": 38}, {"sid": "C06", "cond": "C", "group": "Medium", "country": "Puerto Rico", "focus": false, "unseg_pct": 17.9, "s0_pct": 33.0, "s123_pct": 0.0, "s5c_pct": 38.9, "miss_holes": 0, "prot_holes": 3}, {"sid": "C07", "cond": "C", "group": "Tail", "country": "Dominican Republic", "focus": false, "unseg_pct": 37.2, "s0_pct": 55.9, "s123_pct": 0.23, "s5c_pct": 88.6, "miss_holes": 30, "prot_holes": 2}, {"sid": "C08", "cond": "C", "group": "Medium", "country": "Egypt", "focus": false, "unseg_pct": 26.9, "s0_pct": 41.9, "s123_pct": 0.0, "s5c_pct": 44.8, "miss_holes": 0, "prot_holes": 1}, {"sid": "C09", "cond": "C", "group": "Tail", "country": "Isle of Man", "focus": false, "unseg_pct": 38.4, "s0_pct": 58.0, "s123_pct": 0.05, "s5c_pct": 79.4, "miss_holes": 25, "prot_holes": 10}, {"sid": "C10", "cond": "C", "group": "Medium", "country": "Laos", "focus": false, "unseg_pct": 16.5, "s0_pct": 46.2, "s123_pct": 0.05, "s5c_pct": 58.7, "miss_holes": 18, "prot_holes": 6}, {"sid": "D01", "cond": "D", "group": "Tail", "country": "Macao", "focus": true, "unseg_pct": 28.2, "s0_pct": 50.9, "s123_pct": 0.35, "s5c_pct": 72.9, "miss_holes": 117, "prot_holes": 1}, {"sid": "D02", "cond": "D", "group": "Medium", "country": "United Arab Emirates", "focus": false, "unseg_pct": 65.9, "s0_pct": 33.7, "s123_pct": 0.06, "s5c_pct": 41.1, "miss_holes": 21, "prot_holes": 1}, {"sid": "D03", "cond": "D", "group": "Tail", "country": "Bhutan", "focus": false, "unseg_pct": 9.9, "s0_pct": 18.4, "s123_pct": 3.23, "s5c_pct": 24.0, "miss_holes": 0, "prot_holes": 2}, {"sid": "D04", "cond": "D", "group": "Medium", "country": "Montenegro", "focus": false, "unseg_pct": 34.9, "s0_pct": 59.4, "s123_pct": 0.04, "s5c_pct": 90.3, "miss_holes": 17, "prot_holes": 2}, {"sid": "D05", "cond": "D", "group": "Tail", "country": "Vietnam", "focus": false, "unseg_pct": 30.0, "s0_pct": 51.3, "s123_pct": 0.06, "s5c_pct": 68.1, "miss_holes": 7, "prot_holes": 3}, {"sid": "D06", "cond": "D", "group": "Medium", "country": "Guatemala", "focus": false, "unseg_pct": 7.8, "s0_pct": 82.3, "s123_pct": 0.07, "s5c_pct": 89.3, "miss_holes": 27, "prot_holes": 6}, {"sid": "D07", "cond": "D", "group": "Tail", "country": "Pakistan", "focus": false, "unseg_pct": 54.5, "s0_pct": 42.1, "s123_pct": 0.0, "s5c_pct": 54.3, "miss_holes": 0, "prot_holes": 1}, {"sid": "D08", "cond": "D", "group": "Medium", "country": "Uruguay", "focus": true, "unseg_pct": 9.2, "s0_pct": 80.7, "s123_pct": 0.17, "s5c_pct": 87.8, "miss_holes": 57, "prot_holes": 6}, {"sid": "D09", "cond": "D", "group": "Tail", "country": "Guam", "focus": false, "unseg_pct": 21.9, "s0_pct": 55.9, "s123_pct": 2.87, "s5c_pct": 77.8, "miss_holes": 57, "prot_holes": 2}, {"sid": "D10", "cond": "D", "group": "Medium", "country": "Ecuador", "focus": false, "unseg_pct": 10.5, "s0_pct": 22.8, "s123_pct": 0.0, "s5c_pct": 27.3, "miss_holes": 0, "prot_holes": 12}];
+const slotSel = document.getElementById('slotSel');
+const leftSel = document.getElementById('leftSel');
+const rightSel = document.getElementById('rightSel');
+const splitRange = document.getElementById('splitRange');
+const sliderTop = document.getElementById('sliderTop');
+const sliderBox = document.getElementById('sliderBox');
+const imgLeft = document.getElementById('imgLeft');
+const imgRight = document.getElementById('imgRight');
+
+SLOTS.forEach((s, i) => {
+  const o = document.createElement('option');
+  o.value = i;
+  o.textContent = `${s.sid} (${s.country} | ${s.cond} | Unseg=${s.unseg_pct}%${s.focus ? ' | E4-Focus' : ''})`;
+  slotSel.appendChild(o);
+});
+
+function syncWidth() {
+  imgLeft.style.width = sliderBox.clientWidth + 'px';
+}
+
+function render() {
+  const s = SLOTS[Number(slotSel.value)];
+  const base = `viz/${s.sid}/`;
+  imgLeft.src = base + leftSel.value;
+  imgRight.src = base + rightSel.value;
+  document.getElementById('mGdino').src = base + 'gdino_boxes.jpg';
+  document.getElementById('mSam2').src = base + 'sam2_instances.jpg';
+  document.getElementById('mSem').src = base + 'semantic_map.jpg';
+  document.getElementById('mT1').src = base + 't1_protected.jpg';
+  document.getElementById('mKlr').src = base + 'klr_map.jpg';
+  document.getElementById('mFail').src = base + 'failure_attr.jpg';
+  document.getElementById('mHoles').src = base + 'holes_map.jpg';
+  document.getElementById('mRecov').src = base + 'recoverability_s123.jpg';
+  document.getElementById('mShad').src = base + 'shadow_edges.jpg';
+  document.getElementById('mCrop').src = base + 'crop_1to1.jpg';
+  document.getElementById('mE3pts').src = `e3_points/${s.sid}_points.jpg`;
+  document.getElementById('statsBar').innerHTML =
+    `<span class="pill"><b>${s.sid}</b> (${s.country}, ${s.group}, Cond ${s.cond})</span>` +
+    `<span class="pill">Unsegmented: <b>${s.unseg_pct}% NUI</b></span>` +
+    `<span class="pill">S0 Current (L+R): <b>${s.s0_pct}%</b></span>` +
+    `<span class="pill">Verified S1-S3: <b>+${s.s123_pct}%</b></span>` +
+    `<span class="pill">S5 Cons Potential (Pending XAI): <b>${s.s5c_pct}%</b></span>` +
+    `<span class="pill">Holes (Miss / Prot): <b>${s.miss_holes} / ${s.prot_holes}</b></span>`;
+  setTimeout(syncWidth, 60);
+}
+
+splitRange.addEventListener('input', () => {
+  sliderTop.style.width = splitRange.value + '%';
+  syncWidth();
+});
+document.getElementById('zoomBtn').addEventListener('click', () => {
+  sliderBox.classList.toggle('zoom11');
+  syncWidth();
+});
+slotSel.addEventListener('change', render);
+leftSel.addEventListener('change', render);
+rightSel.addEventListener('change', render);
+window.addEventListener('resize', syncWidth);
+render();
+</script>
+</body>
+</html>

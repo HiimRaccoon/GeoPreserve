@@ -1,0 +1,6 @@
+stage,environment,slurm_job_id,gpu_profile,wall_seconds,gpu_hours,peak_vram_gb,peak_ram_mb,new_model_inferences,cache_hits_40slots,status
+pytest_regression_pre_extract,UIT login CPU (no CPU-only Slurm QOS available for user binhvp),NA_CPU_LOGIN,NONE (CPU-only),67.76,0.0,0.0,NA,0,"243 passed, 2 skipped",COMPLETED
+round11_1_extract_40slots,"UIT CPU (login01, read-only on /datastore shared cache)",NA_CPU_LOGIN,NONE (CPU-only),220.17,0.0,0.0,594.28,0,40/40 Stage0 + 40/40 Stage1 seg + 40/40 Stage2 score + 40/40 Depth (40/40 bit-exact R11.0 parity),COMPLETED
+round11_1_marking_review_patch,UIT CPU (read-only metadata query on 40 segment blobs),NA_CPU_LOGIN,NONE (CPU-only),4.2,0.0,0.0,NA,0,40/40 segment metadata blobs,COMPLETED
+round11_1_finalize_and_gallery,Local Windows CPU (.venv/dev + Python 3.13 matplotlib/PIL),NA_LOCAL_CPU,NONE (CPU-only),15.0,0.0,0.0,NA,0,480 E3 point annotations + 40/40 Round 11.0 r42_F.jpg + 8 figures + 40 boards + 12-view index.html,COMPLETED
+TOTAL_ROUND_11_1,All stages (including pre/post verification),NA_CPU_ONLY,NONE (0 MIG-device-hours),307.13,0.0,0.0,594.28,0,100% cache reuse; 0 new SD1.5/ControlNet/GDINO/SAM2/Depth/SOLO/DINOv3/StreetCLIP/DenseSeg runs,COMPLETED

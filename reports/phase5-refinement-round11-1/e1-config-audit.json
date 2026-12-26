@@ -1,0 +1,80 @@
+{
+  "algorithm_version": "round11-1-v1",
+  "grounding_dino": {
+    "model_id": "IDEA-Research/grounding-dino-base",
+    "revision": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+    "config_short_edge": 800,
+    "config_long_edge_max": 1333,
+    "config_box_threshold": 0.35,
+    "config_text_threshold": 0.25,
+    "config_nms_iou": 0.5,
+    "nms_scope_in_code": "per_label_only_not_class_agnostic",
+    "input_resize_in_code": "prepare_gdino_input -> short_edge=800, long_edge_max=1333 (1333x574 for 1536x662)",
+    "prompt_groups_executed": [
+      "T1_main",
+      "T1_isolated_road_marking",
+      "T1_isolated_lane_marking",
+      "T2",
+      "T3",
+      "scene"
+    ],
+    "prompts": {
+      "T1": "traffic sign. street sign. bollard. utility pole. license plate. traffic light. written text. shop sign.",
+      "T2": "building. house. storefront. tree. vegetation. mountain. soil. road. sidewalk. car. bus. truck. motorcycle.",
+      "T3": "sky. cloud. pedestrian.",
+      "scene": "tunnel. indoor room. car interior. covered parking lot."
+    },
+    "marking_prompts": [
+      "road marking",
+      "lane marking"
+    ],
+    "marking_mask_policy": "road-surface-local-paint-preserve-cached-v2",
+    "raw_pre_threshold_boxes_cached": false,
+    "raw_pre_nms_logits_cached": false
+  },
+  "sam2": {
+    "model_id": "facebook/sam2.1-hiera-large",
+    "revision": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+    "multimask_output_in_code": false,
+    "postprocess_max_hole_area": 0,
+    "postprocess_max_sprinkle_area": 0,
+    "mask_threshold_in_code": "native > 0",
+    "raw_float_logits_cached": false,
+    "empty_mask_count_40slots": 0
+  },
+  "protection_and_stage2": {
+    "t1_dilation_radius_formula": "max(t1_radius_min, round(t1_radius_factor * min(H, W)))",
+    "t1_dilation_radius_1536x662_px": 3,
+    "road_marking_trim_active": true,
+    "road_marking_trimmed_count_40slots": 73,
+    "t1_unknown_road_untrimmed_count_40slots": 6,
+    "conflict_priority_order": [
+      "UI",
+      "T1_dilated",
+      "person_vehicle",
+      "non_editable_or_unknown",
+      "road/sidewalk(1)",
+      "building/house/storefront/tree/vegetation(2)",
+      "sky/cloud(3)"
+    ],
+    "stage2_large_fraction": 0.25,
+    "stage2_tiny_fraction": 0.0025,
+    "stage2_grid": 3,
+    "road_marking_trimmed_before_px": 11159758,
+    "road_marking_trimmed_after_px": 556450,
+    "road_marking_dropped_empty_after_trim": 0
+  },
+  "cache_provenance": {
+    "shared_manifest": "/datastore/binhvp/BuiTrongTan/GeoCERA/artifacts/shared/runs/c2-markings-checked-09fdfda72c90/shared-manifest.jsonl",
+    "shared_sha256": "6c0d0337e46694651713cd76e44dc43591b485b3b131abcd721bb88ff797f233",
+    "shared_meta": {},
+    "total_s1_detections_40slots": 661,
+    "parity_vs_round11_0": {
+      "checked": 40,
+      "k_exact": 40,
+      "l_exact": 40,
+      "r_exact": 40,
+      "unseg_exact": 40
+    }
+  }
+}

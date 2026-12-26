@@ -1,0 +1,820 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-1-stage1-coverage-audit",
+  "algorithm_version": "round11-1-v1",
+  "parent_round11_0_commit": "f1552efb374b088837568652dd42cc59b811ae3a",
+  "execution_mode": "uit_cpu_only_read_only_cache_audit",
+  "gpu_used": false,
+  "gpu_hours": 0.0,
+  "new_model_inferences": {
+    "sd15": 0,
+    "controlnet": 0,
+    "grounding_dino": 0,
+    "sam2": 0,
+    "depth_anything_v2": 0,
+    "diffusion_renderer": 0,
+    "solo": 0,
+    "dinov3": 0,
+    "streetclip": 0,
+    "new_dense_segmentation": 0
+  },
+  "host": "login01",
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pillow": "13.0.0"
+  },
+  "extract_wall_seconds": 220.17,
+  "extract_peak_rss_mb": 594.28,
+  "parity_vs_round11_0": {
+    "checked": 40,
+    "k_exact": 40,
+    "l_exact": 40,
+    "r_exact": 40,
+    "unseg_exact": 40
+  },
+  "n_slots": 40,
+  "n_e3_sampled_points": 480,
+  "e4_focus_slots": [
+    "B02",
+    "B04",
+    "B06",
+    "B08",
+    "B09",
+    "B10",
+    "C01",
+    "C05",
+    "D01",
+    "D08"
+  ],
+  "slot_meta": {
+    "A01": {
+      "sample_id": "A01",
+      "slot_id": "65:8",
+      "source_id": "Madagascar/canvas_1629400520.jpg",
+      "condition": "A",
+      "group": "Tail",
+      "country": "Madagascar",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 147594,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 628,
+        "y0": 26,
+        "x1": 1012,
+        "y1": 410
+      }
+    },
+    "A02": {
+      "sample_id": "A02",
+      "slot_id": "57:3",
+      "source_id": "Kyrgyzstan/canvas_1629995601.jpg",
+      "condition": "A",
+      "group": "Medium",
+      "country": "Kyrgyzstan",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 339958,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 1152,
+        "y0": 278,
+        "x1": 1536,
+        "y1": 662
+      }
+    },
+    "A03": {
+      "sample_id": "A03",
+      "slot_id": "40:15",
+      "source_id": "Greenland/canvas_1630278169.jpg",
+      "condition": "A",
+      "group": "Tail",
+      "country": "Greenland",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 596654,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 1152,
+        "y0": 0,
+        "x1": 1536,
+        "y1": 384
+      }
+    },
+    "A04": {
+      "sample_id": "A04",
+      "slot_id": "106:28",
+      "source_id": "Sri Lanka/canvas_1630302826.jpg",
+      "condition": "A",
+      "group": "Medium",
+      "country": "Sri Lanka",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 124972,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 184,
+        "y0": 155,
+        "x1": 568,
+        "y1": 539
+      }
+    },
+    "A05": {
+      "sample_id": "A05",
+      "slot_id": "63:33",
+      "source_id": "Luxembourg/canvas_1629394359.jpg",
+      "condition": "A",
+      "group": "Tail",
+      "country": "Luxembourg",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 70012,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 481,
+        "y0": 181,
+        "x1": 865,
+        "y1": 565
+      }
+    },
+    "A06": {
+      "sample_id": "A06",
+      "slot_id": "79:70",
+      "source_id": "North Macedonia/canvas_1629574446.jpg",
+      "condition": "A",
+      "group": "Medium",
+      "country": "North Macedonia",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 452096,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 882,
+        "y0": 87,
+        "x1": 1266,
+        "y1": 471
+      }
+    },
+    "A07": {
+      "sample_id": "A07",
+      "slot_id": "54:25",
+      "source_id": "Jersey/canvas_1629433771.jpg",
+      "condition": "A",
+      "group": "Tail",
+      "country": "Jersey",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 239188,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 0,
+        "y0": 278,
+        "x1": 384,
+        "y1": 662
+      }
+    },
+    "A08": {
+      "sample_id": "A08",
+      "slot_id": "23:7",
+      "source_id": "Costa Rica/canvas_1629504311.jpg",
+      "condition": "A",
+      "group": "Medium",
+      "country": "Costa Rica",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 338654,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 384,
+        "y1": 384
+      }
+    },
+    "A09": {
+      "sample_id": "A09",
+      "slot_id": "95:2",
+      "source_id": "San Marino/canvas_1630085552.jpg",
+      "condition": "A",
+      "group": "Tail",
+      "country": "San Marino",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 621083,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 0,
+        "y0": 199,
+        "x1": 384,
+        "y1": 583
+      }
+    },
+    "A10": {
+      "sample_id": "A10",
+      "slot_id": "71:5",
+      "source_id": "Mongolia/canvas_1630137304.jpg",
+      "condition": "A",
+      "group": "Medium",
+      "country": "Mongolia",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 23174,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 1152,
+        "y0": 0,
+        "x1": 1536,
+        "y1": 384
+      }
+    },
+    "B01": {
+      "sample_id": "B01",
+      "slot_id": "33:22",
+      "source_id": "Faroe Islands/canvas_1629435290.jpg",
+      "condition": "B",
+      "group": "Tail",
+      "country": "Faroe Islands",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 388929,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 968,
+        "y0": 0,
+        "x1": 1352,
+        "y1": 384
+      }
+    },
+    "B02": {
+      "sample_id": "B02",
+      "slot_id": "83:14",
+      "source_id": "Palestine/canvas_1629450371.jpg",
+      "condition": "B",
+      "group": "Medium",
+      "country": "Palestine",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 214857,
+      "is_focus_slot": true,
+      "crop_box": {
+        "x0": 1152,
+        "y0": 278,
+        "x1": 1536,
+        "y1": 662
+      }
+    },
+    "B03": {
+      "sample_id": "B03",
+      "slot_id": "21:25",
+      "source_id": "China/canvas_1629510110.jpg",
+      "condition": "B",
+      "group": "Tail",
+      "country": "China",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 397360,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 782,
+        "y0": 58,
+        "x1": 1166,
+        "y1": 442
+      }
+    },
+    "B04": {
+      "sample_id": "B04",
+      "slot_id": "43:10",
+      "source_id": "Hong Kong/canvas_1629914139.jpg",
+      "condition": "B",
+      "group": "Medium",
+      "country": "Hong Kong",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 364502,
+      "is_focus_slot": true,
+      "crop_box": {
+        "x0": 381,
+        "y0": 130,
+        "x1": 765,
+        "y1": 514
+      }
+    },
+    "B05": {
+      "sample_id": "B05",
+      "slot_id": "2:33",
+      "source_id": "American Samoa/canvas_1629548057.jpg",
+      "condition": "B",
+      "group": "Tail",
+      "country": "American Samoa",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 392244,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 0,
+        "y0": 136,
+        "x1": 384,
+        "y1": 520
+      }
+    },
+    "B06": {
+      "sample_id": "B06",
+      "slot_id": "92:39",
+      "source_id": "Reunion/canvas_1630211963.jpg",
+      "condition": "B",
+      "group": "Medium",
+      "country": "Reunion",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 709641,
+      "is_focus_slot": true,
+      "crop_box": {
+        "x0": 336,
+        "y0": 0,
+        "x1": 720,
+        "y1": 384
+      }
+    },
+    "B07": {
+      "sample_id": "B07",
+      "slot_id": "3:20",
+      "source_id": "Andorra/canvas_1629667693.jpg",
+      "condition": "B",
+      "group": "Tail",
+      "country": "Andorra",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 578773,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 862,
+        "y0": 97,
+        "x1": 1246,
+        "y1": 481
+      }
+    },
+    "B08": {
+      "sample_id": "B08",
+      "slot_id": "100:33",
+      "source_id": "Slovenia/canvas_1630083750.jpg",
+      "condition": "B",
+      "group": "Medium",
+      "country": "Slovenia",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 838850,
+      "is_focus_slot": true,
+      "crop_box": {
+        "x0": 122,
+        "y0": 189,
+        "x1": 506,
+        "y1": 573
+      }
+    },
+    "B09": {
+      "sample_id": "B09",
+      "slot_id": "0:13",
+      "source_id": "Aland/canvas_1630266998.jpg",
+      "condition": "B",
+      "group": "Tail",
+      "country": "Aland",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 295202,
+      "is_focus_slot": true,
+      "crop_box": {
+        "x0": 1035,
+        "y0": 278,
+        "x1": 1419,
+        "y1": 662
+      }
+    },
+    "B10": {
+      "sample_id": "B10",
+      "slot_id": "31:2",
+      "source_id": "Estonia/canvas_1629791191.jpg",
+      "condition": "B",
+      "group": "Medium",
+      "country": "Estonia",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 221016,
+      "is_focus_slot": true,
+      "crop_box": {
+        "x0": 252,
+        "y0": 0,
+        "x1": 636,
+        "y1": 384
+      }
+    },
+    "C01": {
+      "sample_id": "C01",
+      "slot_id": "25:8",
+      "source_id": "Curacao/canvas_1629860095.jpg",
+      "condition": "C",
+      "group": "Tail",
+      "country": "Curacao",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 236357,
+      "is_focus_slot": true,
+      "crop_box": {
+        "x0": 45,
+        "y0": 278,
+        "x1": 429,
+        "y1": 662
+      }
+    },
+    "C02": {
+      "sample_id": "C02",
+      "slot_id": "97:2",
+      "source_id": "Serbia/canvas_1629864411.jpg",
+      "condition": "C",
+      "group": "Medium",
+      "country": "Serbia",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 365755,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 788,
+        "y0": 3,
+        "x1": 1172,
+        "y1": 387
+      }
+    },
+    "C03": {
+      "sample_id": "C03",
+      "slot_id": "60:0",
+      "source_id": "Lebanon/canvas_1629481913.jpg",
+      "condition": "C",
+      "group": "Tail",
+      "country": "Lebanon",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 148436,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 384,
+        "y1": 384
+      }
+    },
+    "C04": {
+      "sample_id": "C04",
+      "slot_id": "1:50",
+      "source_id": "Albania/canvas_1629838267.jpg",
+      "condition": "C",
+      "group": "Medium",
+      "country": "Albania",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 589581,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 62,
+        "y0": 254,
+        "x1": 446,
+        "y1": 638
+      }
+    },
+    "C05": {
+      "sample_id": "C05",
+      "slot_id": "80:3",
+      "source_id": "Northern Mariana Islands/canvas_1629702321.jpg",
+      "condition": "C",
+      "group": "Tail",
+      "country": "Northern Mariana Islands",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 308178,
+      "is_focus_slot": true,
+      "crop_box": {
+        "x0": 735,
+        "y0": 50,
+        "x1": 1119,
+        "y1": 434
+      }
+    },
+    "C06": {
+      "sample_id": "C06",
+      "slot_id": "90:25",
+      "source_id": "Puerto Rico/canvas_1630141942.jpg",
+      "condition": "C",
+      "group": "Medium",
+      "country": "Puerto Rico",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 171010,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 1152,
+        "y0": 0,
+        "x1": 1536,
+        "y1": 384
+      }
+    },
+    "C07": {
+      "sample_id": "C07",
+      "slot_id": "28:12",
+      "source_id": "Dominican Republic/canvas_1629425790.jpg",
+      "condition": "C",
+      "group": "Tail",
+      "country": "Dominican Republic",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 355272,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 37,
+        "y0": 0,
+        "x1": 421,
+        "y1": 384
+      }
+    },
+    "C08": {
+      "sample_id": "C08",
+      "slot_id": "30:6",
+      "source_id": "Egypt/canvas_1630068756.jpg",
+      "condition": "C",
+      "group": "Medium",
+      "country": "Egypt",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 257028,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 1152,
+        "y0": 0,
+        "x1": 1536,
+        "y1": 384
+      }
+    },
+    "C09": {
+      "sample_id": "C09",
+      "slot_id": "50:27",
+      "source_id": "Isle of Man/canvas_1629395310.jpg",
+      "condition": "C",
+      "group": "Tail",
+      "country": "Isle of Man",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 366708,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 506,
+        "y0": 278,
+        "x1": 890,
+        "y1": 662
+      }
+    },
+    "C10": {
+      "sample_id": "C10",
+      "slot_id": "58:35",
+      "source_id": "Laos/canvas_1629830200.jpg",
+      "condition": "C",
+      "group": "Medium",
+      "country": "Laos",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 157477,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 411,
+        "y0": 142,
+        "x1": 795,
+        "y1": 526
+      }
+    },
+    "D01": {
+      "sample_id": "D01",
+      "slot_id": "64:27",
+      "source_id": "Macao/canvas_1630102447.jpg",
+      "condition": "D",
+      "group": "Tail",
+      "country": "Macao",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 269354,
+      "is_focus_slot": true,
+      "crop_box": {
+        "x0": 830,
+        "y0": 163,
+        "x1": 1214,
+        "y1": 547
+      }
+    },
+    "D02": {
+      "sample_id": "D02",
+      "slot_id": "118:40",
+      "source_id": "United Arab Emirates/canvas_1630076546.jpg",
+      "condition": "D",
+      "group": "Medium",
+      "country": "United Arab Emirates",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 628753,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 75,
+        "y0": 278,
+        "x1": 459,
+        "y1": 662
+      }
+    },
+    "D03": {
+      "sample_id": "D03",
+      "slot_id": "13:19",
+      "source_id": "Bhutan/canvas_1629700023.jpg",
+      "condition": "D",
+      "group": "Tail",
+      "country": "Bhutan",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 94592,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 0,
+        "y0": 278,
+        "x1": 384,
+        "y1": 662
+      }
+    },
+    "D04": {
+      "sample_id": "D04",
+      "slot_id": "72:66",
+      "source_id": "Montenegro/canvas_1629478236.jpg",
+      "condition": "D",
+      "group": "Medium",
+      "country": "Montenegro",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 333013,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 384,
+        "y1": 384
+      }
+    },
+    "D05": {
+      "sample_id": "D05",
+      "slot_id": "123:0",
+      "source_id": "Vietnam/canvas_1629415556.jpg",
+      "condition": "D",
+      "group": "Tail",
+      "country": "Vietnam",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 286732,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 1152,
+        "y0": 54,
+        "x1": 1536,
+        "y1": 438
+      }
+    },
+    "D06": {
+      "sample_id": "D06",
+      "slot_id": "42:7",
+      "source_id": "Guatemala/canvas_1630001150.jpg",
+      "condition": "D",
+      "group": "Medium",
+      "country": "Guatemala",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 74057,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 598,
+        "y0": 0,
+        "x1": 982,
+        "y1": 384
+      }
+    },
+    "D07": {
+      "sample_id": "D07",
+      "slot_id": "82:8",
+      "source_id": "Pakistan/canvas_1630276360.jpg",
+      "condition": "D",
+      "group": "Tail",
+      "country": "Pakistan",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 520097,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 1152,
+        "y0": 0,
+        "x1": 1536,
+        "y1": 384
+      }
+    },
+    "D08": {
+      "sample_id": "D08",
+      "slot_id": "121:15",
+      "source_id": "Uruguay/canvas_1629503020.jpg",
+      "condition": "D",
+      "group": "Medium",
+      "country": "Uruguay",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 87776,
+      "is_focus_slot": true,
+      "crop_box": {
+        "x0": 498,
+        "y0": 89,
+        "x1": 882,
+        "y1": 473
+      }
+    },
+    "D09": {
+      "sample_id": "D09",
+      "slot_id": "41:21",
+      "source_id": "Guam/canvas_1630037703.jpg",
+      "condition": "D",
+      "group": "Tail",
+      "country": "Guam",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 208904,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 911,
+        "y0": 172,
+        "x1": 1295,
+        "y1": 556
+      }
+    },
+    "D10": {
+      "sample_id": "D10",
+      "slot_id": "29:16",
+      "source_id": "Ecuador/canvas_1630141714.jpg",
+      "condition": "D",
+      "group": "Medium",
+      "country": "Ecuador",
+      "width": 1536,
+      "height": 662,
+      "non_ui_px": 954196,
+      "unseg_px": 100490,
+      "is_focus_slot": false,
+      "crop_box": {
+        "x0": 1152,
+        "y0": 278,
+        "x1": 1536,
+        "y1": 662
+      }
+    }
+  },
+  "finalize": {
+    "e3_annotated_points": 480,
+    "e3_annotator_type": "agent_qualitative_visual_annotation_not_human_ground_truth",
+    "r42_f_copied_from_round11_0": 40,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 42
+  }
+}

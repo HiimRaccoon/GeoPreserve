@@ -1,0 +1,41 @@
+sample_id,condition,group,country,raw_gdino_pre_threshold_boxes,accepted_boxes_total,accepted_T1,accepted_T2,accepted_T3,accepted_scene,accepted_non_scene_total,unknown_non_scene_count,sam2_nonempty_masks,sam2_empty_masks,marking_road_surface_trimmed,t1_unknown_road_untrimmed,stage2_regions_total,stage2_too_small_regions,stage2_insufficient_controls,stage2_final_keep_regions,stage2_final_light_regions,stage2_final_inpaint_regions
+A01,A,Tail,Madagascar,NA,10,4,2,2,2,8,1,10,0,1,0,10,1,0,1,8,1
+A02,A,Medium,Kyrgyzstan,NA,21,6,11,1,3,18,1,21,0,3,0,16,4,0,2,10,4
+A03,A,Tail,Greenland,NA,4,1,0,1,2,2,1,4,0,0,1,6,0,0,0,0,6
+A04,A,Medium,Sri Lanka,NA,16,3,9,2,2,14,0,16,0,0,0,10,6,0,0,9,1
+A05,A,Tail,Luxembourg,NA,12,3,5,2,2,10,1,12,0,3,0,16,2,0,1,7,8
+A06,A,Medium,North Macedonia,NA,13,4,6,1,2,11,1,13,0,3,0,7,1,0,2,4,1
+A07,A,Tail,Jersey,NA,24,5,13,3,3,21,2,24,0,2,0,15,4,0,1,13,1
+A08,A,Medium,Costa Rica,NA,17,2,7,5,3,14,0,17,0,1,0,7,0,0,1,5,1
+A09,A,Tail,San Marino,NA,15,5,6,1,3,12,1,15,0,3,0,5,1,0,2,2,1
+A10,A,Medium,Mongolia,NA,9,4,1,2,2,7,2,9,0,0,2,12,0,0,6,2,4
+B01,B,Tail,Faroe Islands,NA,17,4,9,2,2,15,1,17,0,1,0,11,1,0,0,9,2
+B02,B,Medium,Palestine,NA,24,4,14,2,4,20,2,24,0,1,0,5,1,0,0,3,2
+B03,B,Tail,China,NA,9,3,2,2,2,7,1,9,0,1,0,9,0,0,1,7,1
+B04,B,Medium,Hong Kong,NA,27,4,13,7,3,24,1,27,0,3,0,12,2,0,2,5,5
+B05,B,Tail,American Samoa,NA,17,2,11,2,2,15,1,17,0,1,0,8,0,0,3,4,1
+B06,B,Medium,Reunion,NA,13,3,6,2,2,11,0,13,0,2,0,2,0,0,0,1,1
+B07,B,Tail,Andorra,NA,21,4,12,3,2,19,2,21,0,3,0,6,0,0,1,3,2
+B08,B,Medium,Slovenia,NA,6,3,1,0,2,4,1,6,0,3,0,1,0,0,0,0,1
+B09,B,Tail,Aland,NA,15,4,7,2,2,13,1,15,0,3,0,17,0,0,3,8,6
+B10,B,Medium,Estonia,NA,21,2,15,1,3,18,0,21,0,2,0,10,0,0,2,6,2
+C01,C,Tail,Curacao,NA,22,6,13,1,2,20,1,22,0,3,0,19,3,0,3,10,6
+C02,C,Medium,Serbia,NA,18,4,10,2,2,16,0,18,0,1,0,11,1,0,3,7,1
+C03,C,Tail,Lebanon,NA,28,4,19,3,2,26,2,28,0,2,0,9,0,0,3,5,1
+C04,C,Medium,Albania,NA,14,5,5,2,2,12,1,14,0,3,0,6,0,0,0,3,3
+C05,C,Tail,Northern Mariana Islands,NA,12,6,3,1,2,10,2,12,0,3,0,4,0,0,0,2,2
+C06,C,Medium,Puerto Rico,NA,10,5,3,0,2,8,2,10,0,4,0,2,0,0,0,1,1
+C07,C,Tail,Dominican Republic,NA,19,4,9,4,2,17,1,19,0,3,0,15,3,0,1,7,7
+C08,C,Medium,Egypt,NA,21,2,0,18,1,20,1,21,0,0,1,6,0,0,0,2,4
+C09,C,Tail,Isle of Man,NA,16,1,11,1,3,13,1,16,0,1,0,14,2,0,3,6,5
+C10,C,Medium,Laos,NA,25,2,11,10,2,23,1,25,0,2,0,9,1,0,2,6,1
+D01,D,Tail,Macao,NA,13,2,4,5,2,11,1,13,0,0,1,8,0,0,1,6,1
+D02,D,Medium,United Arab Emirates,NA,7,2,1,1,3,4,1,7,0,2,0,7,1,0,0,1,6
+D03,D,Tail,Bhutan,NA,13,6,3,2,2,11,2,13,0,3,0,3,0,0,0,1,2
+D04,D,Medium,Montenegro,NA,22,4,11,4,3,19,0,22,0,2,0,9,0,0,1,7,1
+D05,D,Tail,Vietnam,NA,32,2,21,7,2,30,0,32,0,2,0,7,0,0,1,3,3
+D06,D,Medium,Guatemala,NA,15,2,8,2,3,12,0,15,0,2,0,11,0,0,0,10,1
+D07,D,Tail,Pakistan,NA,2,0,0,1,1,1,0,2,0,0,0,6,0,0,1,0,5
+D08,D,Medium,Uruguay,NA,21,2,14,3,2,19,0,21,0,1,0,17,2,0,2,14,1
+D09,D,Tail,Guam,NA,24,4,15,3,2,22,3,24,0,0,1,11,1,0,3,4,4
+D10,D,Medium,Ecuador,NA,16,4,5,5,2,14,2,16,0,3,0,9,0,0,1,4,4

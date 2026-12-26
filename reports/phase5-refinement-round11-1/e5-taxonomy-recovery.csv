@@ -1,0 +1,41 @@
+sample_id,condition,group,country,K_hard_unknown_empty_px,s1_recov_px,s2_recov_px,s2_recov_frac_non_ui,t1_unknown_road_raw_px
+A01,A,Tail,Madagascar,0,0,0,0.0,0
+A02,A,Medium,Kyrgyzstan,0,0,0,0.0,1686
+A03,A,Tail,Greenland,0,0,0,0.0,54243
+A04,A,Medium,Sri Lanka,0,0,0,0.0,0
+A05,A,Tail,Luxembourg,0,0,0,0.0,932
+A06,A,Medium,North Macedonia,0,0,0,0.0,2726
+A07,A,Tail,Jersey,27844,0,27844,0.029180587636083152,0
+A08,A,Medium,Costa Rica,0,0,0,0.0,0
+A09,A,Tail,San Marino,0,0,0,0.0,9311
+A10,A,Medium,Mongolia,0,0,0,0.0,1465
+B01,B,Tail,Faroe Islands,0,0,0,0.0,9906
+B02,B,Medium,Palestine,265998,0,265998,0.27876662656309603,0
+B03,B,Tail,China,0,0,0,0.0,1036
+B04,B,Medium,Hong Kong,0,0,0,0.0,10925
+B05,B,Tail,American Samoa,0,0,0,0.0,28389
+B06,B,Medium,Reunion,0,0,0,0.0,0
+B07,B,Tail,Andorra,50862,0,50862,0.05330351416270871,3012
+B08,B,Medium,Slovenia,0,0,0,0.0,4820
+B09,B,Tail,Aland,0,0,0,0.0,3842
+B10,B,Medium,Estonia,0,0,0,0.0,0
+C01,C,Tail,Curacao,0,0,0,0.0,372
+C02,C,Medium,Serbia,0,0,0,0.0,0
+C03,C,Tail,Lebanon,254718,0,254718,0.26694515592184415,0
+C04,C,Medium,Albania,0,0,0,0.0,852
+C05,C,Tail,Northern Mariana Islands,0,0,0,0.0,22379
+C06,C,Medium,Puerto Rico,0,0,0,0.0,15791
+C07,C,Tail,Dominican Republic,0,0,0,0.0,6523
+C08,C,Medium,Egypt,0,0,0,0.0,34306
+C09,C,Tail,Isle of Man,0,0,0,0.0,1020
+C10,C,Medium,Laos,0,0,0,0.0,3979
+D01,D,Tail,Macao,0,0,0,0.0,167221
+D02,D,Medium,United Arab Emirates,0,0,0,0.0,393
+D03,D,Tail,Bhutan,30850,0,30850,0.03233088380165081,0
+D04,D,Medium,Montenegro,0,0,0,0.0,0
+D05,D,Tail,Vietnam,0,0,0,0.0,0
+D06,D,Medium,Guatemala,0,0,0,0.0,0
+D07,D,Tail,Pakistan,0,0,0,0.0,0
+D08,D,Medium,Uruguay,0,0,0,0.0,0
+D09,D,Tail,Guam,24420,0,24420,0.02559222633505066,34945
+D10,D,Medium,Ecuador,0,0,0,0.0,9234

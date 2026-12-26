@@ -1,0 +1,41 @@
+sample_id,condition,group,country,reviewer_type,inspected_e3_12pt_sheet,inspected_e4_focus_1to1_crop,unseg_frac_non_ui_pct,dominant_unseg_visual_classes,s2_compound_gain_pct,s5_cons_potential_gain_pct,holes_sam2_miss_vs_prot,untrimmed_t1_unknown_road,primary_stage1_diagnosis
+A01,A,Tail,Madagascar,agent_qualitative_review_not_human_eval,True,False,15.47,tree_vegetation (55%); mountain_rock_soil (33%),0.0,10.33,75/4,0,fragmented_mask_holes_and_marking_speckles
+A02,A,Medium,Kyrgyzstan,agent_qualitative_review_not_human_eval,True,False,35.63,mountain_rock_soil (44%); wall_fence (33%),0.0,8.15,36/7,0,mixed_editable_miss_and_out_of_taxonomy_bg
+A03,A,Tail,Greenland,agent_qualitative_review_not_human_eval,True,False,62.53,mountain_rock_soil (78%); other_ambiguous (22%),0.0,0.04,0/1,1,legitimate_mountain_rock_terrain_plus_untrimmed_t1_unknown_road
+A04,A,Medium,Sri Lanka,agent_qualitative_review_not_human_eval,True,False,13.1,grass_field (64%); mountain_rock_soil (24%),0.0,1.56,0/0,0,low_unseg_or_semantic_policy_dominated
+A05,A,Tail,Luxembourg,agent_qualitative_review_not_human_eval,True,False,7.34,grass_field (67%); mountain_rock_soil (33%),0.0,0.05,3/17,0,fragmented_mask_holes_and_marking_speckles
+A06,A,Medium,North Macedonia,agent_qualitative_review_not_human_eval,True,False,47.38,tree_vegetation (55%); grass_field (22%),0.0,31.83,66/0,0,severe_gdino_miss_on_editable_objects
+A07,A,Tail,Jersey,agent_qualitative_review_not_human_eval,True,False,25.07,wall_fence (33%); tree_vegetation (22%),2.92,11.68,5/11,0,mixed_editable_miss_and_out_of_taxonomy_bg
+A08,A,Medium,Costa Rica,agent_qualitative_review_not_human_eval,True,False,35.49,tree_vegetation (44%); building_house_storefront (22%),0.0,27.58,4/10,0,severe_gdino_miss_on_editable_objects
+A09,A,Tail,San Marino,agent_qualitative_review_not_human_eval,True,False,65.09,tree_vegetation (56%); sidewalk_pavement (33%),0.0,57.86,5/4,0,severe_gdino_miss_on_editable_objects
+A10,A,Medium,Mongolia,agent_qualitative_review_not_human_eval,True,False,2.43,other_ambiguous (48%); mountain_rock_soil (43%),0.0,0.22,0/2,2,low_unseg_or_semantic_policy_dominated
+B01,B,Tail,Faroe Islands,agent_qualitative_review_not_human_eval,True,False,40.76,grass_field (55%); wall_fence (33%),0.0,4.62,2/5,0,mixed_editable_miss_and_out_of_taxonomy_bg
+B02,B,Medium,Palestine,agent_qualitative_review_not_human_eval,True,True,22.52,wall_fence (43%); tree_vegetation (21%),27.88,35.7,10/8,0,compound_unknown_building_house_plus_polka_dot_t1
+B03,B,Tail,China,agent_qualitative_review_not_human_eval,True,False,41.64,indoor_surface (89%); other_ambiguous (11%),0.0,0.24,192/1,0,legitimate_covered_indoor_scene
+B04,B,Medium,Hong Kong,agent_qualitative_review_not_human_eval,True,True,38.2,other_ambiguous (44%); wall_fence (33%),0.0,4.48,27/4,0,mixed_editable_miss_and_out_of_taxonomy_bg
+B05,B,Tail,American Samoa,agent_qualitative_review_not_human_eval,True,False,41.11,sidewalk_pavement (44%); tree_vegetation (33%),0.0,31.86,2/27,0,severe_gdino_miss_on_editable_objects
+B06,B,Medium,Reunion,agent_qualitative_review_not_human_eval,True,True,74.37,building_house_storefront (89%); sky_cloud (11%),0.0,74.37,13/3,0,severe_gdino_miss_on_editable_objects
+B07,B,Tail,Andorra,agent_qualitative_review_not_human_eval,True,False,60.66,building_house_storefront (55%); sidewalk_pavement (22%),5.33,59.19,2/9,0,severe_gdino_miss_on_editable_objects
+B08,B,Medium,Slovenia,agent_qualitative_review_not_human_eval,True,True,87.91,tree_vegetation (89%); mountain_rock_soil (11%),0.0,78.14,0/0,0,severe_gdino_miss_on_editable_objects
+B09,B,Tail,Aland,agent_qualitative_review_not_human_eval,True,True,30.94,tree_vegetation (44%); grass_field (33%),0.0,20.71,13/8,0,mixed_editable_miss_and_out_of_taxonomy_bg
+B10,B,Medium,Estonia,agent_qualitative_review_not_human_eval,True,True,23.16,sidewalk_pavement (54%); tree_vegetation (24%),0.0,18.18,19/6,0,low_unseg_or_semantic_policy_dominated
+C01,C,Tail,Curacao,agent_qualitative_review_not_human_eval,True,True,24.77,mountain_rock_soil (44%); wall_fence (33%),0.0,0.16,1/3,0,low_unseg_or_semantic_policy_dominated
+C02,C,Medium,Serbia,agent_qualitative_review_not_human_eval,True,False,38.33,grass_field (44%); wall_fence (22%),0.0,12.84,3/2,0,mixed_editable_miss_and_out_of_taxonomy_bg
+C03,C,Tail,Lebanon,agent_qualitative_review_not_human_eval,True,False,15.56,building_house_storefront (57%); tree_vegetation (30%),26.69,42.25,183/28,0,compound_unknown_building_house_plus_polka_dot_t1
+C04,C,Medium,Albania,agent_qualitative_review_not_human_eval,True,False,61.79,mountain_rock_soil (100%),0.0,0.08,8/4,0,legitimate_mountain_rock_terrain
+C05,C,Tail,Northern Mariana Islands,agent_qualitative_review_not_human_eval,True,True,32.3,tree_vegetation (44%); mountain_rock_soil (22%),0.0,17.69,15/38,0,mixed_editable_miss_and_out_of_taxonomy_bg
+C06,C,Medium,Puerto Rico,agent_qualitative_review_not_human_eval,True,False,17.92,mountain_rock_soil (66%); tree_vegetation (33%),0.0,5.9,0/3,0,low_unseg_or_semantic_policy_dominated
+C07,C,Tail,Dominican Republic,agent_qualitative_review_not_human_eval,True,False,37.23,building_house_storefront (54%); sky_cloud (12%),0.0,32.69,30/2,0,severe_gdino_miss_on_editable_objects
+C08,C,Medium,Egypt,agent_qualitative_review_not_human_eval,True,False,26.94,other_ambiguous (54%); vehicle_person (25%),0.0,2.89,0/1,1,landmark_sphinx_and_tourist_crowd_keep
+C09,C,Tail,Isle of Man,agent_qualitative_review_not_human_eval,True,False,38.43,wall_fence (44%); tree_vegetation (44%),0.0,21.39,25/10,0,mixed_editable_miss_and_out_of_taxonomy_bg
+C10,C,Medium,Laos,agent_qualitative_review_not_human_eval,True,False,16.5,tree_vegetation (53%); vehicle_person (24%),0.0,12.56,18/6,0,low_unseg_or_semantic_policy_dominated
+D01,D,Tail,Macao,agent_qualitative_review_not_human_eval,True,True,28.23,building_house_storefront (34%); sidewalk_pavement (33%),0.0,21.99,117/1,1,untrimmed_t1_unknown_road_locks_entire_road_plus_sidewalk_miss
+D02,D,Medium,United Arab Emirates,agent_qualitative_review_not_human_eval,True,False,65.89,indoor_surface (55%); wall_fence (33%),0.0,7.33,21/1,0,legitimate_covered_indoor_scene
+D03,D,Tail,Bhutan,agent_qualitative_review_not_human_eval,True,False,9.91,mountain_rock_soil (76%); sky_cloud (21%),3.23,5.66,0/2,0,legitimate_mountain_rock_terrain
+D04,D,Medium,Montenegro,agent_qualitative_review_not_human_eval,True,False,34.9,sidewalk_pavement (44%); building_house_storefront (33%),0.0,30.87,17/2,0,severe_gdino_miss_on_editable_objects
+D05,D,Tail,Vietnam,agent_qualitative_review_not_human_eval,True,False,30.05,other_ambiguous (43%); building_house_storefront (32%),0.0,16.82,7/3,0,mixed_editable_miss_and_out_of_taxonomy_bg
+D06,D,Medium,Guatemala,agent_qualitative_review_not_human_eval,True,False,7.76,tree_vegetation (50%); building_house_storefront (30%),0.0,6.99,27/6,0,fragmented_mask_holes_and_marking_speckles
+D07,D,Tail,Pakistan,agent_qualitative_review_not_human_eval,True,False,54.51,other_ambiguous (44%); tree_vegetation (22%),0.0,12.18,0/1,0,cultural_cemetery_fort_and_scrub
+D08,D,Medium,Uruguay,agent_qualitative_review_not_human_eval,True,True,9.2,sidewalk_pavement (52%); building_house_storefront (25%),0.0,7.14,57/6,0,fragmented_mask_holes_and_marking_speckles
+D09,D,Tail,Guam,agent_qualitative_review_not_human_eval,True,False,21.89,road_asphalt (43%); sidewalk_pavement (32%),2.56,21.9,57/2,1,fragmented_mask_holes_and_marking_speckles
+D10,D,Medium,Ecuador,agent_qualitative_review_not_human_eval,True,False,10.53,grass_field (56%); tree_vegetation (32%),0.0,4.55,0/12,0,fragmented_mask_holes_and_marking_speckles
