@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>GeoCERA Round 11.0 — Soft Keep Feasibility & Counterfactual Photometric Audit</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: #0f1218; color: #e8ecf2; }
+  header { padding: 14px 22px; background: #171c26; border-bottom: 1px solid #2a3242; }
+  h1 { margin: 0 0 6px; font-size: 1.25rem; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:0.78rem; background:#8e2424; color:#fff; font-weight:600; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 22px; background:#141923; border-bottom:1px solid #262e3d; }
+  select, button, input[type=range] { background:#1f2636; color:#e8ecf2; border:1px solid #364156; border-radius:6px; padding:6px 10px; font-size:0.88rem; }
+  .main { padding:16px 22px; max-width:1620px; margin:0 auto; }
+  .stats { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:14px; font-size:0.86rem; }
+  .pill { background:#1a2130; border:1px solid #2e384d; padding:6px 12px; border-radius:6px; }
+  .slider-wrap { position:relative; overflow:auto; border:1px solid #303a4f; border-radius:8px; background:#090b10; }
+  .slider-box { position:relative; display:inline-block; width:100%; }
+  .slider-box.zoom11 { width:1536px; }
+  .slider-box img { display:block; width:100%; height:auto; user-select:none; }
+  .slider-top { position:absolute; top:0; left:0; height:100%; overflow:hidden; border-right:2px solid #f39c12; }
+  .slider-top img { width:100%; max-width:none; }
+  .grid-maps { display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:12px; margin-top:16px; }
+  .card { background:#161b26; border:1px solid #2a3347; border-radius:8px; padding:10px; }
+  .card h3 { margin:0 0 8px; font-size:0.9rem; color:#9ec5fe; }
+  .card img { width:100%; border-radius:4px; display:block; }
+  .figs { display:grid; grid-template-columns:repeat(auto-fit, minmax(560px, 1fr)); gap:14px; margin-top:20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>GeoCERA Phase 5 Round 11.0 — Soft Keep Feasibility & Counterfactual Photometric Evidence Audit (40 Slots)</h1>
+  <span class="badge">DIAGNOSTIC PROBES ONLY — NOT OFFICIAL OUTPUT · R4.2 REMAINS OFFICIAL BASELINE · HARD KEEP UNCHANGED</span>
+</header>
+<div class="controls">
+  <label>Slot: <select id="slotSel"></select></label>
+  <label>Left (Before):
+    <select id="leftSel">
+      <option value="orig_X.jpg">Original X</option>
+      <option value="exp_T.jpg">Exposure T</option>
+      <option value="r42_F.jpg" selected>R4.2 F (Baseline)</option>
+      <option value="e1_k_decomp.jpg">E1 K Decomposition</option>
+      <option value="e3_edges_overlay.jpg">E3 CCR/Shadow Edges</option>
+    </select>
+  </label>
+  <label>Right (After / Diagnostic):
+    <select id="rightSel">
+      <option value="e2_probe_m10.jpg">E2 Diagnostic -1.0 EV</option>
+      <option value="e2_probe_m05.jpg">E2 Diagnostic -0.5 EV</option>
+      <option value="e2_probe_p05.jpg">E2 Diagnostic +0.5 EV</option>
+      <option value="e2_probe_p10.jpg">E2 Diagnostic +1.0 EV</option>
+      <option value="e4_phys_rho05.jpg">E4 Physical ρ=0.5 (if eligible)</option>
+      <option value="e4_phys_rho00.jpg">E4 Physical ρ=0.0 (if eligible)</option>
+      <option value="e4_light_only.jpg">E4 Light-only h_i (if eligible)</option>
+      <option value="e4_unif_matched.jpg">E4 Uniform Matched (if eligible)</option>
+      <option value="e1_k_decomp.jpg" selected>E1 K Decomposition Overlay</option>
+    </select>
+  </label>
+  <label>Split: <input id="splitRange" type="range" min="0" max="100" value="50" /></label>
+  <button id="zoomBtn" type="button">Toggle 1:1 Native (1536×662)</button>
+</div>
+<div class="main">
+  <div id="statsBar" class="stats"></div>
+  <div class="slider-wrap">
+    <div id="sliderBox" class="slider-box">
+      <img id="imgRight" src="" alt="Right layer" />
+      <div id="sliderTop" class="slider-top" style="width:50%;">
+        <img id="imgLeft" src="" alt="Left layer" />
+      </div>
+    </div>
+  </div>
+  <div class="grid-maps">
+    <div class="card"><h3>E1 — K Decomposition (Red=K_hard, Purple=K_sem, Orange=K_cand, Blue=L, Green=R)</h3><img id="mE1" src="" /></div>
+    <div class="card"><h3>E2 — Stage 2 Blur Evidence u_blur (Fixed Scale [0, 3.0])</h3><img id="mBlur" src="" /></div>
+    <div class="card"><h3>E2 — Worst-Case Photometric Evidence u_photo (F, P2, Fixed Scale [0, 3.0])</h3><img id="mPhoto" src="" /></div>
+    <div class="card"><h3>E3 — PIE-Net CCR vs Luminance (Cyan=Chromatic Shadow, Yellow=Achromatic, Red=Material)</h3><img id="mE3" src="" /></div>
+    <div class="card"><h3>E3 — PIE-Net CCR Magnitude Map (Fixed Scale [0, 0.5])</h3><img id="mCCR" src="" /></div>
+    <div class="card"><h3>Native 1:1 Crop Comparison (384×384 Strip)</h3><img id="mCrop" src="" /></div>
+  </div>
+  <h2 style="margin-top:24px;">Aggregate Scientific Figures (40 Slots)</h2>
+  <div class="figs">
+    <div class="card"><h3>Fig 1 — K Decomposition Across A/B/C/D</h3><img src="figures/fig1_k_decomposition_by_condition.png" /></div>
+    <div class="card"><h3>Fig 2 — Blur vs Photometric Evidence (4 Quadrants)</h3><img src="figures/fig2_blur_vs_photo_quadrants.png" /></div>
+    <div class="card"><h3>Fig 3 — Photometric Dose-Response Curves</h3><img src="figures/fig3_photometric_dose_response.png" /></div>
+    <div class="card"><h3>Fig 4 — Soft Keep Coverage by Semantic Class</h3><img src="figures/fig4_soft_keep_coverage_by_class.png" /></div>
+    <div class="card"><h3>Fig 5 — X vs F & P2 vs P3 Sensitivity</h3><img src="figures/fig5_x_vs_f_and_p2_vs_p3_sensitivity.png" /></div>
+    <div class="card"><h3>Fig 6 — Shadow Coverage & Material-Edge Preservation</h3><img src="figures/fig6_shadow_coverage_and_edge_preservation.png" /></div>
+    <div class="card"><h3>Fig 7 — Illumination vs Geographic Preservation Trade-Off</h3><img src="figures/fig7_illumination_vs_geo_tradeoff.png" /></div>
+  </div>
+</div>
+<script>
+const SLOTS = [{"sid": "A01", "cond": "A", "group": "Tail", "country": "Madagascar", "rep_region": "r0004:1:2 (tree)", "e4_eligible": false, "k_hard_nui": 26.6, "k_sem_nui": 0.0, "k_cand_nui": 9.6, "shadow_edge_pct": 1.22, "e4_gap_red": null, "e4_dino": null}, {"sid": "A02", "cond": "A", "group": "Medium", "country": "Kyrgyzstan", "rep_region": "r0002 (road)", "e4_eligible": false, "k_hard_nui": 43.7, "k_sem_nui": 0.0, "k_cand_nui": 11.7, "shadow_edge_pct": 0.07, "e4_gap_red": null, "e4_dino": null}, {"sid": "A03", "cond": "A", "group": "Tail", "country": "Greenland", "rep_region": "r0000:1:0 (sky)", "e4_eligible": false, "k_hard_nui": 75.0, "k_sem_nui": 0.0, "k_cand_nui": 0.0, "shadow_edge_pct": 0.29, "e4_gap_red": null, "e4_dino": null}, {"sid": "A04", "cond": "A", "group": "Medium", "country": "Sri Lanka", "rep_region": "r0006 (cloud)", "e4_eligible": false, "k_hard_nui": 32.8, "k_sem_nui": 46.6, "k_cand_nui": 0.0, "shadow_edge_pct": 0.12, "e4_gap_red": null, "e4_dino": null}, {"sid": "A05", "cond": "A", "group": "Tail", "country": "Luxembourg", "rep_region": "r0009 (vegetation)", "e4_eligible": false, "k_hard_nui": 14.3, "k_sem_nui": 11.6, "k_cand_nui": 23.1, "shadow_edge_pct": 0.03, "e4_gap_red": null, "e4_dino": null}, {"sid": "A06", "cond": "A", "group": "Medium", "country": "North Macedonia", "rep_region": "r0002 (house)", "e4_eligible": true, "k_hard_nui": 55.5, "k_sem_nui": 0.0, "k_cand_nui": 2.1, "shadow_edge_pct": 0.44, "e4_gap_red": 0.158, "e4_dino": 0.9983}, {"sid": "A07", "cond": "A", "group": "Tail", "country": "Jersey", "rep_region": "r0007:0:0 (house)", "e4_eligible": true, "k_hard_nui": 40.0, "k_sem_nui": 0.0, "k_cand_nui": 11.8, "shadow_edge_pct": 0.63, "e4_gap_red": 0.34, "e4_dino": 0.9964}, {"sid": "A08", "cond": "A", "group": "Medium", "country": "Costa Rica", "rep_region": "r0013 (tree)", "e4_eligible": false, "k_hard_nui": 57.0, "k_sem_nui": 0.0, "k_cand_nui": 3.3, "shadow_edge_pct": 0.43, "e4_gap_red": null, "e4_dino": null}, {"sid": "A09", "cond": "A", "group": "Tail", "country": "San Marino", "rep_region": "r0006 (tree)", "e4_eligible": false, "k_hard_nui": 74.8, "k_sem_nui": 0.0, "k_cand_nui": 5.4, "shadow_edge_pct": 0.93, "e4_gap_red": null, "e4_dino": null}, {"sid": "A10", "cond": "A", "group": "Medium", "country": "Mongolia", "rep_region": "r0002:0:0 (cloud)", "e4_eligible": false, "k_hard_nui": 9.2, "k_sem_nui": 53.8, "k_cand_nui": 0.0, "shadow_edge_pct": 0.01, "e4_gap_red": null, "e4_dino": null}, {"sid": "B01", "cond": "B", "group": "Tail", "country": "Faroe Islands", "rep_region": "r0006 (house)", "e4_eligible": true, "k_hard_nui": 50.2, "k_sem_nui": 0.0, "k_cand_nui": 0.0, "shadow_edge_pct": 0.66, "e4_gap_red": 0.842, "e4_dino": 0.9999}, {"sid": "B02", "cond": "B", "group": "Medium", "country": "Palestine", "rep_region": "r0015 (tree)", "e4_eligible": false, "k_hard_nui": 84.2, "k_sem_nui": 0.0, "k_cand_nui": 0.0, "shadow_edge_pct": 0.47, "e4_gap_red": null, "e4_dino": null}, {"sid": "B03", "cond": "B", "group": "Tail", "country": "China", "rep_region": "r0002 (sky)", "e4_eligible": false, "k_hard_nui": 49.1, "k_sem_nui": 0.0, "k_cand_nui": 0.0, "shadow_edge_pct": 1.15, "e4_gap_red": null, "e4_dino": null}, {"sid": "B04", "cond": "B", "group": "Medium", "country": "Hong Kong", "rep_region": "r0017 (tree)", "e4_eligible": false, "k_hard_nui": 50.2, "k_sem_nui": 0.0, "k_cand_nui": 0.9, "shadow_edge_pct": 0.5, "e4_gap_red": null, "e4_dino": null}, {"sid": "B05", "cond": "B", "group": "Tail", "country": "American Samoa", "rep_region": "r0002 (house)", "e4_eligible": true, "k_hard_nui": 56.5, "k_sem_nui": 13.3, "k_cand_nui": 6.2, "shadow_edge_pct": 0.61, "e4_gap_red": 0.236, "e4_dino": 0.9966}, {"sid": "B06", "cond": "B", "group": "Medium", "country": "Reunion", "rep_region": "r0002 (sky)", "e4_eligible": false, "k_hard_nui": 90.7, "k_sem_nui": 0.0, "k_cand_nui": 0.0, "shadow_edge_pct": 0.66, "e4_gap_red": null, "e4_dino": null}, {"sid": "B07", "cond": "B", "group": "Tail", "country": "Andorra", "rep_region": "r0004 (tree)", "e4_eligible": true, "k_hard_nui": 77.4, "k_sem_nui": 2.4, "k_cand_nui": 0.4, "shadow_edge_pct": 0.85, "e4_gap_red": 0.49, "e4_dino": 0.9991}, {"sid": "B08", "cond": "B", "group": "Medium", "country": "Slovenia", "rep_region": "r0002 (road)", "e4_eligible": false, "k_hard_nui": 96.4, "k_sem_nui": 0.0, "k_cand_nui": 0.0, "shadow_edge_pct": 1.12, "e4_gap_red": null, "e4_dino": null}, {"sid": "B09", "cond": "B", "group": "Tail", "country": "Aland", "rep_region": "r0002 (tree)", "e4_eligible": false, "k_hard_nui": 39.6, "k_sem_nui": 0.0, "k_cand_nui": 1.5, "shadow_edge_pct": 0.17, "e4_gap_red": null, "e4_dino": null}, {"sid": "B10", "cond": "B", "group": "Medium", "country": "Estonia", "rep_region": "r0003 (house)", "e4_eligible": true, "k_hard_nui": 37.8, "k_sem_nui": 0.0, "k_cand_nui": 22.7, "shadow_edge_pct": 0.68, "e4_gap_red": 0.639, "e4_dino": 0.9896}, {"sid": "C01", "cond": "C", "group": "Tail", "country": "Curacao", "rep_region": "r0005 (road)", "e4_eligible": false, "k_hard_nui": 32.4, "k_sem_nui": 0.0, "k_cand_nui": 16.4, "shadow_edge_pct": 0.05, "e4_gap_red": null, "e4_dino": null}, {"sid": "C02", "cond": "C", "group": "Medium", "country": "Serbia", "rep_region": "r0008 (house)", "e4_eligible": true, "k_hard_nui": 46.7, "k_sem_nui": 0.0, "k_cand_nui": 3.2, "shadow_edge_pct": 0.33, "e4_gap_red": 0.369, "e4_dino": 0.9816}, {"sid": "C03", "cond": "C", "group": "Tail", "country": "Lebanon", "rep_region": "r0014 (house)", "e4_eligible": false, "k_hard_nui": 66.7, "k_sem_nui": 0.0, "k_cand_nui": 2.2, "shadow_edge_pct": 0.4, "e4_gap_red": null, "e4_dino": null}, {"sid": "C04", "cond": "C", "group": "Medium", "country": "Albania", "rep_region": "r0000 (sky)", "e4_eligible": false, "k_hard_nui": 69.1, "k_sem_nui": 8.1, "k_cand_nui": 0.0, "shadow_edge_pct": 0.76, "e4_gap_red": null, "e4_dino": null}, {"sid": "C05", "cond": "C", "group": "Tail", "country": "Northern Mariana Islands", "rep_region": "r0003 (sky)", "e4_eligible": false, "k_hard_nui": 52.5, "k_sem_nui": 0.0, "k_cand_nui": 0.0, "shadow_edge_pct": 0.69, "e4_gap_red": null, "e4_dino": null}, {"sid": "C06", "cond": "C", "group": "Medium", "country": "Puerto Rico", "rep_region": "r0005 (tree)", "e4_eligible": false, "k_hard_nui": 27.5, "k_sem_nui": 46.1, "k_cand_nui": 0.0, "shadow_edge_pct": 1.76, "e4_gap_red": null, "e4_dino": null}, {"sid": "C07", "cond": "C", "group": "Tail", "country": "Dominican Republic", "rep_region": "r0010 (tree)", "e4_eligible": true, "k_hard_nui": 48.6, "k_sem_nui": 0.0, "k_cand_nui": 2.0, "shadow_edge_pct": 0.2, "e4_gap_red": 0.533, "e4_dino": 0.9989}, {"sid": "C08", "cond": "C", "group": "Medium", "country": "Egypt", "rep_region": "r0000:0:2 (sky)", "e4_eligible": false, "k_hard_nui": 64.6, "k_sem_nui": 0.0, "k_cand_nui": 0.0, "shadow_edge_pct": 0.03, "e4_gap_red": null, "e4_dino": null}, {"sid": "C09", "cond": "C", "group": "Tail", "country": "Isle of Man", "rep_region": "r0003 (house)", "e4_eligible": true, "k_hard_nui": 46.2, "k_sem_nui": 0.0, "k_cand_nui": 2.3, "shadow_edge_pct": 0.05, "e4_gap_red": 0.189, "e4_dino": 0.9982}, {"sid": "C10", "cond": "C", "group": "Medium", "country": "Laos", "rep_region": "r0021 (road)", "e4_eligible": true, "k_hard_nui": 41.1, "k_sem_nui": 0.0, "k_cand_nui": 19.3, "shadow_edge_pct": 0.24, "e4_gap_red": 0.728, "e4_dino": 0.9955}, {"sid": "D01", "cond": "D", "group": "Tail", "country": "Macao", "rep_region": "r0010 (house)", "e4_eligible": true, "k_hard_nui": 53.5, "k_sem_nui": 0.0, "k_cand_nui": 2.1, "shadow_edge_pct": 0.26, "e4_gap_red": 0.775, "e4_dino": 0.9898}, {"sid": "D02", "cond": "D", "group": "Medium", "country": "United Arab Emirates", "rep_region": "r0003:1:1 (road)", "e4_eligible": false, "k_hard_nui": 72.8, "k_sem_nui": 0.0, "k_cand_nui": 0.0, "shadow_edge_pct": 0.29, "e4_gap_red": null, "e4_dino": null}, {"sid": "D03", "cond": "D", "group": "Tail", "country": "Bhutan", "rep_region": "r0003 (road)", "e4_eligible": false, "k_hard_nui": 25.0, "k_sem_nui": 63.2, "k_cand_nui": 0.0, "shadow_edge_pct": 0.9, "e4_gap_red": null, "e4_dino": null}, {"sid": "D04", "cond": "D", "group": "Medium", "country": "Montenegro", "rep_region": "r0011 (tree)", "e4_eligible": true, "k_hard_nui": 46.7, "k_sem_nui": 0.0, "k_cand_nui": 0.5, "shadow_edge_pct": 0.58, "e4_gap_red": 0.189, "e4_dino": 0.9999}, {"sid": "D05", "cond": "D", "group": "Tail", "country": "Vietnam", "rep_region": "r0025 (tree)", "e4_eligible": false, "k_hard_nui": 50.2, "k_sem_nui": 0.0, "k_cand_nui": 5.1, "shadow_edge_pct": 0.35, "e4_gap_red": null, "e4_dino": null}, {"sid": "D06", "cond": "D", "group": "Medium", "country": "Guatemala", "rep_region": "r0007 (house)", "e4_eligible": true, "k_hard_nui": 20.1, "k_sem_nui": 4.1, "k_cand_nui": 0.0, "shadow_edge_pct": 0.35, "e4_gap_red": 0.209, "e4_dino": 0.9992}, {"sid": "D07", "cond": "D", "group": "Tail", "country": "Pakistan", "rep_region": "r0000:1:0 (sky)", "e4_eligible": false, "k_hard_nui": 61.1, "k_sem_nui": 0.0, "k_cand_nui": 0.0, "shadow_edge_pct": 0.23, "e4_gap_red": null, "e4_dino": null}, {"sid": "D08", "cond": "D", "group": "Medium", "country": "Uruguay", "rep_region": "r0006 (tree)", "e4_eligible": true, "k_hard_nui": 17.9, "k_sem_nui": 0.0, "k_cand_nui": 8.0, "shadow_edge_pct": 0.09, "e4_gap_red": 0.394, "e4_dino": 0.9937}, {"sid": "D09", "cond": "D", "group": "Tail", "country": "Guam", "rep_region": "r0001 (tree)", "e4_eligible": true, "k_hard_nui": 45.3, "k_sem_nui": 0.0, "k_cand_nui": 5.4, "shadow_edge_pct": 0.48, "e4_gap_red": 0.429, "e4_dino": 0.9999}, {"sid": "D10", "cond": "D", "group": "Medium", "country": "Ecuador", "rep_region": "r0002 (road)", "e4_eligible": false, "k_hard_nui": 23.6, "k_sem_nui": 47.9, "k_cand_nui": 12.3, "shadow_edge_pct": 0.22, "e4_gap_red": null, "e4_dino": null}];
+const slotSel = document.getElementById('slotSel');
+const leftSel = document.getElementById('leftSel');
+const rightSel = document.getElementById('rightSel');
+const splitRange = document.getElementById('splitRange');
+const sliderTop = document.getElementById('sliderTop');
+const sliderBox = document.getElementById('sliderBox');
+const imgLeft = document.getElementById('imgLeft');
+const imgRight = document.getElementById('imgRight');
+
+SLOTS.forEach((s, i) => {
+  const o = document.createElement('option');
+  o.value = i;
+  o.textContent = `${s.sid} (${s.country} | ${s.cond} | K_cand=${s.k_cand_nui}%${s.e4_eligible ? ' | E4✓' : ''})`;
+  slotSel.appendChild(o);
+});
+
+function syncWidth() {
+  imgLeft.style.width = sliderBox.clientWidth + 'px';
+}
+
+function render() {
+  const s = SLOTS[Number(slotSel.value)];
+  const base = `viz/${s.sid}/`;
+  let rFile = rightSel.value;
+  if (!s.e4_eligible && rFile.startsWith('e4_')) {
+    rFile = 'e2_probe_m10.jpg';
+  }
+  imgLeft.src = base + leftSel.value;
+  imgRight.src = base + rFile;
+  document.getElementById('mE1').src = base + 'e1_k_decomp.jpg';
+  document.getElementById('mBlur').src = base + 'e2_blur_map.jpg';
+  document.getElementById('mPhoto').src = base + 'e2_photo_map.jpg';
+  document.getElementById('mE3').src = base + 'e3_edges_overlay.jpg';
+  document.getElementById('mCCR').src = base + 'e3_ccr_map.jpg';
+  document.getElementById('mCrop').src = base + 'crop_1to1.jpg';
+  document.getElementById('statsBar').innerHTML =
+    `<span class="pill"><b>${s.sid}</b> (${s.country}, ${s.group}, Cond ${s.cond})</span>` +
+    `<span class="pill">K_hard: <b>${s.k_hard_nui}%</b> | K_sem: <b>${s.k_sem_nui}%</b> | K_cand: <b>${s.k_cand_nui}%</b></span>` +
+    `<span class="pill">Rep Probe Region: <b>${s.rep_region}</b></span>` +
+    `<span class="pill">E3 Shadow Edges: <b>${s.shadow_edge_pct}%</b></span>` +
+    `<span class="pill">E4 Paired Relighting: <b>${s.e4_eligible ? 'ELIGIBLE (ΔGap=' + s.e4_gap_red + ' EV, DINO=' + s.e4_dino + ')' : 'NA (Identity)'}</b></span>`;
+  setTimeout(syncWidth, 60);
+}
+
+splitRange.addEventListener('input', () => {
+  sliderTop.style.width = splitRange.value + '%';
+  syncWidth();
+});
+document.getElementById('zoomBtn').addEventListener('click', () => {
+  sliderBox.classList.toggle('zoom11');
+  syncWidth();
+});
+slotSel.addEventListener('change', render);
+leftSel.addEventListener('change', render);
+rightSel.addEventListener('change', render);
+window.addEventListener('resize', syncWidth);
+render();
+</script>
+</body>
+</html>

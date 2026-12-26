@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-0-soft-keep-feasibility",
+  "algorithm_version": "round11-0-v1",
+  "parent_round10_2_commit": "931a79efbb379307ca597f28eac078c7c7b6a0f9",
+  "protocol_note": "Locked BEFORE full matrix execution. Feasibility & diagnostic counterfactual audit on 40 locked B3 slots (A01-D10). Does NOT modify core pipeline, R4.2 baseline, Hard Keep, or official synthetic pools. StreetCLIP strictly uses P2 (primary) and P3 (sensitivity); P0 center crop is forbidden.",
+  "root_seed": 42,
+  "sample_manifest": "reports/phase5-qualitative-b3/sample.jsonl",
+  "r42_parity_csv": "reports/phase5-r42-integration/parity-per-slot.csv",
+  "conditions": ["A", "B", "C", "D"],
+  "slots_by_condition": {
+    "A": ["A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08", "A09", "A10"],
+    "B": ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B09", "B10"],
+    "C": ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10"],
+    "D": ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10"]
+  },
+  "diagnostic_highlight_slots_no_tuning": [
+    "A03", "A07", "A08",
+    "B04", "B08", "B09",
+    "C01", "C05", "C07",
+    "D01", "D06", "D08", "D09"
+  ],
+  "streetclip": {
+    "primary_preproc": "P2",
+    "sensitivity_preproc": "P3",
+    "forbidden_preprocs": ["P0"],
+    "batch_size": 64
+  },
+  "e1_permission_audit": {
+    "k_semantic_labels": ["mountain", "soil"],
+    "person_vehicle_labels": ["pedestrian", "car", "bus", "truck", "motorcycle"],
+    "soft_keep_candidate_classes": [
+      "building", "house", "storefront",
+      "road", "sidewalk", "tree", "vegetation"
+    ],
+    "sky_classes": ["sky", "cloud"],
+    "strictness_priority_order": [
+      "K_hard_ui",
+      "K_hard_t1",
+      "K_hard_person_vehicle",
+      "K_hard_unknown_empty",
+      "K_hard_missing_evidence",
+      "K_semantic",
+      "K_xai_candidate",
+      "K_xai_sky",
+      "K_hard_unsegmented"
+    ]
+  },
+  "e2_photometric_evidence": {
+    "ev_levels": [-1.0, -0.5, 0.0, 0.5, 1.0],
+    "references": ["X", "F"],
+    "controls_max": 8,
+    "controls_min": 4,
+    "control_quantile": 0.90,
+    "threshold_floor": 0.0001,
+    "control_seed_stream": "round11-0-photo-control",
+    "u_blur_boundary": 1.0,
+    "u_photo_sensitivity_boundaries": [0.5, 1.0],
+    "tiny_area_fraction": 0.0025,
+    "high_clipping_fraction": 0.05,
+    "tiny_changed_pixel_fraction": 0.10,
+    "min_realized_ev_ratio": 0.25,
+    "eps": 1e-6
+  },
+  "e3_ccr_edge_audit": {
+    "eps": 1e-6,
+    "luma_quantiles": [0.80, 0.85, 0.90],
+    "ccr_quantiles": [0.40, 0.50, 0.60],
+    "primary_luma_quantile": 0.85,
+    "primary_ccr_quantile": 0.50,
+    "depth_cont_quantile": 0.75,
+    "dark_y_threshold": 0.02,
+    "near_clip_rgb_threshold": 0.95,
+    "achromatic_sat_threshold": 0.08,
+    "hf_sigma": 2.0,
+    "hf_window": 7,
+    "high_noise_quantile": 0.85,
+    "sem_boundary_dilate_px": 2
+  },
+  "e4_physical_relighting": {
+    "eligible_classes": ["road", "sidewalk", "building", "house", "storefront"],
+    "rho_levels": [1.0, 0.5, 0.0],
+    "min_shadow_edge_px": 40,
+    "min_side_area_px": 1500,
+    "min_lit_shade_ratio": 1.50,
+    "max_lit_shade_ratio": 12.0,
+    "max_chroma_diff": 0.12,
+    "texture_ratio_bounds": [0.45, 2.20],
+    "max_boundary_depth_diff": 0.08,
+    "min_normal_cos_sim": 0.70,
+    "base_log_sigma": 10.0,
+    "vis_sigmoid_scale": 0.25,
+    "eps": 1e-6,
+    "harris_max_keypoints": 250
+  },
+  "statistics": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 42,
+    "permutation_max_exact_n": 14,
+    "permutation_mc_draws": 20000,
+    "holm_families": {
+      "F1_e2_blur_vs_photo_corr": ["X_P2", "F_P2", "X_P3", "F_P3"],
+      "F2_e2_x_vs_f_and_p2_vs_p3": ["u_photo_X_vs_F_P2", "u_photo_P2_vs_P3_X", "u_photo_P2_vs_P3_F", "u_photo_dark_vs_bright_F_P2"],
+      "F3_e4_physical_vs_controls": ["phys_rho05_vs_R42", "phys_rho00_vs_R42", "phys_rho05_vs_light_only", "phys_rho05_vs_unif_matched", "phys_rho00_vs_unif_matched"]
+    }
+  }
+}

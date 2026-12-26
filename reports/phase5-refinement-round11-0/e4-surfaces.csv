@@ -1,0 +1,87 @@
+sample_id,condition,group,country,parent_region_id,semantic_label,domain_px,status,na_reason,shadow_edge_px,lit_px,shade_px,r_est,chroma_diff,tex_ratio,boundary_depth_diff,normal_cos_sim,k_hard_px,k_semantic_px,k_candidate_px,shade_in_k_candidate_px,shade_in_l_px,shade_in_r_px
+A01,A,Tail,Madagascar,r0003,road,128050,NA,insufficient_shadow_edges,3,0,0,nan,nan,nan,nan,nan,,,,,,
+A02,A,Medium,Kyrgyzstan,r0002,road,111352,NA,insufficient_shadow_edges,2,0,0,nan,nan,nan,nan,nan,,,,,,
+A02,A,Medium,Kyrgyzstan,r0011,house,2427,NA,domain_too_small,16,0,0,nan,nan,nan,nan,nan,,,,,,
+A02,A,Medium,Kyrgyzstan,r0014,house,34184,NA,insufficient_shadow_edges,38,0,0,nan,nan,nan,nan,nan,,,,,,
+A05,A,Tail,Luxembourg,r0003,road,90134,NA,insufficient_shadow_edges,28,0,0,nan,nan,nan,nan,nan,,,,,,
+A06,A,Medium,North Macedonia,r0000,road,42201,NA,insufficient_shadow_edges,0,0,0,nan,nan,nan,nan,nan,,,,,,
+A06,A,Medium,North Macedonia,r0002,house,17360,eligible,,60,11313,6047,0.6649468055014369,0.08940674364566803,0.8348428247325645,0.002457164227962494,1.0,0,0,17360,6047,0,0
+A07,A,Tail,Jersey,r0005,road,94336,NA,insufficient_shadow_edges,1,0,0,nan,nan,nan,nan,nan,,,,,,
+A07,A,Tail,Jersey,r0007,house,265454,eligible,,2817,63441,202013,1.4050583767997766,0.05530581250786781,0.662172223913155,0.0017847418785095215,1.0000001192092896,0,0,112640,96876,105137,0
+A07,A,Tail,Jersey,r0008,house,3087,NA,insufficient_lit_or_shade_area,143,1436,1651,nan,nan,nan,nan,nan,,,,,,
+A07,A,Tail,Jersey,r0010,house,13178,eligible,,246,5744,7434,5.25361447585985,0.050165239721536636,0.846898635839198,0.003201618790626526,1.0,0,0,0,0,7434,0
+A07,A,Tail,Jersey,r0012,house,1703,NA,domain_too_small,80,0,0,nan,nan,nan,nan,nan,,,,,,
+A07,A,Tail,Jersey,r0017,house,8014,eligible,,332,6298,1716,2.105088439880586,0.007335450500249863,0.7125836423798301,0.0002518892288208008,1.0,0,0,0,0,1716,0
+A08,A,Medium,Costa Rica,r0003,road,160770,NA,insufficient_shadow_edges,0,0,0,nan,nan,nan,nan,nan,,,,,,
+A09,A,Tail,San Marino,r0004,road,136126,NA,insufficient_shadow_edges,3,0,0,nan,nan,nan,nan,nan,,,,,,
+A09,A,Tail,San Marino,r0007,house,2259,NA,domain_too_small,3,0,0,nan,nan,nan,nan,nan,,,,,,
+A09,A,Tail,San Marino,r0012,house,3641,NA,ratio_out_of_bounds,64,1543,2098,0.4408089499266359,0.012635352090001106,0.7084156306189556,0.0012157931923866272,1.0,,,,,,
+B01,B,Tail,Faroe Islands,r0003,house,75146,NA,material_chroma_mismatch;texture_mismatch,1744,65058,10088,7.208878452083702,0.2794540524482727,0.3834648804966919,0.0006928145885467529,1.0,,,,,,
+B01,B,Tail,Faroe Islands,r0005,house,33584,eligible,,106,3065,30519,9.618245072910957,0.0644933208823204,1.7001394553230205,0.0016006678342819214,1.0000001192092896,0,0,0,0,30519,0
+B01,B,Tail,Faroe Islands,r0006,house,9349,NA,insufficient_lit_or_shade_area,113,8499,850,nan,nan,nan,nan,nan,,,,,,
+B01,B,Tail,Faroe Islands,r0007,house,2524,NA,domain_too_small,114,0,0,nan,nan,nan,nan,nan,,,,,,
+B01,B,Tail,Faroe Islands,r0011,road,64584,NA,insufficient_shadow_edges,14,0,0,nan,nan,nan,nan,nan,,,,,,
+B02,B,Medium,Palestine,r0013,road,104015,NA,insufficient_shadow_edges,26,0,0,nan,nan,nan,nan,nan,,,,,,
+B03,B,Tail,China,r0003,building,372197,NA,ratio_out_of_bounds,7480,241601,130596,0.45270924409991564,0.07147429883480072,0.8335695043946347,0.006834983825683594,1.0000001192092896,,,,,,
+B03,B,Tail,China,r0005,sidewalk,97067,NA,insufficient_shadow_edges,5,0,0,nan,nan,nan,nan,nan,,,,,,
+B04,B,Medium,Hong Kong,r0005,road,158427,NA,insufficient_shadow_edges,2,0,0,nan,nan,nan,nan,nan,,,,,,
+B04,B,Medium,Hong Kong,r0019,sidewalk,53019,NA,insufficient_shadow_edges,4,0,0,nan,nan,nan,nan,nan,,,,,,
+B05,B,Tail,American Samoa,r0002,house,29146,NA,ratio_out_of_bounds,718,21008,8138,12.686502770183811,0.029509181156754494,0.7440490159177989,0.0008159726858139038,1.0,,,,,,
+B05,B,Tail,American Samoa,r0005,house,22150,eligible,,797,7307,14843,9.132464243225314,0.014957276172935963,1.191333852042695,0.0005680248141288757,0.9999998807907104,0,0,22150,14843,0,0
+B05,B,Tail,American Samoa,r0008,house,64111,eligible,,1275,23947,40164,4.252462035994574,0.05856723338365555,1.0293724650517815,0.003866523504257202,1.0,0,0,72,7,40157,0
+B05,B,Tail,American Samoa,r0012,house,7513,eligible,,377,4174,3339,1.315082084830057,0.005287656560540199,0.7944592934764216,0.003604575991630554,1.0,0,0,7513,3339,0,0
+B05,B,Tail,American Samoa,r0013,road,119057,eligible,,42,27474,91583,0.7641930177064804,0.047790855169296265,1.2875437076785965,0.003612220287322998,1.0000001192092896,0,0,0,0,0,91583
+B06,B,Medium,Reunion,r0006,road,53295,NA,insufficient_shadow_edges,0,0,0,nan,nan,nan,nan,nan,,,,,,
+B07,B,Tail,Andorra,r0000,road,136296,NA,ratio_out_of_bounds,568,107128,29168,0.3216073427486106,0.025910338386893272,1.043552698964062,0.013801872730255127,1.0000001192092896,,,,,,
+B07,B,Tail,Andorra,r0016,house,68032,eligible,,507,39955,28077,2.4136888804260197,0.01678178273141384,1.0355675431069462,2.275407314300537e-05,1.0,0,0,0,0,28077,0
+B07,B,Tail,Andorra,r0017,house,18921,NA,insufficient_shadow_edges,35,0,0,nan,nan,nan,nan,nan,,,,,,
+B08,B,Medium,Slovenia,r0002,road,97447,NA,insufficient_shadow_edges,11,0,0,nan,nan,nan,nan,nan,,,,,,
+B09,B,Tail,Aland,r0008,road,192076,NA,insufficient_shadow_edges,15,0,0,nan,nan,nan,nan,nan,,,,,,
+B10,B,Medium,Estonia,r0003,house,194263,eligible,,3942,102562,91701,4.649347018304508,0.026148701086640358,0.7430711030004182,0.0015165507793426514,1.0,0,0,194263,91701,0,0
+B10,B,Medium,Estonia,r0006,house,21971,eligible,,443,9505,12466,2.750832666505964,0.03316011279821396,0.5175332602327699,0.0014712586998939514,1.0,0,0,21971,12466,0,0
+B10,B,Medium,Estonia,r0015,road,156917,NA,insufficient_shadow_edges,10,0,0,nan,nan,nan,nan,nan,,,,,,
+C01,C,Tail,Curacao,r0005,road,120779,NA,ratio_out_of_bounds,79,68146,52633,0.12086391785816852,0.008702576160430908,0.7678492945412874,0.009864270687103271,1.0000001192092896,,,,,,
+C01,C,Tail,Curacao,r0007,house,32937,NA,insufficient_shadow_edges,29,0,0,nan,nan,nan,nan,nan,,,,,,
+C01,C,Tail,Curacao,r0009,house,3619,NA,insufficient_shadow_edges,7,0,0,nan,nan,nan,nan,nan,,,,,,
+C01,C,Tail,Curacao,r0010,house,2172,NA,domain_too_small,2,0,0,nan,nan,nan,nan,nan,,,,,,
+C02,C,Medium,Serbia,r0007,road,115246,NA,insufficient_shadow_edges,2,0,0,nan,nan,nan,nan,nan,,,,,,
+C02,C,Medium,Serbia,r0008,house,14153,eligible,,173,5988,8165,3.1293686953219657,0.054449133574962616,0.8524509582582381,0.001809772104024887,1.0,0,0,14153,8165,0,0
+C02,C,Medium,Serbia,r0013,house,2428,NA,domain_too_small,1,0,0,nan,nan,nan,nan,nan,,,,,,
+C02,C,Medium,Serbia,r0014,house,22141,eligible,,256,5931,16210,2.4913339320629593,0.009835305623710155,0.7511612405964477,0.0001491829752922058,1.0,0,0,621,198,16012,0
+C03,C,Tail,Lebanon,r0001,road,218740,NA,ratio_out_of_bounds,320,138866,79874,0.34563790287010776,0.010419154539704323,0.7323520075609458,9.822845458984375e-05,1.0000001192092896,,,,,,
+C03,C,Tail,Lebanon,r0014,house,21334,NA,texture_mismatch,56,12031,9303,0.6121355497645806,0.018482418730854988,0.3170261550687727,0.0003693327307701111,1.0,,,,,,
+C03,C,Tail,Lebanon,r0022,building,45694,NA,insufficient_shadow_edges,20,0,0,nan,nan,nan,nan,nan,,,,,,
+C04,C,Medium,Albania,r0005,road,44796,NA,insufficient_shadow_edges,1,0,0,nan,nan,nan,nan,nan,,,,,,
+C05,C,Tail,Northern Mariana Islands,r0007,road,142105,NA,insufficient_shadow_edges,5,0,0,nan,nan,nan,nan,nan,,,,,,
+C06,C,Medium,Puerto Rico,r0004,road,81710,NA,insufficient_shadow_edges,0,0,0,nan,nan,nan,nan,nan,,,,,,
+C07,C,Tail,Dominican Republic,r0003,road,79921,NA,insufficient_shadow_edges,3,0,0,nan,nan,nan,nan,nan,,,,,,
+C07,C,Tail,Dominican Republic,r0007,house,56707,NA,texture_mismatch,84,43845,12862,1.6075920657722267,0.029213305562734604,0.09159195946048365,0.0022026002407073975,1.0,,,,,,
+C07,C,Tail,Dominican Republic,r0008,house,4800,eligible,,49,2395,2405,3.7104036287981392,0.032544784247875214,0.48572711524853057,0.00025564059615135193,1.0000001192092896,0,0,0,0,2405,0
+C07,C,Tail,Dominican Republic,r0014,house,109596,NA,insufficient_shadow_edges,23,0,0,nan,nan,nan,nan,nan,,,,,,
+C09,C,Tail,Isle of Man,r0003,house,13938,eligible,,53,5754,8184,0.7620147385453084,0.09717264026403427,1.9040816290730358,0.0025095269083976746,0.9999999403953552,0,0,13938,8184,0,0
+C09,C,Tail,Isle of Man,r0004,house,5387,eligible,,45,2764,2623,1.565788275295151,0.061641257256269455,1.4668020342405732,0.00012712925672531128,1.0,0,0,5387,2623,0,0
+C09,C,Tail,Isle of Man,r0006,house,3579,NA,insufficient_shadow_edges,4,0,0,nan,nan,nan,nan,nan,,,,,,
+C09,C,Tail,Isle of Man,r0007,house,3019,NA,insufficient_shadow_edges,10,0,0,nan,nan,nan,nan,nan,,,,,,
+C09,C,Tail,Isle of Man,r0013,road,172855,NA,insufficient_shadow_edges,1,0,0,nan,nan,nan,nan,nan,,,,,,
+C09,C,Tail,Isle of Man,r0014,house,1010,NA,domain_too_small,13,0,0,nan,nan,nan,nan,nan,,,,,,
+C10,C,Medium,Laos,r0006,building,356130,NA,texture_mismatch,1375,297797,58333,7.552642469461913,0.11813301593065262,0.2935775556169002,0.004401341080665588,1.0,,,,,,
+C10,C,Medium,Laos,r0021,road,178730,eligible,,44,121667,57063,4.017752594592916,0.05692816525697708,0.9813388556033483,0.01580306887626648,1.0000001192092896,0,0,178730,57063,0,0
+D01,D,Tail,Macao,r0008,building,336495,eligible,,1454,214481,122014,7.260401811390173,0.022831909358501434,0.46455794174516013,0.001590147614479065,1.0000001192092896,0,0,0,0,122014,0
+D01,D,Tail,Macao,r0010,house,20048,NA,texture_mismatch,93,15305,4743,1.9634552882165868,0.0346023291349411,0.11025949529232933,0.00033865123987197876,1.0,,,,,,
+D02,D,Medium,United Arab Emirates,r0003,road,308727,NA,ratio_out_of_bounds,256,163735,144992,0.22316876624646387,0.0125237125903368,0.7118145391973227,0.011039018630981445,1.0,,,,,,
+D03,D,Tail,Bhutan,r0003,road,103730,NA,insufficient_shadow_edges,0,0,0,nan,nan,nan,nan,nan,,,,,,
+D04,D,Medium,Montenegro,r0006,road,99538,NA,insufficient_shadow_edges,21,0,0,nan,nan,nan,nan,nan,,,,,,
+D04,D,Medium,Montenegro,r0012,house,10547,eligible,,89,3302,7245,0.8257743342908759,0.005830636713653803,1.1443035759509517,0.004882965236902237,1.0000001192092896,0,0,0,0,7245,0
+D04,D,Medium,Montenegro,r0015,house,16262,NA,insufficient_shadow_edges,27,0,0,nan,nan,nan,nan,nan,,,,,,
+D04,D,Medium,Montenegro,r0016,house,193073,NA,insufficient_shadow_edges,26,0,0,nan,nan,nan,nan,nan,,,,,,
+D05,D,Tail,Vietnam,r0019,road,198496,NA,insufficient_shadow_edges,16,0,0,nan,nan,nan,nan,nan,,,,,,
+D06,D,Medium,Guatemala,r0001,road,92844,NA,insufficient_shadow_edges,1,0,0,nan,nan,nan,nan,nan,,,,,,
+D06,D,Medium,Guatemala,r0004,house,401360,NA,material_chroma_mismatch;texture_mismatch,643,172117,229243,2.4437452728614164,0.12439502030611038,0.14435144009874845,0.02080988883972168,1.0000001192092896,,,,,,
+D06,D,Medium,Guatemala,r0006,sidewalk,31771,NA,insufficient_shadow_edges,5,0,0,nan,nan,nan,nan,nan,,,,,,
+D06,D,Medium,Guatemala,r0007,house,5924,eligible,,99,4110,1814,1.2674362994262927,0.02458037994801998,0.7871881856124566,0.00044975802302360535,1.0,0,0,0,0,1814,0
+D08,D,Medium,Uruguay,r0008,road,281758,eligible,,100,93056,188702,0.5309557520668187,0.020408298820257187,1.360771833684193,0.008131742477416992,1.0,0,0,0,0,188702,0
+D08,D,Medium,Uruguay,r0018,building,300824,eligible,,475,221700,79124,1.5377126473082288,0.004233226645737886,0.5189950412678425,0.0005180537700653076,1.0000001192092896,0,0,34738,7001,72123,0
+D09,D,Tail,Guam,r0010,house,169968,NA,material_chroma_mismatch;texture_mismatch,782,66363,103605,3.8881761030061046,0.1393309384584427,0.1187843369165398,0.00016871094703674316,1.0,,,,,,
+D09,D,Tail,Guam,r0015,road,72,NA,domain_too_small,0,0,0,nan,nan,nan,nan,nan,,,,,,
+D09,D,Tail,Guam,r0017,road,57453,eligible,,107,18913,38540,1.9211629412613722,0.017439860850572586,0.65184674132875,0.011951327323913574,1.0,0,0,0,0,0,38540
+D10,D,Medium,Ecuador,r0002,road,117310,NA,insufficient_shadow_edges,7,0,0,nan,nan,nan,nan,nan,,,,,,

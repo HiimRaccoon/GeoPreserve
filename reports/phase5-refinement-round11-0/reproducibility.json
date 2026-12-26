@@ -1,0 +1,619 @@
+{
+  "experiment_id": "phase5-refinement-round11-0-soft-keep-feasibility",
+  "algorithm_version": "round11-0-v1",
+  "mode": "full_40_slots_merged_3_shards",
+  "n_slots_processed": 40,
+  "n_e4_eligible_slots": 15,
+  "e4_eligible_slots": [
+    "A06",
+    "A07",
+    "B01",
+    "B05",
+    "B07",
+    "B10",
+    "C02",
+    "C07",
+    "C09",
+    "C10",
+    "D01",
+    "D04",
+    "D06",
+    "D08",
+    "D09"
+  ],
+  "slot_meta": {
+    "A01": {
+      "condition": "A",
+      "group": "Tail",
+      "country": "Madagascar",
+      "e4_eligible": false,
+      "rep_region": "r0004:1:2 (tree)",
+      "crop_xywh": [
+        1063,
+        123,
+        384,
+        384
+      ]
+    },
+    "A02": {
+      "condition": "A",
+      "group": "Medium",
+      "country": "Kyrgyzstan",
+      "e4_eligible": false,
+      "rep_region": "r0002 (road)",
+      "crop_xywh": [
+        945,
+        278,
+        384,
+        384
+      ]
+    },
+    "A03": {
+      "condition": "A",
+      "group": "Tail",
+      "country": "Greenland",
+      "e4_eligible": false,
+      "rep_region": "r0000:1:0 (sky)",
+      "crop_xywh": [
+        268,
+        42,
+        384,
+        384
+      ]
+    },
+    "A04": {
+      "condition": "A",
+      "group": "Medium",
+      "country": "Sri Lanka",
+      "e4_eligible": false,
+      "rep_region": "r0006 (cloud)",
+      "crop_xywh": [
+        220,
+        0,
+        384,
+        384
+      ]
+    },
+    "A05": {
+      "condition": "A",
+      "group": "Tail",
+      "country": "Luxembourg",
+      "e4_eligible": false,
+      "rep_region": "r0009 (vegetation)",
+      "crop_xywh": [
+        136,
+        259,
+        384,
+        384
+      ]
+    },
+    "A06": {
+      "condition": "A",
+      "group": "Medium",
+      "country": "North Macedonia",
+      "e4_eligible": true,
+      "rep_region": "r0002 (house)",
+      "crop_xywh": [
+        422,
+        278,
+        384,
+        384
+      ]
+    },
+    "A07": {
+      "condition": "A",
+      "group": "Tail",
+      "country": "Jersey",
+      "e4_eligible": true,
+      "rep_region": "r0007:0:0 (house)",
+      "crop_xywh": [
+        156,
+        71,
+        384,
+        384
+      ]
+    },
+    "A08": {
+      "condition": "A",
+      "group": "Medium",
+      "country": "Costa Rica",
+      "e4_eligible": false,
+      "rep_region": "r0013 (tree)",
+      "crop_xywh": [
+        0,
+        0,
+        384,
+        384
+      ]
+    },
+    "A09": {
+      "condition": "A",
+      "group": "Tail",
+      "country": "San Marino",
+      "e4_eligible": false,
+      "rep_region": "r0006 (tree)",
+      "crop_xywh": [
+        0,
+        0,
+        384,
+        384
+      ]
+    },
+    "A10": {
+      "condition": "A",
+      "group": "Medium",
+      "country": "Mongolia",
+      "e4_eligible": false,
+      "rep_region": "r0002:0:0 (cloud)",
+      "crop_xywh": [
+        64,
+        0,
+        384,
+        384
+      ]
+    },
+    "B01": {
+      "condition": "B",
+      "group": "Tail",
+      "country": "Faroe Islands",
+      "e4_eligible": true,
+      "rep_region": "r0006 (house)",
+      "crop_xywh": [
+        1152,
+        35,
+        384,
+        384
+      ]
+    },
+    "B02": {
+      "condition": "B",
+      "group": "Medium",
+      "country": "Palestine",
+      "e4_eligible": false,
+      "rep_region": "r0015 (tree)",
+      "crop_xywh": [
+        247,
+        13,
+        384,
+        384
+      ]
+    },
+    "B03": {
+      "condition": "B",
+      "group": "Tail",
+      "country": "China",
+      "e4_eligible": false,
+      "rep_region": "r0002 (sky)",
+      "crop_xywh": [
+        419,
+        0,
+        384,
+        384
+      ]
+    },
+    "B04": {
+      "condition": "B",
+      "group": "Medium",
+      "country": "Hong Kong",
+      "e4_eligible": false,
+      "rep_region": "r0017 (tree)",
+      "crop_xywh": [
+        959,
+        99,
+        384,
+        384
+      ]
+    },
+    "B05": {
+      "condition": "B",
+      "group": "Tail",
+      "country": "American Samoa",
+      "e4_eligible": true,
+      "rep_region": "r0002 (house)",
+      "crop_xywh": [
+        790,
+        94,
+        384,
+        384
+      ]
+    },
+    "B06": {
+      "condition": "B",
+      "group": "Medium",
+      "country": "Reunion",
+      "e4_eligible": false,
+      "rep_region": "r0002 (sky)",
+      "crop_xywh": [
+        511,
+        0,
+        384,
+        384
+      ]
+    },
+    "B07": {
+      "condition": "B",
+      "group": "Tail",
+      "country": "Andorra",
+      "e4_eligible": true,
+      "rep_region": "r0004 (tree)",
+      "crop_xywh": [
+        896,
+        0,
+        384,
+        384
+      ]
+    },
+    "B08": {
+      "condition": "B",
+      "group": "Medium",
+      "country": "Slovenia",
+      "e4_eligible": false,
+      "rep_region": "r0002 (road)",
+      "crop_xywh": [
+        197,
+        278,
+        384,
+        384
+      ]
+    },
+    "B09": {
+      "condition": "B",
+      "group": "Tail",
+      "country": "Aland",
+      "e4_eligible": false,
+      "rep_region": "r0002 (tree)",
+      "crop_xywh": [
+        1100,
+        18,
+        384,
+        384
+      ]
+    },
+    "B10": {
+      "condition": "B",
+      "group": "Medium",
+      "country": "Estonia",
+      "e4_eligible": true,
+      "rep_region": "r0003 (house)",
+      "crop_xywh": [
+        925,
+        63,
+        384,
+        384
+      ]
+    },
+    "C01": {
+      "condition": "C",
+      "group": "Tail",
+      "country": "Curacao",
+      "e4_eligible": false,
+      "rep_region": "r0005 (road)",
+      "crop_xywh": [
+        382,
+        278,
+        384,
+        384
+      ]
+    },
+    "C02": {
+      "condition": "C",
+      "group": "Medium",
+      "country": "Serbia",
+      "e4_eligible": true,
+      "rep_region": "r0008 (house)",
+      "crop_xywh": [
+        144,
+        116,
+        384,
+        384
+      ]
+    },
+    "C03": {
+      "condition": "C",
+      "group": "Tail",
+      "country": "Lebanon",
+      "e4_eligible": false,
+      "rep_region": "r0014 (house)",
+      "crop_xywh": [
+        331,
+        29,
+        384,
+        384
+      ]
+    },
+    "C04": {
+      "condition": "C",
+      "group": "Medium",
+      "country": "Albania",
+      "e4_eligible": false,
+      "rep_region": "r0000 (sky)",
+      "crop_xywh": [
+        289,
+        0,
+        384,
+        384
+      ]
+    },
+    "C05": {
+      "condition": "C",
+      "group": "Tail",
+      "country": "Northern Mariana Islands",
+      "e4_eligible": false,
+      "rep_region": "r0003 (sky)",
+      "crop_xywh": [
+        701,
+        0,
+        384,
+        384
+      ]
+    },
+    "C06": {
+      "condition": "C",
+      "group": "Medium",
+      "country": "Puerto Rico",
+      "e4_eligible": false,
+      "rep_region": "r0005 (tree)",
+      "crop_xywh": [
+        1058,
+        25,
+        384,
+        384
+      ]
+    },
+    "C07": {
+      "condition": "C",
+      "group": "Tail",
+      "country": "Dominican Republic",
+      "e4_eligible": true,
+      "rep_region": "r0010 (tree)",
+      "crop_xywh": [
+        673,
+        167,
+        384,
+        384
+      ]
+    },
+    "C08": {
+      "condition": "C",
+      "group": "Medium",
+      "country": "Egypt",
+      "e4_eligible": false,
+      "rep_region": "r0000:0:2 (sky)",
+      "crop_xywh": [
+        1052,
+        0,
+        384,
+        384
+      ]
+    },
+    "C09": {
+      "condition": "C",
+      "group": "Tail",
+      "country": "Isle of Man",
+      "e4_eligible": true,
+      "rep_region": "r0003 (house)",
+      "crop_xywh": [
+        335,
+        104,
+        384,
+        384
+      ]
+    },
+    "C10": {
+      "condition": "C",
+      "group": "Medium",
+      "country": "Laos",
+      "e4_eligible": true,
+      "rep_region": "r0021 (road)",
+      "crop_xywh": [
+        0,
+        278,
+        384,
+        384
+      ]
+    },
+    "D01": {
+      "condition": "D",
+      "group": "Tail",
+      "country": "Macao",
+      "e4_eligible": true,
+      "rep_region": "r0010 (house)",
+      "crop_xywh": [
+        846,
+        141,
+        384,
+        384
+      ]
+    },
+    "D02": {
+      "condition": "D",
+      "group": "Medium",
+      "country": "United Arab Emirates",
+      "e4_eligible": false,
+      "rep_region": "r0003:1:1 (road)",
+      "crop_xywh": [
+        546,
+        209,
+        384,
+        384
+      ]
+    },
+    "D03": {
+      "condition": "D",
+      "group": "Tail",
+      "country": "Bhutan",
+      "e4_eligible": false,
+      "rep_region": "r0003 (road)",
+      "crop_xywh": [
+        93,
+        278,
+        384,
+        384
+      ]
+    },
+    "D04": {
+      "condition": "D",
+      "group": "Medium",
+      "country": "Montenegro",
+      "e4_eligible": true,
+      "rep_region": "r0011 (tree)",
+      "crop_xywh": [
+        0,
+        133,
+        384,
+        384
+      ]
+    },
+    "D05": {
+      "condition": "D",
+      "group": "Tail",
+      "country": "Vietnam",
+      "e4_eligible": false,
+      "rep_region": "r0025 (tree)",
+      "crop_xywh": [
+        1152,
+        10,
+        384,
+        384
+      ]
+    },
+    "D06": {
+      "condition": "D",
+      "group": "Medium",
+      "country": "Guatemala",
+      "e4_eligible": true,
+      "rep_region": "r0007 (house)",
+      "crop_xywh": [
+        658,
+        150,
+        384,
+        384
+      ]
+    },
+    "D07": {
+      "condition": "D",
+      "group": "Tail",
+      "country": "Pakistan",
+      "e4_eligible": false,
+      "rep_region": "r0000:1:0 (sky)",
+      "crop_xywh": [
+        148,
+        59,
+        384,
+        384
+      ]
+    },
+    "D08": {
+      "condition": "D",
+      "group": "Medium",
+      "country": "Uruguay",
+      "e4_eligible": true,
+      "rep_region": "r0006 (tree)",
+      "crop_xywh": [
+        902,
+        129,
+        384,
+        384
+      ]
+    },
+    "D09": {
+      "condition": "D",
+      "group": "Tail",
+      "country": "Guam",
+      "e4_eligible": true,
+      "rep_region": "r0001 (tree)",
+      "crop_xywh": [
+        477,
+        278,
+        384,
+        384
+      ]
+    },
+    "D10": {
+      "condition": "D",
+      "group": "Medium",
+      "country": "Ecuador",
+      "e4_eligible": false,
+      "rep_region": "r0002 (road)",
+      "crop_xywh": [
+        892,
+        278,
+        384,
+        384
+      ]
+    }
+  },
+  "worker": [
+    {
+      "job_id": "522116",
+      "mig_profile": null,
+      "attempt": 1,
+      "python": "3.12.16",
+      "executable": "/datastore/binhvp/BuiTrongTan/GeoCERA/env/bin/python",
+      "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.39"
+    },
+    {
+      "job_id": "522117",
+      "mig_profile": null,
+      "attempt": 1,
+      "python": "3.12.16",
+      "executable": "/datastore/binhvp/BuiTrongTan/GeoCERA/env/bin/python",
+      "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.39"
+    },
+    {
+      "job_id": "522118",
+      "mig_profile": null,
+      "attempt": 1,
+      "python": "3.12.16",
+      "executable": "/datastore/binhvp/BuiTrongTan/GeoCERA/env/bin/python",
+      "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.39"
+    }
+  ],
+  "software_versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "cuda": "12.8"
+  },
+  "invariants_verified": {
+    "r42_png_bit_exact_count": "40/40",
+    "r42_fp32_proposals_verified": "40/40",
+    "e1_reconstructs_K_bit_exact_all": true,
+    "stage2_u_blur_parity_max_abs_diff": 0.0,
+    "p2_vs_stage2_prepare_image_max_abs_diff": 0.0,
+    "p3_active_crop_skip_max_abs_diff": 1.7881393432617188e-07,
+    "p0_center_crop_used": false
+  },
+  "zero_new_heavy_generative_inferences": {
+    "sd15_inpainting": 0,
+    "controlnet_depth": 0,
+    "grounding_dino": 0,
+    "sam2": 0,
+    "diffusion_renderer": 0,
+    "solo": 0
+  },
+  "diagnostic_inferences": {
+    "streetclip_p2_forwards": 23402,
+    "streetclip_p3_crop_forwards": 48825,
+    "streetclip_p3_exact_crop_skips": 21399,
+    "dinov3_unique_inferences": 235,
+    "depth_unique_inferences": 195,
+    "gpu_eval_queue_size": 170
+  },
+  "timing_seconds": {
+    "streetclip_load": 38.706,
+    "streetclip_p2_eval": 2108.632,
+    "streetclip_p3_eval": 4412.662,
+    "dinov3_depth_eval": 87.043,
+    "total_wall_seconds": 2645.706,
+    "sum_shard_wall_seconds": 7295.456
+  },
+  "vram_bytes": {
+    "streetclip_peak_allocated": 4256349696,
+    "streetclip_peak_reserved": 5098176512,
+    "overall_peak_allocated": 4256349696,
+    "overall_peak_reserved": 5098176512
+  }
+}
