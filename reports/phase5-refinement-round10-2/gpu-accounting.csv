@@ -1,0 +1,9 @@
+JobID,JobName,State,ExitCode,Elapsed,ElapsedRaw,AllocTRES,MaxRSS,NodeList,mig18_device_hours,notes
+522056,r10-2-chk,COMPLETED,0:0,00:00:02,2,"billing=1,cpu=2,gres/gpu:1g.18gb=1,gres/gpu=1,mem=4G,node=1",,h200node01,0.000556,Preflight cache & preprocessor_config.json SHA-256 verification
+522064,r10-2-aud,FAILED,1:0,00:00:07,7,"billing=1,cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",,h200node01,0.001944,Failed attempt #1: SSH connection reset while queued before keepalive
+522067,r10-2-aud,FAILED,1:0,00:00:07,7,"billing=1,cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",,h200node01,0.001944,Failed attempt #2: ImportError compute_road_roi -> compute_road_roi_bbox
+522068,r10-2-aud,FAILED,1:0,00:05:24,324,"billing=1,cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",,h200node01,0.090000,Failed attempt #3: Completed P0-P3 (236 PNGs); Stage 2 deterministic CuBLAS required CUBLAS_WORKSPACE_CONFIG=:4096:8
+522069,r10-2-aud,FAILED,1:0,00:05:56,356,"billing=1,cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",,h200node01,0.098889,Failed attempt #4: Completed Stage 2 (37 checks) + Cond A (60 PNGs); missing m_road_full arg on Cond B ROI
+522072,r10-2-aud,FAILED,1:0,00:00:06,6,"billing=1,cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",,h200node01,0.001667,Failed attempt #5: ModuleNotFoundError geocera.generation.permissions -> policy
+522073,r10-2-aud,COMPLETED,0:0,00:07:24,444,"billing=1,cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",,h200node01,0.123333,Final complete Round 10.2 audit (236 R10.1 + 37 Stage 2 + 226 Cross-round lossless PNGs; 0 missing)
+522074,r10-2-dl,COMPLETED,0:0,00:00:01,1,"billing=1,cpu=2,gres/gpu:1g.18gb=1,gres/gpu=1,mem=2G,node=1",,h200node01,0.000278,Export tarball streaming download from h200node01

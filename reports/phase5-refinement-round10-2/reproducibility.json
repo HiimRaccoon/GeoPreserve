@@ -1,0 +1,135 @@
+{
+  "experiment_id": "phase5-refinement-round10-2",
+  "algorithm_version": "round10.2-streetclip-preprocess-audit-v1",
+  "worker": {
+    "job_id": "522073",
+    "mig_profile": null,
+    "attempt": 1,
+    "python": "3.12.16",
+    "executable": "/datastore/binhvp/BuiTrongTan/GeoCERA/env/bin/python",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.39"
+  },
+  "software_versions": {
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-106-generic-x86_64-with-glibc2.39",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pillow": "13.0.0",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "cuda_available": "True",
+    "cuda_device": "NVIDIA H200 MIG 1g.18gb"
+  },
+  "streetclip": {
+    "model_id": "geolocal/StreetCLIP",
+    "revision": "e3561ba2ad9bf14c9efd6b0092607b8497efbfea",
+    "image_mean": [
+      0.48145466,
+      0.4578275,
+      0.40821073
+    ],
+    "image_std": [
+      0.26862954,
+      0.26130258,
+      0.27577711
+    ],
+    "target_size": [
+      336,
+      336
+    ]
+  },
+  "new_sd15_inferences": 0,
+  "new_controlnet_inferences": 0,
+  "new_segmentation_inferences": 0,
+  "new_depth_inferences": 0,
+  "new_solo_inferences": 0,
+  "new_dinov3_inferences": 0,
+  "new_lpips_inferences": 0,
+  "gpu_model_load_seconds": 8.0687,
+  "round10_1_unique_pngs_verified": 236,
+  "p0_historical_csv_max_abs_diff": 0.0,
+  "p0_aggregate_active_window_pixels_outside": 59501,
+  "p0_aggregate_active_window_pixels_total": 75631,
+  "p0_aggregate_active_window_outside_frac": 0.786728,
+  "p0_aggregate_window_energy_outside_frac": 0.646275,
+  "blindness_summary": {
+    "P0": {
+      "n_changed_pixel_non_c2_outputs": 168,
+      "full_tensor_identical_count": 20,
+      "full_tensor_identical_frac": 0.119048,
+      "roi_tensor_identical_count": 5,
+      "roi_tensor_identical_frac": 0.029762,
+      "full_scores_identical_count": 20,
+      "full_scores_identical_frac": 0.119048,
+      "all_scores_identical_count": 5,
+      "all_scores_identical_frac": 0.029762
+    },
+    "P1": {
+      "n_changed_pixel_non_c2_outputs": 168,
+      "full_tensor_identical_count": 0,
+      "full_tensor_identical_frac": 0.0,
+      "roi_tensor_identical_count": 0,
+      "roi_tensor_identical_frac": 0.0,
+      "full_scores_identical_count": 0,
+      "full_scores_identical_frac": 0.0,
+      "all_scores_identical_count": 0,
+      "all_scores_identical_frac": 0.0
+    },
+    "P2": {
+      "n_changed_pixel_non_c2_outputs": 168,
+      "full_tensor_identical_count": 0,
+      "full_tensor_identical_frac": 0.0,
+      "roi_tensor_identical_count": 0,
+      "roi_tensor_identical_frac": 0.0,
+      "full_scores_identical_count": 0,
+      "full_scores_identical_frac": 0.0,
+      "all_scores_identical_count": 0,
+      "all_scores_identical_frac": 0.0
+    },
+    "P3": {
+      "n_changed_pixel_non_c2_outputs": 168,
+      "full_tensor_identical_count": 0,
+      "full_tensor_identical_frac": 0.0,
+      "roi_tensor_identical_count": 0,
+      "roi_tensor_identical_frac": 0.0,
+      "full_scores_identical_count": 0,
+      "full_scores_identical_frac": 0.0,
+      "all_scores_identical_count": 0,
+      "all_scores_identical_frac": 0.0
+    }
+  },
+  "preproc_performance": {
+    "P0": {
+      "unique_images": 236,
+      "vision_forward_passes_full_plus_roi": 472,
+      "elapsed_seconds": 52.734,
+      "throughput_imgs_per_sec": 4.48,
+      "peak_allocated_bytes": 1786963456,
+      "peak_reserved_bytes": 2011168768
+    },
+    "P1": {
+      "unique_images": 236,
+      "vision_forward_passes_full_plus_roi": 472,
+      "elapsed_seconds": 49.701,
+      "throughput_imgs_per_sec": 4.75,
+      "peak_allocated_bytes": 1786963456,
+      "peak_reserved_bytes": 2011168768
+    },
+    "P2": {
+      "unique_images": 236,
+      "vision_forward_passes_full_plus_roi": 472,
+      "elapsed_seconds": 49.6917,
+      "throughput_imgs_per_sec": 4.75,
+      "peak_allocated_bytes": 1786963456,
+      "peak_reserved_bytes": 2011168768
+    },
+    "P3": {
+      "unique_images": 236,
+      "vision_forward_passes_full_plus_roi": 1396,
+      "elapsed_seconds": 131.5886,
+      "throughput_imgs_per_sec": 1.79,
+      "peak_allocated_bytes": 2024016384,
+      "peak_reserved_bytes": 2332033024
+    }
+  }
+}

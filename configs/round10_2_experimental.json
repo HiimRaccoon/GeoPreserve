@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round10-2",
+  "title": "GeoCERA Phase 5 Generation Refinement Round 10.2 — StreetCLIP Preprocessing Audit & Spatial Coverage Validation",
+  "status": "experimental_locked_protocol",
+  "parent_round10_1_commit": "c7cf89c7e447b776f269564f6fba6e4d5eb2e5d6",
+  "streetclip_lock": {
+    "model_id": "geolocal/StreetCLIP",
+    "revision": "e3561ba2ad9bf14c9efd6b0092607b8497efbfea",
+    "preprocessor_config_sha256": "da9f43b1a0d67c29629316528ae2c09275fc530fc7cbbd51ba90c51e2cf5e81a",
+    "target_size": [336, 336],
+    "image_mean": [0.48145466, 0.4578275, 0.40821073],
+    "image_std": [0.26862954, 0.26130258, 0.27577711]
+  },
+  "preprocessing_variants": [
+    {
+      "id": "P0",
+      "name": "Default Center Crop",
+      "description": "Exact HuggingFace CLIPProcessor default (shortest-edge bicubic resize to 336 + 336x336 center crop) matching Round 9, Round 9.1, and Round 10.1."
+    },
+    {
+      "id": "P1",
+      "name": "Full-frame Direct Resize",
+      "description": "Direct bilinear resize of full RGB frame to 336x336 (no crop, no padding; diagnostic for aspect-ratio distortion)."
+    },
+    {
+      "id": "P2",
+      "name": "GeoCERA Letterbox",
+      "description": "Direct call to geocera.models.preprocess.prepare_image() with PreprocessSpec((336, 336), mean, std) matching Stage 2, Round 6, Round 7, Round 8, and Round 8.1."
+    },
+    {
+      "id": "P3",
+      "name": "Aspect-preserving Multi-crop",
+      "description": "N=ceil(W/H) square crops of side H spaced uniformly (x_i = round(i*(W-H)/(N-1))), bilinear resize to 336x336, unit-norm crop embeddings averaged and re-normalized."
+    }
+  ],
+  "round10_1_audit": {
+    "slots": ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10"],
+    "window_eligible_slots": ["D01", "D04", "D06", "D08", "D09"],
+    "window_ineligible_slots": ["D02", "D03", "D05", "D07", "D10"],
+    "seeds": [0, 1, 2],
+    "key_variants_for_ranking": [
+      "R10.1-0", "R10.1-1", "R10.1-2", "R10.1-3",
+      "C1", "C2", "C3", "C4",
+      "R10.1-A00", "R10.1-W10", "R10.1-W30"
+    ],
+    "probe_windows": {
+      "D08_large_window_bbox_xyxy": [1258, 143, 1514, 333],
+      "D09_large_window_bbox_xyxy": [1280, 264, 1536, 454]
+    }
+  },
+  "cross_round_candidates": {
+    "condition_A": {
+      "round_source": "round8_1",
+      "config_path": "configs/round8_1_experimental.json",
+      "report_csv": "reports/phase5-refinement-round8-1/per-slot-per-seed.csv",
+      "slots": ["A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08", "A09", "A10"],
+      "variants": ["A8.0", "A8.2"],
+      "baseline_variant": "A8.0",
+      "replicates": [0, 1, 2],
+      "historical_preproc": "P2"
+    },
+    "condition_B": {
+      "round_source": "round9_1",
+      "config_path": "configs/round9_1_experimental.json",
+      "report_csv": "reports/phase5-refinement-round9-1/per-slot-per-seed.csv",
+      "slots": ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B09", "B10"],
+      "variants": ["R9.1-0", "R9.1-2", "R9.1-3", "R9.1-6"],
+      "baseline_variant": "R9.1-0",
+      "replicates": [0, 1, 2],
+      "historical_preproc": "P0"
+    },
+    "condition_C": {
+      "round_source": "round7_and_round8",
+      "config_path": "configs/round7_experimental.json",
+      "report_csv_r7": "reports/phase5-refinement-round7/per-slot-per-seed.csv",
+      "report_csv_r8": "reports/phase5-refinement-round8/per-slot-per-seed.csv",
+      "slots": ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10"],
+      "variants": ["R7.0", "R7.2", "R8.6"],
+      "baseline_variant": "R7.0",
+      "replicates": [0, 1, 2],
+      "historical_preproc": "P2"
+    }
+  }
+}

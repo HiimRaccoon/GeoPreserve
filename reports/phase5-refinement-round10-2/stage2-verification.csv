@@ -1,0 +1,38 @@
+check_type,sample_id,region_or_probe,region_area_px,region_bbox_xyxy,outside_p0_frac,tensor_bit_exact_to_p2,tensor_max_abs_diff,tensor_l2_diff,nonzero_336_pixels,stage2_margin_delta_abs,vanished_after_downsample,notes
+stage2_vs_p2_tensor_parity,D01,original_X,1016832,"(0, 0, 1536, 662)",0.5687,True,0.0,0.0,0,0.0,False,sha256=e7cd736a89a11d25
+stage2_vs_p2_tensor_parity,D02,original_X,1016832,"(0, 0, 1536, 662)",0.5687,True,0.0,0.0,0,0.0,False,sha256=8f367818b935eabc
+stage2_vs_p2_tensor_parity,D03,original_X,1016832,"(0, 0, 1536, 662)",0.5687,True,0.0,0.0,0,0.0,False,sha256=db83611a3e655f61
+stage2_vs_p2_tensor_parity,D04,original_X,1016832,"(0, 0, 1536, 662)",0.5687,True,0.0,0.0,0,0.0,False,sha256=8439d3d226e54f8d
+stage2_vs_p2_tensor_parity,D05,original_X,1016832,"(0, 0, 1536, 662)",0.5687,True,0.0,0.0,0,0.0,False,sha256=c01ad9097a245891
+stage2_vs_p2_tensor_parity,D06,original_X,1016832,"(0, 0, 1536, 662)",0.5687,True,0.0,0.0,0,0.0,False,sha256=f15cef6fa2d41122
+stage2_vs_p2_tensor_parity,D07,original_X,1016832,"(0, 0, 1536, 662)",0.5687,True,0.0,0.0,0,0.0,False,sha256=e90e64f8f793f677
+stage2_vs_p2_tensor_parity,D08,original_X,1016832,"(0, 0, 1536, 662)",0.5687,True,0.0,0.0,0,0.0,False,sha256=6c5af52e6af82159
+stage2_vs_p2_tensor_parity,D09,original_X,1016832,"(0, 0, 1536, 662)",0.5687,True,0.0,0.0,0,0.0,False,sha256=56df26e02198e178
+stage2_vs_p2_tensor_parity,D10,original_X,1016832,"(0, 0, 1536, 662)",0.5687,True,0.0,0.0,0,0.0,False,sha256=1461dbec2b6dbae9
+stage2_synthetic_probe,D08,border_left,1681,"(8, 311, 49, 352)",1.0,True,2.890488386154175,26.2139835357666,120,0.0009724646806716919,False,Stage 2 StreetCLIP live cosine delta=-0.000972
+stage2_synthetic_probe,D08,center,1681,"(748, 311, 789, 352)",0.0,True,2.890488386154175,25.294506072998047,110,0.00015874207019805908,False,Stage 2 StreetCLIP live cosine delta=+0.000159
+stage2_synthetic_probe,D08,border_right,1681,"(1487, 311, 1528, 352)",1.0,True,2.3649449348449707,25.122020721435547,121,0.00012317299842834473,False,Stage 2 StreetCLIP live cosine delta=+0.000123
+stage2_synthetic_probe,D08,D08_large_window,48640,"(1258, 143, 1514, 333)",1.0,True,3.4744253158569336,158.24346923828125,2551,0.0029941201210021973,False,Stage 2 StreetCLIP live cosine delta=-0.002994
+stage2_synthetic_probe,D08,D09_large_window,48640,"(1280, 264, 1536, 454)",1.0,True,3.4306302070617676,147.8719940185547,2451,8.194148540496826e-05,False,Stage 2 StreetCLIP live cosine delta=-0.000082
+stage2_real_counterfactual_most_peripheral,D01,r0010 (house),20048,"(0, 205, 219, 336)",1.0,True,1.2655858993530273,19.8502197265625,1054,0.00323602557182312,False,too_small=False; B3_u=1.6783131394160848; delta_margin=-0.003236
+stage2_real_counterfactual_smallest_region,D01,r0008:2:2 (building),2865,"(1033, 441, 1234, 480)",0.6942,True,0.7053651809692383,5.95005989074707,218,0.0006371736526489258,False,too_small=False; B3_u=0.0; delta_margin=+0.000637
+stage2_real_counterfactual_most_peripheral,D04,r0012 (house),10547,"(0, 250, 155, 356)",1.0,True,1.5784274339675903,16.43256950378418,575,0.0032616853713989258,False,too_small=False; B3_u=0.0; delta_margin=+0.003262
+stage2_real_counterfactual_smallest_region,D04,r0011 (tree),5052,"(229, 322, 358, 394)",1.0,True,1.1706058979034424,10.467466354370117,321,0.00419771671295166,False,too_small=False; B3_u=2.9730263130121295; delta_margin=-0.004198
+stage2_real_counterfactual_most_peripheral,D06,r0005 (tree),153450,"(1049, 0, 1536, 449)",0.9598,True,1.5608078241348267,46.570884704589844,7662,0.006127893924713135,False,too_small=False; B3_u=0.0; delta_margin=+0.006128
+stage2_real_counterfactual_smallest_region,D06,r0007 (house),5924,"(739, 309, 900, 376)",0.0,True,1.4452441930770874,18.510061264038086,391,0.0007026493549346924,False,too_small=False; B3_u=0.9551086381893567; delta_margin=-0.000703
+stage2_real_counterfactual_most_peripheral,D08,r0006 (tree),41944,"(0, 124, 288, 436)",1.0,True,1.3509063720703125,21.444477081298828,2192,0.007099255919456482,False,too_small=False; B3_u=1.9721142749280984; delta_margin=-0.007099
+stage2_real_counterfactual_smallest_region,D08,r0017 (tree),693,"(361, 301, 389, 347)",1.0,True,0.8254272937774658,3.4453816413879395,60,0.0002489238977432251,False,too_small=True; B3_u=None; delta_margin=-0.000249
+stage2_real_counterfactual_most_peripheral,D09,r0009 (cloud),39191,"(0, 0, 292, 196)",1.0,True,0.6569291353225708,7.489736557006836,1931,0.00029624998569488525,False,too_small=False; B3_u=0.0; delta_margin=+0.000296
+stage2_real_counterfactual_smallest_region,D09,r0015 (road),72,"(777, 432, 1092, 584)",0.0,True,0.12006211280822754,0.34377986192703247,28,0.00026285648345947266,False,too_small=True; B3_u=None; delta_margin=-0.000263
+stage2_real_counterfactual_smallest_peripheral,D09,r0003 (tree),9899,"(244, 253, 391, 361)",1.0,True,0.8854583501815796,12.406401634216309,571,0.005284920334815979,False,too_small=False; B3_u=4.742511078602586; delta_margin=-0.005285
+stage2_real_counterfactual_most_peripheral,D02,r0003:2:0 (road),98898,"(0, 441, 512, 662)",0.8302,True,0.4123818874359131,7.67447566986084,4735,0.005852535367012024,False,too_small=False; B3_u=0.0; delta_margin=+0.005853
+stage2_real_counterfactual_smallest_region,D02,r0003:1:2 (road),181,"(1024, 429, 1051, 441)",0.0,True,0.16058266162872314,0.6251547336578369,21,7.055699825286865e-06,False,too_small=True; B3_u=None; delta_margin=+0.000007
+stage2_real_counterfactual_most_peripheral,D03,r0006 (cloud),71608,"(0, 0, 496, 196)",0.9792,True,1.2156291007995605,12.906879425048828,3285,0.002974793314933777,False,too_small=False; B3_u=0.0; delta_margin=+0.002975
+stage2_real_counterfactual_most_peripheral,D05,r0005 (tree),71401,"(0, 48, 347, 346)",1.0,True,1.8201684951782227,36.495384216308594,3645,0.0014145821332931519,False,too_small=False; B3_u=0.0; delta_margin=+0.001415
+stage2_real_counterfactual_smallest_region,D05,r0013 (tree),3093,"(351, 283, 451, 322)",0.872,True,0.7252233028411865,8.042435646057129,195,0.00048197805881500244,False,too_small=False; B3_u=0.0; delta_margin=+0.000482
+stage2_real_counterfactual_smallest_peripheral,D05,r0025 (tree),49080,"(1273, 76, 1536, 305)",1.0,True,1.4504468441009521,27.217744827270508,2541,0.001740872859954834,False,too_small=False; B3_u=9.436452485763917; delta_margin=-0.001741
+stage2_real_counterfactual_most_peripheral,D07,r0000:0:0 (sky),112640,"(0, 0, 512, 220)",0.8516,True,0.056880295276641846,1.488456130027771,4259,0.0012639015913009644,False,too_small=False; B3_u=0.0; delta_margin=+0.001264
+stage2_real_counterfactual_smallest_region,D07,r0000:1:0 (sky),32637,"(0, 220, 512, 325)",0.7664,True,0.6903572678565979,10.098243713378906,1638,0.01064126193523407,False,too_small=False; B3_u=4.481283509709031; delta_margin=-0.010641
+stage2_real_counterfactual_most_peripheral,D10,r0009 (tree),11318,"(1234, 191, 1409, 296)",1.0,True,0.7536634206771851,8.673506736755371,619,8.001923561096191e-05,False,too_small=False; B3_u=0.05581636892397175; delta_margin=-0.000080
+stage2_real_counterfactual_smallest_region,D10,r0011 (cloud),2841,"(888, 187, 1057, 229)",0.0,True,0.9634960889816284,5.200541973114014,203,0.0013710111379623413,False,too_small=False; B3_u=0.0; delta_margin=+0.001371
+stage2_real_counterfactual_smallest_peripheral,D10,r0010 (tree),5704,"(1417, 205, 1536, 269)",1.0,True,0.9100842475891113,8.755215644836426,325,0.0001513361930847168,False,too_small=False; B3_u=0.0; delta_margin=+0.000151
