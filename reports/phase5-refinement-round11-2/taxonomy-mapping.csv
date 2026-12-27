@@ -1,0 +1,216 @@
+taxonomy_name,used_by,raw_class_id,raw_label,h6_label,geocera_bucket,policy_role
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),0,Bird,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),1,Ground Animal,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),2,Curb,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),3,Fence,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),4,Guard Rail,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),5,Barrier,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),6,Wall,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),7,Bike Lane,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),8,Crosswalk - Plain,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),9,Curb Cut,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),10,Parking,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),11,Pedestrian Area,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),12,Rail Track,,semantic_keep,semantic_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),13,Road,,road,editable
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),14,Service Lane,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),15,Sidewalk,,sidewalk,editable
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),16,Bridge,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),17,Building,,building,editable
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),18,Tunnel,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),19,Person,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),20,Bicyclist,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),21,Motorcyclist,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),22,Other Rider,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),23,Lane Marking - Crosswalk,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),24,Lane Marking - General,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),25,Mountain,,semantic_keep,semantic_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),26,Sand,,semantic_keep,semantic_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),27,Sky,,sky,editable
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),28,Snow,,semantic_keep,semantic_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),29,Terrain,,semantic_keep,semantic_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),30,Vegetation,,vegetation,editable
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),31,Water,,semantic_keep,semantic_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),32,Banner,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),33,Bench,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),34,Bike Rack,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),35,Billboard,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),36,Catch Basin,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),37,CCTV Camera,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),38,Fire Hydrant,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),39,Junction Box,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),40,Mailbox,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),41,Manhole,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),42,Phone Booth,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),43,Pothole,,unknown_keep,unknown_keep
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),44,Street Light,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),45,Pole,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),46,Traffic Sign Frame,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),47,Utility Pole,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),48,Traffic Light,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),49,Traffic Sign (Back),,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),50,Traffic Sign (Front),,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),51,Trash Can,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),52,Bicycle,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),53,Boat,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),54,Bus,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),55,Car,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),56,Caravan,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),57,Motorcycle,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),58,On Rails,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),59,Other Vehicle,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),60,Trailer,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),61,Truck,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),62,Wheeled Slow,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),63,Car Mount,,protected,protected
+mapillary_vistas_65,H4 (facebook/mask2former-swin-large-mapillary-vistas-semantic),64,Ego Vehicle,,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),0,wall,wall,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),1,building,building,building,editable
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),2,sky,sky,sky,editable
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),3,floor,floor,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),4,tree,tree,tree,editable
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),5,ceiling,ceiling,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),6,road,"road, route",road,editable
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),7,bed ,bed,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),8,windowpane,window ,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),9,grass,grass,semantic_keep,semantic_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),10,cabinet,cabinet,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),11,sidewalk,"sidewalk, pavement",sidewalk,editable
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),12,person,person,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),13,earth,"earth, ground",semantic_keep,semantic_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),14,door,door,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),15,table,table,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),16,mountain,"mountain, mount",semantic_keep,semantic_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),17,plant,plant,vegetation,editable
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),18,curtain,curtain,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),19,chair,chair,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),20,car,car,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),21,water,water,semantic_keep,semantic_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),22,painting,"painting, picture",protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),23,sofa,sofa,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),24,shelf,shelf,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),25,house,house,house,editable
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),26,sea,sea,semantic_keep,semantic_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),27,mirror,mirror,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),28,rug,rug,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),29,field,field,semantic_keep,semantic_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),30,armchair,armchair,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),31,seat,seat,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),32,fence,fence,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),33,desk,desk,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),34,rock,"rock, stone",semantic_keep,semantic_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),35,wardrobe,"wardrobe, closet, press",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),36,lamp,lamp,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),37,bathtub,tub,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),38,railing,rail,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),39,cushion,cushion,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),40,base,"base, pedestal, stand",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),41,box,box,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),42,column,"column, pillar",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),43,signboard,"signboard, sign",protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),44,chest of drawers,"chest of drawers, chest, bureau, dresser",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),45,counter,counter,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),46,sand,sand,semantic_keep,semantic_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),47,sink,sink,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),48,skyscraper,skyscraper,building,editable
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),49,fireplace,fireplace,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),50,refrigerator,"refrigerator, icebox",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),51,grandstand,"grandstand, covered stand",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),52,path,path,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),53,stairs,stairs,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),54,runway,runway,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),55,case,"case, display case, showcase, vitrine",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),56,pool table,"pool table, billiard table, snooker table",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),57,pillow,pillow,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),58,screen door,"screen door, screen",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),59,stairway,"stairway, staircase",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),60,river,river,semantic_keep,semantic_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),61,bridge,"bridge, span",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),62,bookcase,bookcase,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),63,blind,"blind, screen",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),64,coffee table,coffee table,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),65,toilet,"toilet, can, commode, crapper, pot, potty, stool, throne",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),66,flower,flower,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),67,book,book,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),68,hill,hill,semantic_keep,semantic_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),69,bench,bench,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),70,countertop,countertop,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),71,stove,stove,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),72,palm,"palm, palm tree",tree,editable
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),73,kitchen island,kitchen island,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),74,computer,computer,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),75,swivel chair,swivel chair,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),76,boat,boat,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),77,bar,bar,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),78,arcade machine,arcade machine,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),79,hovel,"hovel, hut, hutch, shack, shanty",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),80,bus,bus,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),81,towel,towel,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),82,light,light,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),83,truck,truck,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),84,tower,tower,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),85,chandelier,chandelier,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),86,awning,"awning, sunshade, sunblind",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),87,streetlight,street lamp,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),88,booth,booth,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),89,television receiver,tv,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),90,airplane,plane,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),91,dirt track,dirt track,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),92,apparel,clothes,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),93,pole,pole,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),94,land,"land, ground, soil",semantic_keep,semantic_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),95,bannister,"bannister, banister, balustrade, balusters, handrail",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),96,escalator,"escalator, moving staircase, moving stairway",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),97,ottoman,"ottoman, pouf, pouffe, puff, hassock",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),98,bottle,bottle,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),99,buffet,"buffet, counter, sideboard",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),100,poster,"poster, posting, placard, notice, bill, card",protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),101,stage,stage,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),102,van,van,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),103,ship,ship,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),104,fountain,fountain,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),105,conveyer belt,"conveyer belt, conveyor belt, conveyer, conveyor, transporter",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),106,canopy,canopy,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),107,washer,"washer, automatic washer, washing machine",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),108,plaything,"plaything, toy",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),109,swimming pool,pool,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),110,stool,stool,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),111,barrel,"barrel, cask",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),112,basket,"basket, handbasket",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),113,waterfall,falls,semantic_keep,semantic_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),114,tent,tent,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),115,bag,bag,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),116,minibike,"minibike, motorbike",protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),117,cradle,cradle,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),118,oven,oven,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),119,ball,ball,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),120,food,"food, solid food",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),121,step,"step, stair",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),122,tank,"tank, storage tank",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),123,trade name,trade name,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),124,microwave,microwave,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),125,pot,pot,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),126,animal,animal,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),127,bicycle,bicycle,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),128,lake,lake,semantic_keep,semantic_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),129,dishwasher,dishwasher,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),130,screen,screen,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),131,blanket,"blanket, cover",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),132,sculpture,sculpture,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),133,hood,"hood, exhaust hood",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),134,sconce,sconce,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),135,vase,vase,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),136,traffic light,traffic light,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),137,tray,tray,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),138,ashcan,trash can,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),139,fan,fan,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),140,pier,pier,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),141,crt screen,crt screen,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),142,plate,plate,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),143,monitor,monitor,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),144,bulletin board,bulletin board,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),145,shower,shower,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),146,radiator,radiator,unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),147,glass,"glass, drinking glass",unknown_keep,unknown_keep
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),148,clock,clock,protected,protected
+ade20k_150,H5 (Mask2Former-ADE20K) & H6 (OneFormer-ADE20K),149,flag,flag,protected,protected

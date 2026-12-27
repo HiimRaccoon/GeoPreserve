@@ -1,0 +1,9 @@
+variant,annotator_type,r11_1_editable_recovered_rate,r11_1_wall_grass_opened_rate,r11_1_sem_keep_opened_rate,r11_1_geo_sensitive_leak_rate,n_geo_sensitive_leaked_pts,n_sem_keep_opened_pts
+H0,agent_qualitative_visual_annotation_not_human_ground_truth,0.0,0.0,0.0,0.0,0,0
+H0_Guard,agent_qualitative_visual_annotation_not_human_ground_truth,0.0,0.0,0.0,0.0,0,0
+H1,agent_qualitative_visual_annotation_not_human_ground_truth,0.0,0.0,0.0,0.0,0,0
+H2,agent_qualitative_visual_annotation_not_human_ground_truth,0.0,0.0,0.0,0.0,0,0
+H3,agent_qualitative_visual_annotation_not_human_ground_truth,0.09062138164105206,0.017455685920610337,0.0,0.00478519865428238,1,0
+H4,agent_qualitative_visual_annotation_not_human_ground_truth,0.6020181305004478,0.08871429076781617,0.1406703758843486,0.272410079607743,19,7
+H5,agent_qualitative_visual_annotation_not_human_ground_truth,0.6078070418660864,0.003548399677494488,0.05397003727076477,0.046936063971784785,11,3
+H6,agent_qualitative_visual_annotation_not_human_ground_truth,0.5186769284281624,0.062342001795460913,0.05397003727076477,0.09616164554593659,16,3

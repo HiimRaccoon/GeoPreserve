@@ -1,0 +1,8 @@
+variant,annotator_type,n_newly_opened_pts,opened_true_editable_pts,opened_wall_grass_pts,opened_sem_keep_pts,opened_geo_sensitive_leak_pts,weighted_true_editable_rate,weighted_false_opening_all_non_edit_rate,weighted_geo_sensitive_leak_rate,n_newly_locked_pts,newly_locked_true_protected_pts
+H0_Guard,agent_qualitative_visual_annotation_not_human_ground_truth,0,0,0,0,0,nan,nan,nan,0,0
+H1,agent_qualitative_visual_annotation_not_human_ground_truth,3,3,0,0,0,1.0,0.0,0.0,0,0
+H2,agent_qualitative_visual_annotation_not_human_ground_truth,22,18,1,0,3,0.9623870487830797,0.03761295121692034,0.03716872433718736,0,0
+H3,agent_qualitative_visual_annotation_not_human_ground_truth,49,44,0,0,5,0.9303414522853403,0.06965854771465975,0.06965854771465975,0,0
+H4,agent_qualitative_visual_annotation_not_human_ground_truth,104,82,13,1,8,0.8074341385760788,0.19256586142392113,0.10773419566181135,4,3
+H5,agent_qualitative_visual_annotation_not_human_ground_truth,94,76,9,1,8,0.9329769460862365,0.06702305391376354,0.03329955855584119,0,0
+H6,agent_qualitative_visual_annotation_not_human_ground_truth,83,76,3,0,4,0.9785315201490402,0.021468479850959732,0.008292322519285281,0,0

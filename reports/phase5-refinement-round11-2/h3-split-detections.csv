@@ -1,0 +1,187 @@
+sample_id,condition,group,country,semantic_label,h2_count,h3_count,delta_count,h2_area_px,h3_area_px,delta_area_px
+A01,A,Tail,Madagascar,road,1,1,0,159775,158097,-1678
+A01,A,Tail,Madagascar,tree,1,1,0,493482,487087,-6395
+A02,A,Medium,Kyrgyzstan,car,1,1,0,1504,1468,-36
+A02,A,Medium,Kyrgyzstan,house,2,1,-1,36611,35855,-756
+A02,A,Medium,Kyrgyzstan,road,1,1,0,119537,119578,41
+A02,A,Medium,Kyrgyzstan,soil,0,1,1,0,131485,131485
+A02,A,Medium,Kyrgyzstan,tree,7,6,-1,92975,92168,-807
+A03,A,Tail,Greenland,road,0,1,1,0,54235,54235
+A03,A,Tail,Greenland,vegetation,0,1,1,0,45023,45023
+A04,A,Medium,Sri Lanka,mountain,1,1,0,444536,443896,-640
+A04,A,Medium,Sri Lanka,road,0,1,1,0,116632,116632
+A04,A,Medium,Sri Lanka,tree,8,9,1,13081,11208,-1873
+A05,A,Tail,Luxembourg,road,1,1,0,92989,93002,13
+A05,A,Tail,Luxembourg,sidewalk,0,1,1,0,92999,92999
+A05,A,Tail,Luxembourg,soil,1,1,0,110655,110884,229
+A05,A,Tail,Luxembourg,tree,2,2,0,1463,1462,-1
+A05,A,Tail,Luxembourg,vegetation,1,1,0,220851,220883,32
+A06,A,Medium,North Macedonia,car,0,1,1,0,133,133
+A06,A,Medium,North Macedonia,house,1,1,0,17438,17216,-222
+A06,A,Medium,North Macedonia,road,1,1,0,50196,50002,-194
+A06,A,Medium,North Macedonia,soil,0,1,1,0,12993,12993
+A06,A,Medium,North Macedonia,tree,4,5,1,246439,302191,55752
+A07,A,Tail,Jersey,car,3,2,-1,16544,15819,-725
+A07,A,Tail,Jersey,house,5,3,-2,292824,270334,-22490
+A07,A,Tail,Jersey,motorcycle,0,1,1,0,2209,2209
+A07,A,Tail,Jersey,road,1,1,0,107908,107879,-29
+A07,A,Tail,Jersey,soil,0,1,1,0,21754,21754
+A07,A,Tail,Jersey,tree,4,3,-1,34873,33927,-946
+A07,A,Tail,Jersey,vegetation,0,1,1,0,27806,27806
+A08,A,Medium,Costa Rica,car,1,0,-1,13985,0,-13985
+A08,A,Medium,Costa Rica,road,1,1,0,281400,281426,26
+A08,A,Medium,Costa Rica,sidewalk,0,1,1,0,48610,48610
+A08,A,Medium,Costa Rica,tree,5,5,0,206680,207028,348
+A09,A,Tail,San Marino,building,0,1,1,0,5783,5783
+A09,A,Tail,San Marino,car,2,2,0,3097,3061,-36
+A09,A,Tail,San Marino,house,2,2,0,5900,5164,-736
+A09,A,Tail,San Marino,road,1,1,0,161169,161215,46
+A09,A,Tail,San Marino,sidewalk,0,1,1,0,10688,10688
+A09,A,Tail,San Marino,tree,1,2,1,47861,51224,3363
+A10,A,Medium,Mongolia,mountain,0,1,1,0,515525,515525
+A10,A,Medium,Mongolia,soil,1,1,0,515447,515425,-22
+A10,A,Medium,Mongolia,vegetation,0,1,1,0,515506,515506
+B01,B,Tail,Faroe Islands,car,0,1,1,0,541,541
+B01,B,Tail,Faroe Islands,house,4,3,-1,120625,111175,-9450
+B01,B,Tail,Faroe Islands,road,1,1,0,69579,69619,40
+B01,B,Tail,Faroe Islands,soil,0,1,1,0,1867,1867
+B01,B,Tail,Faroe Islands,tree,2,5,3,63965,92201,28236
+B01,B,Tail,Faroe Islands,vegetation,2,2,0,36456,36188,-268
+B02,B,Medium,Palestine,building,2,2,0,267311,268745,1434
+B02,B,Medium,Palestine,car,8,8,0,94499,94394,-105
+B02,B,Medium,Palestine,house,0,2,2,0,268478,268478
+B02,B,Medium,Palestine,road,1,1,0,263537,262519,-1018
+B02,B,Medium,Palestine,tree,3,5,2,17183,22016,4833
+B03,B,Tail,China,building,1,1,0,372216,372214,-2
+B03,B,Tail,China,house,0,1,1,0,372238,372238
+B03,B,Tail,China,sidewalk,1,1,0,100864,101033,169
+B03,B,Tail,China,soil,0,1,1,0,376884,376884
+B04,B,Medium,Hong Kong,car,5,5,0,5417,5292,-125
+B04,B,Medium,Hong Kong,road,1,1,0,197414,197315,-99
+B04,B,Medium,Hong Kong,sidewalk,1,1,0,53047,54184,1137
+B04,B,Medium,Hong Kong,soil,0,1,1,0,54300,54300
+B04,B,Medium,Hong Kong,tree,6,7,1,168118,175294,7176
+B05,B,Tail,American Samoa,bus,1,1,0,5224,5198,-26
+B05,B,Tail,American Samoa,car,2,2,0,3088,3032,-56
+B05,B,Tail,American Samoa,house,4,4,0,123334,119724,-3610
+B05,B,Tail,American Samoa,motorcycle,0,1,1,0,645,645
+B05,B,Tail,American Samoa,mountain,1,0,-1,126689,0,-126689
+B05,B,Tail,American Samoa,road,1,0,-1,160826,0,-160826
+B05,B,Tail,American Samoa,storefront,0,1,1,0,64080,64080
+B05,B,Tail,American Samoa,tree,2,2,0,16042,16055,13
+B06,B,Medium,Reunion,car,5,4,-1,80773,77625,-3148
+B06,B,Medium,Reunion,road,1,1,0,62561,62715,154
+B06,B,Medium,Reunion,sidewalk,0,2,2,0,25102,25102
+B06,B,Medium,Reunion,tree,0,1,1,0,708,708
+B06,B,Medium,Reunion,unknown:bus truck,0,2,2,0,3215,3215
+B07,B,Tail,Andorra,building,1,1,0,50947,50944,-3
+B07,B,Tail,Andorra,car,5,4,-1,24171,22778,-1393
+B07,B,Tail,Andorra,house,2,2,0,88911,89018,107
+B07,B,Tail,Andorra,motorcycle,1,1,0,607,560,-47
+B07,B,Tail,Andorra,mountain,1,1,0,23001,23192,191
+B07,B,Tail,Andorra,road,1,1,0,148691,148811,120
+B07,B,Tail,Andorra,sidewalk,0,1,1,0,66592,66592
+B07,B,Tail,Andorra,tree,1,2,1,3812,13960,10148
+B07,B,Tail,Andorra,unknown:car truck,0,1,1,0,555,555
+B07,B,Tail,Andorra,vegetation,0,2,2,0,7180,7180
+B08,B,Medium,Slovenia,road,1,1,0,113922,113138,-784
+B09,B,Tail,Aland,car,0,2,2,0,309,309
+B09,B,Tail,Aland,road,1,1,0,210665,210875,210
+B09,B,Tail,Aland,soil,0,1,1,0,20457,20457
+B09,B,Tail,Aland,tree,6,6,0,215345,215259,-86
+B10,B,Medium,Estonia,car,6,5,-1,24869,23983,-886
+B10,B,Medium,Estonia,house,2,2,0,216453,216997,544
+B10,B,Medium,Estonia,road,1,1,0,207061,206888,-173
+B10,B,Medium,Estonia,tree,6,6,0,254508,254884,376
+C01,C,Tail,Curacao,house,3,4,1,38969,41079,2110
+C01,C,Tail,Curacao,road,1,1,0,125096,125160,64
+C01,C,Tail,Curacao,soil,0,1,1,0,80191,80191
+C01,C,Tail,Curacao,tree,8,8,0,33103,33069,-34
+C01,C,Tail,Curacao,vegetation,1,1,0,104689,104742,53
+C02,C,Medium,Serbia,house,3,1,-2,39210,14635,-24575
+C02,C,Medium,Serbia,road,1,1,0,121227,121281,54
+C02,C,Medium,Serbia,tree,6,6,0,232255,232267,12
+C03,C,Tail,Lebanon,building,3,2,-1,503523,308802,-194721
+C03,C,Tail,Lebanon,car,10,6,-4,51761,23101,-28660
+C03,C,Tail,Lebanon,house,1,4,3,21334,303633,282299
+C03,C,Tail,Lebanon,road,1,1,0,329360,328879,-481
+C03,C,Tail,Lebanon,tree,4,5,1,56393,54793,-1600
+C04,C,Medium,Albania,mountain,1,2,1,77680,567358,489678
+C04,C,Medium,Albania,road,1,1,0,49278,49236,-42
+C04,C,Medium,Albania,tree,3,4,1,56355,70270,13915
+C05,C,Tail,Northern Mariana Islands,car,0,2,2,0,1731,1731
+C05,C,Tail,Northern Mariana Islands,road,1,1,0,256584,256743,159
+C05,C,Tail,Northern Mariana Islands,tree,2,2,0,129947,129923,-24
+C06,C,Medium,Puerto Rico,mountain,1,1,0,440697,440646,-51
+C06,C,Medium,Puerto Rico,road,1,1,0,97304,97300,-4
+C06,C,Medium,Puerto Rico,soil,0,1,1,0,56100,56100
+C06,C,Medium,Puerto Rico,tree,1,2,1,233220,270346,37126
+C07,C,Tail,Dominican Republic,car,1,2,1,706,816,110
+C07,C,Tail,Dominican Republic,house,3,2,-1,171978,61408,-110570
+C07,C,Tail,Dominican Republic,road,1,1,0,108074,108156,82
+C07,C,Tail,Dominican Republic,sidewalk,0,1,1,0,32166,32166
+C07,C,Tail,Dominican Republic,tree,4,7,3,32199,40900,8701
+C08,C,Medium,Egypt,tree,0,3,3,0,5712,5712
+C09,C,Tail,Isle of Man,car,2,1,-1,5943,5236,-707
+C09,C,Tail,Isle of Man,house,5,5,0,26933,26904,-29
+C09,C,Tail,Isle of Man,road,1,0,-1,178018,0,-178018
+C09,C,Tail,Isle of Man,tree,3,2,-1,55066,54251,-815
+C10,C,Medium,Laos,building,1,1,0,356982,362797,5815
+C10,C,Medium,Laos,bus,2,1,-1,49891,48586,-1305
+C10,C,Medium,Laos,car,5,3,-2,88330,81874,-6456
+C10,C,Medium,Laos,motorcycle,2,2,0,11509,11447,-62
+C10,C,Medium,Laos,road,1,0,-1,190226,0,-190226
+C10,C,Medium,Laos,tree,0,1,1,0,67623,67623
+C10,C,Medium,Laos,truck,0,1,1,0,8293,8293
+D01,D,Tail,Macao,building,1,1,0,337180,335271,-1909
+D01,D,Tail,Macao,car,1,1,0,858,833,-25
+D01,D,Tail,Macao,house,1,0,-1,20048,0,-20048
+D01,D,Tail,Macao,mountain,0,1,1,0,17491,17491
+D01,D,Tail,Macao,road,0,1,1,0,170556,170556
+D01,D,Tail,Macao,tree,1,3,2,4544,10088,5544
+D02,D,Medium,United Arab Emirates,building,0,1,1,0,9260,9260
+D02,D,Medium,United Arab Emirates,road,1,1,0,311037,308278,-2759
+D02,D,Medium,United Arab Emirates,soil,0,1,1,0,310472,310472
+D03,D,Tail,Bhutan,mountain,1,1,0,604692,604928,236
+D03,D,Tail,Bhutan,road,1,1,0,146895,146848,-47
+D03,D,Tail,Bhutan,tree,1,1,0,30850,30855,5
+D03,D,Tail,Bhutan,vegetation,0,1,1,0,4398,4398
+D04,D,Medium,Montenegro,car,3,3,0,12703,12615,-88
+D04,D,Medium,Montenegro,house,3,2,-1,219917,99808,-120109
+D04,D,Medium,Montenegro,mountain,0,1,1,0,15185,15185
+D04,D,Medium,Montenegro,road,1,1,0,119167,119235,68
+D04,D,Medium,Montenegro,sidewalk,0,1,1,0,89109,89109
+D04,D,Medium,Montenegro,storefront,0,1,1,0,14569,14569
+D04,D,Medium,Montenegro,tree,4,6,2,316491,322497,6006
+D05,D,Tail,Vietnam,building,0,1,1,0,41166,41166
+D05,D,Tail,Vietnam,car,4,4,0,19653,19595,-58
+D05,D,Tail,Vietnam,motorcycle,12,11,-1,56652,55235,-1417
+D05,D,Tail,Vietnam,road,1,1,0,227653,228033,380
+D05,D,Tail,Vietnam,tree,4,4,0,234246,234784,538
+D05,D,Tail,Vietnam,unknown:bus truck,0,1,1,0,4163,4163
+D06,D,Medium,Guatemala,car,2,0,-2,66219,0,-66219
+D06,D,Medium,Guatemala,house,2,2,0,407870,407380,-490
+D06,D,Medium,Guatemala,mountain,1,1,0,39357,39610,253
+D06,D,Medium,Guatemala,road,1,1,0,105346,105390,44
+D06,D,Medium,Guatemala,sidewalk,1,1,0,31817,30981,-836
+D06,D,Medium,Guatemala,tree,1,1,0,153470,153518,48
+D06,D,Medium,Guatemala,truck,0,1,1,0,40870,40870
+D07,D,Tail,Pakistan,car,0,1,1,0,515,515
+D07,D,Tail,Pakistan,mountain,0,1,1,0,32579,32579
+D07,D,Tail,Pakistan,tree,0,4,4,0,2618,2618
+D07,D,Tail,Pakistan,vegetation,0,1,1,0,148681,148681
+D08,D,Medium,Uruguay,building,1,0,-1,301559,0,-301559
+D08,D,Medium,Uruguay,car,6,3,-3,10397,8224,-2173
+D08,D,Medium,Uruguay,road,1,1,0,290205,290201,-4
+D08,D,Medium,Uruguay,sidewalk,0,1,1,0,9162,9162
+D08,D,Medium,Uruguay,tree,6,6,0,80931,87029,6098
+D09,D,Tail,Guam,building,2,2,0,24420,180187,155767
+D09,D,Tail,Guam,car,5,3,-2,141091,93149,-47942
+D09,D,Tail,Guam,house,1,0,-1,170127,0,-170127
+D09,D,Tail,Guam,road,2,1,-1,93124,35479,-57645
+D09,D,Tail,Guam,tree,5,5,0,142011,141871,-140
+D09,D,Tail,Guam,truck,0,1,1,0,1109,1109
+D10,D,Medium,Ecuador,mountain,1,1,0,457123,457015,-108
+D10,D,Medium,Ecuador,road,1,1,0,156041,156022,-19
+D10,D,Medium,Ecuador,tree,3,3,0,22078,22102,24
+D10,D,Medium,Ecuador,vegetation,0,1,1,0,457059,457059

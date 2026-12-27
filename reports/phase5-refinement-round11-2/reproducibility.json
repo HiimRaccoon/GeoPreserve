@@ -1,0 +1,540 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-2-hybrid-stage1-xai",
+  "algorithm_version": "round11-2-v1",
+  "run_mode": "full_40slots",
+  "n_slots": 40,
+  "host": "h200node01",
+  "gpu_name": "NVIDIA H200 MIG 1g.18gb",
+  "total_wall_seconds": 3451.048,
+  "parity_h0": {
+    "checked": 40,
+    "klr_exact": 40,
+    "u_max_diff": 0.0,
+    "fresh_p2_cos_max_diff": 5.960464477539063e-08
+  },
+  "compute_log": [
+    {
+      "variant": "H3",
+      "gdino_images": 36,
+      "sam2_boxes": 322,
+      "wall_s": 111.84,
+      "peak_vram_gb": 2.785
+    },
+    {
+      "variant": "H4",
+      "inferences": 36,
+      "cache_hits": 4,
+      "wall_s": 19.12,
+      "peak_vram_gb": 3.181,
+      "official_argmax_parity": true
+    },
+    {
+      "variant": "H5",
+      "inferences": 36,
+      "cache_hits": 4,
+      "wall_s": 23.105,
+      "peak_vram_gb": 5.851,
+      "official_argmax_parity": true
+    },
+    {
+      "variant": "H6",
+      "inferences": 36,
+      "cache_hits": 4,
+      "wall_s": 47.243,
+      "peak_vram_gb": 6.497,
+      "official_argmax_parity": true
+    },
+    {
+      "variant": "Stage2_StreetCLIP_P2",
+      "streetclip_total_forwards": 30378,
+      "streetclip_infer_s": 2709.276,
+      "stage_wall_s": 3243.573,
+      "peak_vram_gb": 5.257,
+      "per_variant_telemetry": {
+        "H0": {
+          "region_cache_hits": 368,
+          "region_cache_misses": 0,
+          "streetclip_new_forwards": 0
+        },
+        "H0_Guard": {
+          "region_cache_hits": 0,
+          "region_cache_misses": 368,
+          "streetclip_new_forwards": 3016
+        },
+        "H1": {
+          "region_cache_hits": 357,
+          "region_cache_misses": 20,
+          "streetclip_new_forwards": 172
+        },
+        "H2": {
+          "region_cache_hits": 338,
+          "region_cache_misses": 39,
+          "streetclip_new_forwards": 343
+        },
+        "H2a_only": {
+          "region_cache_hits": 375,
+          "region_cache_misses": 2,
+          "streetclip_new_forwards": 18
+        },
+        "H2b_only": {
+          "region_cache_hits": 376,
+          "region_cache_misses": 1,
+          "streetclip_new_forwards": 9
+        },
+        "H3": {
+          "region_cache_hits": 108,
+          "region_cache_misses": 295,
+          "streetclip_new_forwards": 2327
+        },
+        "H4_tau50": {
+          "region_cache_hits": 265,
+          "region_cache_misses": 1398,
+          "streetclip_new_forwards": 4262
+        },
+        "H4": {
+          "region_cache_hits": 431,
+          "region_cache_misses": 1024,
+          "streetclip_new_forwards": 3312
+        },
+        "H4_tau90": {
+          "region_cache_hits": 436,
+          "region_cache_misses": 801,
+          "streetclip_new_forwards": 2385
+        },
+        "H5_tau50": {
+          "region_cache_hits": 458,
+          "region_cache_misses": 938,
+          "streetclip_new_forwards": 3250
+        },
+        "H5": {
+          "region_cache_hits": 502,
+          "region_cache_misses": 806,
+          "streetclip_new_forwards": 2558
+        },
+        "H5_tau90": {
+          "region_cache_hits": 487,
+          "region_cache_misses": 715,
+          "streetclip_new_forwards": 1811
+        },
+        "H6_tau50": {
+          "region_cache_hits": 504,
+          "region_cache_misses": 1027,
+          "streetclip_new_forwards": 3083
+        },
+        "H6": {
+          "region_cache_hits": 504,
+          "region_cache_misses": 879,
+          "streetclip_new_forwards": 2295
+        },
+        "H6_tau90": {
+          "region_cache_hits": 465,
+          "region_cache_misses": 701,
+          "streetclip_new_forwards": 1533
+        }
+      }
+    }
+  ],
+  "slot_meta": {
+    "A01": {
+      "sample_id": "A01",
+      "condition": "A",
+      "group": "Tail",
+      "country": "Madagascar",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "A02": {
+      "sample_id": "A02",
+      "condition": "A",
+      "group": "Medium",
+      "country": "Kyrgyzstan",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "A03": {
+      "sample_id": "A03",
+      "condition": "A",
+      "group": "Tail",
+      "country": "Greenland",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "A04": {
+      "sample_id": "A04",
+      "condition": "A",
+      "group": "Medium",
+      "country": "Sri Lanka",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "A05": {
+      "sample_id": "A05",
+      "condition": "A",
+      "group": "Tail",
+      "country": "Luxembourg",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "A06": {
+      "sample_id": "A06",
+      "condition": "A",
+      "group": "Medium",
+      "country": "North Macedonia",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "A07": {
+      "sample_id": "A07",
+      "condition": "A",
+      "group": "Tail",
+      "country": "Jersey",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "A08": {
+      "sample_id": "A08",
+      "condition": "A",
+      "group": "Medium",
+      "country": "Costa Rica",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "A09": {
+      "sample_id": "A09",
+      "condition": "A",
+      "group": "Tail",
+      "country": "San Marino",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "A10": {
+      "sample_id": "A10",
+      "condition": "A",
+      "group": "Medium",
+      "country": "Mongolia",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "B01": {
+      "sample_id": "B01",
+      "condition": "B",
+      "group": "Tail",
+      "country": "Faroe Islands",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "B02": {
+      "sample_id": "B02",
+      "condition": "B",
+      "group": "Medium",
+      "country": "Palestine",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "B03": {
+      "sample_id": "B03",
+      "condition": "B",
+      "group": "Tail",
+      "country": "China",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "B04": {
+      "sample_id": "B04",
+      "condition": "B",
+      "group": "Medium",
+      "country": "Hong Kong",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "B05": {
+      "sample_id": "B05",
+      "condition": "B",
+      "group": "Tail",
+      "country": "American Samoa",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "B06": {
+      "sample_id": "B06",
+      "condition": "B",
+      "group": "Medium",
+      "country": "Reunion",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "B07": {
+      "sample_id": "B07",
+      "condition": "B",
+      "group": "Tail",
+      "country": "Andorra",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "B08": {
+      "sample_id": "B08",
+      "condition": "B",
+      "group": "Medium",
+      "country": "Slovenia",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "B09": {
+      "sample_id": "B09",
+      "condition": "B",
+      "group": "Tail",
+      "country": "Aland",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "B10": {
+      "sample_id": "B10",
+      "condition": "B",
+      "group": "Medium",
+      "country": "Estonia",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "C01": {
+      "sample_id": "C01",
+      "condition": "C",
+      "group": "Tail",
+      "country": "Curacao",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "C02": {
+      "sample_id": "C02",
+      "condition": "C",
+      "group": "Medium",
+      "country": "Serbia",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "C03": {
+      "sample_id": "C03",
+      "condition": "C",
+      "group": "Tail",
+      "country": "Lebanon",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "C04": {
+      "sample_id": "C04",
+      "condition": "C",
+      "group": "Medium",
+      "country": "Albania",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "C05": {
+      "sample_id": "C05",
+      "condition": "C",
+      "group": "Tail",
+      "country": "Northern Mariana Islands",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "C06": {
+      "sample_id": "C06",
+      "condition": "C",
+      "group": "Medium",
+      "country": "Puerto Rico",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "C07": {
+      "sample_id": "C07",
+      "condition": "C",
+      "group": "Tail",
+      "country": "Dominican Republic",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "C08": {
+      "sample_id": "C08",
+      "condition": "C",
+      "group": "Medium",
+      "country": "Egypt",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "C09": {
+      "sample_id": "C09",
+      "condition": "C",
+      "group": "Tail",
+      "country": "Isle of Man",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "C10": {
+      "sample_id": "C10",
+      "condition": "C",
+      "group": "Medium",
+      "country": "Laos",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "D01": {
+      "sample_id": "D01",
+      "condition": "D",
+      "group": "Tail",
+      "country": "Macao",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "D02": {
+      "sample_id": "D02",
+      "condition": "D",
+      "group": "Medium",
+      "country": "United Arab Emirates",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "D03": {
+      "sample_id": "D03",
+      "condition": "D",
+      "group": "Tail",
+      "country": "Bhutan",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "D04": {
+      "sample_id": "D04",
+      "condition": "D",
+      "group": "Medium",
+      "country": "Montenegro",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "D05": {
+      "sample_id": "D05",
+      "condition": "D",
+      "group": "Tail",
+      "country": "Vietnam",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "D06": {
+      "sample_id": "D06",
+      "condition": "D",
+      "group": "Medium",
+      "country": "Guatemala",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    },
+    "D07": {
+      "sample_id": "D07",
+      "condition": "D",
+      "group": "Tail",
+      "country": "Pakistan",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "D08": {
+      "sample_id": "D08",
+      "condition": "D",
+      "group": "Medium",
+      "country": "Uruguay",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "D09": {
+      "sample_id": "D09",
+      "condition": "D",
+      "group": "Tail",
+      "country": "Guam",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": true
+    },
+    "D10": {
+      "sample_id": "D10",
+      "condition": "D",
+      "group": "Medium",
+      "country": "Ecuador",
+      "u0_px": 62636,
+      "u_extra_px": 10843,
+      "u_guard_px": 73479,
+      "is_highlight": false
+    }
+  }
+}

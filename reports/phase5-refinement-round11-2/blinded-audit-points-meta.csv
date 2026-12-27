@@ -1,0 +1,321 @@
+condition,group,country,sample_id,point_index,audit_stratum,x,y,stratum_total_px,stratum_n_sampled,point_pixel_weight,h0_guard_perm,H1_perm,H2_perm,H3_perm,H4_perm,H5_perm,H6_perm,H4_dense_bucket,H4_conf,H5_dense_bucket,H5_conf,H6_dense_bucket,H6_conf
+A,Tail,Madagascar,A01,1,newly_opened_k_to_lr,173,515,27421,2,13710.5,keep,keep,keep,keep,keep,light_only,keep,vegetation,0.9995,tree,0.8159,semantic_keep,0.8149
+A,Tail,Madagascar,A01,2,newly_opened_k_to_lr,107,522,27421,2,13710.5,keep,keep,keep,keep,keep,light_only,keep,vegetation,0.9995,tree,0.8857,semantic_keep,0.8052
+A,Tail,Madagascar,A01,3,newly_protected_m_guard,1241,599,11413,2,5706.5,keep,keep,keep,keep,keep,keep,keep,protected,0.6411,protected,0.7017,unknown_keep,0.3511
+A,Tail,Madagascar,A01,4,newly_protected_m_guard,1227,655,11413,2,5706.5,keep,keep,keep,keep,keep,keep,keep,protected,0.6406,protected,0.7144,unknown_keep,0.3508
+A,Tail,Madagascar,A01,5,h456_disagreement,1520,388,112600,2,56300.0,keep,keep,keep,keep,keep,keep,keep,vegetation,0.9941,tree,0.6113,semantic_keep,0.7124
+A,Tail,Madagascar,A01,6,h456_disagreement,209,553,112600,2,56300.0,keep,keep,keep,keep,keep,keep,keep,semantic_keep,0.7007,semantic_keep,0.9492,unknown_keep,0.4541
+A,Tail,Madagascar,A01,7,road_marking_or_geo_sensitive,1243,520,8644,2,4322.0,keep,keep,keep,keep,keep,keep,keep,road,0.4836,road,0.6294,unknown_keep,0.5161
+A,Tail,Madagascar,A01,8,road_marking_or_geo_sensitive,468,563,8644,2,4322.0,keep,keep,keep,keep,keep,keep,keep,semantic_keep,0.665,road,0.3999,unknown_keep,0.5039
+A,Medium,Kyrgyzstan,A02,1,newly_opened_k_to_lr,1348,367,92624,2,46312.0,keep,keep,keep,keep,keep,light_only,keep,protected,0.8433,tree,0.729,protected,0.7769
+A,Medium,Kyrgyzstan,A02,2,newly_opened_k_to_lr,204,374,92624,2,46312.0,keep,keep,keep,keep,keep,light_only,keep,vegetation,0.9995,vegetation,0.7041,vegetation,0.6377
+A,Medium,Kyrgyzstan,A02,3,newly_protected_m_guard,644,483,9883,2,4941.5,keep,keep,keep,keep,keep,keep,keep,protected,0.7012,semantic_keep,0.6362,protected,0.6733
+A,Medium,Kyrgyzstan,A02,4,newly_protected_m_guard,646,500,9883,2,4941.5,keep,keep,keep,keep,keep,keep,keep,semantic_keep,0.5815,semantic_keep,0.9639,protected,0.7324
+A,Medium,Kyrgyzstan,A02,5,h456_disagreement,770,315,84101,2,42050.5,keep,keep,keep,keep,light_only,keep,keep,building,0.8101,building,0.2942,unknown_keep,0.4312
+A,Medium,Kyrgyzstan,A02,6,h456_disagreement,482,344,84101,2,42050.5,keep,keep,keep,keep,keep,keep,light_only,vegetation,0.9971,semantic_keep,0.4766,vegetation,0.8159
+A,Medium,Kyrgyzstan,A02,7,road_marking_or_geo_sensitive,1472,300,5632,2,2816.0,keep,keep,keep,keep,keep,keep,keep,protected,0.6372,tree,0.8281,protected,0.8413
+A,Medium,Kyrgyzstan,A02,8,road_marking_or_geo_sensitive,1171,513,5632,2,2816.0,keep,keep,keep,keep,keep,keep,keep,protected,0.541,road,0.9976,road,0.9595
+A,Tail,Greenland,A03,1,newly_opened_k_to_lr,1185,558,92404,2,46202.0,keep,keep,keep,light_only,keep,keep,keep,semantic_keep,0.98,semantic_keep,0.9868,semantic_keep,0.8545
+A,Tail,Greenland,A03,2,newly_opened_k_to_lr,1215,654,92404,2,46202.0,keep,keep,keep,light_only,keep,keep,keep,semantic_keep,0.9443,semantic_keep,0.855,semantic_keep,0.9224
+A,Tail,Greenland,A03,3,newly_protected_m_guard,1478,342,43594,2,21797.0,keep,keep,keep,keep,keep,keep,keep,protected,0.7266,unknown_keep,0.9087,unknown_keep,0.835
+A,Tail,Greenland,A03,4,newly_protected_m_guard,1163,431,43594,2,21797.0,keep,keep,keep,keep,keep,keep,keep,protected,0.7578,unknown_keep,0.979,unknown_keep,0.9043
+A,Tail,Greenland,A03,5,h456_disagreement,1196,430,100331,2,50165.5,keep,keep,keep,keep,keep,keep,keep,protected,0.7578,unknown_keep,0.9785,unknown_keep,0.8887
+A,Tail,Greenland,A03,6,h456_disagreement,853,476,100331,2,50165.5,keep,keep,keep,light_only,keep,keep,keep,road,0.5684,road,0.6157,semantic_keep,0.8379
+A,Tail,Greenland,A03,7,road_marking_or_geo_sensitive,775,492,54243,2,27121.5,keep,keep,keep,light_only,keep,keep,keep,road,0.5552,road,0.6211,semantic_keep,0.8389
+A,Tail,Greenland,A03,8,road_marking_or_geo_sensitive,957,631,54243,2,27121.5,keep,keep,keep,light_only,keep,keep,keep,semantic_keep,0.9302,road,0.5088,semantic_keep,0.856
+A,Medium,Sri Lanka,A04,1,newly_opened_k_to_lr,13,541,129328,2,64664.0,keep,keep,keep,light_only,keep,keep,keep,sidewalk,0.5259,semantic_keep,0.6655,road,0.6235
+A,Medium,Sri Lanka,A04,2,newly_opened_k_to_lr,188,576,129328,2,64664.0,keep,keep,keep,light_only,keep,keep,keep,sidewalk,0.5039,semantic_keep,0.6636,road,0.6357
+A,Medium,Sri Lanka,A04,3,newly_protected_m_guard,681,521,761,2,380.5,keep,keep,keep,keep,keep,keep,keep,protected,0.8018,vegetation,0.6694,semantic_keep,0.5273
+A,Medium,Sri Lanka,A04,4,newly_protected_m_guard,694,525,761,2,380.5,keep,keep,keep,keep,keep,keep,keep,protected,0.7109,vegetation,0.4221,semantic_keep,0.5513
+A,Medium,Sri Lanka,A04,5,h456_disagreement,247,371,141134,2,70567.0,keep,keep,keep,keep,keep,keep,keep,vegetation,0.6982,unknown_keep,0.4785,vegetation,0.4155
+A,Medium,Sri Lanka,A04,6,h456_disagreement,175,398,141134,2,70567.0,keep,keep,keep,keep,light_only,keep,keep,vegetation,0.7676,unknown_keep,0.4756,vegetation,0.5513
+A,Medium,Sri Lanka,A04,7,road_marking_or_geo_sensitive,237,606,119810,2,59905.0,keep,keep,keep,light_only,keep,keep,keep,sidewalk,0.5059,semantic_keep,0.6641,road,0.6367
+A,Medium,Sri Lanka,A04,8,road_marking_or_geo_sensitive,560,607,119810,2,59905.0,keep,keep,keep,light_only,keep,keep,keep,sidewalk,0.5054,semantic_keep,0.6636,road,0.6011
+A,Tail,Luxembourg,A05,1,newly_opened_k_to_lr,1063,612,14252,2,7126.0,keep,keep,keep,keep,light_only,keep,keep,road,0.7095,semantic_keep,0.7031,semantic_keep,0.9805
+A,Tail,Luxembourg,A05,2,newly_opened_k_to_lr,505,658,14252,2,7126.0,keep,keep,keep,keep,light_only,light_only,keep,road,0.8032,road,0.875,semantic_keep,0.6172
+A,Tail,Luxembourg,A05,3,newly_protected_m_guard,1,406,2274,2,1137.0,keep,keep,keep,keep,keep,keep,keep,protected,0.9893,semantic_keep,0.9985,semantic_keep,0.9966
+A,Tail,Luxembourg,A05,4,newly_protected_m_guard,40,559,2274,2,1137.0,keep,keep,keep,keep,keep,keep,keep,protected,0.7363,semantic_keep,0.999,semantic_keep,0.9966
+A,Tail,Luxembourg,A05,5,h456_disagreement,590,580,17943,2,8971.5,keep,keep,keep,keep,keep,light_only,light_only,semantic_keep,0.502,road,0.8989,road,0.7437
+A,Tail,Luxembourg,A05,6,h456_disagreement,1086,622,17943,2,8971.5,keep,keep,keep,keep,keep,keep,keep,road,0.5596,semantic_keep,0.8086,semantic_keep,0.9766
+A,Tail,Luxembourg,A05,7,road_marking_or_geo_sensitive,787,493,934,2,467.0,keep,keep,keep,keep,keep,keep,keep,protected,0.9775,road,0.6982,road,0.6108
+A,Tail,Luxembourg,A05,8,road_marking_or_geo_sensitive,769,539,934,2,467.0,keep,keep,keep,keep,keep,keep,keep,protected,0.9468,road,0.77,road,0.6753
+A,Medium,North Macedonia,A06,1,newly_opened_k_to_lr,57,311,427089,2,213544.5,keep,keep,keep,keep,light_only,light_only,light_only,vegetation,1.0,tree,0.9849,tree,0.8799
+A,Medium,North Macedonia,A06,2,newly_opened_k_to_lr,805,565,427089,2,213544.5,keep,keep,keep,keep,light_only,keep,keep,vegetation,1.0,vegetation,0.7788,semantic_keep,0.4768
+A,Medium,North Macedonia,A06,3,newly_protected_m_guard,1256,483,3055,2,1527.5,keep,keep,keep,keep,keep,keep,keep,protected,0.8467,protected,0.6475,semantic_keep,0.5005
+A,Medium,North Macedonia,A06,4,newly_protected_m_guard,1256,599,3055,2,1527.5,keep,keep,keep,keep,keep,keep,keep,protected,0.7632,protected,0.3716,tree,0.5889
+A,Medium,North Macedonia,A06,5,h456_disagreement,144,285,417734,2,208867.0,keep,keep,keep,keep,light_only,light_only,light_only,vegetation,1.0,tree,0.9897,tree,0.9375
+A,Medium,North Macedonia,A06,6,h456_disagreement,1202,565,417734,2,208867.0,keep,keep,keep,keep,light_only,light_only,light_only,vegetation,1.0,tree,0.9595,tree,0.7983
+A,Medium,North Macedonia,A06,7,road_marking_or_geo_sensitive,496,412,5875,2,2937.5,keep,keep,keep,keep,keep,keep,keep,vegetation,0.5562,tree,0.6377,semantic_keep,0.3945
+A,Medium,North Macedonia,A06,8,road_marking_or_geo_sensitive,266,610,5875,2,2937.5,keep,keep,keep,keep,keep,keep,keep,road,0.9614,road,0.9854,road,0.9292
+A,Tail,Jersey,A07,1,newly_opened_k_to_lr,841,555,91041,2,45520.5,keep,keep,light_only,light_only,light_only,light_only,light_only,road,0.6484,road,0.7354,unknown_keep,0.4434
+A,Tail,Jersey,A07,2,newly_opened_k_to_lr,57,655,91041,2,45520.5,keep,keep,keep,keep,light_only,light_only,keep,building,0.9961,building,0.9888,building,0.5024
+A,Tail,Jersey,A07,3,newly_protected_m_guard,925,403,22900,2,11450.0,keep,keep,keep,keep,keep,keep,keep,protected,0.7056,protected,0.6572,protected,0.7207
+A,Tail,Jersey,A07,4,newly_protected_m_guard,1180,503,22900,2,11450.0,keep,keep,keep,keep,keep,keep,keep,unknown_keep,0.769,protected,0.9937,protected,0.8979
+A,Tail,Jersey,A07,5,h456_disagreement,915,374,111312,2,55656.0,keep,keep,keep,keep,keep,keep,keep,unknown_keep,0.8862,unknown_keep,0.6997,semantic_keep,0.6426
+A,Tail,Jersey,A07,6,h456_disagreement,96,649,111312,2,55656.0,keep,keep,keep,keep,keep,keep,keep,building,0.4448,unknown_keep,0.5044,unknown_keep,0.623
+A,Tail,Jersey,A07,7,road_marking_or_geo_sensitive,1218,268,11866,2,5933.0,keep,keep,keep,keep,keep,keep,keep,protected,0.9146,protected,0.7788,protected,0.8154
+A,Tail,Jersey,A07,8,road_marking_or_geo_sensitive,1202,535,11866,2,5933.0,keep,keep,keep,keep,keep,keep,keep,protected,0.8584,protected,0.3921,protected,0.8599
+A,Medium,Costa Rica,A08,1,newly_opened_k_to_lr,212,243,317113,2,158556.5,keep,keep,keep,keep,light_only,keep,keep,vegetation,1.0,tree,0.5928,tree,0.6802
+A,Medium,Costa Rica,A08,2,newly_opened_k_to_lr,56,245,317113,2,158556.5,keep,keep,keep,light_only,keep,keep,keep,vegetation,1.0,building,0.6772,tree,0.7651
+A,Medium,Costa Rica,A08,3,newly_protected_m_guard,868,526,50007,2,25003.5,keep,keep,light_only,light_only,keep,light_only,light_only,protected,0.8315,road,0.9966,road,0.9829
+A,Medium,Costa Rica,A08,4,newly_protected_m_guard,662,653,50007,2,25003.5,keep,keep,light_only,light_only,keep,light_only,light_only,protected,0.9839,road,0.998,road,0.9746
+A,Medium,Costa Rica,A08,5,h456_disagreement,1129,381,277667,2,138833.5,keep,keep,keep,keep,keep,keep,keep,unknown_keep,0.7388,sidewalk,0.9873,sidewalk,0.771
+A,Medium,Costa Rica,A08,6,h456_disagreement,1110,399,277667,2,138833.5,keep,keep,keep,light_only,keep,keep,keep,unknown_keep,0.5034,sidewalk,0.9956,sidewalk,0.9658
+A,Medium,Costa Rica,A08,7,road_marking_or_geo_sensitive,1249,463,94153,2,47076.5,keep,keep,keep,keep,keep,keep,keep,road,0.8521,road,0.9941,road,0.9771
+A,Medium,Costa Rica,A08,8,road_marking_or_geo_sensitive,607,510,94153,2,47076.5,keep,keep,keep,keep,keep,keep,keep,protected,0.9551,road,0.9976,road,0.9834
+A,Tail,San Marino,A09,1,newly_opened_k_to_lr,1175,23,444827,2,222413.5,keep,keep,keep,keep,light_only,keep,light_only,vegetation,0.9985,vegetation,0.6714,vegetation,0.731
+A,Tail,San Marino,A09,2,newly_opened_k_to_lr,1475,112,444827,2,222413.5,keep,keep,keep,keep,light_only,light_only,keep,vegetation,0.998,vegetation,0.8027,vegetation,0.6343
+A,Tail,San Marino,A09,3,newly_protected_m_guard,259,114,9473,2,4736.5,keep,keep,keep,light_only,keep,keep,keep,protected,0.8159,protected,0.5059,sky,0.5347
+A,Tail,San Marino,A09,4,newly_protected_m_guard,6,404,9473,2,4736.5,keep,keep,keep,keep,keep,keep,keep,protected,0.8857,protected,0.6992,building,0.6406
+A,Tail,San Marino,A09,5,h456_disagreement,734,525,261413,2,130706.5,keep,keep,keep,keep,keep,light_only,light_only,unknown_keep,0.7881,sidewalk,0.9878,sidewalk,0.9116
+A,Tail,San Marino,A09,6,h456_disagreement,1012,553,261413,2,130706.5,keep,keep,keep,keep,keep,keep,light_only,semantic_keep,0.606,vegetation,0.9019,vegetation,0.7979
+A,Tail,San Marino,A09,7,road_marking_or_geo_sensitive,482,522,11116,2,5558.0,keep,keep,keep,keep,keep,keep,keep,road,1.0,road,0.999,road,0.9932
+A,Tail,San Marino,A09,8,road_marking_or_geo_sensitive,433,528,11116,2,5558.0,keep,keep,keep,keep,keep,keep,keep,road,1.0,road,0.999,road,0.9927
+A,Medium,Mongolia,A10,1,newly_opened_k_to_lr,1451,73,3594,2,1797.0,keep,keep,keep,keep,light_only,light_only,light_only,sky,0.9468,sky,1.0,sky,0.9932
+A,Medium,Mongolia,A10,2,newly_opened_k_to_lr,1455,335,3594,2,1797.0,keep,keep,keep,keep,keep,light_only,keep,sky,0.98,sky,0.8413,sky,0.7314
+A,Medium,Mongolia,A10,3,newly_protected_m_guard,10,402,97,2,48.5,keep,keep,keep,keep,keep,keep,keep,protected,0.9805,semantic_keep,0.9863,semantic_keep,0.978
+A,Medium,Mongolia,A10,4,newly_protected_m_guard,63,635,97,2,48.5,keep,keep,keep,keep,keep,keep,keep,protected,0.7451,semantic_keep,0.96,semantic_keep,0.9771
+A,Medium,Mongolia,A10,5,h456_disagreement,765,282,5289,2,2644.5,keep,keep,keep,keep,keep,keep,keep,sky,0.5737,semantic_keep,0.6147,semantic_keep,0.6104
+A,Medium,Mongolia,A10,6,h456_disagreement,1507,450,5289,2,2644.5,keep,keep,keep,keep,keep,keep,keep,road,0.6846,semantic_keep,0.7017,semantic_keep,0.9277
+A,Medium,Mongolia,A10,7,road_marking_or_geo_sensitive,807,501,1476,2,738.0,keep,keep,keep,keep,keep,keep,keep,protected,0.811,semantic_keep,0.9897,semantic_keep,0.9419
+A,Medium,Mongolia,A10,8,road_marking_or_geo_sensitive,733,536,1476,2,738.0,keep,keep,keep,keep,keep,keep,keep,semantic_keep,0.8369,semantic_keep,0.9966,semantic_keep,0.9346
+B,Tail,Faroe Islands,B01,1,newly_opened_k_to_lr,161,335,150915,2,75457.5,keep,keep,keep,keep,light_only,keep,keep,vegetation,0.9937,protected,0.5303,protected,0.75
+B,Tail,Faroe Islands,B01,2,newly_opened_k_to_lr,1369,608,150915,2,75457.5,keep,keep,keep,keep,keep,keep,light_only,semantic_keep,0.8823,semantic_keep,0.9185,vegetation,0.7275
+B,Tail,Faroe Islands,B01,3,newly_protected_m_guard,137,495,4851,2,2425.5,keep,keep,keep,keep,keep,keep,keep,protected,0.896,unknown_keep,0.7266,unknown_keep,0.5522
+B,Tail,Faroe Islands,B01,4,newly_protected_m_guard,222,500,4851,2,2425.5,keep,keep,keep,keep,keep,keep,keep,protected,0.751,road,0.4734,road,0.6226
+B,Tail,Faroe Islands,B01,5,h456_disagreement,446,413,167270,2,83635.0,keep,keep,keep,keep,keep,keep,keep,unknown_keep,0.6211,unknown_keep,0.4758,road,0.6113
+B,Tail,Faroe Islands,B01,6,h456_disagreement,693,457,167270,2,83635.0,keep,keep,keep,keep,keep,keep,keep,semantic_keep,0.5815,semantic_keep,0.8955,unknown_keep,0.8926
+B,Tail,Faroe Islands,B01,7,road_marking_or_geo_sensitive,87,244,15159,2,7579.5,keep,keep,keep,keep,keep,keep,keep,vegetation,0.9883,protected,0.4014,tree,0.375
+B,Tail,Faroe Islands,B01,8,road_marking_or_geo_sensitive,378,468,15159,2,7579.5,keep,keep,keep,keep,keep,keep,keep,road,0.5122,road,0.4692,road,0.6538
+B,Medium,Palestine,B02,1,newly_opened_k_to_lr,64,37,362256,2,181128.0,keep,light_only,light_only,light_only,light_only,light_only,light_only,building,1.0,building,0.9985,building,0.9868
+B,Medium,Palestine,B02,2,newly_opened_k_to_lr,461,641,362256,2,181128.0,keep,keep,inpaint,inpaint,inpaint,inpaint,inpaint,road,0.9707,road,0.9922,road,0.9561
+B,Medium,Palestine,B02,3,newly_protected_m_guard,43,362,45064,2,22532.0,keep,keep,keep,keep,keep,keep,keep,protected,0.9531,unknown_keep,0.6968,building,0.7808
+B,Medium,Palestine,B02,4,newly_protected_m_guard,764,406,45064,2,22532.0,keep,keep,keep,keep,keep,keep,light_only,protected,0.9937,protected,0.9663,road,0.9307
+B,Medium,Palestine,B02,5,h456_disagreement,99,221,69579,2,34789.5,keep,keep,keep,keep,keep,keep,keep,unknown_keep,0.9795,building,0.8208,unknown_keep,0.7651
+B,Medium,Palestine,B02,6,h456_disagreement,1533,560,69579,2,34789.5,keep,keep,keep,keep,keep,keep,keep,protected,0.8853,protected,0.9761,road,0.8735
+B,Medium,Palestine,B02,7,road_marking_or_geo_sensitive,816,512,34948,2,17474.0,keep,keep,inpaint,inpaint,inpaint,inpaint,inpaint,road,0.5269,road,0.9922,road,0.9565
+B,Medium,Palestine,B02,8,road_marking_or_geo_sensitive,1023,568,34948,2,17474.0,keep,keep,inpaint,inpaint,inpaint,inpaint,inpaint,road,0.9692,road,0.9922,road,0.9565
+B,Tail,China,B03,1,newly_opened_k_to_lr,224,188,389302,2,194651.0,keep,keep,keep,keep,light_only,keep,keep,building,0.999,unknown_keep,0.9897,unknown_keep,0.9727
+B,Tail,China,B03,2,newly_opened_k_to_lr,337,363,389302,2,194651.0,keep,keep,keep,keep,light_only,keep,keep,building,0.9985,unknown_keep,0.9893,unknown_keep,0.9727
+B,Tail,China,B03,3,newly_protected_m_guard,387,315,18207,2,9103.5,keep,keep,keep,keep,light_only,keep,keep,building,0.9897,protected,0.877,unknown_keep,0.4968
+B,Tail,China,B03,4,newly_protected_m_guard,170,330,18207,2,9103.5,keep,keep,keep,keep,light_only,keep,keep,building,0.9907,protected,0.9302,unknown_keep,0.9438
+B,Tail,China,B03,5,h456_disagreement,793,290,392708,2,196354.0,keep,keep,keep,keep,light_only,keep,keep,building,0.9863,unknown_keep,0.9751,unknown_keep,0.9609
+B,Tail,China,B03,6,h456_disagreement,77,561,392708,2,196354.0,keep,keep,keep,keep,light_only,keep,keep,building,0.999,unknown_keep,0.9897,unknown_keep,0.9722
+B,Tail,China,B03,7,road_marking_or_geo_sensitive,734,505,2435,2,1217.5,keep,keep,keep,keep,keep,keep,keep,sidewalk,0.541,unknown_keep,0.999,unknown_keep,0.9946
+B,Tail,China,B03,8,road_marking_or_geo_sensitive,765,579,2435,2,1217.5,keep,keep,keep,keep,keep,keep,keep,building,0.5493,unknown_keep,0.998,unknown_keep,0.9883
+B,Medium,Hong Kong,B04,1,newly_opened_k_to_lr,477,512,88319,2,44159.5,keep,keep,keep,keep,light_only,keep,keep,sidewalk,0.7563,sidewalk,0.5786,sidewalk,0.4441
+B,Medium,Hong Kong,B04,2,newly_opened_k_to_lr,1117,622,88319,2,44159.5,keep,keep,inpaint,inpaint,inpaint,inpaint,inpaint,road,1.0,road,0.9727,road,0.604
+B,Medium,Hong Kong,B04,3,newly_protected_m_guard,1327,327,8323,2,4161.5,keep,keep,keep,keep,keep,keep,keep,protected,0.7808,protected,0.4822,protected,0.9438
+B,Medium,Hong Kong,B04,4,newly_protected_m_guard,241,378,8323,2,4161.5,keep,keep,keep,keep,keep,keep,keep,protected,0.8765,semantic_keep,0.3379,semantic_keep,0.7954
+B,Medium,Hong Kong,B04,5,h456_disagreement,1071,296,105967,2,52983.5,keep,keep,keep,keep,light_only,keep,light_only,vegetation,0.9976,tree,0.9819,tree,0.9878
+B,Medium,Hong Kong,B04,6,h456_disagreement,447,314,105967,2,52983.5,keep,keep,keep,keep,light_only,keep,light_only,vegetation,0.978,tree,0.5151,building,0.71
+B,Medium,Hong Kong,B04,7,road_marking_or_geo_sensitive,578,354,13175,2,6587.5,keep,keep,keep,keep,keep,keep,keep,unknown_keep,0.9956,unknown_keep,0.981,unknown_keep,0.4692
+B,Medium,Hong Kong,B04,8,road_marking_or_geo_sensitive,1295,358,13175,2,6587.5,keep,keep,keep,keep,keep,keep,keep,road,0.8784,road,0.9673,road,0.605
+B,Tail,American Samoa,B05,1,newly_opened_k_to_lr,245,132,347847,2,173923.5,keep,keep,keep,keep,light_only,light_only,light_only,vegetation,0.998,tree,0.8638,tree,0.9106
+B,Tail,American Samoa,B05,2,newly_opened_k_to_lr,1511,244,347847,2,173923.5,keep,keep,keep,keep,light_only,light_only,keep,vegetation,0.9268,tree,0.71,tree,0.3962
+B,Tail,American Samoa,B05,3,newly_protected_m_guard,1328,446,15637,2,7818.5,keep,keep,keep,keep,keep,keep,keep,protected,0.8174,protected,0.8735,protected,0.9658
+B,Tail,American Samoa,B05,4,newly_protected_m_guard,1513,556,15637,2,7818.5,keep,keep,keep,keep,keep,keep,keep,protected,0.9897,protected,0.8374,protected,0.9268
+B,Tail,American Samoa,B05,5,h456_disagreement,875,209,240040,2,120020.0,keep,keep,keep,keep,light_only,light_only,light_only,vegetation,0.9976,tree,0.8389,tree,0.8662
+B,Tail,American Samoa,B05,6,h456_disagreement,3,436,240040,2,120020.0,keep,keep,keep,keep,keep,keep,keep,road,0.7695,semantic_keep,0.5195,semantic_keep,0.4617
+B,Tail,American Samoa,B05,7,road_marking_or_geo_sensitive,791,525,37728,2,18864.0,keep,keep,keep,keep,keep,keep,keep,protected,0.9292,road,0.9727,road,0.8569
+B,Tail,American Samoa,B05,8,road_marking_or_geo_sensitive,1297,651,37728,2,18864.0,keep,keep,keep,keep,keep,keep,keep,road,0.9985,road,0.9658,road,0.8477
+B,Medium,Reunion,B06,1,newly_opened_k_to_lr,411,88,657600,2,328800.0,keep,keep,keep,keep,light_only,light_only,light_only,building,1.0,building,0.9893,building,0.9336
+B,Medium,Reunion,B06,2,newly_opened_k_to_lr,1188,352,657600,2,328800.0,keep,keep,keep,keep,light_only,light_only,light_only,building,1.0,building,0.9893,building,0.9888
+B,Medium,Reunion,B06,3,newly_protected_m_guard,321,189,93682,2,46841.0,keep,keep,keep,keep,keep,keep,keep,protected,0.998,protected,0.9185,protected,0.7842
+B,Medium,Reunion,B06,4,newly_protected_m_guard,789,277,93682,2,46841.0,keep,keep,keep,keep,keep,keep,keep,protected,0.9048,building,0.9199,protected,0.9673
+B,Medium,Reunion,B06,5,h456_disagreement,17,492,105585,2,52792.5,keep,keep,keep,keep,keep,light_only,light_only,protected,0.8828,building,0.7393,building,0.9688
+B,Medium,Reunion,B06,6,h456_disagreement,954,652,105585,2,52792.5,keep,keep,keep,keep,keep,inpaint,inpaint,unknown_keep,0.9297,road,0.9863,road,0.9985
+B,Medium,Reunion,B06,7,road_marking_or_geo_sensitive,92,361,6449,2,3224.5,keep,keep,keep,keep,keep,keep,keep,protected,0.9941,building,0.6558,protected,0.5586
+B,Medium,Reunion,B06,8,road_marking_or_geo_sensitive,568,549,6449,2,3224.5,keep,keep,keep,keep,keep,keep,keep,protected,0.9741,road,0.998,road,0.998
+B,Tail,Andorra,B07,1,newly_opened_k_to_lr,39,89,554695,2,277347.5,keep,keep,keep,keep,light_only,light_only,light_only,building,1.0,building,0.9229,building,0.9771
+B,Tail,Andorra,B07,2,newly_opened_k_to_lr,401,302,554695,2,277347.5,keep,keep,keep,keep,light_only,light_only,light_only,building,1.0,building,1.0,building,0.9824
+B,Tail,Andorra,B07,3,newly_protected_m_guard,1506,48,16154,2,8077.0,keep,keep,keep,keep,keep,keep,keep,protected,0.7222,building,0.999,building,0.9902
+B,Tail,Andorra,B07,4,newly_protected_m_guard,1017,400,16154,2,8077.0,keep,keep,keep,keep,keep,keep,keep,protected,0.9863,road,0.9995,road,0.9897
+B,Tail,Andorra,B07,5,h456_disagreement,703,519,114430,2,57215.0,keep,keep,keep,light_only,keep,light_only,keep,building,0.8706,building,0.9917,sidewalk,0.6196
+B,Tail,Andorra,B07,6,h456_disagreement,708,572,114430,2,57215.0,keep,keep,keep,light_only,light_only,light_only,keep,sidewalk,0.8828,building,0.998,sidewalk,0.8398
+B,Tail,Andorra,B07,7,road_marking_or_geo_sensitive,1361,367,8703,2,4351.5,keep,keep,keep,keep,keep,keep,keep,protected,0.7847,road,0.9995,road,0.9893
+B,Tail,Andorra,B07,8,road_marking_or_geo_sensitive,946,386,8703,2,4351.5,keep,keep,keep,keep,keep,keep,keep,protected,0.8555,road,0.5752,road,0.5957
+B,Medium,Slovenia,B08,1,newly_opened_k_to_lr,1086,146,748947,2,374473.5,keep,keep,keep,keep,keep,light_only,light_only,vegetation,1.0,tree,0.998,tree,0.9229
+B,Medium,Slovenia,B08,2,newly_opened_k_to_lr,530,153,748947,2,374473.5,keep,keep,keep,keep,light_only,light_only,light_only,vegetation,1.0,tree,0.9985,tree,0.9663
+B,Medium,Slovenia,B08,3,newly_protected_m_guard,1494,73,3670,2,1835.0,keep,keep,keep,keep,keep,light_only,light_only,protected,0.8989,tree,0.9902,tree,0.9595
+B,Medium,Slovenia,B08,4,newly_protected_m_guard,1357,660,3670,2,1835.0,keep,keep,keep,keep,keep,keep,keep,protected,0.7241,semantic_keep,0.4929,semantic_keep,0.8926
+B,Medium,Slovenia,B08,5,h456_disagreement,1258,607,814126,2,407063.0,keep,keep,keep,keep,keep,keep,keep,vegetation,0.3372,semantic_keep,0.7422,semantic_keep,0.894
+B,Medium,Slovenia,B08,6,h456_disagreement,866,639,814126,2,407063.0,keep,keep,keep,keep,inpaint,keep,keep,road,0.9858,semantic_keep,0.7788,semantic_keep,0.9375
+B,Medium,Slovenia,B08,7,road_marking_or_geo_sensitive,287,346,4896,2,2448.0,keep,keep,keep,keep,keep,keep,keep,road,0.981,road,0.6807,unknown_keep,0.4854
+B,Medium,Slovenia,B08,8,road_marking_or_geo_sensitive,355,369,4896,2,2448.0,keep,keep,keep,keep,keep,keep,keep,road,0.9883,road,0.8325,unknown_keep,0.5063
+B,Tail,Aland,B09,1,newly_opened_k_to_lr,1286,321,66529,2,33264.5,keep,keep,keep,keep,light_only,light_only,keep,vegetation,0.978,tree,0.7207,semantic_keep,0.5405
+B,Tail,Aland,B09,2,newly_opened_k_to_lr,8,332,66529,2,33264.5,keep,keep,keep,keep,light_only,light_only,keep,vegetation,0.9966,tree,0.8774,semantic_keep,0.5737
+B,Tail,Aland,B09,3,newly_protected_m_guard,1505,554,3604,2,1802.0,keep,keep,keep,keep,keep,keep,keep,protected,0.7485,semantic_keep,0.8462,semantic_keep,0.938
+B,Tail,Aland,B09,4,newly_protected_m_guard,445,660,3604,2,1802.0,inpaint,inpaint,inpaint,inpaint,keep,inpaint,inpaint,protected,0.9604,road,0.9971,road,0.9668
+B,Tail,Aland,B09,5,h456_disagreement,883,308,60439,2,30219.5,keep,keep,keep,keep,light_only,light_only,keep,vegetation,0.8989,tree,0.9741,tree,0.9873
+B,Tail,Aland,B09,6,h456_disagreement,230,590,60439,2,30219.5,keep,keep,keep,keep,keep,keep,keep,semantic_keep,0.8696,road,0.7798,semantic_keep,0.8081
+B,Tail,Aland,B09,7,road_marking_or_geo_sensitive,1008,444,4226,2,2113.0,keep,keep,keep,keep,inpaint,inpaint,inpaint,road,0.9849,road,0.9951,road,0.916
+B,Tail,Aland,B09,8,road_marking_or_geo_sensitive,1038,618,4226,2,2113.0,keep,keep,inpaint,inpaint,inpaint,inpaint,inpaint,road,1.0,road,0.9976,road,0.959
+B,Medium,Estonia,B10,1,newly_opened_k_to_lr,573,311,141797,2,70898.5,keep,keep,keep,keep,light_only,keep,keep,vegetation,0.9961,building,0.6812,tree,0.6704
+B,Medium,Estonia,B10,2,newly_opened_k_to_lr,511,636,141797,2,70898.5,keep,keep,inpaint,inpaint,inpaint,inpaint,inpaint,road,0.9966,road,0.428,road,0.897
+B,Medium,Estonia,B10,3,newly_protected_m_guard,17,426,7107,2,3553.5,keep,keep,keep,keep,keep,keep,keep,protected,0.728,protected,0.6489,sidewalk,0.5762
+B,Medium,Estonia,B10,4,newly_protected_m_guard,444,426,7107,2,3553.5,keep,keep,keep,keep,keep,keep,light_only,protected,0.9717,protected,0.8638,road,0.8374
+B,Medium,Estonia,B10,5,h456_disagreement,896,419,162537,2,81268.5,keep,keep,keep,keep,keep,keep,keep,unknown_keep,0.9902,unknown_keep,0.4875,vegetation,0.5845
+B,Medium,Estonia,B10,6,h456_disagreement,1509,576,162537,2,81268.5,keep,keep,keep,keep,keep,keep,keep,unknown_keep,0.9131,sidewalk,0.3452,road,0.6973
+B,Medium,Estonia,B10,7,road_marking_or_geo_sensitive,324,413,9946,2,4973.0,keep,keep,keep,keep,keep,keep,keep,road,0.9961,road,0.4417,road,0.894
+B,Medium,Estonia,B10,8,road_marking_or_geo_sensitive,330,451,9946,2,4973.0,keep,keep,keep,keep,keep,keep,keep,road,0.9932,road,0.438,road,0.896
+C,Tail,Curacao,C01,1,newly_opened_k_to_lr,623,372,168148,2,84074.0,keep,keep,keep,keep,light_only,light_only,light_only,road,0.957,road,0.9873,road,0.8887
+C,Tail,Curacao,C01,2,newly_opened_k_to_lr,729,546,168148,2,84074.0,keep,keep,inpaint,light_only,inpaint,inpaint,inpaint,road,0.9707,road,0.9961,road,0.8984
+C,Tail,Curacao,C01,3,newly_protected_m_guard,1341,244,10317,2,5158.5,keep,keep,keep,keep,keep,light_only,keep,protected,0.7085,sky,0.7148,sky,0.6621
+C,Tail,Curacao,C01,4,newly_protected_m_guard,1325,397,10317,2,5158.5,keep,keep,keep,keep,keep,keep,keep,protected,0.7446,protected,0.6372,protected,0.7896
+C,Tail,Curacao,C01,5,h456_disagreement,678,358,70902,2,35451.0,keep,keep,keep,keep,light_only,keep,keep,building,0.7251,unknown_keep,0.604,unknown_keep,0.5747
+C,Tail,Curacao,C01,6,h456_disagreement,930,388,70902,2,35451.0,keep,keep,keep,keep,keep,keep,keep,building,0.9214,unknown_keep,0.7168,semantic_keep,0.7588
+C,Tail,Curacao,C01,7,road_marking_or_geo_sensitive,820,503,3647,2,1823.5,keep,keep,keep,keep,keep,keep,keep,protected,0.6572,semantic_keep,0.9619,semantic_keep,0.8247
+C,Tail,Curacao,C01,8,road_marking_or_geo_sensitive,830,526,3647,2,1823.5,keep,keep,keep,keep,keep,keep,keep,protected,0.9517,semantic_keep,0.9619,semantic_keep,0.8481
+C,Medium,Serbia,C02,1,newly_opened_k_to_lr,1240,336,89307,2,44653.5,keep,keep,keep,keep,light_only,light_only,keep,building,0.9355,building,0.9531,house,0.418
+C,Medium,Serbia,C02,2,newly_opened_k_to_lr,734,341,89307,2,44653.5,keep,keep,keep,keep,light_only,keep,keep,vegetation,0.959,semantic_keep,0.6191,semantic_keep,0.4731
+C,Medium,Serbia,C02,3,newly_protected_m_guard,117,298,5378,2,2689.0,keep,keep,keep,keep,keep,light_only,keep,protected,0.9697,building,0.7896,building,0.5
+C,Medium,Serbia,C02,4,newly_protected_m_guard,104,360,5378,2,2689.0,keep,keep,keep,keep,keep,keep,keep,protected,0.9131,building,0.6099,protected,0.5259
+C,Medium,Serbia,C02,5,h456_disagreement,864,355,83198,2,41599.0,keep,keep,keep,keep,keep,keep,keep,building,0.8286,semantic_keep,0.6802,semantic_keep,0.9282
+C,Medium,Serbia,C02,6,h456_disagreement,59,438,83198,2,41599.0,keep,keep,keep,keep,light_only,keep,keep,sidewalk,0.8423,protected,0.3298,road,0.4907
+C,Medium,Serbia,C02,7,road_marking_or_geo_sensitive,916,338,7187,2,3593.5,keep,keep,keep,keep,keep,keep,keep,protected,0.9585,protected,0.6641,protected,0.8799
+C,Medium,Serbia,C02,8,road_marking_or_geo_sensitive,668,545,7187,2,3593.5,keep,keep,keep,keep,keep,keep,keep,sidewalk,0.9355,road,0.5381,road,0.4819
+C,Tail,Lebanon,C03,1,newly_opened_k_to_lr,1154,6,340282,2,170141.0,keep,light_only,light_only,light_only,light_only,light_only,light_only,building,1.0,building,1.0,building,0.9985
+C,Tail,Lebanon,C03,2,newly_opened_k_to_lr,1297,7,340282,2,170141.0,keep,keep,keep,keep,light_only,light_only,light_only,sky,0.9463,sky,0.7812,sky,0.936
+C,Tail,Lebanon,C03,3,newly_protected_m_guard,186,237,37387,2,18693.5,keep,keep,keep,keep,keep,keep,keep,protected,0.9976,protected,0.9717,protected,0.9326
+C,Tail,Lebanon,C03,4,newly_protected_m_guard,36,240,37387,2,18693.5,light_only,light_only,light_only,light_only,keep,light_only,light_only,protected,0.9521,building,0.5889,building,0.5078
+C,Tail,Lebanon,C03,5,h456_disagreement,522,371,30598,2,15299.0,keep,keep,keep,keep,keep,keep,keep,unknown_keep,0.959,sidewalk,0.584,road,0.437
+C,Tail,Lebanon,C03,6,h456_disagreement,297,403,30598,2,15299.0,keep,keep,keep,keep,keep,inpaint,inpaint,unknown_keep,0.6147,sidewalk,0.9277,sidewalk,0.7461
+C,Tail,Lebanon,C03,7,road_marking_or_geo_sensitive,1435,430,30510,2,15255.0,keep,keep,inpaint,inpaint,inpaint,inpaint,inpaint,road,0.5215,road,0.981,road,0.9336
+C,Tail,Lebanon,C03,8,road_marking_or_geo_sensitive,444,505,30510,2,15255.0,keep,keep,keep,keep,keep,keep,keep,road,0.9995,road,0.9995,road,0.9238
+C,Medium,Albania,C04,1,newly_opened_k_to_lr,1248,181,41572,2,20786.0,keep,keep,keep,light_only,light_only,light_only,light_only,vegetation,0.998,tree,0.9785,tree,0.9585
+C,Medium,Albania,C04,2,newly_opened_k_to_lr,1242,204,41572,2,20786.0,keep,keep,keep,light_only,light_only,light_only,light_only,vegetation,0.9932,tree,0.9536,tree,0.9551
+C,Medium,Albania,C04,3,newly_protected_m_guard,1505,457,1550,2,775.0,keep,keep,keep,keep,keep,keep,keep,protected,0.8872,semantic_keep,0.9663,semantic_keep,0.9282
+C,Medium,Albania,C04,4,newly_protected_m_guard,1506,582,1550,2,775.0,keep,keep,keep,keep,keep,keep,keep,protected,0.8281,semantic_keep,0.6895,semantic_keep,0.9834
+C,Medium,Albania,C04,5,h456_disagreement,1347,288,52322,2,26161.0,keep,keep,keep,keep,light_only,light_only,light_only,vegetation,0.9546,tree,0.9243,tree,0.8325
+C,Medium,Albania,C04,6,h456_disagreement,1432,604,52322,2,26161.0,keep,keep,keep,keep,keep,keep,keep,protected,0.9648,semantic_keep,0.6484,semantic_keep,0.9785
+C,Medium,Albania,C04,7,road_marking_or_geo_sensitive,134,381,2319,2,1159.5,keep,keep,keep,keep,keep,keep,keep,road,0.4229,road,0.5894,semantic_keep,0.6685
+C,Medium,Albania,C04,8,road_marking_or_geo_sensitive,70,500,2319,2,1159.5,keep,keep,keep,keep,keep,keep,keep,road,0.9072,road,0.6123,road,0.4626
+C,Tail,Northern Mariana Islands,C05,1,newly_opened_k_to_lr,1168,405,209467,2,104733.5,keep,keep,keep,keep,light_only,light_only,light_only,vegetation,1.0,vegetation,0.9014,vegetation,0.7163
+C,Tail,Northern Mariana Islands,C05,2,newly_opened_k_to_lr,434,659,209467,2,104733.5,keep,keep,inpaint,inpaint,inpaint,inpaint,inpaint,road,1.0,road,0.9844,road,0.7534
+C,Tail,Northern Mariana Islands,C05,3,newly_protected_m_guard,20,215,8823,2,4411.5,light_only,light_only,light_only,light_only,keep,light_only,light_only,protected,0.9111,tree,0.8359,protected,0.5811
+C,Tail,Northern Mariana Islands,C05,4,newly_protected_m_guard,38,329,8823,2,4411.5,keep,keep,keep,keep,keep,keep,keep,protected,0.8403,sky,0.4727,semantic_keep,0.4519
+C,Tail,Northern Mariana Islands,C05,5,h456_disagreement,24,195,162656,2,81328.0,keep,keep,keep,keep,keep,light_only,keep,protected,0.9604,tree,0.8125,protected,0.6421
+C,Tail,Northern Mariana Islands,C05,6,h456_disagreement,1461,367,162656,2,81328.0,keep,keep,keep,keep,light_only,keep,keep,vegetation,1.0,tree,0.8687,vegetation,0.6318
+C,Tail,Northern Mariana Islands,C05,7,road_marking_or_geo_sensitive,772,344,32805,2,16402.5,keep,keep,keep,keep,keep,keep,keep,road,0.9204,road,0.9473,road,0.7144
+C,Tail,Northern Mariana Islands,C05,8,road_marking_or_geo_sensitive,744,498,32805,2,16402.5,keep,keep,keep,keep,keep,keep,keep,road,0.9971,road,0.9805,road,0.7422
+C,Medium,Puerto Rico,C06,1,newly_opened_k_to_lr,968,2,65550,2,32775.0,keep,keep,keep,keep,keep,inpaint,inpaint,vegetation,0.6382,sky,0.9536,sky,0.8726
+C,Medium,Puerto Rico,C06,2,newly_opened_k_to_lr,680,68,65550,2,32775.0,keep,keep,keep,light_only,keep,keep,keep,vegetation,1.0,tree,0.7061,tree,0.9736
+C,Medium,Puerto Rico,C06,3,newly_protected_m_guard,777,496,2679,2,1339.5,keep,keep,keep,keep,keep,keep,keep,protected,0.9204,semantic_keep,0.9473,semantic_keep,0.7988
+C,Medium,Puerto Rico,C06,4,newly_protected_m_guard,813,505,2679,2,1339.5,keep,keep,keep,keep,keep,keep,keep,protected,0.7793,semantic_keep,0.9521,semantic_keep,0.7783
+C,Medium,Puerto Rico,C06,5,h456_disagreement,920,135,111500,2,55750.0,keep,keep,keep,keep,keep,keep,keep,vegetation,0.9995,tree,0.979,tree,0.9727
+C,Medium,Puerto Rico,C06,6,h456_disagreement,883,301,111500,2,55750.0,keep,keep,keep,keep,keep,keep,keep,semantic_keep,0.9463,unknown_keep,0.981,unknown_keep,0.8164
+C,Medium,Puerto Rico,C06,7,road_marking_or_geo_sensitive,1169,440,8832,2,4416.0,keep,keep,keep,keep,keep,keep,keep,road,0.9839,road,0.9717,road,0.9312
+C,Medium,Puerto Rico,C06,8,road_marking_or_geo_sensitive,990,472,8832,2,4416.0,keep,keep,keep,keep,keep,keep,keep,protected,0.6445,road,0.9966,road,0.9492
+C,Tail,Dominican Republic,C07,1,newly_opened_k_to_lr,483,289,365907,2,182953.5,keep,keep,keep,light_only,keep,keep,keep,vegetation,0.999,tree,0.9956,tree,0.9971
+C,Tail,Dominican Republic,C07,2,newly_opened_k_to_lr,1514,518,365907,2,182953.5,keep,keep,keep,keep,light_only,light_only,light_only,building,0.9985,building,0.9565,building,0.9399
+C,Tail,Dominican Republic,C07,3,newly_protected_m_guard,710,378,1843,2,921.5,keep,keep,keep,keep,keep,keep,keep,protected,0.9868,protected,0.9102,protected,0.9517
+C,Tail,Dominican Republic,C07,4,newly_protected_m_guard,65,529,1843,2,921.5,keep,keep,keep,keep,keep,keep,keep,protected,0.939,protected,0.8892,protected,0.7461
+C,Tail,Dominican Republic,C07,5,h456_disagreement,231,303,62733,2,31366.5,keep,keep,keep,keep,keep,keep,keep,vegetation,0.5928,tree,0.4194,building,0.6343
+C,Tail,Dominican Republic,C07,6,h456_disagreement,363,616,62733,2,31366.5,keep,keep,keep,inpaint,keep,keep,inpaint,unknown_keep,0.9834,road,0.646,sidewalk,0.7305
+C,Tail,Dominican Republic,C07,7,road_marking_or_geo_sensitive,594,469,8203,2,4101.5,keep,keep,keep,keep,keep,keep,keep,road,0.937,road,0.9937,road,0.9834
+C,Tail,Dominican Republic,C07,8,road_marking_or_geo_sensitive,794,540,8203,2,4101.5,keep,keep,keep,keep,keep,keep,keep,road,0.7515,road,0.999,road,0.9692
+C,Medium,Egypt,C08,1,newly_opened_k_to_lr,1239,312,26312,2,13156.0,keep,keep,keep,keep,light_only,light_only,light_only,sky,0.9204,sky,0.9839,sky,0.957
+C,Medium,Egypt,C08,2,newly_opened_k_to_lr,1441,328,26312,2,13156.0,keep,keep,keep,keep,light_only,keep,light_only,building,0.9985,building,0.9932,building,0.9644
+C,Medium,Egypt,C08,3,newly_protected_m_guard,913,425,70122,2,35061.0,keep,keep,keep,keep,keep,keep,keep,protected,0.7812,semantic_keep,0.8784,unknown_keep,0.5698
+C,Medium,Egypt,C08,4,newly_protected_m_guard,111,442,70122,2,35061.0,keep,keep,keep,keep,keep,keep,keep,protected,0.998,protected,0.9941,protected,0.9844
+C,Medium,Egypt,C08,5,h456_disagreement,1012,392,63169,2,31584.5,keep,keep,keep,keep,keep,keep,keep,semantic_keep,0.6479,semantic_keep,0.9731,unknown_keep,0.5566
+C,Medium,Egypt,C08,6,h456_disagreement,1018,506,63169,2,31584.5,keep,keep,keep,keep,keep,keep,keep,unknown_keep,0.8042,semantic_keep,0.6978,semantic_keep,0.5264
+C,Medium,Egypt,C08,7,road_marking_or_geo_sensitive,912,555,35723,2,17861.5,keep,keep,keep,keep,keep,keep,keep,unknown_keep,0.9341,semantic_keep,0.9497,semantic_keep,0.853
+C,Medium,Egypt,C08,8,road_marking_or_geo_sensitive,902,575,35723,2,17861.5,keep,keep,keep,keep,keep,keep,keep,unknown_keep,0.9644,semantic_keep,0.9556,semantic_keep,0.856
+C,Tail,Isle of Man,C09,1,newly_opened_k_to_lr,1286,180,243860,2,121930.0,keep,keep,keep,keep,light_only,light_only,light_only,vegetation,1.0,tree,0.9912,tree,0.9878
+C,Tail,Isle of Man,C09,2,newly_opened_k_to_lr,1446,284,243860,2,121930.0,keep,keep,keep,keep,light_only,light_only,keep,vegetation,1.0,tree,0.9653,tree,0.6416
+C,Tail,Isle of Man,C09,3,newly_protected_m_guard,358,387,4870,2,2435.0,keep,keep,keep,keep,keep,keep,keep,protected,0.981,building,0.5146,building,0.5234
+C,Tail,Isle of Man,C09,4,newly_protected_m_guard,1254,541,4870,2,2435.0,keep,keep,keep,keep,keep,keep,keep,protected,0.8154,semantic_keep,0.812,semantic_keep,0.6572
+C,Tail,Isle of Man,C09,5,h456_disagreement,1135,161,177672,2,88836.0,keep,keep,keep,keep,light_only,light_only,light_only,vegetation,0.999,tree,0.9634,tree,0.9795
+C,Tail,Isle of Man,C09,6,h456_disagreement,1016,224,177672,2,88836.0,keep,keep,keep,keep,light_only,light_only,light_only,vegetation,0.9995,tree,0.9668,tree,0.9839
+C,Tail,Isle of Man,C09,7,road_marking_or_geo_sensitive,619,401,1020,2,510.0,keep,keep,light_only,keep,light_only,light_only,light_only,unknown_keep,0.4807,unknown_keep,0.4951,semantic_keep,0.4587
+C,Tail,Isle of Man,C09,8,road_marking_or_geo_sensitive,984,645,1020,2,510.0,keep,keep,light_only,keep,light_only,light_only,light_only,unknown_keep,0.8496,unknown_keep,0.9321,sidewalk,0.333
+C,Medium,Laos,C10,1,newly_opened_k_to_lr,177,181,122031,2,61015.5,keep,keep,keep,light_only,light_only,light_only,light_only,vegetation,1.0,tree,1.0,tree,0.9995
+C,Medium,Laos,C10,2,newly_opened_k_to_lr,627,397,122031,2,61015.5,keep,keep,keep,keep,light_only,light_only,light_only,sidewalk,0.9131,sidewalk,0.9111,sidewalk,0.8833
+C,Medium,Laos,C10,3,newly_protected_m_guard,1491,381,42408,2,21204.0,keep,keep,keep,keep,keep,keep,keep,protected,0.7749,building,0.5776,protected,0.5386
+C,Medium,Laos,C10,4,newly_protected_m_guard,16,631,42408,2,21204.0,keep,keep,keep,keep,keep,keep,light_only,protected,0.854,protected,0.832,road,0.9634
+C,Medium,Laos,C10,5,h456_disagreement,49,66,110794,2,55397.0,keep,keep,keep,light_only,light_only,light_only,light_only,vegetation,0.9995,tree,0.9937,tree,0.9985
+C,Medium,Laos,C10,6,h456_disagreement,748,347,110794,2,55397.0,keep,keep,keep,keep,keep,light_only,keep,protected,0.7505,building,0.9648,building,0.6406
+C,Medium,Laos,C10,7,road_marking_or_geo_sensitive,764,490,3979,2,1989.5,keep,keep,keep,keep,keep,keep,keep,protected,0.7471,road,0.9717,road,0.9731
+C,Medium,Laos,C10,8,road_marking_or_geo_sensitive,799,541,3979,2,1989.5,keep,keep,keep,keep,keep,keep,keep,protected,0.9946,road,0.9863,road,0.9873
+D,Tail,Macao,D01,1,newly_opened_k_to_lr,486,632,341308,2,170654.0,keep,keep,keep,light_only,light_only,light_only,light_only,road,1.0,road,0.9961,road,0.9741
+D,Tail,Macao,D01,2,newly_opened_k_to_lr,1163,640,341308,2,170654.0,keep,keep,keep,keep,light_only,keep,keep,sidewalk,0.9443,sidewalk,0.45,sidewalk,0.321
+D,Tail,Macao,D01,3,newly_protected_m_guard,313,300,32413,2,16206.5,keep,keep,keep,keep,keep,light_only,light_only,protected,0.71,building,0.9922,building,0.8032
+D,Tail,Macao,D01,4,newly_protected_m_guard,1216,484,32413,2,16206.5,keep,keep,keep,keep,keep,keep,keep,protected,0.7319,unknown_keep,0.7422,unknown_keep,0.8979
+D,Tail,Macao,D01,5,h456_disagreement,96,330,117861,2,58930.5,keep,keep,keep,light_only,light_only,light_only,keep,vegetation,0.8931,building,0.8691,building,0.6616
+D,Tail,Macao,D01,6,h456_disagreement,829,496,117861,2,58930.5,keep,keep,keep,keep,keep,keep,keep,road,0.5986,road,0.6792,sidewalk,0.5815
+D,Tail,Macao,D01,7,road_marking_or_geo_sensitive,565,459,167222,2,83611.0,keep,keep,keep,light_only,light_only,light_only,light_only,road,0.9995,road,0.9951,road,0.9775
+D,Tail,Macao,D01,8,road_marking_or_geo_sensitive,221,552,167222,2,83611.0,keep,keep,keep,light_only,light_only,light_only,light_only,road,1.0,road,0.9961,road,0.98
+D,Medium,United Arab Emirates,D02,1,newly_opened_k_to_lr,745,305,33686,2,16843.0,keep,keep,keep,light_only,light_only,keep,keep,building,0.7373,semantic_keep,0.5981,building,0.624
+D,Medium,United Arab Emirates,D02,2,newly_opened_k_to_lr,1300,443,33686,2,16843.0,keep,keep,keep,keep,inpaint,keep,keep,road,0.8521,road,0.5586,unknown_keep,0.5747
+D,Medium,United Arab Emirates,D02,3,newly_protected_m_guard,376,17,395256,2,197628.0,keep,keep,keep,keep,keep,keep,keep,building,0.5112,protected,0.9819,unknown_keep,0.6074
+D,Medium,United Arab Emirates,D02,4,newly_protected_m_guard,1228,489,395256,2,197628.0,keep,keep,keep,keep,keep,keep,keep,protected,0.7661,road,0.5967,road,0.4846
+D,Medium,United Arab Emirates,D02,5,h456_disagreement,505,89,526701,2,263350.5,keep,keep,keep,keep,keep,keep,keep,building,0.5127,protected,0.9819,unknown_keep,0.5728
+D,Medium,United Arab Emirates,D02,6,h456_disagreement,380,241,526701,2,263350.5,keep,keep,keep,keep,keep,keep,keep,building,0.5088,unknown_keep,0.502,unknown_keep,0.5
+D,Medium,United Arab Emirates,D02,7,road_marking_or_geo_sensitive,392,414,389,2,194.5,keep,keep,inpaint,keep,keep,inpaint,inpaint,protected,0.9819,road,0.5957,unknown_keep,0.4819
+D,Medium,United Arab Emirates,D02,8,road_marking_or_geo_sensitive,154,477,389,2,194.5,keep,keep,keep,keep,keep,keep,keep,protected,0.9868,road,0.5957,road,0.4824
+D,Tail,Bhutan,D03,1,newly_opened_k_to_lr,119,326,52432,2,26216.0,keep,light_only,light_only,light_only,light_only,light_only,light_only,vegetation,0.5928,tree,0.5195,semantic_keep,0.5103
+D,Tail,Bhutan,D03,2,newly_opened_k_to_lr,504,502,52432,2,26216.0,keep,keep,light_only,light_only,light_only,light_only,light_only,road,0.9492,road,0.8726,road,0.5732
+D,Tail,Bhutan,D03,3,newly_protected_m_guard,12,421,252,2,126.0,keep,keep,keep,keep,keep,keep,keep,protected,0.8628,semantic_keep,0.5669,semantic_keep,0.5054
+D,Tail,Bhutan,D03,4,newly_protected_m_guard,1369,660,252,2,126.0,keep,keep,keep,keep,keep,keep,keep,protected,0.8267,semantic_keep,0.9932,semantic_keep,0.9648
+D,Tail,Bhutan,D03,5,h456_disagreement,400,92,10088,2,5044.0,keep,keep,keep,light_only,light_only,inpaint,light_only,vegetation,0.8174,sky,0.9946,sky,0.7119
+D,Tail,Bhutan,D03,6,h456_disagreement,390,114,10088,2,5044.0,keep,keep,keep,light_only,keep,inpaint,keep,vegetation,0.5776,sky,0.9355,vegetation,0.5103
+D,Tail,Bhutan,D03,7,road_marking_or_geo_sensitive,187,411,10769,2,5384.5,keep,keep,keep,keep,keep,keep,keep,road,0.8457,road,0.8506,road,0.5322
+D,Tail,Bhutan,D03,8,road_marking_or_geo_sensitive,131,559,10769,2,5384.5,keep,keep,keep,keep,keep,keep,keep,road,0.9531,road,0.8706,road,0.5757
+D,Medium,Montenegro,D04,1,newly_opened_k_to_lr,1508,413,279996,2,139998.0,keep,keep,keep,keep,keep,keep,inpaint,sidewalk,0.6626,sidewalk,0.4097,sidewalk,0.8374
+D,Medium,Montenegro,D04,2,newly_opened_k_to_lr,766,457,279996,2,139998.0,keep,keep,keep,inpaint,keep,keep,keep,sidewalk,0.5059,sidewalk,0.9971,sidewalk,0.6973
+D,Medium,Montenegro,D04,3,newly_protected_m_guard,1027,466,8450,2,4225.0,keep,keep,keep,keep,keep,keep,keep,protected,0.9463,protected,0.8647,protected,0.646
+D,Medium,Montenegro,D04,4,newly_protected_m_guard,92,486,8450,2,4225.0,inpaint,inpaint,inpaint,inpaint,keep,inpaint,inpaint,protected,0.8809,protected,0.5898,road,0.8179
+D,Medium,Montenegro,D04,5,h456_disagreement,1435,436,107389,2,53694.5,keep,keep,keep,keep,light_only,keep,inpaint,vegetation,0.9253,building,0.748,sidewalk,0.8315
+D,Medium,Montenegro,D04,6,h456_disagreement,760,602,107389,2,53694.5,keep,keep,keep,keep,keep,keep,keep,unknown_keep,0.9009,sidewalk,0.9893,sidewalk,0.4626
+D,Medium,Montenegro,D04,7,road_marking_or_geo_sensitive,188,373,8237,2,4118.5,keep,keep,keep,keep,keep,keep,keep,road,0.9785,road,0.998,road,0.9526
+D,Medium,Montenegro,D04,8,road_marking_or_geo_sensitive,593,571,8237,2,4118.5,keep,keep,keep,keep,keep,keep,keep,road,0.9146,road,0.9873,road,0.9639
+D,Tail,Vietnam,D05,1,newly_opened_k_to_lr,1385,82,197493,2,98746.5,keep,keep,keep,keep,light_only,inpaint,inpaint,building,0.9604,sky,0.9517,sky,0.8213
+D,Tail,Vietnam,D05,2,newly_opened_k_to_lr,1435,215,197493,2,98746.5,keep,keep,keep,light_only,keep,keep,keep,vegetation,1.0,tree,0.9775,tree,0.666
+D,Tail,Vietnam,D05,3,newly_protected_m_guard,280,330,24935,2,12467.5,keep,keep,keep,keep,keep,keep,keep,protected,0.5205,protected,0.7915,road,0.4624
+D,Tail,Vietnam,D05,4,newly_protected_m_guard,678,349,24935,2,12467.5,keep,keep,keep,keep,keep,keep,keep,protected,0.9878,protected,0.9409,protected,0.9609
+D,Tail,Vietnam,D05,5,h456_disagreement,1295,137,173077,2,86538.5,keep,keep,keep,keep,light_only,inpaint,inpaint,vegetation,0.9092,sky,0.7705,sky,0.7144
+D,Tail,Vietnam,D05,6,h456_disagreement,1133,360,173077,2,86538.5,keep,keep,keep,keep,keep,keep,keep,sidewalk,0.4084,tree,0.5308,unknown_keep,0.4756
+D,Tail,Vietnam,D05,7,road_marking_or_geo_sensitive,242,442,8050,2,4025.0,keep,keep,keep,keep,keep,keep,keep,road,1.0,road,0.9995,road,0.9526
+D,Tail,Vietnam,D05,8,road_marking_or_geo_sensitive,1099,578,8050,2,4025.0,keep,keep,keep,keep,keep,keep,keep,protected,0.8281,road,0.999,road,0.9517
+D,Medium,Guatemala,D06,1,newly_opened_k_to_lr,1058,331,62181,2,31090.5,keep,keep,keep,keep,light_only,light_only,light_only,vegetation,0.9209,building,0.917,building,0.8784
+D,Medium,Guatemala,D06,2,newly_opened_k_to_lr,1126,357,62181,2,31090.5,keep,keep,keep,keep,light_only,keep,keep,vegetation,0.9858,building,0.6382,building,0.6396
+D,Medium,Guatemala,D06,3,newly_protected_m_guard,1029,473,3335,2,1667.5,keep,keep,keep,keep,keep,keep,keep,protected,0.6528,protected,0.5063,protected,0.8521
+D,Medium,Guatemala,D06,4,newly_protected_m_guard,1505,495,3335,2,1667.5,keep,keep,keep,keep,keep,keep,keep,protected,0.9517,semantic_keep,0.387,unknown_keep,0.4333
+D,Medium,Guatemala,D06,5,h456_disagreement,1390,441,46229,2,23114.5,keep,keep,keep,keep,light_only,light_only,keep,vegetation,0.9639,tree,0.7896,unknown_keep,0.3499
+D,Medium,Guatemala,D06,6,h456_disagreement,1534,446,46229,2,23114.5,keep,keep,keep,keep,light_only,light_only,light_only,vegetation,0.9995,tree,0.9702,tree,0.77
+D,Medium,Guatemala,D06,7,road_marking_or_geo_sensitive,793,415,2894,2,1447.0,keep,keep,keep,keep,keep,keep,keep,road,0.812,road,0.9131,road,0.98
+D,Medium,Guatemala,D06,8,road_marking_or_geo_sensitive,1188,630,2894,2,1447.0,keep,keep,keep,keep,keep,keep,keep,protected,0.79,road,0.832,road,0.6982
+D,Tail,Pakistan,D07,1,newly_opened_k_to_lr,1474,295,30420,4,7605.0,keep,keep,keep,keep,keep,light_only,keep,unknown_keep,0.4805,sky,0.8066,unknown_keep,0.6812
+D,Tail,Pakistan,D07,2,newly_opened_k_to_lr,42,333,30420,4,7605.0,keep,keep,keep,keep,light_only,keep,keep,vegetation,0.7622,building,0.4631,building,0.4287
+D,Tail,Pakistan,D07,3,newly_opened_k_to_lr,34,352,30420,4,7605.0,keep,keep,keep,keep,light_only,keep,keep,vegetation,0.9009,tree,0.4373,building,0.4185
+D,Tail,Pakistan,D07,4,newly_opened_k_to_lr,1170,412,30420,4,7605.0,keep,keep,keep,keep,light_only,keep,keep,vegetation,0.9604,semantic_keep,0.9419,semantic_keep,0.7148
+D,Tail,Pakistan,D07,5,newly_protected_m_guard,13,420,713,2,356.5,keep,keep,keep,keep,keep,keep,keep,protected,0.7495,tree,0.6646,vegetation,0.437
+D,Tail,Pakistan,D07,6,newly_protected_m_guard,1507,588,713,2,356.5,keep,keep,keep,keep,keep,keep,keep,protected,0.7041,semantic_keep,0.9888,semantic_keep,0.9185
+D,Tail,Pakistan,D07,7,h456_disagreement,1311,314,422750,2,211375.0,keep,keep,keep,keep,keep,keep,keep,unknown_keep,0.9048,building,0.499,unknown_keep,0.8164
+D,Tail,Pakistan,D07,8,h456_disagreement,624,350,422750,2,211375.0,keep,keep,keep,keep,keep,keep,keep,vegetation,0.9985,tree,0.9375,vegetation,0.4958
+D,Medium,Uruguay,D08,1,newly_opened_k_to_lr,299,344,71346,2,35673.0,keep,keep,keep,keep,light_only,keep,keep,building,0.9727,building,0.9883,building,0.8789
+D,Medium,Uruguay,D08,2,newly_opened_k_to_lr,1227,490,71346,2,35673.0,keep,keep,keep,keep,light_only,light_only,light_only,sidewalk,0.9023,sidewalk,0.8535,sidewalk,0.8545
+D,Medium,Uruguay,D08,3,newly_protected_m_guard,1225,359,12723,2,6361.5,keep,keep,keep,keep,keep,keep,keep,vegetation,0.5015,protected,0.8384,tree,0.751
+D,Medium,Uruguay,D08,4,newly_protected_m_guard,21,613,12723,2,6361.5,keep,keep,keep,keep,keep,keep,keep,protected,0.7368,road,0.98,road,0.9946
+D,Medium,Uruguay,D08,5,h456_disagreement,3,148,43987,2,21993.5,keep,keep,keep,keep,light_only,light_only,inpaint,vegetation,0.9609,sky,0.9702,sky,0.9888
+D,Medium,Uruguay,D08,6,h456_disagreement,115,163,43987,2,21993.5,keep,keep,keep,keep,light_only,light_only,inpaint,vegetation,0.7651,sky,0.9385,sky,0.9639
+D,Medium,Uruguay,D08,7,road_marking_or_geo_sensitive,334,489,3435,2,1717.5,keep,keep,keep,keep,keep,keep,keep,protected,0.9155,road,0.9995,road,0.999
+D,Medium,Uruguay,D08,8,road_marking_or_geo_sensitive,298,493,3435,2,1717.5,keep,keep,keep,keep,keep,keep,keep,protected,0.8794,road,0.9995,road,0.999
+D,Tail,Guam,D09,1,newly_opened_k_to_lr,36,192,145811,2,72905.5,keep,keep,keep,keep,keep,light_only,light_only,vegetation,0.5571,sky,0.9678,sky,0.9106
+D,Tail,Guam,D09,2,newly_opened_k_to_lr,865,482,145811,2,72905.5,keep,keep,inpaint,inpaint,inpaint,inpaint,inpaint,sidewalk,0.4602,road,0.9629,road,0.9922
+D,Tail,Guam,D09,3,newly_protected_m_guard,370,391,31527,2,15763.5,keep,keep,keep,keep,keep,keep,keep,protected,0.998,protected,0.8887,protected,0.9521
+D,Tail,Guam,D09,4,newly_protected_m_guard,310,520,31527,2,15763.5,keep,keep,keep,keep,keep,keep,keep,protected,0.9775,protected,0.8521,semantic_keep,0.6763
+D,Tail,Guam,D09,5,h456_disagreement,373,364,107305,2,53652.5,keep,keep,keep,keep,keep,keep,keep,building,0.6572,protected,0.8926,protected,0.6865
+D,Tail,Guam,D09,6,h456_disagreement,1304,395,107305,2,53652.5,keep,keep,keep,keep,light_only,keep,light_only,vegetation,0.7183,building,0.5854,building,0.7856
+D,Tail,Guam,D09,7,road_marking_or_geo_sensitive,938,570,37404,2,18702.0,keep,keep,inpaint,inpaint,inpaint,inpaint,inpaint,sidewalk,0.4626,road,0.9526,road,0.9912
+D,Tail,Guam,D09,8,road_marking_or_geo_sensitive,884,574,37404,2,18702.0,keep,keep,inpaint,inpaint,inpaint,inpaint,inpaint,sidewalk,0.4626,road,0.957,road,0.9912
+D,Medium,Ecuador,D10,1,newly_opened_k_to_lr,1421,347,63947,2,31973.5,keep,keep,keep,keep,light_only,keep,keep,vegetation,0.9985,semantic_keep,0.8911,semantic_keep,0.9546
+D,Medium,Ecuador,D10,2,newly_opened_k_to_lr,497,636,63947,2,31973.5,keep,keep,keep,keep,light_only,keep,keep,vegetation,0.9946,semantic_keep,0.5532,semantic_keep,0.938
+D,Medium,Ecuador,D10,3,newly_protected_m_guard,1516,604,2148,2,1074.0,keep,keep,keep,keep,keep,keep,keep,protected,0.7285,road,0.9868,road,0.8101
+D,Medium,Ecuador,D10,4,newly_protected_m_guard,918,647,2148,2,1074.0,keep,keep,keep,keep,keep,keep,keep,protected,0.9419,road,0.9858,road,0.8018
+D,Medium,Ecuador,D10,5,h456_disagreement,101,249,94546,2,47273.0,keep,keep,keep,keep,keep,keep,keep,vegetation,0.9521,semantic_keep,0.5981,semantic_keep,0.9468
+D,Medium,Ecuador,D10,6,h456_disagreement,1175,317,94546,2,47273.0,keep,keep,keep,keep,light_only,light_only,keep,vegetation,1.0,tree,0.8433,tree,0.4487
+D,Medium,Ecuador,D10,7,road_marking_or_geo_sensitive,1205,413,21290,2,10645.0,keep,keep,keep,keep,keep,keep,keep,road,0.9976,road,0.9863,road,0.8071
+D,Medium,Ecuador,D10,8,road_marking_or_geo_sensitive,860,474,21290,2,10645.0,keep,keep,keep,keep,keep,keep,keep,road,0.6377,road,0.9731,road,0.7876
