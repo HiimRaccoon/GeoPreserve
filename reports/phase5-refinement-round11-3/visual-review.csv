@@ -1,0 +1,41 @@
+sample_id,condition,group,country,S0_C_post_pct,S1_C_post_pct,S2_C_post_pct,S3_C_post_pct,S4_C_post_pct,S4_cons_C_post_pct,S4_Gdiag_C_post_pct,S2_sens_leaks,S3_sens_leaks,S4_sens_leaks,S4_cons_sens_leaks,S4_Gdiag_sens_leaks,review_status,key_findings
+A01,A,Tail,Madagascar,71.20,71.20,71.69,73.19,71.90,71.71,71.71,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+A02,A,Medium,Kyrgyzstan,39.80,39.80,39.80,43.84,41.75,40.38,40.28,0,1,1,0,0,inspected_1to1_blinded_and_board,G_diag_cleared_all_S4_leaks
+A03,A,Tail,Greenland,31.92,31.92,31.92,32.17,31.97,31.92,31.92,0,1,1,0,0,inspected_1to1_blinded_and_board,G_diag_cleared_all_S4_leaks
+A04,A,Medium,Sri Lanka,27.47,27.47,27.47,28.51,28.25,27.47,27.47,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+A05,A,Tail,Luxembourg,58.24,58.24,58.30,59.22,58.46,58.24,58.24,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+A06,A,Medium,North Macedonia,49.23,49.23,49.63,79.40,71.18,70.11,70.11,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+A07,A,Tail,Jersey,55.39,58.34,58.56,62.29,61.27,59.41,59.41,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+A08,A,Medium,Costa Rica,46.10,46.10,50.53,59.57,57.37,54.07,57.84,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+A09,A,Tail,San Marino,26.64,26.64,26.81,60.10,43.68,42.39,42.29,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+A10,A,Medium,Mongolia,27.91,27.91,27.91,28.10,28.09,27.91,27.91,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+B01,B,Tail,Faroe Islands,56.98,56.98,57.12,60.37,71.50,71.32,71.27,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+B02,B,Medium,Palestine,22.22,50.42,55.09,52.44,54.89,53.28,53.27,0,0,1,0,0,inspected_1to1_blinded_and_board,S3_leaks=0_vs_S4_leaks=1; G_diag_cleared_all_S4_leaks
+B03,B,Tail,China,49.15,49.15,49.24,49.15,49.15,49.15,48.97,3,0,0,0,0,inspected_1to1_blinded_and_board,"H2b_R_leaks:#4(I:indoor_surface),#5(I:indoor_surface),#6(I:indoor_surface); zero_sensitive_leaks_all_noH2"
+B04,B,Medium,Hong Kong,55.27,55.27,56.98,58.69,58.97,57.46,57.00,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+B05,B,Tail,American Samoa,30.93,30.93,31.67,49.06,48.69,48.04,47.82,0,1,1,1,0,inspected_1to1_blinded_and_board,S3_leaks=1_vs_S4_leaks=1; G_diag_cleared_all_S4_leaks
+B06,B,Medium,Reunion,16.06,16.06,16.08,64.08,79.53,78.71,78.70,1,3,2,1,1,inspected_1to1_blinded_and_board,H2b_R_leaks:#1(I:sign_text_marking_geo); S3_leaks=3_vs_S4_leaks=2; S4_Gdiag_resid_L:#10(L:sign_text_marking_geo)
+B07,B,Tail,Andorra,25.82,25.82,26.07,62.52,79.33,78.64,78.88,1,0,1,1,0,inspected_1to1_blinded_and_board,H2b_R_leaks:#4(I:sign_text_marking_geo); S3_leaks=0_vs_S4_leaks=1; G_diag_cleared_all_S4_leaks
+B08,B,Medium,Slovenia,10.33,10.33,10.77,53.49,68.51,68.48,68.48,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+B09,B,Tail,Aland,62.84,62.84,63.71,66.60,65.41,64.09,63.58,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+B10,B,Medium,Estonia,46.66,46.66,48.36,53.57,56.58,55.11,55.06,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+C01,C,Tail,Curacao,58.45,58.45,71.59,60.31,59.94,58.90,58.89,0,1,2,0,0,inspected_1to1_blinded_and_board,S3_leaks=1_vs_S4_leaks=2; G_diag_cleared_all_S4_leaks
+C02,C,Medium,Serbia,57.27,57.27,57.60,64.18,61.05,59.90,59.90,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+C03,C,Tail,Lebanon,31.95,58.10,60.75,67.41,61.84,60.09,60.06,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+C04,C,Medium,Albania,29.67,29.67,29.77,32.90,32.51,32.20,32.20,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+C05,C,Tail,Northern Mariana Islands,54.68,54.68,58.67,70.22,67.69,66.10,66.00,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+C06,C,Medium,Puerto Rico,33.36,33.36,33.38,34.35,34.16,33.74,33.72,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+C07,C,Tail,Dominican Republic,56.56,56.56,57.42,88.10,89.23,87.63,87.42,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+C08,C,Medium,Egypt,42.42,42.42,42.42,44.63,43.98,43.64,43.64,0,2,0,0,0,inspected_1to1_blinded_and_board,S3_leaks=2_vs_S4_leaks=0; zero_sensitive_leaks_all_noH2
+C09,C,Tail,Isle of Man,58.67,58.67,58.85,79.98,78.32,76.44,76.44,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+C10,C,Medium,Laos,46.69,46.69,46.69,51.05,75.89,73.95,54.92,0,3,1,1,1,inspected_1to1_blinded_and_board,S3_leaks=3_vs_S4_leaks=1; S4_Gdiag_resid_L:#9(L:other_ambiguous)
+D01,D,Tail,Macao,51.52,51.52,51.52,65.70,56.52,55.39,60.82,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+D02,D,Medium,United Arab Emirates,33.73,33.73,33.77,33.90,33.74,33.73,33.70,1,1,1,0,0,inspected_1to1_blinded_and_board,H2b_R_leaks:#3(I:sign_text_marking_geo); G_diag_cleared_all_S4_leaks
+D03,D,Tail,Bhutan,18.59,21.86,23.41,22.42,22.09,21.86,21.86,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+D04,D,Medium,Montenegro,60.06,60.06,61.09,73.91,68.82,67.58,64.86,0,1,2,2,2,inspected_1to1_blinded_and_board,"S3_leaks=1_vs_S4_leaks=2; S4_Gdiag_resid_L:#7(L:sign_text_marking_geo),#10(L:sign_text_marking_geo)"
+D05,D,Tail,Vietnam,51.86,51.86,52.41,61.38,59.58,57.51,56.12,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+D06,D,Medium,Guatemala,83.25,83.25,83.67,87.12,86.24,85.08,84.99,0,2,2,0,0,inspected_1to1_blinded_and_board,G_diag_cleared_all_S4_leaks
+D07,D,Tail,Pakistan,42.56,42.56,42.56,44.64,43.10,42.89,42.89,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+D08,D,Medium,Uruguay,80.72,80.72,80.73,85.44,86.02,84.44,82.38,0,3,2,1,0,inspected_1to1_blinded_and_board,S3_leaks=3_vs_S4_leaks=2; G_diag_cleared_all_S4_leaks
+D09,D,Tail,Guam,56.47,56.47,59.89,61.51,60.82,59.17,59.04,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2
+D10,D,Medium,Ecuador,23.04,23.04,23.04,26.22,24.16,23.04,23.04,0,0,0,0,0,inspected_1to1_blinded_and_board,zero_sensitive_leaks_all_noH2

@@ -1,0 +1,13 @@
+job_id,job_name,stage,node,gres,state,exit_code,elapsed_hms,elapsed_s,gpu_billed,gpu_hours,peak_vram_gb,notes
+522353,r11-3-mdl,prep_and_sync_models,h200node01,none (CPU-only),COMPLETED,0:0,00:00:18,18,0,0.0,0.0,Synced verified M2F_ADE + OF_ADE + ade20k_panoptic.json to /tmp
+522354,r11-3-smk,smoke_attempt1_failed,h200node01,gpu:1g.18gb:1,FAILED,1:0,00:00:05,5,1,0.001389,0.0,ImportError geocera.artifacts.blobs (fixed to geocera.shared)
+522355,r11-3-smk,smoke_attempt2_tf32_diag,h200node01,gpu:1g.18gb:1,COMPLETED,0:0,00:07:57,477,1,0.1325,5.12,Caught PyTorch H200 TF32 default drift (2 R11.2 parity mismatches); discarded TF32 cache
+522356,r11-3-get,pull_smoke_attempt2,h200node01,none (CPU-only),COMPLETED,0:0,00:00:01,1,0,0.0,0.0,Pulled smoke tarball for parity root-cause audit
+522357,r11-3-smk,smoke_4slots_fp32_verified,h200node01,gpu:1g.18gb:1,COMPLETED,0:0,00:08:46,526,1,0.146111,6.95,"Locked IEEE FP32 determinism matching core LockedModels: H0 4/4 exact, R11.2 parity 20/20 0 perm mism; cached 4 slots"
+522358,r11-3-get,pull_smoke_verified,h200node01,none (CPU-only),COMPLETED,0:0,00:00:01,1,0,0.0,0.0,Pulled & SHA-256 verified FP32 smoke tarball
+522359,r11-3-run,full_40slots_main_and_ablations,h200node01,gpu:1g.18gb:1,COMPLETED,0:0,01:01:48,3708,1,1.03,6.95,"Full 40 slots (S0-S8 CRN + Parity + Ablations A-E, 31044 StreetCLIP fwds, H0 40/40 exact, R11.2 199/200 exact)"
+522396,r11-3-log,log_check_failed_quote,h200node01,none (CPU-only),FAILED,2:0,00:00:01,1,0,0.0,0.0,Shell quoting typo in log check
+522397,r11-3-log,log_and_sha_check,h200node01,none (CPU-only),COMPLETED,0:0,00:00:01,1,0,0.0,0.0,Verified run_run.log & remote SHA-256
+522398,r11-3-get,pull_full_export,h200node01,none (CPU-only),COMPLETED,0:0,00:00:02,2,0,0.0,0.0,Pulled & SHA-256 verified 72.5MB r11_3_export.tar.gz
+522399,r11-3-cln,cleanup_remote_tmp,h200node01,none (CPU-only),COMPLETED,0:0,00:00:02,2,0,0.0,0.0,Cleaned /tmp/geocera-r11-3-* on login & h200node01
+TOTAL_GPU,round11_3_total,all_mig1_18_jobs,h200node01,gpu:1g.18gb:1,SUMMARY,0:0,01:18:36,4716,1,1.31,6.95,Total MIG 1g.18gb wall time across all 4 GPU jobs (incl. 1 failed + 2 smokes + 1 full run) = 1.3100 MIG-18GB GPU-hours
