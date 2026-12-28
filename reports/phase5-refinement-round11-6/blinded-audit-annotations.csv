@@ -1,0 +1,837 @@
+sample_id,point_index,fine_label,confidence,ambiguous_flag,reason
+A01,1,SUNLIGHT,high,False,sunlit dirt track patch
+A01,2,GRAVEL,high,False,dirt/gravel road near camera dome
+A01,3,SUNLIGHT,high,False,bright sunlit dirt track
+A01,4,GRAVEL,medium,False,dirt road adjacent to dark camera mount
+A01,5,GRAVEL,high,False,dirt road next to white UI chevron
+A01,6,GRAVEL,high,False,shaded dirt/gravel track
+A01,7,GRAVEL,high,False,dirt road edge near brush
+A01,8,GRAVEL,high,False,gravel/dirt road surface
+A01,9,GRAVEL,high,False,dirt shoulder near vegetation
+A01,10,SUNLIGHT,high,False,sunlit dirt track patch
+A01,11,GRAVEL,high,False,dirt/gravel road foreground
+A01,12,GRAVEL,high,False,far right dirt road surface
+A01,13,GRAVEL,medium,False,sunlit dirt visible under car roof rack
+A01,14,SUNLIGHT,high,False,sunlit dirt track patch
+A01,15,GRAVEL,high,False,dirt road above car rack
+A01,16,SUNLIGHT,high,False,sunlit dirt foreground
+A01,17,GRAVEL,high,False,shaded gravel near grass verge
+A01,18,GRAVEL,high,False,dirt/gravel road center
+A01,19,SUNLIGHT,high,False,sunlit dirt foreground
+A01,20,GRAVEL,high,False,dirt/gravel road center
+A01,21,SUNLIGHT,high,False,sunlit dirt track
+A01,22,GRAVEL,high,False,dirt/gravel track
+A01,23,SUNLIGHT,high,False,sunlit dirt track
+A02,1,OTHER_PROTECTED,medium,False,distant roadside foliage/structure
+A02,2,UI,high,False,Google Street View white X navigation cursor
+A02,3,GRAVEL,high,False,dirt/gravel shoulder
+A02,4,ASPHALT,high,False,asphalt lane left of UI X
+A02,5,ASPHALT,high,False,asphalt below minimap
+A02,6,GRAVEL,high,False,dirt/gravel shoulder
+A02,7,ASPHALT,high,False,asphalt right of UI X
+A02,8,ASPHALT,high,False,asphalt below UI X
+A02,9,ASPHALT,medium,False,distant road surface
+A02,10,ASPHALT,high,False,asphalt above UI X
+A02,11,GRAVEL,high,False,dirt/gravel shoulder
+A02,12,ASPHALT,medium,False,distant road edge
+A02,13,OTHER_PROTECTED,medium,False,distant background behind car
+A02,14,ASPHALT,high,False,asphalt right of UI X
+A02,15,GRAVEL,medium,False,roadside dirt shoulder
+A02,16,ASPHALT,high,False,asphalt left of car
+A02,17,ASPHALT,high,False,asphalt in front of car
+A02,18,GRAVEL,high,False,dirt/gravel shoulder edge
+A02,19,GRAVEL,high,False,dirt/gravel shoulder
+A02,20,UI,high,False,Google Street View white X navigation cursor
+A02,21,ASPHALT,medium,False,distant asphalt surface
+A02,22,ASPHALT,high,False,asphalt road surface
+A02,23,OTHER_PROTECTED,medium,False,distant background above car
+A03,1,CONCRETE,high,False,concrete mountain path at shadow edge
+A03,2,CONCRETE,medium,False,blurred concrete path nadir
+A04,1,ASPHALT,high,False,worn rural paved road
+A04,2,ASPHALT,high,False,worn rural paved road near left UI
+A04,3,ASPHALT,high,False,dusty rural paved road
+A04,4,ASPHALT,high,False,rural paved road
+A04,5,ASPHALT,high,False,rural paved road
+A04,6,GRAVEL,high,False,bright sandy gravel shoulder
+A04,7,GRAVEL,high,False,bright gravel verge next to grass
+A04,8,ASPHALT,high,False,dusty rural road surface
+A04,9,GRAVEL,high,False,gravel shoulder near UI chevron
+A04,10,ASPHALT,high,False,rural paved road
+A04,11,ASPHALT,high,False,rural paved road
+A04,12,ASPHALT,high,False,rural paved road
+A04,13,ASPHALT,high,False,rural paved road
+A04,14,ASPHALT,high,False,rural paved road
+A04,15,GRAVEL,high,False,bright sandy gravel verge
+A04,16,ASPHALT,high,False,rural paved road
+A04,17,ASPHALT,high,False,rural paved road
+A04,18,GRAVEL,high,False,gravel verge near grass
+A04,19,ASPHALT,high,False,rural paved road
+A04,20,GRAVEL,high,False,gravel verge near UI chevron
+A04,21,ASPHALT,high,False,rural paved road
+A04,22,ASPHALT,high,False,rural paved road
+A04,23,ASPHALT,high,False,rural paved road
+A05,1,ASPHALT,high,False,narrow asphalt lane beside UI chevron
+A05,2,ASPHALT,high,False,asphalt edge next to grass verge
+A05,3,ASPHALT,high,False,asphalt below UI chevron
+A05,4,ASPHALT,high,False,distant narrow asphalt lane edge
+A05,5,UI,high,False,directly on white Street View navigation chevron
+A05,6,ASPHALT,high,False,asphalt near left verge
+A05,7,ASPHALT,high,False,clean asphalt lane
+A05,8,GRAVEL,high,False,dirt/grass left road shoulder
+A05,9,ASPHALT,high,False,clean asphalt lane
+A05,10,GRAVEL,high,False,dirt/grass left road shoulder
+A05,11,ASPHALT,high,False,asphalt adjacent to UI chevron
+A05,12,ASPHALT,high,False,asphalt between UI chevrons
+A05,13,UI,high,False,directly on lower white Street View chevron
+A05,14,ASPHALT,high,False,clean asphalt lane
+A05,15,GRAVEL,high,False,grassy/dirt right verge
+A05,16,ASPHALT,high,False,asphalt near lower UI chevron
+A05,17,UI,high,False,edge of upper white Street View chevron
+A05,18,ASPHALT,high,False,clean asphalt lane
+A05,19,UI,high,False,directly on upper white Street View chevron
+A05,20,GRAVEL,high,False,grassy/dirt left road verge
+A05,21,UI,high,False,edge of upper white Street View chevron
+A05,22,ASPHALT,high,False,asphalt left of lower UI chevron
+A05,23,ASPHALT,high,False,asphalt adjacent to upper UI chevron
+A06,1,ASPHALT,high,False,narrow hillside asphalt road
+A06,2,CONCRETE,high,False,unpainted pale concrete curb/gutter
+A06,3,GRAVEL,high,False,crushed white limestone gravel shoulder
+A06,4,GRAVEL,high,False,dirt/mud verge left of curb
+A06,5,ASPHALT,high,False,asphalt next to concrete curb
+A06,6,CONCRETE,high,False,unpainted concrete drainage curbstone
+A06,7,CONCRETE,high,False,unpainted concrete drainage curbstone
+A06,8,CONCRETE,high,False,unpainted concrete drainage curbstone
+A06,9,CONCRETE,high,False,unpainted concrete drainage curbstone
+A06,10,ASPHALT,high,False,asphalt edge near gravel shoulder
+A06,11,GRAVEL,medium,False,roadside dirt/leaves behind wall
+A06,12,CONCRETE,high,False,unpainted concrete drainage curbstone
+A06,13,GRAVEL,medium,False,roadside dirt/leaves behind wall
+A06,14,ASPHALT,high,False,asphalt road surface
+A06,15,ASPHALT,high,False,asphalt right of concrete curb
+A06,16,ASPHALT,high,False,asphalt road surface
+A06,17,ASPHALT,high,False,asphalt road surface
+A06,18,ASPHALT,high,False,asphalt road surface
+A06,19,CONCRETE,high,False,unpainted concrete drainage curbstone
+A06,20,ASPHALT,high,False,asphalt right at gravel verge
+A06,21,GRAVEL,high,False,gravel shoulder on right
+A06,22,ASPHALT,high,False,asphalt road surface
+A06,23,ASPHALT,high,False,asphalt road surface
+A07,1,OTHER_PROTECTED,high,False,red car rear bumper/shadow
+A07,2,ASPHALT,high,False,harbor asphalt road
+A07,3,SHADOW,high,False,pole/bicycle shadow on concrete walkway
+A07,4,SHADOW,high,False,trash bin shadow on sidewalk
+A07,5,ASPHALT,high,False,harbor asphalt road
+A07,6,CONCRETE,high,False,concrete harbor sidewalk
+A07,7,ASPHALT,high,False,harbor asphalt road
+A07,8,ASPHALT,high,False,asphalt right of yellow curb line
+A07,9,CONCRETE,high,False,concrete sidewalk near pole
+A07,10,TRUE_MARKING,high,False,white painted road marking near parked vehicles
+A07,11,UI,high,False,Google Street View white oval hover cursor
+A07,12,ASPHALT,high,False,harbor road near bin
+A07,13,ASPHALT,high,False,harbor asphalt road
+A07,14,UI,high,False,white Street View navigation chevron
+A07,15,ASPHALT,high,False,asphalt road surface
+A07,16,SHADOW,high,False,sidewalk shadow near planter/bin
+A07,17,ASPHALT,high,False,asphalt near parked red car
+A07,18,ASPHALT,high,False,asphalt lane
+A07,19,OTHER_PROTECTED,high,False,metal street lamp pole base
+A07,20,UI,high,False,Google Street View white oval hover cursor
+A07,21,UI,high,False,Google Street View white oval hover cursor
+A07,22,CONCRETE,high,False,concrete harbor sidewalk
+A07,23,ASPHALT,medium,False,distant asphalt harbor lane
+A08,1,TRUE_MARKING,medium,False,white zebra crosswalk bar under UI chevron area
+A08,2,TRUE_CURB_PAINT,medium,False,yellow painted curb face/edge
+A08,3,TRUE_MARKING,high,False,white painted stop/lane line
+A08,4,TRUE_CURB_PAINT,high,False,yellow painted curb
+A08,5,ASPHALT,high,False,asphalt road surface
+A08,6,ASPHALT,high,False,asphalt gap between zebra bars
+A08,7,TRUE_MARKING,high,False,white painted zebra crosswalk bar
+A08,8,ASPHALT,high,False,dark asphalt surface
+A08,9,ASPHALT,high,False,asphalt just below green bike lane edge
+A08,10,TRUE_COLORED_PAINT,high,False,green painted bike lane
+A08,11,CONCRETE,high,False,concrete sidewalk
+A08,12,TRUE_MARKING,high,False,edge of white painted zebra bar
+A08,13,TRUE_MARKING,high,False,white painted zebra crosswalk bar
+A08,14,CONCRETE,high,False,concrete sidewalk
+A08,15,TRUE_MARKING,high,False,edge of white painted crosswalk bar
+A08,16,ASPHALT,high,False,asphalt gutter below yellow curb
+A08,17,ASPHALT,high,False,asphalt road surface
+A08,18,TRUE_CURB_PAINT,high,False,yellow painted curb
+A08,19,TRUE_CURB_PAINT,high,False,yellow painted curb edge
+A08,20,TRUE_MARKING,high,False,white painted zebra bar at foreground
+A08,21,ASPHALT,high,False,shaded asphalt road
+A08,22,ASPHALT,high,False,asphalt road far right
+A08,23,CONCRETE,high,False,concrete sidewalk near pedestrian
+A09,1,CONCRETE,high,False,stone/concrete curb along flowerbed
+A09,2,CONCRETE,high,False,stone curb beside flowerbed
+A09,3,ASPHALT,high,False,asphalt road surface
+A09,4,ASPHALT,high,False,asphalt right below white solid edge line
+A09,5,TRUE_MARKING,medium,False,faded white center lane line
+A09,6,ASPHALT,high,False,asphalt edge near right white line
+A09,7,CONCRETE,high,False,stone curb edge beside cobblestone sidewalk
+A09,8,COBBLESTONE,high,False,cobblestone sidewalk
+A09,9,COBBLESTONE,high,False,cobblestone sidewalk
+A09,10,OTHER_PROTECTED,high,False,roadside flowerbed vegetation
+A09,11,TRUE_MARKING,high,False,faded white painted center line
+A09,12,TRUE_MARKING,high,False,white painted solid left edge line
+A09,13,ASPHALT,high,False,asphalt below left white edge line
+A09,14,TRUE_MARKING,high,False,white painted center line
+A09,15,ASPHALT,medium,False,distant asphalt road
+A09,16,CONCRETE,high,False,stone curb along right sidewalk
+A09,17,TRUE_MARKING,high,False,white painted center line foreground
+A09,18,ASPHALT,medium,False,distant asphalt road
+A09,19,ASPHALT,high,False,asphalt right of white edge line
+A09,20,ASPHALT,high,False,asphalt road surface
+A09,21,ASPHALT,high,False,asphalt near crosswalk and red car
+A09,22,TRUE_MARKING,high,False,white painted solid left edge line
+A09,23,ASPHALT,high,False,asphalt between crosswalk bars
+A10,1,GRAVEL,high,False,steppe dirt/grass beside UI chevron
+A10,2,GRAVEL,high,False,steppe dirt/grass beside UI chevron
+B01,1,ASPHALT,high,False,residential asphalt street
+B01,2,ASPHALT,high,False,residential asphalt street
+B01,3,OTHER_PROTECTED,high,False,grass/ivy atop stone wall beside UI chevron
+B01,4,ASPHALT,high,False,residential asphalt street
+B01,5,ASPHALT,high,False,asphalt gutter at base of stone wall
+B01,6,ASPHALT,high,False,asphalt/stone wall edge
+B01,7,CONCRETE,high,False,concrete sidewalk curb by utility box
+B01,8,ASPHALT,high,False,asphalt next to concrete driveway strip
+B01,9,CONCRETE,high,False,concrete sidewalk edge near utility box
+B01,10,OTHER_PROTECTED,high,False,stone retaining wall beside UI chevron
+B01,11,ASPHALT,high,False,paved asphalt driveway
+B01,12,ASPHALT,high,False,asphalt near curb junction
+B01,13,SHADOW,high,False,shadow on asphalt foreground
+B01,14,ASPHALT,high,False,residential asphalt street
+B01,15,OTHER_PROTECTED,high,False,grass verge along stone wall
+B01,16,OTHER_PROTECTED,high,False,stone wall and shrubs
+B01,17,ASPHALT,high,False,paved asphalt driveway
+B01,18,ASPHALT,high,False,asphalt right below concrete threshold
+B01,19,CONCRETE,high,False,unpainted concrete driveway gutter strip
+B01,20,OTHER_PROTECTED,high,False,grass/foliage above UI chevron
+B01,21,ASPHALT,high,False,residential asphalt street
+B01,22,OTHER_PROTECTED,high,False,roadside shrub
+B01,23,ASPHALT,high,False,residential asphalt street
+B02,1,UI,high,False,dark drop-shadow edge of white Street View UI chevron
+B02,2,ASPHALT,high,False,weathered asphalt parking lot
+B02,3,ASPHALT,high,False,cracked weathered asphalt
+B02,4,ASPHALT,high,False,cracked weathered asphalt
+B02,5,ASPHALT,high,False,weathered asphalt parking lot
+B02,6,ASPHALT,high,False,asphalt between parked cars
+B02,7,SHADOW,high,False,shaded asphalt far right
+B02,8,OTHER_PROTECTED,high,False,parked car side mirror/body
+B02,9,ASPHALT,high,False,asphalt near parked cars
+B02,10,ASPHALT,high,False,weathered asphalt parking lot
+B02,11,ASPHALT,high,False,asphalt next to parked car
+B02,12,CONCRETE,medium,False,stone curb/wall base behind car
+B02,13,SHADOW,high,False,dark shadow under parked blue car
+B02,14,ASPHALT,high,False,asphalt below white UI chevron
+B02,15,ASPHALT,high,False,asphalt below white UI chevron
+B02,16,CONCRETE,medium,False,stone wall base far side
+B02,17,CONCRETE,medium,False,stone steps/curb base
+B02,18,ASPHALT,high,False,weathered pale asphalt patch foreground
+B02,19,ASPHALT,high,False,cracked asphalt parking lot
+B02,20,ASPHALT,high,False,asphalt between parked cars
+B02,21,ASPHALT,high,False,asphalt parking lot
+B02,22,ASPHALT,high,False,asphalt foreground
+B02,23,ASPHALT,high,False,asphalt parking lot
+B03,1,CONCRETE,high,False,polished dark indoor museum floor tile
+B03,2,CONCRETE,high,False,polished indoor floor tile near light
+B03,3,SUNLIGHT,high,False,bright specular ceiling-light reflection on museum floor
+B03,4,SUNLIGHT,high,False,bright specular light reflection on museum floor
+B03,5,CONCRETE,high,False,dark polished indoor floor tile
+B03,6,CONCRETE,high,False,dark indoor floor tile
+B03,7,CONCRETE,high,False,dark indoor floor tile near stone pillar
+B03,8,CONCRETE,high,False,indoor floor tile reflection edge
+B03,9,CONCRETE,high,False,dark indoor floor tile
+B03,10,SUNLIGHT,high,False,specular light reflection near stone pillar
+B03,11,CONCRETE,high,False,dark indoor floor tile
+B03,12,CONCRETE,high,False,indoor museum hallway floor
+B03,13,CONCRETE,high,False,indoor floor tile near light
+B03,14,UI,high,False,directly on white Street View navigation chevron
+B03,15,CONCRETE,high,False,dark indoor floor tile
+B03,16,CONCRETE,high,False,dark indoor floor tile near wall
+B03,17,CONCRETE,high,False,indoor floor tile beside UI chevron
+B03,18,SUNLIGHT,high,False,specular reflection on indoor floor
+B03,19,CONCRETE,high,False,indoor hallway floor
+B03,20,CONCRETE,high,False,indoor floor beside UI chevron
+B03,21,CONCRETE,high,False,indoor hallway floor
+B03,22,SUNLIGHT,high,False,specular reflection on indoor floor
+B03,23,CONCRETE,high,False,indoor floor beside UI chevron
+B04,1,ASPHALT,medium,False,narrow asphalt gap between double yellow lines
+B04,2,ASPHALT,high,False,asphalt traffic lane
+B04,3,ASPHALT,medium,False,asphalt just below double yellow line
+B04,4,COBBLESTONE,high,False,herringbone brick paver sidewalk
+B04,5,TRUE_MARKING,high,False,double yellow painted no-stopping line
+B04,6,ASPHALT,high,False,asphalt lane near watermark
+B04,7,COBBLESTONE,high,False,brick paver sidewalk
+B04,8,ASPHALT,high,False,distant asphalt lane
+B04,9,TRUE_MARKING,medium,False,yellow painted line edge near UI chevron
+B04,10,ASPHALT,high,False,asphalt traffic lane
+B04,11,ASPHALT,high,False,asphalt traffic lane
+B04,12,ASPHALT,high,False,asphalt right of double yellow line
+B04,13,TRUE_MARKING,high,False,double yellow painted line further along road
+B04,14,ASPHALT,high,False,asphalt traffic lane
+B04,15,ASPHALT,high,False,asphalt lane right
+B04,16,ASPHALT,high,False,asphalt near storm drain
+B04,17,ASPHALT,high,False,asphalt lane right
+B04,18,COBBLESTONE,high,False,brick paver sidewalk
+B04,19,TRUE_MARKING,high,False,double yellow painted no-stopping line
+B04,20,ASPHALT,high,False,asphalt traffic lane
+B04,21,OTHER_PROTECTED,high,False,green taxi roof/windshield
+B04,22,COBBLESTONE,high,False,brick paver sidewalk near left UI
+B04,23,TRUE_MARKING,high,False,upper line of double yellow painted marking
+B05,1,TRUE_MARKING,high,False,white solid road edge line at UI chevron
+B05,2,TRUE_MARKING,high,False,white solid road edge line
+B05,3,CONCRETE,high,False,wet concrete driveway apron
+B05,4,CONCRETE,high,False,wet concrete near pole base
+B05,5,ASPHALT,high,False,wet asphalt foreground
+B05,6,TRUE_MARKING,high,False,white solid road edge line
+B05,7,ASPHALT,high,False,wet asphalt just above white edge line
+B05,8,TRUE_MARKING,high,False,white solid road edge line
+B05,9,CONCRETE,high,False,concrete curb/sidewalk left
+B05,10,CONCRETE,high,False,wet concrete driveway apron
+B05,11,CONCRETE,high,False,wet concrete parking area
+B05,12,CONCRETE,medium,False,concrete building porch base
+B05,13,TRUE_MARKING,high,False,white solid road edge line
+B05,14,OTHER_PROTECTED,high,False,utility pole base and shadow
+B05,15,ASPHALT,high,False,wet asphalt just above white edge line
+B05,16,CONCRETE,high,False,wet concrete apron
+B05,17,CONCRETE,high,False,wet concrete apron
+B05,18,ASPHALT,high,False,wet asphalt road
+B05,19,ASPHALT,high,False,wet asphalt road
+B05,20,CONCRETE,high,False,concrete sidewalk curb
+B05,21,ASPHALT,high,False,wet asphalt just below white edge line
+B05,22,ASPHALT,high,False,wet asphalt near UI chevron
+B05,23,TRUE_MARKING,high,False,white solid road edge line
+B06,1,ASPHALT,high,False,asphalt behind parked car
+B06,2,OTHER_PROTECTED,high,False,vehicle side mirror
+B06,3,ASPHALT,high,False,asphalt near white car
+B06,4,UI,high,False,drop-shadow of Street View UI chevron
+B06,5,TRUE_MARKING,high,False,yellow painted no-parking line
+B06,6,ASPHALT,high,False,asphalt between yellow lines
+B06,7,TRUE_MARKING,high,False,yellow painted no-parking line
+B06,8,ASPHALT,high,False,asphalt near white car wheel
+B06,9,CONCRETE,high,False,sidewalk curb edge
+B06,10,TRUE_MARKING,high,False,yellow painted no-parking line
+B06,11,ASPHALT,high,False,asphalt lane center
+B06,12,ASPHALT,high,False,asphalt inside yellow hatched zone
+B06,13,CONCRETE,high,False,concrete curb left
+B06,14,TRUE_MARKING,medium,False,faded painted line near white car wheel
+B06,15,TRUE_MARKING,high,False,yellow painted diagonal/box line
+B06,16,UI,high,False,cyan-white Street View chevron
+B06,17,TRUE_MARKING,high,False,yellow painted no-parking line
+B06,18,ASPHALT,high,False,asphalt gap between yellow lines
+B06,19,ASPHALT,high,False,distant asphalt lane
+B06,20,ASPHALT,high,False,asphalt right of yellow line
+B06,21,UI,high,False,cyan-white Street View chevron
+B06,22,ASPHALT,high,False,asphalt between yellow lines
+B06,23,ASPHALT,high,False,asphalt traffic lane
+B07,1,TRUE_MARKING,high,False,white painted horizontal stop line
+B07,2,TRUE_MARKING,high,False,white painted parking bay line
+B07,3,TRUE_MARKING,high,False,bold white curved solid lane line
+B07,4,TRUE_MARKING,medium,False,edge of white painted parking bay line
+B07,5,ASPHALT,high,False,dark asphalt
+B07,6,TRUE_MARKING,high,False,white painted horizontal parking bay line
+B07,7,CONCRETE,high,False,stone sidewalk curb
+B07,8,TRUE_MARKING,high,False,bold white curved solid lane line
+B07,9,TRUE_MARKING,high,False,white painted parking bay line
+B07,10,ASPHALT,high,False,asphalt road surface
+B07,11,TRUE_MARKING,medium,False,distant white painted intersection line
+B07,12,ASPHALT,high,False,dark asphalt
+B07,13,ASPHALT,high,False,asphalt road surface
+B07,14,TRUE_MARKING,high,False,white painted parking bay corner
+B07,15,ASPHALT,high,False,asphalt below distant white line
+B07,16,ASPHALT,medium,False,distant road/sidewalk edge
+B07,17,CONCRETE,high,False,stone sidewalk next to UI chevron
+B07,18,TRUE_MARKING,high,False,white painted horizontal parking line
+B07,19,TRUE_COLORED_PAINT,high,False,red painted crosswalk band
+B07,20,TRUE_MARKING,high,False,white painted horizontal parking line
+B07,21,TRUE_MARKING,high,False,white painted diagonal parking line
+B07,22,TRUE_MARKING,high,False,white painted diagonal parking line
+B07,23,CONCRETE,high,False,stone sidewalk near UI chevron
+B08,1,GRAVEL,high,False,bright sunlit gravel forest track
+B08,2,GRAVEL,high,False,bright sunlit gravel track
+B08,3,GRAVEL,high,False,bright sunlit gravel track
+B08,4,SUNLIGHT,high,False,overexposed sunlit white gravel road
+B08,5,SHADOW,high,False,tree shadow on gravel forest track
+B08,6,GRAVEL,high,False,bright gravel track verge
+B08,7,SUNLIGHT,high,False,overexposed sunlit white gravel road
+B08,8,SHADOW,high,False,tree shadow on forest gravel track
+B08,9,SHADOW,high,False,tree shadow edge on gravel track
+B08,10,SUNLIGHT,high,False,overexposed sunlit white gravel road
+B08,11,SHADOW,high,False,dappled shadow on gravel track
+B08,12,SUNLIGHT,high,False,sunlit white gravel track ahead
+B08,13,GRAVEL,high,False,bright gravel verge
+B08,14,SHADOW,high,False,dappled shadow on gravel track
+B08,15,SUNLIGHT,high,False,sunlit white gravel track
+B08,16,GRAVEL,high,False,gravel track edge
+B08,17,GRAVEL,high,False,bright gravel track edge
+B08,18,GRAVEL,high,False,bright gravel track verge
+B08,19,SUNLIGHT,high,False,sunlit white gravel track
+B08,20,GRAVEL,high,False,bright gravel track edge
+B08,21,SHADOW,high,False,dappled shadow on gravel track
+B08,22,SHADOW,high,False,tree shadow on gravel track
+B08,23,GRAVEL,high,False,bright sunlit gravel track
+B09,1,TRUE_MARKING,high,False,left white dashed edge line
+B09,2,ASPHALT,high,False,asphalt left of dashed edge line
+B09,3,ASPHALT,high,False,reddish-grey highway asphalt
+B09,4,TRUE_MARKING,medium,False,distant right white dashed edge line
+B09,5,TRUE_MARKING,high,False,left white dashed edge line
+B09,6,ASPHALT,high,False,asphalt gap in right dashed edge line
+B09,7,TRUE_MARKING,medium,False,left edge of white dashed edge line
+B09,8,ASPHALT,high,False,asphalt right of white dash
+B09,9,ASPHALT,high,False,asphalt shoulder left of edge line
+B09,10,ASPHALT,high,False,asphalt lane
+B09,11,ASPHALT,high,False,asphalt above end of white dash
+B09,12,ASPHALT,high,False,reddish-grey highway asphalt
+B09,13,ASPHALT,high,False,asphalt along right dashed edge line gap
+B09,14,GRAVEL,high,False,roadside grass/dirt verge right
+B09,15,ASPHALT,high,False,highway asphalt left of UI X
+B09,16,GRAVEL,high,False,grassy roadside verge
+B09,17,TRUE_MARKING,high,False,left white dashed edge line
+B09,18,ASPHALT,high,False,highway asphalt near right dashed line
+B09,19,ASPHALT,high,False,reddish-grey highway asphalt
+B09,20,ASPHALT,medium,False,distant highway asphalt
+B09,21,ASPHALT,high,False,reddish-grey highway asphalt
+B09,22,ASPHALT,high,False,asphalt between UI chevrons
+B09,23,ASPHALT,high,False,asphalt/shoulder edge foreground
+B10,1,ASPHALT,high,False,sunlit pale paved street beside UI chevron
+B10,2,ASPHALT,high,False,sunlit paved street near tree shadow
+B10,3,ASPHALT,high,False,sunlit paved residential street
+B10,4,ASPHALT,high,False,patched pale paved street
+B10,5,ASPHALT,high,False,sunlit paved street left
+B10,6,SHADOW,high,False,tree shadow on distant street
+B10,7,ASPHALT,high,False,paved street near silver car wheel
+B10,8,ASPHALT,high,False,sunlit pale paved street
+B10,9,SHADOW,high,False,tree shadow on street
+B10,10,ASPHALT,high,False,sunlit paved street beside shadow
+B10,11,SHADOW,high,False,shadow on street beside parked car
+B10,12,ASPHALT,high,False,sunlit paved street foreground
+B10,13,ASPHALT,high,False,sunlit street near parked car
+B10,14,ASPHALT,high,False,sunlit paved street foreground
+B10,15,CONCRETE,high,False,unpainted stone/concrete sidewalk curb
+B10,16,ASPHALT,high,False,darker asphalt repair patch on street
+B10,17,ASPHALT,high,False,sunlit pale paved street
+B10,18,ASPHALT,high,False,sunlit pale paved street
+B10,19,ASPHALT,high,False,sunlit paved street foreground
+B10,20,ASPHALT,high,False,sunlit pale paved street
+B10,21,SHADOW,high,False,tree shadow on street near curb
+B10,22,SHADOW,high,False,tree shadow on distant street
+B10,23,ASPHALT,high,False,asphalt repair patch edge on street
+C01,1,ASPHALT,high,False,residential asphalt street
+C01,2,ASPHALT,high,False,asphalt near white UI chevron
+C01,3,GRAVEL,high,False,dirt/gravel shoulder near UI chevron
+C01,4,OTHER_PROTECTED,medium,False,distant driveway gate/wall edge
+C01,5,ASPHALT,high,False,asphalt below white UI chevron
+C01,6,ASPHALT,high,False,asphalt/dirt street edge
+C01,7,ASPHALT,medium,False,distant residential street edge
+C01,8,GRAVEL,high,False,dirt/gravel shoulder near UI chevron
+C01,9,ASPHALT,high,False,asphalt beside white UI chevron
+C01,10,UI,high,False,directly on right white Street View chevron
+C01,11,UI,high,False,directly on left white Street View chevron
+C01,12,GRAVEL,high,False,dirt/grass left road verge
+C01,13,ASPHALT,high,False,residential asphalt street
+C01,14,GRAVEL,high,False,dirt/gravel shoulder below UI chevron
+C01,15,ASPHALT,high,False,residential asphalt street
+C01,16,ASPHALT,high,False,residential asphalt street
+C01,17,ASPHALT,medium,False,distant residential street
+C01,18,ASPHALT,high,False,residential asphalt street
+C01,19,GRAVEL,high,False,dirt/gravel verge at UI chevron
+C01,20,ASPHALT,high,False,asphalt near left verge
+C01,21,ASPHALT,high,False,asphalt/dirt right edge
+C01,22,ASPHALT,high,False,residential asphalt street
+C01,23,UI,medium,False,drop-shadow border of left Street View chevron
+C02,1,GRAVEL,high,False,grass/dirt verge next to UI chevron
+C02,2,CONCRETE,high,False,unpainted concrete curb
+C02,3,CONCRETE,high,False,concrete sidewalk edge
+C02,4,CONCRETE,high,False,concrete curb gutter
+C02,5,GRAVEL,high,False,grass/dirt verge along sidewalk
+C02,6,GRAVEL,high,False,grass/dirt verge along sidewalk
+C02,7,CONCRETE,high,False,unpainted concrete curb
+C02,8,CONCRETE,high,False,concrete sidewalk
+C02,9,CONCRETE,high,False,concrete sidewalk edge
+C02,10,CONCRETE,high,False,concrete sidewalk
+C02,11,CONCRETE,high,False,unpainted concrete curb
+C02,12,GRAVEL,high,False,grass/dirt verge near UI chevron
+C02,13,UI,high,False,directly on left white Street View chevron
+C02,14,UI,high,False,directly on right white Street View chevron
+C02,15,CONCRETE,high,False,concrete sidewalk foreground
+C02,16,CONCRETE,high,False,concrete sidewalk
+C02,17,GRAVEL,high,False,grass/dirt verge along sidewalk
+C02,18,GRAVEL,high,False,grass/dirt verge
+C02,19,UI,high,False,directly on right white Street View chevron
+C02,20,CONCRETE,high,False,concrete sidewalk
+C02,21,GRAVEL,high,False,dirt/grass verge adjacent to UI chevron
+C02,22,CONCRETE,high,False,concrete sidewalk edge
+C02,23,CONCRETE,high,False,concrete sidewalk
+C03,1,COBBLESTONE,high,False,interlocking cobblestone street pavers
+C03,2,CONCRETE,medium,False,distant concrete sidewalk/curb near billboard
+C03,3,CONCRETE,medium,False,distant concrete sidewalk/curb
+C03,4,COBBLESTONE,high,False,interlocking cobblestone street pavers
+C03,5,COBBLESTONE,high,False,interlocking cobblestone street pavers
+C03,6,COBBLESTONE,high,False,interlocking cobblestone street pavers
+C03,7,COBBLESTONE,high,False,cobblestone street in front of red car
+C03,8,COBBLESTONE,high,False,cobblestone street in front of red car
+C03,9,COBBLESTONE,high,False,cobblestone street beside manhole cover
+C03,10,OTHER_PROTECTED,high,False,parked red car rear fender
+C03,11,CONCRETE,medium,False,distant concrete sidewalk/curb
+C03,12,COBBLESTONE,high,False,cobblestone street beside parked red car
+C03,13,COBBLESTONE,high,False,cobblestone street intersection
+C03,14,COBBLESTONE,high,False,cobblestone street beside parked SUV
+C03,15,OTHER_PROTECTED,high,False,parked red car rear fender/taillight
+C03,16,COBBLESTONE,high,False,interlocking cobblestone street pavers
+C03,17,COBBLESTONE,high,False,cobblestone street intersection
+C03,18,COBBLESTONE,medium,False,distant cobblestone street near parked car
+C03,19,COBBLESTONE,high,False,interlocking cobblestone street pavers
+C03,20,COBBLESTONE,high,False,cobblestone pavers beside manhole
+C03,21,COBBLESTONE,high,False,interlocking cobblestone street pavers
+C03,22,COBBLESTONE,high,False,interlocking cobblestone street pavers
+C03,23,COBBLESTONE,high,False,cobblestone pavers beside manhole
+C04,1,ASPHALT,high,False,mountain asphalt curve
+C04,2,ASPHALT,high,False,mountain asphalt curve
+C04,3,OTHER_PROTECTED,high,False,rock cliff face beside UI chevron
+C04,4,ASPHALT,high,False,mountain asphalt road
+C04,5,GRAVEL,high,False,gravel/rocky shoulder at curve
+C04,6,OTHER_PROTECTED,high,False,rock cliff face beside UI chevron
+C04,7,ASPHALT,high,False,mountain asphalt road
+C04,8,ASPHALT,high,False,mountain asphalt road
+C04,9,ASPHALT,high,False,mountain asphalt road
+C04,10,ASPHALT,high,False,mountain asphalt road
+C04,11,ASPHALT,high,False,mountain asphalt road
+C04,12,OTHER_PROTECTED,high,False,rock cliff face beside UI chevron
+C04,13,ASPHALT,high,False,mountain asphalt road
+C04,14,ASPHALT,high,False,mountain asphalt road
+C04,15,ASPHALT,high,False,mountain asphalt road
+C04,16,ASPHALT,high,False,mountain asphalt road
+C04,17,OTHER_PROTECTED,high,False,rock cliff face beside UI chevron
+C04,18,ASPHALT,high,False,mountain asphalt road
+C04,19,ASPHALT,high,False,mountain asphalt road
+C04,20,UI,high,False,directly on right white Street View chevron
+C04,21,ASPHALT,high,False,mountain asphalt road
+C04,22,ASPHALT,high,False,mountain asphalt road
+C04,23,ASPHALT,high,False,mountain asphalt road
+C05,1,UI,high,False,directly on white Street View navigation chevron
+C05,2,UI,high,False,directly on white Street View navigation chevron
+C05,3,ASPHALT,high,False,weathered asphalt intersection
+C05,4,ASPHALT,high,False,coarse asphalt intersection
+C05,5,GRAVEL,high,False,grassy/dirt left road verge
+C05,6,ASPHALT,high,False,asphalt right next to UI chevron
+C05,7,ASPHALT,high,False,asphalt intersection
+C05,8,ASPHALT,high,False,coarse weathered asphalt
+C05,9,UI,high,False,directly on white Street View navigation chevron
+C05,10,UI,high,False,directly on white Street View navigation chevron
+C05,11,ASPHALT,high,False,coarse weathered asphalt
+C05,12,UI,high,False,edge of white Street View navigation chevron
+C05,13,UI,high,False,directly on white Street View navigation chevron
+C05,14,ASPHALT,high,False,coarse asphalt right side
+C05,15,ASPHALT,high,False,asphalt roadway
+C05,16,UI,high,False,directly on white Street View navigation chevron
+C05,17,ASPHALT,high,False,coarse weathered asphalt
+C05,18,ASPHALT,high,False,asphalt inside UI chevron angle
+C05,19,UI,high,False,directly on white Street View navigation chevron
+C05,20,ASPHALT,high,False,coarse weathered asphalt
+C05,21,ASPHALT,high,False,asphalt highway
+C05,22,GRAVEL,high,False,grass/dirt right road verge
+C05,23,ASPHALT,high,False,coarse asphalt foreground
+C06,1,ASPHALT,high,False,shaded asphalt lane
+C06,2,SUNLIGHT,high,False,bright sunlit asphalt ahead
+C06,3,SUNLIGHT,high,False,sunlit asphalt patch on road
+C06,4,ASPHALT,high,False,shaded asphalt lane
+C06,5,ASPHALT,high,False,shaded asphalt foreground
+C06,6,SUNLIGHT,high,False,bright sunlit asphalt ahead
+C06,7,ASPHALT,high,False,asphalt left of white edge line
+C06,8,ASPHALT,high,False,shaded asphalt lane
+C06,9,ASPHALT,high,False,shaded asphalt right edge
+C06,10,ASPHALT,medium,False,shaded asphalt near bottom GUESS UI
+C06,11,ASPHALT,high,False,shaded asphalt lane
+C06,12,ASPHALT,high,False,shaded asphalt lane
+C06,13,ASPHALT,high,False,shaded asphalt near UI X
+C06,14,SUNLIGHT,high,False,bright sunlit asphalt patch ahead
+C06,15,SUNLIGHT,high,False,bright sunlit asphalt patch ahead
+C06,16,ASPHALT,medium,False,asphalt immediately beside yellow centerline dash
+C06,17,ASPHALT,high,False,shaded asphalt lane
+C06,18,ASPHALT,high,False,shaded asphalt near UI X
+C06,19,ASPHALT,medium,False,shaded asphalt above GUESS UI
+C06,20,SUNLIGHT,high,False,overexposed sunlit asphalt patch
+C06,21,ASPHALT,high,False,shaded asphalt right lane
+C06,22,SUNLIGHT,high,False,dappled sunlight on asphalt
+C06,23,SUNLIGHT,high,False,overexposed sunlit asphalt patch
+C07,1,CONCRETE,high,False,concrete gutter/curb on right
+C07,2,CONCRETE,high,False,unpainted concrete curb on left
+C07,3,CONCRETE,high,False,concrete gutter/curb on right
+C07,4,CONCRETE,high,False,unpainted concrete curb on left
+C07,5,ASPHALT,high,False,sunlit residential street surface
+C07,6,SHADOW,high,False,shaded concrete sidewalk/curb left
+C07,7,CONCRETE,high,False,sunlit concrete curb/gutter left
+C07,8,ASPHALT,high,False,sunlit residential street surface
+C07,9,UI,high,False,directly on cyan-white Street View chevron
+C07,10,ASPHALT,high,False,sunlit residential street surface
+C07,11,CONCRETE,high,False,concrete gutter/curb on right
+C07,12,SHADOW,high,False,overhead pole/wire shadow on street
+C07,13,ASPHALT,high,False,residential street surface
+C07,14,CONCRETE,high,False,sunlit concrete curb/gutter left
+C07,15,CONCRETE,high,False,sunlit concrete curb/gutter left
+C07,16,CONCRETE,high,False,sunlit concrete curb/gutter left
+C07,17,ASPHALT,high,False,residential street between UI chevrons
+C07,18,CONCRETE,high,False,sunlit concrete curb/gutter left
+C07,19,ASPHALT,high,False,residential street foreground
+C07,20,CONCRETE,high,False,concrete gutter/curb on right
+C07,21,CONCRETE,high,False,sunlit concrete curb/gutter left
+C07,22,CONCRETE,high,False,sunlit concrete curb/gutter left
+C07,23,CONCRETE,high,False,sunlit concrete curb/gutter left
+C08,1,GRAVEL,high,False,shaded sandy ground at tourist plaza
+C08,2,GRAVEL,high,False,sunlit sandy ground at tourist plaza
+C08,3,GRAVEL,high,False,sunlit sandy ground far bottom right
+C08,4,GRAVEL,high,False,sunlit sandy ground far bottom right
+C09,1,OTHER_PROTECTED,high,False,low stone retaining wall on right
+C09,2,ASPHALT,high,False,rural asphalt lane left
+C09,3,OTHER_PROTECTED,high,False,stone retaining wall face
+C09,4,OTHER_PROTECTED,high,False,stone retaining wall face
+C09,5,OTHER_PROTECTED,high,False,stone retaining wall below UI chevron
+C09,6,ASPHALT,high,False,asphalt lane
+C09,7,OTHER_PROTECTED,high,False,stone retaining wall face
+C09,8,ASPHALT,high,False,asphalt lane ahead
+C09,9,OTHER_PROTECTED,medium,False,distant roadside parked cars/houses
+C09,10,OTHER_PROTECTED,high,False,stone retaining wall top
+C09,11,OTHER_PROTECTED,medium,False,distant roadside parked cars/houses
+C09,12,ASPHALT,high,False,rural asphalt lane
+C09,13,OTHER_PROTECTED,high,False,stone retaining wall face
+C09,14,OTHER_PROTECTED,high,False,stone retaining wall base
+C09,15,OTHER_PROTECTED,high,False,stone retaining wall
+C09,16,ASPHALT,high,False,asphalt lane beside car
+C09,17,OTHER_PROTECTED,medium,False,distant roadside parked cars/wall
+C09,18,OTHER_PROTECTED,high,False,stone retaining wall face
+C09,19,ASPHALT,high,False,asphalt gutter along stone wall
+C09,20,OTHER_PROTECTED,high,False,stone retaining wall face
+C09,21,OTHER_PROTECTED,high,False,stone retaining wall below UI chevron
+C09,22,ASPHALT,high,False,asphalt gutter along stone wall
+C09,23,ASPHALT,high,False,asphalt lane beside car
+C10,1,TRUE_MARKING,high,False,white painted dashed lane line
+C10,2,ASPHALT,high,False,sunlit asphalt at shadow edge
+C10,3,CONCRETE,high,False,concrete sidewalk curb behind tuk-tuk
+C10,4,ASPHALT,high,False,sunlit asphalt at shadow edge
+C10,5,ASPHALT,high,False,sunlit asphalt road
+C10,6,ASPHALT,high,False,sunlit asphalt near tuk-tuk
+C10,7,ASPHALT,high,False,sunlit asphalt lane
+C10,8,SHADOW,high,False,bus shadow on asphalt
+C10,9,OTHER_PROTECTED,high,False,parked pickup truck side
+C10,10,TRUE_MARKING,high,False,white painted dashed lane line
+C10,11,ASPHALT,high,False,asphalt above UI chevron
+C10,12,UI,high,False,white Street View X cursor in shadow
+C10,13,OTHER_PROTECTED,medium,False,distant traffic vehicles
+C10,14,UI,high,False,directly on right white Street View chevron
+C10,15,UI,high,False,white Street View X cursor in shadow
+C10,16,UI,high,False,directly on left white Street View chevron
+C10,17,ASPHALT,high,False,asphalt under parked tuk-tuk
+C10,18,ASPHALT,high,False,sunlit asphalt near traffic
+C10,19,ASPHALT,high,False,asphalt beside white lane dash
+C10,20,ASPHALT,high,False,asphalt near tuk-tuk wheel
+C10,21,ASPHALT,high,False,sunlit asphalt lane
+C10,22,ASPHALT,high,False,sunlit asphalt beside bus
+C10,23,ASPHALT,high,False,asphalt under tuk-tuk
+D01,1,UI,high,False,directly on left white Street View chevron
+D01,2,CONCRETE,high,False,unpainted concrete curb left
+D01,3,ASPHALT,medium,False,distant asphalt street near car
+D01,4,CONCRETE,high,False,concrete sidewalk slab
+D01,5,CONCRETE,high,False,concrete sidewalk below UI chevron
+D01,6,CONCRETE,high,False,concrete sidewalk near parked bikes
+D01,7,CONCRETE,high,False,concrete sidewalk next to UI chevron
+D01,8,CONCRETE,high,False,concrete sidewalk
+D01,9,ASPHALT,high,False,sunlit asphalt street
+D01,10,SHADOW,high,False,shaded left sidewalk/curb
+D01,11,SHADOW,high,False,deep building shadow on asphalt
+D01,12,TRUE_MARKING,high,False,white painted crosswalk bar ahead
+D01,13,CONCRETE,high,False,concrete driveway/sidewalk foreground
+D01,14,CONCRETE,high,False,concrete sidewalk foreground
+D01,15,SHADOW,high,False,deep shadow on asphalt below UI X
+D01,16,CONCRETE,high,False,concrete sidewalk foreground
+D01,17,SHADOW,high,False,shaded asphalt near left crosswalk
+D01,18,CONCRETE,high,False,unpainted concrete curb left
+D01,19,CONCRETE,high,False,concrete sidewalk next to UI chevron
+D01,20,SHADOW,high,False,deep building shadow on asphalt
+D01,21,CONCRETE,high,False,concrete sidewalk below minimap
+D01,22,CONCRETE,high,False,concrete sidewalk
+D01,23,SHADOW,high,False,deep shadow on asphalt
+D02,1,TRUE_COLORED_PAINT,high,False,F1 teal painted track border
+D02,2,TRUE_COLORED_PAINT,high,False,F1 teal painted track border
+D02,3,TRUE_MARKING,high,False,white painted track edge line
+D02,4,TRUE_CURB_PAINT,high,False,red-and-white F1 painted kerb
+D02,5,UI,high,False,directly on cyan-white Street View chevron
+D02,6,ASPHALT,high,False,race track dark asphalt
+D02,7,TRUE_COLORED_PAINT,high,False,F1 teal painted track border
+D02,8,TRUE_MARKING,high,False,white painted track edge line
+D02,9,ASPHALT,high,False,race track dark asphalt
+D02,10,TRUE_COLORED_PAINT,high,False,F1 teal painted track border
+D02,11,ASPHALT,high,False,race track asphalt near far border
+D02,12,UI,high,False,directly on white Street View chevron
+D02,13,ASPHALT,high,False,asphalt at bottom edge of UI chevron
+D02,14,TRUE_MARKING,high,False,white painted track edge line
+D02,15,TRUE_MARKING,high,False,white painted track edge line
+D02,16,TRUE_COLORED_PAINT,high,False,F1 teal painted track border
+D02,17,TRUE_COLORED_PAINT,high,False,F1 teal painted track border
+D02,18,TRUE_COLORED_PAINT,high,False,F1 teal/white painted track border
+D02,19,TRUE_COLORED_PAINT,high,False,F1 teal painted track border
+D02,20,ASPHALT,high,False,race track dark asphalt
+D02,21,ASPHALT,high,False,race track asphalt beside white edge line
+D02,22,TRUE_COLORED_PAINT,high,False,F1 teal painted track border
+D02,23,TRUE_MARKING,high,False,white painted track edge line
+D03,1,CONCRETE,high,False,dusty pale mountain road surface
+D03,2,CONCRETE,high,False,sunlit dusty mountain road curve
+D03,3,GRAVEL,high,False,rocky/dusty right road verge
+D03,4,CONCRETE,high,False,sunlit dusty mountain road left
+D03,5,CONCRETE,high,False,dusty pale mountain road
+D03,6,CONCRETE,high,False,dusty pale mountain road
+D03,7,CONCRETE,high,False,worn mountain concrete/asphalt road
+D03,8,CONCRETE,high,False,dusty mountain road
+D03,9,CONCRETE,high,False,sunlit dusty mountain road left
+D03,10,CONCRETE,high,False,sunlit dusty mountain road left
+D03,11,CONCRETE,high,False,dusty pale mountain road
+D03,12,CONCRETE,high,False,dusty road verge
+D03,13,CONCRETE,high,False,sunlit dusty mountain road left
+D03,14,CONCRETE,high,False,worn mountain road
+D03,15,CONCRETE,high,False,worn mountain road left
+D03,16,CONCRETE,high,False,worn mountain road near UI X
+D03,17,GRAVEL,high,False,rocky road verge along cliff
+D03,18,GRAVEL,high,False,gravel verge near UI chevron
+D03,19,CONCRETE,high,False,dusty mountain road
+D03,20,CONCRETE,high,False,dusty pale mountain road left
+D03,21,CONCRETE,high,False,dusty pale mountain road left
+D03,22,GRAVEL,high,False,rock/gravel verge beside UI chevron
+D03,23,CONCRETE,high,False,worn mountain road surface
+D04,1,OTHER_PROTECTED,high,False,parked white delivery van body
+D04,2,SHADOW,high,False,tree shadow on concrete sidewalk
+D04,3,UI,high,False,directly on right white Street View chevron
+D04,4,OTHER_PROTECTED,high,False,parked white delivery van body
+D04,5,CONCRETE,high,False,concrete sidewalk near bollards
+D04,6,CONCRETE,high,False,unpainted concrete curbstone
+D04,7,OTHER_PROTECTED,high,False,parked white delivery van roof/window
+D04,8,ASPHALT,high,False,sunlit urban asphalt street
+D04,9,ASPHALT,high,False,sunlit urban asphalt street
+D04,10,ASPHALT,high,False,sunlit urban asphalt street
+D04,11,CONCRETE,high,False,concrete curb/gutter edge
+D04,12,ASPHALT,medium,False,distant urban asphalt street
+D04,13,OTHER_PROTECTED,high,False,parked white delivery van windshield
+D04,14,ASPHALT,high,False,urban asphalt street foreground
+D04,15,ASPHALT,high,False,asphalt beside parked van
+D04,16,ASPHALT,high,False,sunlit urban asphalt street
+D04,17,CONCRETE,high,False,concrete sidewalk curb
+D04,18,CONCRETE,medium,False,concrete sidewalk/foliage far right
+D04,19,OTHER_PROTECTED,high,False,parked white delivery van wheel/bumper
+D04,20,ASPHALT,medium,False,distant urban asphalt street
+D04,21,ASPHALT,high,False,asphalt beside white UI X
+D04,22,OTHER_PROTECTED,high,False,parked white delivery van body
+D04,23,CONCRETE,high,False,concrete sidewalk beside tree trunk
+D05,1,OTHER_PROTECTED,high,False,motorbike rider foot and scooter floorboard
+D05,2,ASPHALT,high,False,asphalt near faded yellow line
+D05,3,ASPHALT,high,False,asphalt beside UI X and motorbike
+D05,4,ASPHALT,medium,False,distant urban asphalt street
+D05,5,ASPHALT,high,False,urban asphalt lane
+D05,6,ASPHALT,medium,False,asphalt beside parked car
+D05,7,OTHER_PROTECTED,medium,False,distant motorbike rider
+D05,8,SHADOW,high,False,tree shadow on urban asphalt
+D05,9,ASPHALT,high,False,urban asphalt lane
+D05,10,ASPHALT,high,False,asphalt/concrete seam beside scooter
+D05,11,OTHER_PROTECTED,medium,False,distant motorbike in traffic
+D05,12,ASPHALT,high,False,urban asphalt lane
+D05,13,ASPHALT,high,False,asphalt just below yellow painted line
+D05,14,ASPHALT,high,False,urban asphalt lane
+D05,15,ASPHALT,medium,False,asphalt beside scooter
+D05,16,ASPHALT,high,False,asphalt below faded yellow line
+D05,17,ASPHALT,high,False,urban asphalt lane
+D05,18,ASPHALT,high,False,asphalt/concrete seam
+D05,19,ASPHALT,high,False,asphalt expansion seam
+D05,20,TRUE_MARKING,high,False,faded yellow painted lane line
+D05,21,ASPHALT,medium,False,asphalt near motorbike
+D05,22,TRUE_MARKING,high,False,faded yellow painted lane line
+D05,23,ASPHALT,medium,False,asphalt/curb beside car
+D06,1,CONCRETE,high,False,bright sunlit concrete street
+D06,2,CONCRETE,high,False,bright sunlit concrete street ahead
+D06,3,CONCRETE,high,False,sunlit concrete at shadow boundary
+D06,4,CONCRETE,high,False,bright sunlit concrete street
+D06,5,SHADOW,high,False,building shadow on concrete street
+D06,6,CONCRETE,medium,False,sunlit concrete street ahead
+D06,7,SHADOW,high,False,building shadow on concrete street
+D06,8,CONCRETE,high,False,sunlit concrete at shadow boundary
+D06,9,CONCRETE,high,False,sunlit concrete beside pickup tire
+D06,10,OTHER_PROTECTED,high,False,green building wall base
+D06,11,SHADOW,high,False,building shadow on concrete street
+D06,12,CONCRETE,high,False,sunlit concrete beside pickup tire
+D06,13,CONCRETE,high,False,bright sunlit concrete street ahead
+D06,14,CONCRETE,high,False,sunlit concrete beside pickup rear tire
+D06,15,CONCRETE,high,False,bright sunlit concrete street
+D06,16,SHADOW,high,False,shaded concrete step/curb
+D06,17,SHADOW,high,False,building shadow on concrete street
+D06,18,OTHER_PROTECTED,high,False,pickup truck front tire/fender
+D06,19,SHADOW,high,False,building shadow on concrete curb
+D06,20,CONCRETE,high,False,bright sunlit concrete street
+D06,21,UI,high,False,directly on cyan-white Street View chevron
+D06,22,CONCRETE,high,False,sunlit concrete beside pickup front tire
+D06,23,CONCRETE,high,False,bright sunlit concrete street
+D08,1,CONCRETE,high,False,shaded concrete street slab
+D08,2,CONCRETE,high,False,shaded concrete street near curb
+D08,3,SUNLIGHT,high,False,sunlight patch on concrete street beside UI chevron
+D08,4,CONCRETE,high,False,shaded concrete street joint
+D08,5,UI,high,False,directly on right white Street View chevron
+D08,6,CONCRETE,high,False,shaded concrete street beside UI X
+D08,7,CONCRETE,high,False,shaded concrete street slab
+D08,8,CONCRETE,high,False,shaded concrete street beside UI X
+D08,9,CONCRETE,high,False,shaded concrete street beside UI X
+D08,10,CONCRETE,high,False,shaded concrete gutter next to painted curb
+D08,11,CONCRETE,high,False,shaded concrete street near curb
+D08,12,CONCRETE,high,False,shaded concrete street near curb
+D08,13,UI,high,False,directly on left white Street View chevron
+D08,14,SUNLIGHT,high,False,sunlight streak on concrete street
+D08,15,UI,high,False,directly on white Street View X cursor
+D08,16,CONCRETE,high,False,shaded concrete street slab
+D08,17,CONCRETE,high,False,shaded concrete street near UI X
+D08,18,CONCRETE,high,False,shaded concrete street near curb
+D08,19,CONCRETE,high,False,shaded concrete street near UI chevron
+D08,20,CONCRETE,high,False,shaded concrete street near curb
+D08,21,TRUE_CURB_PAINT,high,False,yellow-and-black painted curb
+D08,22,SUNLIGHT,high,False,sunlit distant concrete street
+D08,23,CONCRETE,high,False,shaded concrete street beside UI X
+D09,1,CONCRETE,high,False,shaded concrete driveway
+D09,2,CONCRETE,medium,False,sunlit concrete driveway/parking
+D09,3,UI,medium,False,dark border of right Street View chevron
+D09,4,CONCRETE,high,False,concrete driveway slab
+D09,5,CONCRETE,high,False,shaded concrete driveway
+D09,6,CONCRETE,high,False,shaded concrete driveway
+D09,7,UI,high,False,directly on left white Street View chevron
+D09,8,OTHER_PROTECTED,high,False,black car rear bumper reflection
+D09,9,CONCRETE,high,False,concrete sidewalk/curb foreground
+D09,10,UI,high,False,directly on right white Street View chevron
+D09,11,GRAVEL,high,False,dirt/mulch verge beside sidewalk
+D09,12,CONCRETE,high,False,concrete driveway above UI chevron
+D09,13,CONCRETE,high,False,concrete sidewalk foreground
+D09,14,CONCRETE,high,False,concrete sidewalk curb
+D09,15,UI,medium,False,drop-shadow of right Street View chevron
+D09,16,CONCRETE,high,False,concrete driveway
+D09,17,CONCRETE,high,False,concrete driveway inside UI chevron
+D09,18,CONCRETE,high,False,concrete sidewalk slab
+D09,19,GRAVEL,high,False,dirt/mulch verge beside sidewalk
+D09,20,CONCRETE,high,False,concrete driveway
+D09,21,CONCRETE,medium,False,distant concrete driveway
+D09,22,GRAVEL,high,False,dirt/mulch verge beside sidewalk
+D09,23,CONCRETE,medium,False,distant sunlit concrete driveway
+D10,1,CONCRETE,high,False,concrete highway lane right
+D10,2,TRUE_MARKING,high,False,bold white solid edge line
+D10,3,UI,high,False,directly on right white Street View chevron
+D10,4,GRAVEL,high,False,grass/drainage channel left shoulder
+D10,5,CONCRETE,high,False,concrete highway pavement
+D10,6,TRUE_MARKING,high,False,bold white solid edge line
+D10,7,CONCRETE,high,False,concrete left shoulder lane
+D10,8,CONCRETE,high,False,concrete highway pavement
+D10,9,CONCRETE,high,False,concrete highway beside white edge line
+D10,10,TRUE_MARKING,high,False,bold white solid edge line
+D10,11,CONCRETE,high,False,concrete highway pavement
+D10,12,CONCRETE,high,False,concrete left shoulder lane
+D10,13,UI,medium,False,drop-shadow border of right Street View chevron
+D10,14,GRAVEL,high,False,grass/drainage channel left shoulder
+D10,15,CONCRETE,high,False,concrete highway pavement
+D10,16,TRUE_MARKING,high,False,bold white solid edge line foreground
+D10,17,UI,high,False,directly on right white Street View chevron
+D10,18,TRUE_MARKING,high,False,bold white solid edge line
+D10,19,GRAVEL,high,False,drainage ditch edge beside UI chevron
+D10,20,TRUE_MARKING,high,False,bold white solid edge line ahead
+D10,21,CONCRETE,high,False,concrete highway pavement below UI X
+D10,22,CONCRETE,high,False,concrete highway pavement
+D10,23,CONCRETE,high,False,concrete highway near double yellow line

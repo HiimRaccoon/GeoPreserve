@@ -1,0 +1,15 @@
+job_id,job_name,state,exit_code,elapsed,elapsed_sec,used_gpu,mig_18gb_gpu_hours,node,notes
+522690,r11-6-sync,COMPLETED,0:0,00:00:11,11,False,0.0,h200node01,Sync locked OF_ADE to h200node01:/tmp
+522691,r11-6-smk,FAILED,1:0,00:16:07,967,True,0.2686,h200node01,Failed smoke attempt 1: TF32 default caused A01 M0 parity mismatch; fixed by FP32 deterministic flags
+522693,r11-6-clsmk,COMPLETED,0:0,00:00:02,2,False,0.0,h200node01,Clear TF32 smoke Stage 2 cache before FP32 rerun
+522694,r11-6-smk,FAILED,1:0,00:16:51,1011,True,0.2808,h200node01,Failed smoke attempt 2: _save_jpg arg order bug after 6733 FP32 Stage 2 cosines cached
+522700,r11-6-smk,FAILED,1:0,00:05:17,317,True,0.0881,h200node01,Failed smoke attempt 3: raw pre-H1 rows passed to build_independent_provenance on B02
+522702,r11-6-smk,COMPLETED,0:0,00:03:40,220,True,0.0611,h200node01,"6-slot smoke PASSED 100% (6/6 M0 bit-exact parity, 0 invariant violations)"
+522705,r11-6-get,COMPLETED,0:0,00:00:01,1,False,0.0,h200node01,Fetch r11_6_smoke_export.tar.gz
+522706,r11-6-s0of4,COMPLETED,0:0,00:12:55,775,True,0.2153,h200node01,"Shard 0/4 (10 slots): 6468 new StreetCLIP FP32 fwds, 627 hits, peak VRAM 6.43 GB"
+522709,r11-6-s1of4,COMPLETED,0:0,00:14:29,869,True,0.2414,h200node01,"Shard 1/4 (10 slots): 7425 new StreetCLIP FP32 fwds, 0 hits, peak VRAM 6.43 GB"
+522710,r11-6-s2of4,COMPLETED,0:0,00:16:13,973,True,0.2703,h200node01,"Shard 2/4 (10 slots): 8283 new StreetCLIP FP32 fwds, 1651 hits, peak VRAM 6.43 GB"
+522711,r11-6-s3of4,COMPLETED,0:0,00:08:14,494,True,0.1372,h200node01,"Shard 3/4 (10 slots): 3465 new StreetCLIP FP32 fwds, 4455 hits, peak VRAM 6.43 GB"
+522738,r11-6-run,OUT_OF_MEMORY,0:125,00:07:47,467,True,0.1297,h200node01,Failed 40-slot aggregator: host RAM >24G holding all 40 slots; fixed via slot streaming
+522742,r11-6-run,COMPLETED,0:0,00:14:46,886,True,0.2461,h200node01,"Streamed 40-slot aggregator PASSED: 40/40 M0 parity, 32374/32374 Stage 2 cache hits, 0 violations"
+522764,r11-6-get,COMPLETED,0:0,00:00:02,2,False,0.0,h200node01,"Fetch r11_6_export.tar.gz (59.78 MB, SHA-256 verified)"

@@ -1,0 +1,110 @@
+sample_id,condition,group,country,region_id,semantic_label,matched_by_r115_string,origin,detector_score,empty_mask_action,raw_px,review_before_px,cached_after_px,replayed_after_px,replay_vs_cached_iou,core_action,replayed_action,dilated_px,dilation_amp_ratio,overlap_road_px,overlap_sidewalk_px
+A01,A,Tail,Madagascar,m0000,road marking,True,replayed_marking_prompts,0.48237237334251404,none,158131,158131,7123,7123,1.0,road_surface_trimmed,road_surface_trimmed,33113,4.649,158128,0
+A01,A,Tail,Madagascar,m0001,lane marking,True,replayed_marking_prompts,0.41836491227149963,none,756,756,756,756,1.0,none,none,1214,1.606,0,0
+A01,A,Tail,Madagascar,m0002,lane marking,True,replayed_marking_prompts,0.3947337865829468,none,778,778,778,778,1.0,none,none,1244,1.599,0,0
+A02,A,Medium,Kyrgyzstan,r0006,unknown:road,False,baseline_prior_exact,0.4288690388202667,none,119569,119569,1837,1837,1.0,road_surface_trimmed,road_surface_trimmed,6932,3.774,119363,0
+A02,A,Medium,Kyrgyzstan,r0008,lane marking,True,baseline_prior_exact,0.4094271659851074,none,1742,1742,1742,1742,1.0,none,none,2586,1.485,1742,0
+A02,A,Medium,Kyrgyzstan,m0000,road marking,True,replayed_marking_prompts,0.6003724336624146,none,119499,119499,1743,1743,1.0,road_surface_trimmed,road_surface_trimmed,7440,4.269,119370,0
+A02,A,Medium,Kyrgyzstan,m0001,lane marking,True,replayed_marking_prompts,0.44103938341140747,none,1723,1723,1723,1723,1.0,none,none,2573,1.493,1723,0
+A02,A,Medium,Kyrgyzstan,m0002,lane marking,True,replayed_marking_prompts,0.3779546320438385,none,119140,119140,1786,1786,1.0,road_surface_trimmed,road_surface_trimmed,6822,3.82,118952,0
+A03,A,Tail,Greenland,m0000,unknown:road,False,replayed_marking_prompts,0.35454249382019043,none,54243,54243,54243,54243,1.0,none,none,56458,1.041,0,0
+A04,A,Medium,Sri Lanka,m0000,road marking,True,replayed_marking_prompts,0.4788385033607483,none,115664,115664,115664,115664,1.0,none,none,119221,1.031,0,0
+A05,A,Tail,Luxembourg,r0004,unknown:road,False,baseline_prior_exact,0.5206011533737183,none,92999,92999,932,932,1.0,road_surface_trimmed,road_surface_trimmed,3364,3.609,92988,0
+A05,A,Tail,Luxembourg,m0000,road marking,True,replayed_marking_prompts,0.8269429802894592,none,92998,92998,930,930,1.0,road_surface_trimmed,road_surface_trimmed,3362,3.615,92989,0
+A05,A,Tail,Luxembourg,m0001,lane marking,True,replayed_marking_prompts,0.6400302052497864,none,92992,92992,925,925,1.0,road_surface_trimmed,road_surface_trimmed,3318,3.587,92988,0
+A06,A,Medium,North Macedonia,r0004,unknown:road,False,baseline_prior_exact,0.46277931332588196,none,51742,51742,2726,2726,1.0,road_surface_trimmed,road_surface_trimmed,11732,4.304,50137,0
+A06,A,Medium,North Macedonia,m0000,road marking,True,replayed_marking_prompts,0.8247767686843872,none,51684,51684,2665,2665,1.0,road_surface_trimmed,road_surface_trimmed,11667,4.378,50140,0
+A06,A,Medium,North Macedonia,m0001,lane marking,True,replayed_marking_prompts,0.6989254355430603,none,53108,53108,4142,4142,1.0,road_surface_trimmed,road_surface_trimmed,12253,2.958,50082,0
+A07,A,Tail,Jersey,m0000,road marking,True,replayed_marking_prompts,0.6820586323738098,none,107731,107731,4063,4063,1.0,road_surface_trimmed,road_surface_trimmed,14941,3.677,107724,0
+A07,A,Tail,Jersey,m0001,lane marking,True,replayed_marking_prompts,0.3794441223144531,none,107606,107606,4024,4024,1.0,road_surface_trimmed,road_surface_trimmed,14899,3.703,107601,0
+A08,A,Medium,Costa Rica,m0000,road marking,True,replayed_marking_prompts,0.6360937356948853,none,281466,281466,35425,35425,1.0,road_surface_trimmed,road_surface_trimmed,81988,2.314,281385,0
+A08,A,Medium,Costa Rica,m0001,lane marking,True,replayed_marking_prompts,0.36541131138801575,none,79078,79078,79078,79078,1.0,none,none,85163,1.077,77661,0
+A09,A,Tail,San Marino,r0010,unknown:road,False,baseline_prior_exact,0.3676716089248657,none,161085,161085,9312,9312,1.0,road_surface_trimmed,road_surface_trimmed,24271,2.606,161059,0
+A09,A,Tail,San Marino,m0000,road marking,True,replayed_marking_prompts,0.5029155015945435,none,161208,161208,9355,9355,1.0,road_surface_trimmed,road_surface_trimmed,24317,2.599,161148,0
+A09,A,Tail,San Marino,m0001,lane marking,True,replayed_marking_prompts,0.39779505133628845,none,161295,161295,9424,9424,1.0,road_surface_trimmed,road_surface_trimmed,24902,2.642,161169,0
+A10,A,Medium,Mongolia,m0000,lane marking,True,replayed_marking_prompts,0.4714633524417877,none,743,743,743,743,1.0,none,none,1200,1.615,0,0
+A10,A,Medium,Mongolia,m0001,lane marking,True,replayed_marking_prompts,0.4713035821914673,none,733,733,733,733,1.0,none,none,1201,1.638,0,0
+A10,A,Medium,Mongolia,m0002,unknown:road,False,replayed_marking_prompts,0.394233763217926,none,726,726,726,726,1.0,none,none,1193,1.643,0,0
+A10,A,Medium,Mongolia,m0003,unknown:road,False,replayed_marking_prompts,0.392037034034729,none,739,739,739,739,1.0,none,none,1195,1.617,0,0
+B01,B,Tail,Faroe Islands,m0000,unknown:road,False,replayed_marking_prompts,0.4159490764141083,none,78872,78872,9944,9944,1.0,road_surface_trimmed,road_surface_trimmed,19724,1.984,69312,0
+B01,B,Tail,Faroe Islands,m0001,lane marking,True,replayed_marking_prompts,0.39534899592399597,none,732,732,732,732,1.0,none,none,1201,1.641,0,0
+B01,B,Tail,Faroe Islands,m0002,lane marking,True,replayed_marking_prompts,0.3646039366722107,none,746,746,746,746,1.0,none,none,1220,1.635,0,0
+B02,B,Medium,Palestine,m0000,road marking,True,replayed_marking_prompts,0.6067861914634705,none,263003,263003,30929,30929,1.0,road_surface_trimmed,road_surface_trimmed,159310,5.151,262949,0
+B02,B,Medium,Palestine,m0001,lane marking,True,replayed_marking_prompts,0.46744608879089355,none,3189,3189,3189,3189,1.0,none,none,4387,1.376,3189,0
+B02,B,Medium,Palestine,m0002,lane marking,True,replayed_marking_prompts,0.36000972986221313,none,719,719,719,719,1.0,none,none,1192,1.658,125,0
+B03,B,Tail,China,m0000,lane marking,True,replayed_marking_prompts,0.4911809265613556,none,689,689,689,689,1.0,none,none,1148,1.666,0,6
+B03,B,Tail,China,m0001,unknown:road,False,replayed_marking_prompts,0.4560859501361847,none,101075,101075,1036,1036,1.0,road_surface_trimmed,road_surface_trimmed,5224,5.042,0,100842
+B03,B,Tail,China,m0002,lane marking,True,replayed_marking_prompts,0.42767441272735596,none,714,714,714,714,1.0,none,none,1173,1.643,0,0
+B04,B,Medium,Hong Kong,r0022,unknown:road,False,baseline_prior_exact,0.3668225407600403,none,197002,197002,10925,10925,1.0,road_surface_trimmed,road_surface_trimmed,41987,3.843,197002,0
+B04,B,Medium,Hong Kong,m0000,road marking,True,replayed_marking_prompts,0.7160093188285828,none,197100,197100,10973,10973,1.0,road_surface_trimmed,road_surface_trimmed,42063,3.833,197099,0
+B04,B,Medium,Hong Kong,m0001,lane marking,True,replayed_marking_prompts,0.44794631004333496,none,196881,196881,10912,10912,1.0,road_surface_trimmed,road_surface_trimmed,41929,3.842,196879,0
+B05,B,Tail,American Samoa,m0000,unknown:road,False,replayed_marking_prompts,0.40346410870552063,none,176919,176919,28524,28524,1.0,road_surface_trimmed,road_surface_trimmed,62894,2.205,160824,0
+B06,B,Medium,Reunion,m0000,road marking,True,replayed_marking_prompts,0.49008816480636597,none,61496,61496,3762,3762,1.0,road_surface_trimmed,road_surface_trimmed,10347,2.75,61150,0
+B06,B,Medium,Reunion,m0001,lane marking,True,replayed_marking_prompts,0.4444643259048462,none,60247,60247,3905,3905,1.0,road_surface_trimmed,road_surface_trimmed,10092,2.584,59568,0
+B07,B,Tail,Andorra,r0015,unknown:road,False,baseline_prior_exact,0.4046032428741455,none,148503,148503,3013,3013,1.0,road_surface_trimmed,road_surface_trimmed,12252,4.066,148502,0
+B07,B,Tail,Andorra,m0000,road marking,True,replayed_marking_prompts,0.7615635395050049,none,148360,148360,2983,2983,1.0,road_surface_trimmed,road_surface_trimmed,12173,4.081,148359,0
+B07,B,Tail,Andorra,m0001,lane marking,True,replayed_marking_prompts,0.45111316442489624,none,147994,147994,2891,2891,1.0,road_surface_trimmed,road_surface_trimmed,11973,4.141,147994,0
+B08,B,Medium,Slovenia,r0003,unknown:road,False,baseline_prior_exact,0.5052071809768677,none,112874,112874,4820,4820,1.0,road_surface_trimmed,road_surface_trimmed,17688,3.67,112873,0
+B08,B,Medium,Slovenia,m0000,road marking,True,replayed_marking_prompts,0.8308811187744141,none,113026,113026,4889,4889,1.0,road_surface_trimmed,road_surface_trimmed,17892,3.66,113022,0
+B08,B,Medium,Slovenia,m0001,lane marking,True,replayed_marking_prompts,0.6480887532234192,none,112782,112782,4774,4774,1.0,road_surface_trimmed,road_surface_trimmed,17542,3.674,112782,0
+B09,B,Tail,Aland,r0007,unknown:road,False,baseline_prior_exact,0.43931955099105835,none,210543,210543,3842,3842,1.0,road_surface_trimmed,road_surface_trimmed,19270,5.016,210485,0
+B09,B,Tail,Aland,m0000,road marking,True,replayed_marking_prompts,0.532860279083252,none,210606,210606,3853,3853,1.0,road_surface_trimmed,road_surface_trimmed,19573,5.08,210537,0
+B09,B,Tail,Aland,m0001,lane marking,True,replayed_marking_prompts,0.5221549868583679,none,210468,210468,3830,3830,1.0,road_surface_trimmed,road_surface_trimmed,19186,5.009,210422,0
+B10,B,Medium,Estonia,m0000,road marking,True,replayed_marking_prompts,0.47513192892074585,none,206223,206223,9959,9959,1.0,road_surface_trimmed,road_surface_trimmed,51898,5.211,206206,0
+B10,B,Medium,Estonia,m0001,lane marking,True,replayed_marking_prompts,0.3570294976234436,none,205481,205481,9810,9810,1.0,road_surface_trimmed,road_surface_trimmed,51402,5.24,205478,0
+C01,C,Tail,Curacao,r0016,unknown:road,False,baseline_prior_exact,0.3731078505516052,none,124976,124976,372,372,1.0,road_surface_trimmed,road_surface_trimmed,4485,12.056,124971,0
+C01,C,Tail,Curacao,m0000,road marking,True,replayed_marking_prompts,0.6578390002250671,none,125035,125035,381,381,1.0,road_surface_trimmed,road_surface_trimmed,4684,12.294,125021,0
+C01,C,Tail,Curacao,m0001,lane marking,True,replayed_marking_prompts,0.4118672013282776,none,763,763,763,763,1.0,none,none,1226,1.607,27,0
+C01,C,Tail,Curacao,m0002,lane marking,True,replayed_marking_prompts,0.38235148787498474,none,124943,124943,371,371,1.0,road_surface_trimmed,road_surface_trimmed,4481,12.078,124937,0
+C01,C,Tail,Curacao,m0003,lane marking,True,replayed_marking_prompts,0.3626854419708252,none,769,769,769,769,1.0,none,none,1224,1.592,0,0
+C02,C,Medium,Serbia,m0000,road marking,True,replayed_marking_prompts,0.6580646634101868,none,121243,121243,1031,1031,1.0,road_surface_trimmed,road_surface_trimmed,7452,7.228,121218,0
+C02,C,Medium,Serbia,m0001,lane marking,True,replayed_marking_prompts,0.37966179847717285,none,705,705,705,705,1.0,none,none,1162,1.648,0,0
+C02,C,Medium,Serbia,m0002,lane marking,True,replayed_marking_prompts,0.3650904893875122,none,712,712,712,712,1.0,none,none,1177,1.653,0,0
+C03,C,Tail,Lebanon,m0000,road marking,True,replayed_marking_prompts,0.7068412899971008,none,328140,328140,25801,25801,1.0,road_surface_trimmed,road_surface_trimmed,108194,4.193,328054,0
+C03,C,Tail,Lebanon,m0001,lane marking,True,replayed_marking_prompts,0.4597141742706299,none,787,787,787,787,1.0,none,none,1230,1.563,103,0
+C03,C,Tail,Lebanon,m0002,lane marking,True,replayed_marking_prompts,0.3732234537601471,none,326883,326883,26052,26052,1.0,road_surface_trimmed,road_surface_trimmed,108488,4.164,326534,0
+C04,C,Medium,Albania,r0007,unknown:road,False,baseline_prior_exact,0.41212159395217896,none,49166,49166,873,873,1.0,road_surface_trimmed,road_surface_trimmed,4692,5.375,49100,0
+C04,C,Medium,Albania,m0000,road marking,True,replayed_marking_prompts,0.6355655193328857,none,49228,49228,820,820,1.0,road_surface_trimmed,road_surface_trimmed,4023,4.906,49216,0
+C04,C,Medium,Albania,m0001,lane marking,True,replayed_marking_prompts,0.4249418079853058,none,49206,49206,810,810,1.0,road_surface_trimmed,road_surface_trimmed,3947,4.873,49202,0
+C04,C,Medium,Albania,m0002,lane marking,True,replayed_marking_prompts,0.3876107335090637,none,707,707,707,707,1.0,none,none,1162,1.644,0,0
+C04,C,Medium,Albania,m0003,lane marking,True,replayed_marking_prompts,0.37704503536224365,none,759,759,759,759,1.0,none,none,1202,1.584,0,0
+C05,C,Tail,Northern Mariana Islands,r0008,unknown:road,False,baseline_prior_exact,0.3598400354385376,none,256848,256848,22361,22361,1.0,road_surface_trimmed,road_surface_trimmed,116295,5.201,256448,0
+C05,C,Tail,Northern Mariana Islands,m0000,unknown:road,False,replayed_marking_prompts,0.5201056003570557,none,256832,256832,22329,22329,1.0,road_surface_trimmed,road_surface_trimmed,116046,5.197,256461,0
+C05,C,Tail,Northern Mariana Islands,m0001,lane marking,True,replayed_marking_prompts,0.37077704071998596,none,256866,256866,22410,22410,1.0,road_surface_trimmed,road_surface_trimmed,116454,5.197,256412,0
+C05,C,Tail,Northern Mariana Islands,m0002,lane marking,True,replayed_marking_prompts,0.36208146810531616,none,1355,1355,1355,1355,1.0,none,none,2147,1.585,165,0
+C06,C,Medium,Puerto Rico,r0002,unknown:road,False,baseline_prior_exact,0.4146910309791565,none,97276,97276,4811,4811,1.0,road_surface_trimmed,road_surface_trimmed,14313,2.975,97257,0
+C06,C,Medium,Puerto Rico,m0000,road marking,True,replayed_marking_prompts,0.5088834166526794,none,97281,97281,4795,4795,1.0,road_surface_trimmed,road_surface_trimmed,14164,2.954,97277,0
+C06,C,Medium,Puerto Rico,m0001,lane marking,True,replayed_marking_prompts,0.45315247774124146,none,97250,97250,4798,4798,1.0,road_surface_trimmed,road_surface_trimmed,14171,2.954,97243,0
+C06,C,Medium,Puerto Rico,m0002,lane marking,True,replayed_marking_prompts,0.3619849979877472,none,1799,1799,1799,1799,1.0,none,none,2715,1.509,1799,0
+C06,C,Medium,Puerto Rico,m0003,unknown:road,False,replayed_marking_prompts,0.36171650886535645,none,108117,108117,15824,15824,1.0,road_surface_trimmed,road_surface_trimmed,18441,1.165,96981,0
+C07,C,Tail,Dominican Republic,r0012,unknown:road,False,baseline_prior_exact,0.3808111250400543,none,108027,108027,6523,6523,1.0,road_surface_trimmed,road_surface_trimmed,30397,4.66,108000,0
+C07,C,Tail,Dominican Republic,m0000,road marking,True,replayed_marking_prompts,0.8010913729667664,none,108215,108215,6657,6657,1.0,road_surface_trimmed,road_surface_trimmed,31143,4.678,108074,0
+C07,C,Tail,Dominican Republic,m0001,lane marking,True,replayed_marking_prompts,0.5680620670318604,none,108144,108144,6586,6586,1.0,road_surface_trimmed,road_surface_trimmed,30818,4.679,108074,0
+C08,C,Medium,Egypt,m0000,lane marking,True,replayed_marking_prompts,0.39589381217956543,none,1741,1741,1741,1741,1.0,none,none,2980,1.712,0,0
+C08,C,Medium,Egypt,m0001,unknown:road,False,replayed_marking_prompts,0.3828660845756531,none,34308,34308,34308,34308,1.0,none,none,47564,1.386,0,0
+C09,C,Tail,Isle of Man,m0000,unknown:road,False,replayed_marking_prompts,0.4118472635746002,none,177655,177655,1020,1020,1.0,road_surface_trimmed,road_surface_trimmed,5775,5.662,177646,0
+C10,C,Medium,Laos,m0000,unknown:road,False,replayed_marking_prompts,0.37793126702308655,none,185307,185307,3979,3979,1.0,road_surface_trimmed,road_surface_trimmed,12022,3.021,185300,0
+C10,C,Medium,Laos,m0001,lane marking,True,replayed_marking_prompts,0.36387839913368225,none,183773,183773,3880,3880,1.0,road_surface_trimmed,road_surface_trimmed,11783,3.037,183773,0
+D01,D,Tail,Macao,m0000,unknown:road,False,replayed_marking_prompts,0.3778657615184784,none,167877,167877,167877,167877,1.0,none,none,173228,1.032,0,0
+D01,D,Tail,Macao,m0001,lane marking,True,replayed_marking_prompts,0.36003202199935913,none,165957,165957,165957,165957,1.0,none,none,171646,1.034,0,0
+D02,D,Medium,United Arab Emirates,m0000,unknown:road,False,replayed_marking_prompts,0.4337318539619446,none,309894,309894,394,394,1.0,road_surface_trimmed,road_surface_trimmed,3321,8.429,309880,0
+D02,D,Medium,United Arab Emirates,m0001,lane marking,True,replayed_marking_prompts,0.3790733516216278,none,291128,291128,14,14,1.0,road_surface_trimmed,road_surface_trimmed,267,19.071,291123,0
+D03,D,Tail,Bhutan,r0004,road marking,True,baseline_prior_exact,0.48284777998924255,none,146965,146965,9441,9441,1.0,road_surface_trimmed,road_surface_trimmed,44975,4.764,146879,0
+D03,D,Tail,Bhutan,m0000,road marking,True,replayed_marking_prompts,0.8000014424324036,none,147005,147005,9470,9470,1.0,road_surface_trimmed,road_surface_trimmed,45179,4.771,146891,0
+D03,D,Tail,Bhutan,m0001,lane marking,True,replayed_marking_prompts,0.5185492038726807,none,147000,147000,9474,9474,1.0,road_surface_trimmed,road_surface_trimmed,45174,4.768,146881,0
+D03,D,Tail,Bhutan,m0002,lane marking,True,replayed_marking_prompts,0.38030341267585754,none,647,647,647,647,1.0,none,none,1100,1.7,0,0
+D03,D,Tail,Bhutan,m0003,lane marking,True,replayed_marking_prompts,0.365475594997406,none,640,640,640,640,1.0,none,none,1098,1.716,0,0
+D04,D,Medium,Montenegro,m0000,road marking,True,replayed_marking_prompts,0.5371115207672119,none,119253,119253,3351,3351,1.0,road_surface_trimmed,road_surface_trimmed,20892,6.235,119164,0
+D04,D,Medium,Montenegro,m0001,lane marking,True,replayed_marking_prompts,0.41369932889938354,none,119182,119182,3323,3323,1.0,road_surface_trimmed,road_surface_trimmed,20796,6.258,119106,0
+D05,D,Tail,Vietnam,m0000,road marking,True,replayed_marking_prompts,0.6390118598937988,none,227381,227381,8074,8074,1.0,road_surface_trimmed,road_surface_trimmed,32406,4.014,227174,0
+D05,D,Tail,Vietnam,m0001,lane marking,True,replayed_marking_prompts,0.4326589107513428,none,227476,227476,8002,8002,1.0,road_surface_trimmed,road_surface_trimmed,31462,3.932,227343,0
+D06,D,Medium,Guatemala,m0000,road marking,True,replayed_marking_prompts,0.682854175567627,none,105360,105360,2843,2843,1.0,road_surface_trimmed,road_surface_trimmed,13518,4.755,105302,2
+D06,D,Medium,Guatemala,m0001,lane marking,True,replayed_marking_prompts,0.4097875952720642,none,105250,105250,2851,2851,1.0,road_surface_trimmed,road_surface_trimmed,13561,4.757,105189,2
+D08,D,Medium,Uruguay,m0000,road marking,True,replayed_marking_prompts,0.4852011501789093,none,290118,290118,2479,2479,1.0,road_surface_trimmed,road_surface_trimmed,7773,3.136,290115,0
+D08,D,Medium,Uruguay,m0001,lane marking,True,replayed_marking_prompts,0.4206200838088989,none,1672,1672,1672,1672,1.0,none,none,2763,1.653,1657,0
+D09,D,Tail,Guam,m0000,lane marking,True,replayed_marking_prompts,0.4719437062740326,none,757,757,757,757,1.0,none,none,1208,1.596,0,0
+D09,D,Tail,Guam,m0001,lane marking,True,replayed_marking_prompts,0.44018909335136414,none,784,784,784,784,1.0,none,none,1242,1.584,138,0
+D09,D,Tail,Guam,m0002,unknown:road,False,replayed_marking_prompts,0.4234622120857239,none,34945,34945,34945,34945,1.0,none,none,38220,1.094,34944,0
+D10,D,Medium,Ecuador,r0005,unknown:road,False,baseline_prior_exact,0.4480339586734772,none,155152,155152,9238,9238,1.0,road_surface_trimmed,road_surface_trimmed,35649,3.859,155077,0
+D10,D,Medium,Ecuador,m0000,road marking,True,replayed_marking_prompts,0.7863429188728333,none,171761,171761,25081,25081,1.0,road_surface_trimmed,road_surface_trimmed,51565,2.056,155823,0
+D10,D,Medium,Ecuador,m0001,lane marking,True,replayed_marking_prompts,0.5074517726898193,none,164714,164714,17945,17945,1.0,road_surface_trimmed,road_surface_trimmed,46138,2.571,155978,0

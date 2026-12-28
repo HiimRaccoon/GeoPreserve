@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-6-road-marking-refinement",
+  "algorithm_version": "r11.6-v1",
+  "run_mode": "full_40slots",
+  "n_slots": 40,
+  "m0_parity_exact_count": 40,
+  "n_blinded_points": 836,
+  "n_double_annotation_points": 167,
+  "n_component_audit_items": 120,
+  "host": "h200node01",
+  "gpu_name": "NVIDIA H200 MIG 1g.18gb",
+  "total_wall_seconds": 878.305,
+  "compute_log": [
+    {
+      "prep_id": "OF_640ap",
+      "model": "OF_ADE",
+      "preprocess": "official_640ap",
+      "inferences": 0,
+      "cache_hits": 40,
+      "wall_s": 0.0,
+      "peak_vram_gb": 0.0,
+      "official_argmax_parity": true,
+      "input_shape_sample": ""
+    },
+    {
+      "stage": "ExpA_RawMarkingReplay_GDINO_SAM2",
+      "inferences": 0,
+      "cache_hits": 40,
+      "wall_s": 0.0,
+      "peak_vram_gb": 0.0
+    },
+    {
+      "stage": "ExpB_to_H_Stage1Variants_CPU",
+      "slots": 40,
+      "wall_s": 637.655,
+      "peak_vram_gb": 0.0
+    },
+    {
+      "stage": "Stage2_StreetCLIP_P2_Recomputation_All10Variants",
+      "new_forwards": 0,
+      "cache_hits": 32374,
+      "wall_s": 177.018,
+      "peak_vram_gb": 0.0
+    }
+  ]
+}

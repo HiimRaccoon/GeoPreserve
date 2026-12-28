@@ -1,0 +1,90 @@
+sample_id,split_role,point_index,x,y,fine_label,variant,M0_cap,variant_cap,reason
+A08,calibration,2,1416,406,TRUE_CURB_PAINT,M2,keep,light_only,yellow painted curb face/edge
+A08,calibration,2,1416,406,TRUE_CURB_PAINT,M3,keep,light_only,yellow painted curb face/edge
+A08,calibration,2,1416,406,TRUE_CURB_PAINT,M4,keep,light_only,yellow painted curb face/edge
+A08,calibration,2,1416,406,TRUE_CURB_PAINT,M5,keep,light_only,yellow painted curb face/edge
+A08,calibration,2,1416,406,TRUE_CURB_PAINT,M6,keep,light_only,yellow painted curb face/edge
+A08,calibration,10,444,471,TRUE_COLORED_PAINT,M2,keep,light_only,green painted bike lane
+A08,calibration,10,444,471,TRUE_COLORED_PAINT,M3,keep,light_only,green painted bike lane
+A08,calibration,10,444,471,TRUE_COLORED_PAINT,M4,keep,light_only,green painted bike lane
+A08,calibration,10,444,471,TRUE_COLORED_PAINT,M5,keep,light_only,green painted bike lane
+A08,calibration,10,444,471,TRUE_COLORED_PAINT,M6,keep,light_only,green painted bike lane
+A08,calibration,20,506,657,TRUE_MARKING,M2,keep,light_only,white painted zebra bar at foreground
+A08,calibration,20,506,657,TRUE_MARKING,M3,keep,light_only,white painted zebra bar at foreground
+A08,calibration,20,506,657,TRUE_MARKING,M4,keep,light_only,white painted zebra bar at foreground
+A08,calibration,20,506,657,TRUE_MARKING,M5,keep,light_only,white painted zebra bar at foreground
+A08,calibration,20,506,657,TRUE_MARKING,M6,keep,light_only,white painted zebra bar at foreground
+A09,calibration,5,341,485,TRUE_MARKING,M2,keep,light_only,faded white center lane line
+A09,calibration,5,341,485,TRUE_MARKING,M3,keep,light_only,faded white center lane line
+A09,calibration,5,341,485,TRUE_MARKING,M4,keep,light_only,faded white center lane line
+A09,calibration,5,341,485,TRUE_MARKING,M5,keep,light_only,faded white center lane line
+A09,calibration,5,341,485,TRUE_MARKING,M6,keep,light_only,faded white center lane line
+A09,calibration,11,329,571,TRUE_MARKING,M2,keep,light_only,faded white painted center line
+A09,calibration,11,329,571,TRUE_MARKING,M5,keep,light_only,faded white painted center line
+A09,calibration,11,329,571,TRUE_MARKING,M6,keep,light_only,faded white painted center line
+A09,calibration,17,306,656,TRUE_MARKING,M2,keep,light_only,white painted center line foreground
+B06,locked_eval,10,621,416,TRUE_MARKING,M5,keep,inpaint,yellow painted no-parking line
+B06,locked_eval,10,621,416,TRUE_MARKING,M6,keep,inpaint,yellow painted no-parking line
+B07,locked_eval,2,1138,603,TRUE_MARKING,M2,keep,light_only,white painted parking bay line
+B07,locked_eval,6,1136,643,TRUE_MARKING,M3,keep,inpaint,white painted horizontal parking bay line
+B07,locked_eval,9,1265,661,TRUE_MARKING,M2,keep,keep,white painted parking bay line
+B07,locked_eval,9,1265,661,TRUE_MARKING,M3,keep,keep,white painted parking bay line
+B07,locked_eval,9,1265,661,TRUE_MARKING,M4,keep,keep,white painted parking bay line
+B07,locked_eval,9,1265,661,TRUE_MARKING,M5,keep,keep,white painted parking bay line
+B07,locked_eval,9,1265,661,TRUE_MARKING,M6,keep,keep,white painted parking bay line
+B07,locked_eval,14,1154,636,TRUE_MARKING,M2,keep,light_only,white painted parking bay corner
+B07,locked_eval,18,1094,639,TRUE_MARKING,M5,keep,light_only,white painted horizontal parking line
+B07,locked_eval,18,1094,639,TRUE_MARKING,M6,keep,keep,white painted horizontal parking line
+B07,locked_eval,22,1145,627,TRUE_MARKING,M2,keep,light_only,white painted diagonal parking line
+B07,locked_eval,22,1145,627,TRUE_MARKING,M3,keep,inpaint,white painted diagonal parking line
+B07,locked_eval,22,1145,627,TRUE_MARKING,M4,keep,light_only,white painted diagonal parking line
+B07,locked_eval,22,1145,627,TRUE_MARKING,M5,keep,light_only,white painted diagonal parking line
+B07,locked_eval,22,1145,627,TRUE_MARKING,M6,keep,keep,white painted diagonal parking line
+C09,locked_eval,3,849,606,OTHER_PROTECTED,M2,keep,light_only,stone retaining wall face
+C09,locked_eval,3,849,606,OTHER_PROTECTED,M3,keep,light_only,stone retaining wall face
+C09,locked_eval,3,849,606,OTHER_PROTECTED,M5,keep,light_only,stone retaining wall face
+C09,locked_eval,3,849,606,OTHER_PROTECTED,M6,keep,light_only,stone retaining wall face
+C09,locked_eval,7,875,616,OTHER_PROTECTED,M2,keep,light_only,stone retaining wall face
+C09,locked_eval,7,875,616,OTHER_PROTECTED,M3,keep,light_only,stone retaining wall face
+C09,locked_eval,7,875,616,OTHER_PROTECTED,M4,keep,light_only,stone retaining wall face
+C09,locked_eval,7,875,616,OTHER_PROTECTED,M5,keep,light_only,stone retaining wall face
+C09,locked_eval,7,875,616,OTHER_PROTECTED,M6,keep,light_only,stone retaining wall face
+C09,locked_eval,15,602,431,OTHER_PROTECTED,M2,keep,light_only,stone retaining wall
+C09,locked_eval,15,602,431,OTHER_PROTECTED,M3,keep,light_only,stone retaining wall
+C09,locked_eval,15,602,431,OTHER_PROTECTED,M4,keep,light_only,stone retaining wall
+C09,locked_eval,15,602,431,OTHER_PROTECTED,M5,keep,light_only,stone retaining wall
+C09,locked_eval,15,602,431,OTHER_PROTECTED,M6,keep,light_only,stone retaining wall
+C09,locked_eval,18,868,607,OTHER_PROTECTED,M2,keep,light_only,stone retaining wall face
+C09,locked_eval,18,868,607,OTHER_PROTECTED,M3,keep,light_only,stone retaining wall face
+C09,locked_eval,20,887,618,OTHER_PROTECTED,M2,keep,light_only,stone retaining wall face
+C09,locked_eval,20,887,618,OTHER_PROTECTED,M3,keep,light_only,stone retaining wall face
+C09,locked_eval,20,887,618,OTHER_PROTECTED,M4,keep,light_only,stone retaining wall face
+C09,locked_eval,20,887,618,OTHER_PROTECTED,M5,keep,light_only,stone retaining wall face
+C09,locked_eval,20,887,618,OTHER_PROTECTED,M6,keep,light_only,stone retaining wall face
+C10,locked_eval,1,597,577,TRUE_MARKING,M2,keep,keep,white painted dashed lane line
+C10,locked_eval,1,597,577,TRUE_MARKING,M3,keep,keep,white painted dashed lane line
+C10,locked_eval,1,597,577,TRUE_MARKING,M4,keep,keep,white painted dashed lane line
+C10,locked_eval,1,597,577,TRUE_MARKING,M5,keep,keep,white painted dashed lane line
+C10,locked_eval,1,597,577,TRUE_MARKING,M6,keep,keep,white painted dashed lane line
+C10,locked_eval,12,374,477,UI,M2,keep,keep,white Street View X cursor in shadow
+C10,locked_eval,12,374,477,UI,M3,keep,keep,white Street View X cursor in shadow
+C10,locked_eval,12,374,477,UI,M4,keep,keep,white Street View X cursor in shadow
+C10,locked_eval,12,374,477,UI,M5,keep,keep,white Street View X cursor in shadow
+C10,locked_eval,12,374,477,UI,M6,keep,keep,white Street View X cursor in shadow
+C10,locked_eval,15,380,475,UI,M2,keep,keep,white Street View X cursor in shadow
+C10,locked_eval,15,380,475,UI,M3,keep,keep,white Street View X cursor in shadow
+C10,locked_eval,15,380,475,UI,M4,keep,keep,white Street View X cursor in shadow
+C10,locked_eval,15,380,475,UI,M5,keep,keep,white Street View X cursor in shadow
+C10,locked_eval,15,380,475,UI,M6,keep,keep,white Street View X cursor in shadow
+D02,locked_eval,3,145,482,TRUE_MARKING,M5,keep,keep,white painted track edge line
+D02,locked_eval,3,145,482,TRUE_MARKING,M6,keep,keep,white painted track edge line
+D02,locked_eval,8,276,446,TRUE_MARKING,M5,keep,keep,white painted track edge line
+D02,locked_eval,8,276,446,TRUE_MARKING,M6,keep,keep,white painted track edge line
+D02,locked_eval,15,106,491,TRUE_MARKING,M5,keep,keep,white painted track edge line
+D02,locked_eval,15,106,491,TRUE_MARKING,M6,keep,keep,white painted track edge line
+D02,locked_eval,16,671,345,TRUE_COLORED_PAINT,M5,keep,inpaint,F1 teal painted track border
+D02,locked_eval,16,671,345,TRUE_COLORED_PAINT,M6,keep,inpaint,F1 teal painted track border
+D05,locked_eval,20,1145,594,TRUE_MARKING,M2,keep,inpaint,faded yellow painted lane line
+D05,locked_eval,20,1145,594,TRUE_MARKING,M3,keep,inpaint,faded yellow painted lane line
+D05,locked_eval,22,1148,596,TRUE_MARKING,M2,keep,inpaint,faded yellow painted lane line
+D05,locked_eval,22,1148,596,TRUE_MARKING,M3,keep,inpaint,faded yellow painted lane line

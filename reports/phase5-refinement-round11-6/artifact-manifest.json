@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-6-road-marking-refinement",
+  "double_annotation_kappa": {
+    "n": 167,
+    "agreement": 1.0,
+    "kappa": 1.0
+  },
+  "files": {
+    "attribution-correction.csv": {
+      "bytes": 3229,
+      "sha256": "99cdf3aa250419d4e727b1f4f0bb09dc8fbd99660b97187b7a211a9f2a035c33"
+    },
+    "baseline-parity.csv": {
+      "bytes": 5974,
+      "sha256": "81e2afa758820b78a0c9b1e5d90c917c06eaa6694cdc6b88a253e1f42d241dba"
+    },
+    "blinded-audit-annotations.csv": {
+      "bytes": 48336,
+      "sha256": "a1d3766d00b00d2ecb226cfb07c2649c4eef6484cc8bf3d3d21656cd78ad2e2f"
+    },
+    "blinded-audit-points.csv": {
+      "bytes": 271018,
+      "sha256": "c617d1807123ce368d2a8ed792d6d443e3ad27bee5c103a52fd0ec71096d180d"
+    },
+    "blinded-audit-summary.csv": {
+      "bytes": 14420,
+      "sha256": "861e87d5781fcdff8b83fa0f7677914922e028a5b4f59fbcb2247ed6c62084ce"
+    },
+    "blinded-double-annotations.csv": {
+      "bytes": 3619,
+      "sha256": "d7981c794254e9a0011b1e768b4bc93910f1a12223cc6349e2dbb8b15de08130"
+    },
+    "blinded-double-subset.csv": {
+      "bytes": 3500,
+      "sha256": "b0d9b4f43643913e96d1499a9b7d4915e7465f40b05e28de46ee7a22f5b15b15"
+    },
+    "candidate-audit.csv": {
+      "bytes": 19114,
+      "sha256": "1857fac64f02b86e3ec81fd0dd435eb97c89273331ce2297d5eb8ec8b2739c19"
+    },
+    "component-audit-annotations.csv": {
+      "bytes": 7692,
+      "sha256": "5a052819576f32db7c3df3dfd00338e47046c96ead3f06dc49831c15d1ca7985"
+    },
+    "component-audit-meta.csv": {
+      "bytes": 6803,
+      "sha256": "74d743a620da76bf3af3a5e14a54c0b96ea519f1e7809ed01d3c587a71f31ec8"
+    },
+    "component-level-audit.csv": {
+      "bytes": 13760,
+      "sha256": "3211d729fc3f0d4c1954b4a462b5f0003d2c01e2dddb4e0f8607f1252e07cfb5"
+    },
+    "dilation-audit.csv": {
+      "bytes": 3068,
+      "sha256": "774a1b6789be8aa24406d2658a453a4c19d2580ccbbae5062951172ce74b5e77"
+    },
+    "experimental-config.json": {
+      "bytes": 9513,
+      "sha256": "8c4d188af4c4be30ea2205ec7689514777c240c497ac35293ec43d3d8cf548c4"
+    },
+    "failure-cases.csv": {
+      "bytes": 7959,
+      "sha256": "2eb67c9951ccf809b6ccaf1814b50f3b86d4af15019b97a2ba5b37c0dc9ee351"
+    },
+    "gpu-accounting.csv": {
+      "bytes": 2086,
+      "sha256": "17737fd8177b48460a7afbd6c6179cef04eec53b291bfdcfd193e02dcffa40fe"
+    },
+    "immutable-protection-audit.csv": {
+      "bytes": 7930,
+      "sha256": "38d5c2a0805c64b591c33b6203269f477e38c2e5d57d73b8033c928af6f61f0d"
+    },
+    "index.html": {
+      "bytes": 206586,
+      "sha256": "0cc0ab5d265ff8416a4914fdd324094b9621bf472017bec96370004a86b2f108"
+    },
+    "locked-slots.csv": {
+      "bytes": 19056,
+      "sha256": "3fb7917db0fcd2a9cc6b805594f6925bc9eb1c67c35f13218c27527ae32dabd2"
+    },
+    "overlap-gate-audit.csv": {
+      "bytes": 12342,
+      "sha256": "4ad57e88403cbb2c4ac87d97ba1374f9105dd582d3693e0a93a28eba3f3d6827"
+    },
+    "paired-comparisons.csv": {
+      "bytes": 27697,
+      "sha256": "1166323871b3df52f507565720aeeccd78005276b25ea114eb251ad09704fb60"
+    },
+    "parameter-sensitivity.csv": {
+      "bytes": 14421,
+      "sha256": "e4e50efe249f672308fa332871dc450c68504cb6cef2ee5fc37535fea3de176a"
+    },
+    "per-category-metrics.csv": {
+      "bytes": 4583,
+      "sha256": "4cf8d96071039e97dc639263b074ba6469b123019f82cc4b88e51d7071afd9a1"
+    },
+    "per-component-metrics.csv": {
+      "bytes": 1073146,
+      "sha256": "be79fc2d4613bc3cb2908f1f5b435826c953d3c2629c20fb3993c73b8b5b4fba"
+    },
+    "per-group-metrics.csv": {
+      "bytes": 4758,
+      "sha256": "063d21651a8a967eb46c000eb52b316cfd5126af5be7c3c8e14a87777828d762"
+    },
+    "per-slot-metrics.csv": {
+      "bytes": 130205,
+      "sha256": "bb04d495c79ccb442cffa6e28afc000c0b1ee8ba6c33243fc95c59873052b3bc"
+    },
+    "per-variant-summary.csv": {
+      "bytes": 3490,
+      "sha256": "f69bc12248cbc703becb7085fbae73c84264e602358d7db88c7e500acc3944b4"
+    },
+    "permission-transitions.csv": {
+      "bytes": 13633,
+      "sha256": "b8e002c7964490c88a1d2bcaeca76f975b240c2c1b59264f4c86239ea796729b"
+    },
+    "README.md": {
+      "bytes": 47773,
+      "sha256": "00c8b4822ea89ac1443650a374566d3ee35281a44c5e672bcc6d3b6d8f79561e"
+    },
+    "reproducibility.json": {
+      "bytes": 1171,
+      "sha256": "6347a7f99fc411fba24139f701939ee0f98af73aa7a5f7e4e1ab171f2eef559b"
+    },
+    "road-fragmentation.csv": {
+      "bytes": 83710,
+      "sha256": "cd9d32e1630316fe24e5971cd6a969c96407ff1d27b0f6b25cb06d0e9374271e"
+    },
+    "runtime-profile.csv": {
+      "bytes": 1831,
+      "sha256": "c576374d268edf81ffd423733a8b20bd3378f87bf108f03a3440058b62692970"
+    },
+    "source-provenance.csv": {
+      "bytes": 3432,
+      "sha256": "c99a36287b4e59b65172408102346783b496a5eaa7b7983d7ecb4d98131a4849"
+    },
+    "stage2-recomputation.csv": {
+      "bytes": 19941,
+      "sha256": "417b21053272966bc8d0a02ab3aa63302489e1fc4f186edafdcaa745288448b6"
+    },
+    "synthetic-tests.csv": {
+      "bytes": 3880,
+      "sha256": "a9493ed45fedbd73f440845e5ccb9295696b3afa8d8c3018ff94912be38bc39c"
+    },
+    "visual-review.csv": {
+      "bytes": 14461,
+      "sha256": "e95d0df82e812296f53b99293bb584962c6056a984274f04dbd186aa81ca00fd"
+    }
+  }
+}

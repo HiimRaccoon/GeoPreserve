@@ -1,0 +1,121 @@
+blind_comp_id,comp_label,comp_note
+C001,FALSE_SHADOW_SUNLIGHT_CC,sunlit canopy patch on shaded road
+C002,FALSE_ASPHALT_TEXTURE_CC,irregular asphalt texture blob beside white dash
+C003,FALSE_ASPHALT_TEXTURE_CC,tiny asphalt speck beside stop line
+C004,TRUE_MARKING_CC,white zebra crosswalk bar
+C005,FALSE_ASPHALT_TEXTURE_CC,tiny concrete speck
+C006,FALSE_COBBLESTONE_GRAVEL_CC,massive cobblestone paver speckle web
+C007,UI_OR_OTHER_GEO_CC,Google Street View white X cursor
+C008,FALSE_SHADOW_SUNLIGHT_CC,sunlit patch on dirt track
+C009,FALSE_ASPHALT_TEXTURE_CC,unpainted concrete curb/gutter
+C010,FALSE_SHADOW_SUNLIGHT_CC,shadow edge beside trash bin
+C011,UI_OR_OTHER_GEO_CC,speck inside white Street View chevron
+C012,FALSE_ASPHALT_TEXTURE_CC,tiny asphalt/verge speck
+C013,FALSE_ASPHALT_TEXTURE_CC,tiny asphalt speck next to left UI
+C014,FALSE_ASPHALT_TEXTURE_CC,stone wall gutter blob
+C015,FALSE_SHADOW_SUNLIGHT_CC,dappled sunlight patches on dirt road
+C016,FALSE_ASPHALT_TEXTURE_CC,tiny concrete sidewalk speck
+C017,FALSE_ASPHALT_TEXTURE_CC,tiny asphalt speck
+C018,FALSE_ASPHALT_TEXTURE_CC,pale worn asphalt patch
+C019,FALSE_ASPHALT_TEXTURE_CC,pale worn asphalt patch
+C020,UI_OR_OTHER_GEO_CC,speck on Street View X UI
+C021,FALSE_ASPHALT_TEXTURE_CC,unpainted concrete driveway threshold strip
+C022,FALSE_ASPHALT_TEXTURE_CC,weathered asphalt strip beside parked car
+C023,UI_OR_OTHER_GEO_CC,white Street View navigation chevron
+C024,UI_OR_OTHER_GEO_CC,edge of white Street View chevron
+C025,UI_OR_OTHER_GEO_CC,parked white delivery van body
+C026,FALSE_SHADOW_SUNLIGHT_CC,small sunlit dirt spot
+C027,FALSE_ASPHALT_TEXTURE_CC,concrete sidewalk/grass verge edge
+C028,FALSE_ASPHALT_TEXTURE_CC,tiny dark asphalt speck
+C029,FALSE_ASPHALT_TEXTURE_CC,massive whole-road asphalt and shadow region
+C030,TRUE_MARKING_CC,white painted lane line beside bus
+C031,FALSE_ASPHALT_TEXTURE_CC,pale dusty concrete mountain road texture
+C032,FALSE_ASPHALT_TEXTURE_CC,asphalt speck inside yellow hatched box
+C033,FALSE_ASPHALT_TEXTURE_CC,unpainted sunlit concrete curb/gutter
+C034,FALSE_SHADOW_SUNLIGHT_CC,sunlit asphalt beside van shadow
+C035,FALSE_ASPHALT_TEXTURE_CC,tiny asphalt/verge speck
+C036,FALSE_ASPHALT_TEXTURE_CC,tiny asphalt speck beside white edge line
+C037,FALSE_ASPHALT_TEXTURE_CC,asphalt speck below left UI
+C038,FALSE_ASPHALT_TEXTURE_CC,entire unpainted concrete driveway slab
+C039,FALSE_COBBLESTONE_GRAVEL_CC,dirt/gravel curb crack speck
+C040,FALSE_ASPHALT_TEXTURE_CC,tiny plain asphalt speck
+C041,FALSE_COBBLESTONE_GRAVEL_CC,white limestone gravel speck
+C042,FALSE_ASPHALT_TEXTURE_CC,tiny wet asphalt speck
+C043,TRUE_MARKING_CC,bold white curved lane line and stop line
+C044,FALSE_SHADOW_SUNLIGHT_CC,dappled sunlight strip on asphalt
+C045,FALSE_ASPHALT_TEXTURE_CC,tiny weathered asphalt speck
+C046,FALSE_ASPHALT_TEXTURE_CC,entire dusty rural road foreground
+C047,FALSE_SHADOW_SUNLIGHT_CC,overexposed sunlit road glare ahead
+C048,FALSE_SHADOW_SUNLIGHT_CC,sunlit concrete strip at driveway entrance
+C049,TRUE_MARKING_CC,white painted right road edge line
+C050,FALSE_ASPHALT_TEXTURE_CC,tiny asphalt speck behind pickup
+C051,FALSE_ASPHALT_TEXTURE_CC,sunlit concrete sidewalk seam
+C052,FALSE_ASPHALT_TEXTURE_CC,tiny concrete street speck
+C053,UI_OR_OTHER_GEO_CC,white Street View navigation chevron
+C054,FALSE_COBBLESTONE_GRAVEL_CC,overexposed white gravel speck
+C055,FALSE_ASPHALT_TEXTURE_CC,tiny asphalt speck
+C056,FALSE_ASPHALT_TEXTURE_CC,unpainted concrete curb/gutter and weeds
+C057,FALSE_ASPHALT_TEXTURE_CC,concrete sidewalk expansion joint
+C058,TRUE_MARKING_CC,bold continuous white painted solid edge line
+C059,FALSE_SHADOW_SUNLIGHT_CC,sunlit concrete sidewalk triangle at shadow edge
+C060,FALSE_SHADOW_SUNLIGHT_CC,sunlit pale paved street strip
+C061,TRUE_MARKING_CC,faded yellow painted lane line
+C062,FALSE_ASPHALT_TEXTURE_CC,distant road intersection speck
+C063,FALSE_ASPHALT_TEXTURE_CC,stone wall gutter speck
+C064,FALSE_COBBLESTONE_GRAVEL_CC,tiny gravel shoulder pebble
+C065,FALSE_SHADOW_SUNLIGHT_CC,small sunlight spot on dark asphalt
+C066,FALSE_ASPHALT_TEXTURE_CC,tiny concrete/asphalt patch edge speck
+C067,FALSE_SHADOW_SUNLIGHT_CC,sunlit asphalt speck beside left UI
+C068,FALSE_ASPHALT_TEXTURE_CC,concrete gutter speck below painted curb
+C069,FALSE_COBBLESTONE_GRAVEL_CC,pale pebble/dust spot on rural road
+C070,FALSE_COBBLESTONE_GRAVEL_CC,single cobblestone paver groove
+C071,TRUE_MARKING_CC,bold white painted solid left edge line
+C072,FALSE_ASPHALT_TEXTURE_CC,pale concrete/asphalt texture web
+C073,FALSE_COBBLESTONE_GRAVEL_CC,overexposed white gravel verge
+C074,UI_OR_OTHER_GEO_CC,white Street View navigation chevrons
+C075,TRUE_MARKING_CC,distant white painted lane dash
+C076,FALSE_ASPHALT_TEXTURE_CC,unpainted pale concrete drainage curbstone
+C077,FALSE_ASPHALT_TEXTURE_CC,grainy asphalt texture web below yellow line
+C078,UI_OR_OTHER_GEO_CC,white Street View X cursor
+C079,TRUE_MARKING_CC,bold white curved lane line and stop line
+C080,FALSE_COBBLESTONE_GRAVEL_CC,tiny cobblestone paver speck
+C081,TRUE_MARKING_CC,bold white solid highway edge line
+C082,FALSE_ASPHALT_TEXTURE_CC,tiny asphalt grain speck
+C083,FALSE_ASPHALT_TEXTURE_CC,tiny asphalt speck near left UI
+C084,UI_OR_OTHER_GEO_CC,white Street View navigation chevron
+C085,TRUE_MARKING_CC,white painted track edge line segment
+C086,FALSE_COBBLESTONE_GRAVEL_CC,dirt road speck near camera dome
+C087,UI_OR_OTHER_GEO_CC,white Street View X cursor
+C088,FALSE_ASPHALT_TEXTURE_CC,concrete curb/weed edge speck
+C089,TRUE_MARKING_CC,sliver of white track edge line
+C090,UI_OR_OTHER_GEO_CC,corner of white Street View chevron
+C091,FALSE_ASPHALT_TEXTURE_CC,concrete shoulder and drainage ditch
+C092,FALSE_ASPHALT_TEXTURE_CC,tiny coarse asphalt speck
+C093,FALSE_ASPHALT_TEXTURE_CC,massive coarse asphalt texture web
+C094,FALSE_ASPHALT_TEXTURE_CC,wet concrete apron and asphalt texture web
+C095,UI_OR_OTHER_GEO_CC,arm of translucent Street View X cursor
+C096,FALSE_ASPHALT_TEXTURE_CC,tiny asphalt speck near left UI
+C097,TRUE_MARKING_CC,bold white dashed edge line
+C098,FALSE_SHADOW_SUNLIGHT_CC,tree shadow/sunlight boundary on white gravel
+C099,FALSE_ASPHALT_TEXTURE_CC,tiny dusty concrete road speck
+C100,AMBIGUOUS_CC,"raw union mixing asphalt, zebra bars, curb and bike lane"
+C101,FALSE_COBBLESTONE_GRAVEL_CC,drainage ditch verge edge
+C102,CURB_OR_COLORED_PAINT_CC,F1 teal painted track border
+C103,FALSE_ASPHALT_TEXTURE_CC,unpainted pale concrete drainage curbstone
+C104,TRUE_MARKING_CC,sliver of white painted road marking
+C105,FALSE_ASPHALT_TEXTURE_CC,tiny reddish asphalt grain speck
+C106,FALSE_COBBLESTONE_GRAVEL_CC,bright dusty gravel shoulder border
+C107,TRUE_MARKING_CC,white dashed right edge line dash
+C108,FALSE_ASPHALT_TEXTURE_CC,entire asphalt driveway
+C109,FALSE_COBBLESTONE_GRAVEL_CC,tiny gravel verge speck
+C110,FALSE_ASPHALT_TEXTURE_CC,tiny asphalt speck beside concrete curb
+C111,FALSE_ASPHALT_TEXTURE_CC,tiny wet asphalt speck below white line
+C112,FALSE_SHADOW_SUNLIGHT_CC,bright sunlit rectangle on shaded concrete street
+C113,FALSE_ASPHALT_TEXTURE_CC,weathered asphalt and shadow under tuk-tuk
+C114,FALSE_SHADOW_SUNLIGHT_CC,sharp building shadow/sunlight boundary on concrete
+C115,UI_OR_OTHER_GEO_CC,white Street View navigation chevron
+C116,FALSE_ASPHALT_TEXTURE_CC,tiny asphalt speck at shadow edge
+C117,TRUE_MARKING_CC,faded white painted centerline segment
+C118,FALSE_COBBLESTONE_GRAVEL_CC,tiny bright white gravel pebble
+C119,FALSE_SHADOW_SUNLIGHT_CC,tiny concrete sidewalk shadow edge speck
+C120,FALSE_ASPHALT_TEXTURE_CC,massive weathered asphalt speckle web covering parking lot

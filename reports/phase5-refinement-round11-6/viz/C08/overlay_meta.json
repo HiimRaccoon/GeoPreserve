@@ -1,0 +1,1 @@
+{"gdino_boxes": [{"region_id": "m0000", "label": "lane marking", "score": 0.396, "box": [669.1, 504.8, 861.7, 548.7]}, {"region_id": "m0001", "label": "unknown:road", "score": 0.383, "box": [3.5, 309.0, 1532.2, 658.2]}], "spatial_edges": []}
