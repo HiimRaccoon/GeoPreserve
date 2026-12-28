@@ -1,0 +1,635 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-7-integrated-stage1-protection",
+  "algorithm_version": "r11.7-v1",
+  "reference_commits": {
+    "round11_6": "2f991465f8508ab05c54dd0f65b28967f84b22c4",
+    "round11_5": "579ad31a96383f2f77b0b4145a304115d85c3d9c"
+  },
+  "branch": "geocera/phases-1-3",
+  "official_baseline_unchanged": "R4.2",
+  "stage2_algorithm_frozen": true,
+  "stage3_generation_enabled": false,
+  "dataset_scope": {
+    "sample_jsonl": "reports/phase5-qualitative-b3/sample.jsonl",
+    "n_slots": 40,
+    "n_unique_sources": 40,
+    "development_integration_set_disclaimer": "40 locked B3 slots have been observed across Rounds 1-11.6; this is a development/integration evaluation set, NOT an independent unseen test set.",
+    "smoke_slots": [
+      "A08",
+      "B04",
+      "B06",
+      "B09",
+      "C05",
+      "D02"
+    ],
+    "dense_audit_focus_slots": [
+      "A08",
+      "B07",
+      "B09",
+      "C05",
+      "C06",
+      "C09",
+      "D02",
+      "D04",
+      "D06",
+      "D08"
+    ],
+    "xai_diagnostic_focus_slots": [
+      "C05",
+      "D06",
+      "B09",
+      "A01",
+      "C10"
+    ],
+    "mandatory_visual_review_slots": 40
+  },
+  "variants": [
+    "I0",
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6",
+    "I7",
+    "I1-T",
+    "I1-N",
+    "I1-O",
+    "I4-P"
+  ],
+  "historical_production_reference": "B_original",
+  "variant_specs": {
+    "I0": {
+      "role": "baseline",
+      "label": "Historical V4 / F0 / M0",
+      "marking_mode": "M0",
+      "wide_faded_paint": false,
+      "nav_ui": false,
+      "thin_b0": false,
+      "ocr_mode": "OCR0",
+      "routing_mode": "S0",
+      "new_guards_placement": "post_xai"
+    },
+    "I1": {
+      "role": "incremental_ablation",
+      "label": "I0 + Round 11.6 M4",
+      "marking_mode": "M4",
+      "wide_faded_paint": false,
+      "nav_ui": false,
+      "thin_b0": false,
+      "ocr_mode": "OCR0",
+      "routing_mode": "S0",
+      "new_guards_placement": "post_xai"
+    },
+    "I2": {
+      "role": "incremental_ablation",
+      "label": "I1 + Wide & Faded Paint",
+      "marking_mode": "M4",
+      "wide_faded_paint": true,
+      "nav_ui": false,
+      "thin_b0": false,
+      "ocr_mode": "OCR0",
+      "routing_mode": "S0",
+      "new_guards_placement": "post_xai"
+    },
+    "I3": {
+      "role": "incremental_ablation",
+      "label": "I2 + Navigation UI Guard",
+      "marking_mode": "M4",
+      "wide_faded_paint": true,
+      "nav_ui": true,
+      "thin_b0": false,
+      "ocr_mode": "OCR0",
+      "routing_mode": "S0",
+      "new_guards_placement": "post_xai"
+    },
+    "I4": {
+      "role": "incremental_ablation",
+      "label": "I3 + Thin-B0",
+      "marking_mode": "M4",
+      "wide_faded_paint": true,
+      "nav_ui": true,
+      "thin_b0": true,
+      "ocr_mode": "OCR0",
+      "routing_mode": "S0",
+      "new_guards_placement": "post_xai"
+    },
+    "I5": {
+      "role": "incremental_ablation",
+      "label": "I4 + Selected Non-Road OCR (OCR3)",
+      "marking_mode": "M4",
+      "wide_faded_paint": true,
+      "nav_ui": true,
+      "thin_b0": true,
+      "ocr_mode": "OCR3",
+      "routing_mode": "S0",
+      "new_guards_placement": "post_xai"
+    },
+    "I6": {
+      "role": "routing_only_variant",
+      "label": "I4 + Selected Scene Eligibility D3 (S3, no OCR)",
+      "marking_mode": "M4",
+      "wide_faded_paint": true,
+      "nav_ui": true,
+      "thin_b0": true,
+      "ocr_mode": "OCR0",
+      "routing_mode": "S3",
+      "new_guards_placement": "post_xai"
+    },
+    "I7": {
+      "role": "routing_only_variant",
+      "label": "I5 + Selected Scene Eligibility D3 (S3, with OCR3)",
+      "marking_mode": "M4",
+      "wide_faded_paint": true,
+      "nav_ui": true,
+      "thin_b0": true,
+      "ocr_mode": "OCR3",
+      "routing_mode": "S3",
+      "new_guards_placement": "post_xai"
+    },
+    "I1-T": {
+      "role": "independent_control",
+      "label": "I1 + Thin-B0 only",
+      "marking_mode": "M4",
+      "wide_faded_paint": false,
+      "nav_ui": false,
+      "thin_b0": true,
+      "ocr_mode": "OCR0",
+      "routing_mode": "S0",
+      "new_guards_placement": "post_xai"
+    },
+    "I1-N": {
+      "role": "independent_control",
+      "label": "I1 + Navigation UI only",
+      "marking_mode": "M4",
+      "wide_faded_paint": false,
+      "nav_ui": true,
+      "thin_b0": false,
+      "ocr_mode": "OCR0",
+      "routing_mode": "S0",
+      "new_guards_placement": "post_xai"
+    },
+    "I1-O": {
+      "role": "independent_control",
+      "label": "I1 + Selected Non-Road OCR (OCR3) only",
+      "marking_mode": "M4",
+      "wide_faded_paint": false,
+      "nav_ui": false,
+      "thin_b0": false,
+      "ocr_mode": "OCR3",
+      "routing_mode": "S0",
+      "new_guards_placement": "post_xai"
+    },
+    "I4-P": {
+      "role": "independent_control",
+      "label": "I4 with Pre-XAI Placement for Nav UI + Thin-B0",
+      "marking_mode": "M4",
+      "wide_faded_paint": true,
+      "nav_ui": true,
+      "thin_b0": true,
+      "ocr_mode": "OCR0",
+      "routing_mode": "S0",
+      "new_guards_placement": "pre_xai"
+    }
+  },
+  "experiment_c_m4_inherited": {
+    "source_config": "configs/round11_6_experimental.json",
+    "dilation_rule": "r = max(2, round(0.004 * min(H, W))) [fixed circular disk; r=3 at 1536x662]",
+    "adaptive_dilation_m5_disabled": true,
+    "depth_marking_m6_disabled": true,
+    "global_morphological_closing_disabled": true
+  },
+  "experiment_d_wide_and_faded_paint": {
+    "d1_wide_paint": {
+      "extended_scales_px": [
+        97,
+        129,
+        193
+      ],
+      "sensitivity_max_kernel_px": [
+        97,
+        129,
+        193
+      ],
+      "exterior_bg_annulus_inner_px": 14,
+      "exterior_bg_annulus_outer_px": 96,
+      "sensitivity_bg_outer_px": [
+        64,
+        96,
+        128
+      ],
+      "wide_white_delta_L_min": 17.5,
+      "wide_white_L_min": 58.0,
+      "wide_white_chroma_max": 20.0,
+      "wide_white_z_L_min": 2.1,
+      "wide_white_max_local_std_L": 9.5,
+      "wide_white_max_dist_to_m4_px": 72,
+      "wide_white_min_area_px": 64,
+      "wide_white_max_road_area_frac": 0.14,
+      "wide_white_min_boundary_grad_L": 4.2,
+      "zebra_parallel_dtheta_deg": 14.0
+    },
+    "d2_low_sat_colored_paint": {
+      "chroma_min": 10.2,
+      "delta_C_min": 6.8,
+      "sensitivity_delta_C_min": [
+        5.5,
+        6.8,
+        8.2
+      ],
+      "delta_E_min": 9.8,
+      "relative_chroma_ratio_min": 1.5,
+      "chroma_z_min": 1.9,
+      "min_component_area_px": 110,
+      "max_component_road_area_frac": 0.14,
+      "max_intra_ab_std": 6.8,
+      "sensitivity_max_ab_std": [
+        5.0,
+        6.8,
+        8.5
+      ],
+      "curb_boundary_dist_px": 14.0,
+      "curb_chroma_min": 11.5,
+      "curb_delta_C_min": 7.0,
+      "curb_min_area_px": 18,
+      "curb_max_dist_to_m4_px": 16,
+      "hue_agnostic_no_country_thresholds": true
+    },
+    "d3_faded_and_distant_markings": {
+      "faded_delta_L_min": 7.8,
+      "faded_L_min": 44.0,
+      "faded_z_L_min": 1.5,
+      "faded_chroma_max": 21.0,
+      "min_area_px": 5,
+      "max_area_px": 650,
+      "min_elongation": 1.85,
+      "min_boundary_grad_L": 3.4,
+      "collinear_max_dtheta_deg": 18.0,
+      "collinear_max_perp_px": 20.0,
+      "collinear_max_gap_px": 150.0,
+      "width_log_ratio_max": 0.8,
+      "sensitivity_collinear_perp_px": [
+        14.0,
+        20.0,
+        28.0
+      ],
+      "distant_small_corridor_px": 28.0,
+      "distant_small_max_area_px": 95,
+      "distant_small_min_delta_L": 8.5,
+      "distant_small_min_z_L": 1.65,
+      "never_bridge_empty_gaps": true
+    },
+    "d4_conservative_policy": {
+      "states": [
+        "CONFIRMED_MARKING",
+        "UNCERTAIN_MARKING",
+        "CONFIRMED_BACKGROUND"
+      ],
+      "dilation_radius_rule": "inherited_fixed_circular_r_t1"
+    },
+    "provenance": "Multi-scale morphological top-hat bandwidth extension (Soille 2003), exterior local contrast normalization, regional chromatic homogeneity & collinear alignment (Aly 2008; Borkar et al. 2012); numeric thresholds are GeoCERA Round 11.7 development heuristics locked prior to full 40-slot run."
+  },
+  "experiment_e_navigation_ui": {
+    "stage0_experimental_extension": true,
+    "never_modifies_core_stage0": true,
+    "never_uses_xai_score": true,
+    "chevron_detector": {
+      "y_rel_band": [
+        0.64,
+        0.94
+      ],
+      "x_rel_band": [
+        0.28,
+        0.72
+      ],
+      "min_L_white": 68.0,
+      "max_chroma_white": 10.0,
+      "allow_cyan_hover": true,
+      "cyan_hover_min_L": 72.0,
+      "cyan_hover_a_max": -4.0,
+      "cyan_hover_b_range": [
+        -16.0,
+        8.0
+      ],
+      "min_area_px": 65,
+      "max_area_px": 2400,
+      "bbox_w_range_px": [
+        26,
+        130
+      ],
+      "bbox_h_range_px": [
+        10,
+        72
+      ],
+      "fill_ratio_range": [
+        0.14,
+        0.56
+      ],
+      "min_drop_shadow_contrast_L": 7.5,
+      "min_drop_shadow_rim_frac": 0.22,
+      "min_v_template_ncc": 0.52,
+      "sensitivity_v_ncc": [
+        0.45,
+        0.52,
+        0.62
+      ],
+      "max_internal_L_std": 16.0,
+      "dilation_px": 3
+    },
+    "crosshair_x_detector": {
+      "y_rel_band": [
+        0.5,
+        0.96
+      ],
+      "x_rel_band": [
+        0.06,
+        0.94
+      ],
+      "L_range": [
+        38.0,
+        88.0
+      ],
+      "delta_L_range": [
+        7.5,
+        34.0
+      ],
+      "max_chroma": 8.0,
+      "min_area_px": 140,
+      "max_area_px": 3600,
+      "bbox_w_range_px": [
+        34,
+        155
+      ],
+      "bbox_h_range_px": [
+        16,
+        98
+      ],
+      "aspect_wh_range": [
+        1.15,
+        3.6
+      ],
+      "fill_ratio_range": [
+        0.14,
+        0.5
+      ],
+      "min_x_template_ncc": 0.56,
+      "sensitivity_x_ncc": [
+        0.48,
+        0.56,
+        0.66
+      ],
+      "max_internal_L_std": 11.5,
+      "dilation_px": 3
+    },
+    "hover_oval_detector": {
+      "y_rel_band": [
+        0.6,
+        0.92
+      ],
+      "x_rel_band": [
+        0.15,
+        0.85
+      ],
+      "L_range": [
+        55.0,
+        90.0
+      ],
+      "delta_L_range": [
+        8.0,
+        32.0
+      ],
+      "max_chroma": 9.0,
+      "min_area_px": 160,
+      "max_area_px": 3800,
+      "bbox_w_range_px": [
+        32,
+        135
+      ],
+      "bbox_h_range_px": [
+        16,
+        85
+      ],
+      "aspect_wh_range": [
+        1.15,
+        3.2
+      ],
+      "min_oval_ring_ncc": 0.58,
+      "max_internal_L_std": 10.5,
+      "dilation_px": 3
+    },
+    "high_precision_uncertain_margin": 0.06,
+    "denominators_reported": [
+      "Omega_minus_U0",
+      "Omega_minus_U1",
+      "Omega_full"
+    ],
+    "provenance": "Multi-cue screen-space digital overlay detection combining normalized cross-correlation template matching (Lewis 1995), alpha-composited drop-shadow rim verification, and achromaticity consistency; high-precision conservative thresholds locked prior to full 40-slot run."
+  },
+  "experiment_f_thin_b0_inherited": {
+    "source_config": "configs/round11_5_experimental.json",
+    "detector": "OpenCV LSD (LSD_REFINE_STD, von Gioi et al. IPOL 2012)",
+    "deeplsd_disabled": true,
+    "radius_px_at_662": 2,
+    "ridge_filter_enabled": true,
+    "sensitivity_min_signed_contrast_l": [
+      3.0,
+      4.0,
+      5.0
+    ]
+  },
+  "experiment_g_nonroad_ocr": {
+    "source_config": "configs/round11_5_experimental.json",
+    "model_name": "PP-OCRv5_server_det",
+    "archive_sha256": "22a33e0ba6a21425ea4192da03bf4395c9a0c67902bd924b7328fc859073045d",
+    "zero_new_ocr_checkpoints": true,
+    "variants": [
+      "OCR0",
+      "OCR1",
+      "OCR2",
+      "OCR3"
+    ],
+    "primary_box_thresh": 0.6,
+    "sensitivity_box_thresh": [
+      0.5,
+      0.6,
+      0.7
+    ],
+    "dilation_px_rule": "r = max(2, round(0.004 * min(H, W)))",
+    "ocr2_max_road_sw_overlap": 0.65,
+    "ocr2_max_nav_ui_overlap": 0.35,
+    "ocr3_max_nav_ui_overlap": 0.3,
+    "ocr3_road_interior_overlap": 0.7,
+    "ocr3_road_boundary_overlap_low": 0.2,
+    "ocr3_sensitivity_road_overlap": [
+      0.5,
+      0.65,
+      0.8
+    ],
+    "ocr3_physical_road_text_score_min": 0.75,
+    "ocr3_physical_road_text_delta_L_min": 18.0,
+    "ocr3_boundary_collar_px": 4
+  },
+  "experiment_h_scene_eligibility": {
+    "source_config": "configs/round11_5_experimental.json",
+    "variants": [
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "s2_caution_margin_band": 0.015,
+    "s2_min_sky_for_caution": 0.05,
+    "s3_sky_frac_underpass_max": 0.12,
+    "s3_sensitivity_sky_frac_max": [
+      0.08,
+      0.12,
+      0.16
+    ],
+    "s3_strong_covered_margin": -0.025,
+    "s3_top_band_frac": 0.4,
+    "s3_top_overhead_confirm_min": 0.25,
+    "s3_top_overhead_caution_min": 0.12,
+    "s3_sensitivity_caution_margin": [
+      0.01,
+      0.015,
+      0.025
+    ],
+    "keep_all_40_slots_in_summary": true,
+    "do_not_assume_low_sky_is_indoor": true
+  },
+  "stage2_frozen_xai": {
+    "controls_max": 32,
+    "replicate_seed": 0,
+    "crn_seed_stream": "area-control-r11-3-1-stability",
+    "tau_add": 0.7,
+    "tau_guard": 0.7,
+    "batch_size": 128,
+    "invalidate_on_mask_sha256_change": true,
+    "controlled_diagnostic_replay_slots": [
+      "C05",
+      "D06",
+      "B09"
+    ]
+  },
+  "independent_blinded_audit": {
+    "re_evaluate_historical_836_points": true,
+    "new_points_target_min": 800,
+    "set_a_probability_stratified_target": 520,
+    "set_b_targeted_failure_target": 320,
+    "double_annotation_fraction": 0.2,
+    "new_components_target": 120,
+    "sampling_seed_stream": "r11_7_blinded_audit_v1",
+    "root_seed": 42,
+    "crop_size_px": 160,
+    "context_crop_size_px": 360,
+    "fine_labels": [
+      "TRUE_WHITE_MARKING",
+      "TRUE_YELLOW_MARKING",
+      "TRUE_WIDE_PAINT",
+      "TRUE_LOW_SAT_COLORED_PAINT",
+      "TRUE_FADED_MARKING",
+      "TRUE_CURB_PAINT",
+      "TRUE_PHYSICAL_ROAD_ARROW_OR_SYMBOL",
+      "TRUE_ROAD_TEXT",
+      "TRUE_NONROAD_TEXT",
+      "TRUE_OVERHEAD_CABLE_OR_THIN",
+      "TRUE_OTHER_GEO_FEATURE",
+      "NAV_UI_ARROW_OR_CHEVRON",
+      "NAV_UI_CROSSHAIR_X_OR_OVAL",
+      "OTHER_UI",
+      "ASPHALT",
+      "GRAVEL",
+      "COBBLESTONE",
+      "CONCRETE_OR_CURB",
+      "SUNLIGHT",
+      "TREE_SHADOW",
+      "BUILDING_EDGE_OR_WALL",
+      "SKY_OR_CLOUD",
+      "VEGETATION_OR_TERRAIN",
+      "OTHER_PROTECTED",
+      "AMBIGUOUS"
+    ],
+    "positive_marking_labels": [
+      "TRUE_WHITE_MARKING",
+      "TRUE_YELLOW_MARKING",
+      "TRUE_WIDE_PAINT",
+      "TRUE_LOW_SAT_COLORED_PAINT",
+      "TRUE_FADED_MARKING",
+      "TRUE_CURB_PAINT",
+      "TRUE_PHYSICAL_ROAD_ARROW_OR_SYMBOL",
+      "TRUE_ROAD_TEXT"
+    ],
+    "positive_text_labels": [
+      "TRUE_NONROAD_TEXT",
+      "TRUE_ROAD_TEXT"
+    ],
+    "positive_thin_labels": [
+      "TRUE_OVERHEAD_CABLE_OR_THIN"
+    ],
+    "positive_ui_labels": [
+      "NAV_UI_ARROW_OR_CHEVRON",
+      "NAV_UI_CROSSHAIR_X_OR_OVAL",
+      "OTHER_UI"
+    ],
+    "critical_geo_labels": [
+      "TRUE_WHITE_MARKING",
+      "TRUE_YELLOW_MARKING",
+      "TRUE_WIDE_PAINT",
+      "TRUE_LOW_SAT_COLORED_PAINT",
+      "TRUE_FADED_MARKING",
+      "TRUE_CURB_PAINT",
+      "TRUE_PHYSICAL_ROAD_ARROW_OR_SYMBOL",
+      "TRUE_ROAD_TEXT",
+      "TRUE_NONROAD_TEXT",
+      "TRUE_OVERHEAD_CABLE_OR_THIN",
+      "TRUE_OTHER_GEO_FEATURE",
+      "NAV_UI_ARROW_OR_CHEVRON",
+      "NAV_UI_CROSSHAIR_X_OR_OVAL",
+      "OTHER_UI",
+      "OTHER_PROTECTED"
+    ],
+    "negative_background_labels": [
+      "ASPHALT",
+      "GRAVEL",
+      "COBBLESTONE",
+      "CONCRETE_OR_CURB",
+      "SUNLIGHT",
+      "TREE_SHADOW",
+      "BUILDING_EDGE_OR_WALL",
+      "SKY_OR_CLOUD",
+      "VEGETATION_OR_TERRAIN"
+    ]
+  },
+  "statistical_testing": {
+    "bootstrap_resamples": 4000,
+    "permutation_resamples": 10000,
+    "seed": 117042,
+    "holm_families": {
+      "incremental_chain": [
+        "I1 - I0",
+        "I2 - I1",
+        "I3 - I2",
+        "I4 - I3",
+        "I5 - I4",
+        "I6 - I4",
+        "I7 - I5",
+        "I7 - I6"
+      ],
+      "independent_controls": [
+        "I1-T - I1",
+        "I1-N - I1",
+        "I1-O - I1",
+        "I4-P - I4"
+      ],
+      "vs_baselines": [
+        "I4 - I0",
+        "I5 - I0",
+        "I6 - I0",
+        "I7 - I0",
+        "I4 - I1",
+        "I5 - I1"
+      ]
+    }
+  }
+}

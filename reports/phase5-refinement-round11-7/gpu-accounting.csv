@@ -1,0 +1,11 @@
+job_id,job_name,state,partition,mig_profile,cpus,mem_gb,elapsed_hms,elapsed_s,max_rss_gb,gpu_device_hours,exit_code,outcome_category,notes
+522827,r117-smoke,FAILED,normal,1g.18gb,4,24,00:00:47,47,2.19,0.013056,1:0,failed_debug,Missing import evaluate_revised_overlap_gate (cached 6 OF_ADE + raw markings)
+522828,r117-smoke,FAILED,normal,1g.18gb,4,24,00:02:41,161,4.03,0.044722,1:0,failed_debug,Mandatory I0 parity caught crn_seed_stream mismatch on B04 -> fixed to area-control-r11-3-1-stability
+522829,r117-smoke,FAILED,normal,1g.18gb,4,24,00:05:24,324,4.18,0.090000,1:0,failed_debug,KeyError ious -> iou_to_region in isolated replay (passed A08/B04/B06 parity & cached 4 slots)
+522830,r117-smoke,COMPLETED,normal,1g.18gb,4,24,00:03:27,207,3.65,0.057500,0:0,completed_smoke,6/6 smoke PASS (I0=6/6 I1=6/6 bit-exact parity; 0 immutable violations)
+522831,r117-shard-0of4,COMPLETED,normal,1g.18gb,4,24,00:09:15,555,4.59,0.154167,0:0,completed_shard,10-slot shard 0/4 (OF_ADE + raw markings + Stage 2 cosines cached)
+522832,r117-shard-1of4,COMPLETED,normal,1g.18gb,4,24,00:10:01,601,4.79,0.166944,0:0,completed_shard,10-slot shard 1/4 (OF_ADE + raw markings + Stage 2 cosines cached)
+522833,r117-shard-2of4,COMPLETED,normal,1g.18gb,4,24,00:11:52,712,5.35,0.197778,0:0,completed_shard,10-slot shard 2/4 (OF_ADE + raw markings + Stage 2 cosines cached)
+522834,r117-shard-3of4,COMPLETED,normal,1g.18gb,4,24,00:06:15,375,4.52,0.104167,0:0,completed_shard,10-slot shard 3/4 (OF_ADE + raw markings + Stage 2 cosines cached)
+522835,r117-run,FAILED,normal,1g.18gb,4,24,00:00:48,48,2.41,0.013333,1:0,failed_debug,Empty-road early return KeyError wide_paint_dilated -> fixed 3 lines
+522837,r117-run,COMPLETED,normal,1g.18gb,4,24,00:07:27,447,3.93,0.124167,0:0,completed_full40,Streamed 40-slot aggregator PASS (I0=40/40 I1=40/40; 800 new pts; 22640 S2 cache hits + C05/D06/B09 replay)

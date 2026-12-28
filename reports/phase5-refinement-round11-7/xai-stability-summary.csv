@@ -1,0 +1,4 @@
+variant,n_regions_total,n_identical,n_changed,n_merged,n_split,mean_changed_iou,mean_abs_delta_u,n_permission_flips,n_threshold_crossings,n_high_sensitivity_regions,n_control_realization_changed
+I1,1375,1182,193,27,11,0.6056,0.1387,10,10,29,71
+I2,1391,1171,220,23,36,0.5915,0.1731,12,12,30,76
+I4-P,1417,1099,318,23,87,0.5924,0.2292,33,34,45,144

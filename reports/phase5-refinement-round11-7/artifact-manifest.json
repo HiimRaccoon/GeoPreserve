@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-7-integrated-stage1-protection",
+  "double_annotation_kappa": {
+    "n": 160,
+    "agreement": 0.69375,
+    "kappa": 0.6470217459817207
+  },
+  "selected_candidate_sha256": "82dbecabc32fe64c007e0174b51ebc9844f4fa629c51537b093bfd8cdd367720",
+  "files": {
+    "baseline-parity.csv": {
+      "bytes": 14346,
+      "sha256": "a6f4193ceff5d4dc57a54612fd2311df16dbe525b3514bab6fd7f0cfe3a455a5"
+    },
+    "blinded-audit-annotations.csv": {
+      "bytes": 68520,
+      "sha256": "c621b06459a5a27217eaf275f0f05bcd6719aa38206a0618fee2ea54b1e94129"
+    },
+    "blinded-audit-points.csv": {
+      "bytes": 306875,
+      "sha256": "a76cd288ab2440441871a060d455351d2121bd5800243cf1976af7ce9845bcbd"
+    },
+    "blinded-audit-summary.csv": {
+      "bytes": 15072,
+      "sha256": "1777772c37553889b10733c6a8d67578cd961e07843e6529b8e44f9ec708d16c"
+    },
+    "blinded-double-annotations.csv": {
+      "bytes": 16727,
+      "sha256": "a6d933ff1c5c3bcbb303ba4db42aa66b8879b0624ecbccf092fa4e1c354aa3d0"
+    },
+    "blinded-double-subset.csv": {
+      "bytes": 3376,
+      "sha256": "f7bad5921c378c006c6a18f012e32c3df2a66014f7c12029ad1931def05cf8c4"
+    },
+    "candidate-pareto.csv": {
+      "bytes": 1416,
+      "sha256": "968ac2e700b8003d4e5eb9bbfcaec7b1ab03bd731adac2c542733ecade70f31b"
+    },
+    "component-audit-annotations.csv": {
+      "bytes": 9666,
+      "sha256": "4ae97de9d1b76262682738f4c88b3e588ecafde363216b93130b241137074d64"
+    },
+    "component-audit-meta.csv": {
+      "bytes": 5796,
+      "sha256": "a18d3835a76fa874861a8aa00028de2a3904f2d30b27dc884f6c5dbd42978dd0"
+    },
+    "component-level-audit.csv": {
+      "bytes": 14727,
+      "sha256": "8e00a75bc0161f970677072498f6bfd9fc1f1d003cbc08275bff0ef8299c7aa6"
+    },
+    "conservative-fallback.json": {
+      "bytes": 1637,
+      "sha256": "4ae4937bc146738079eaae0d30c780fb49ed51cf2e0967b141383c29d907e1a0"
+    },
+    "critical-regressions.csv": {
+      "bytes": 24506,
+      "sha256": "747492fc30fef059a28b157c6de9f3f46d4d839bd08fbb874260dc8a8a9a353d"
+    },
+    "direct-release-audit.csv": {
+      "bytes": 27540,
+      "sha256": "318c6d05f69b018a092a3b06873880bf64ee58720217500aa5e2bacdaf5c477b"
+    },
+    "experimental-config.json": {
+      "bytes": 16238,
+      "sha256": "60860ccf4af97992854087d61e6c6c78c8e9e3b7a8ef9f1ab1b1009988ed3a13"
+    },
+    "faded-paint-audit.csv": {
+      "bytes": 1176,
+      "sha256": "3a27259663184506e37e542fcf8bc949c38c27e7288dedefd45d88cf100c5a33"
+    },
+    "failure-cases.csv": {
+      "bytes": 6382,
+      "sha256": "98556993b35808cb347eb28543ae9e8c8ef93ac4e388e0e60814e67a7106cb42"
+    },
+    "gallery-validation.json": {
+      "bytes": 354,
+      "sha256": "5bc704e771c74c01ccaee2158f6d676280636acd7a3b482d654939b63a4287be"
+    },
+    "gpu-accounting.csv": {
+      "bytes": 1872,
+      "sha256": "71e77161169c30a69751d026541a9a1344c721c371f4d8c8da6a5c4a9788313a"
+    },
+    "guard-overlap.csv": {
+      "bytes": 3623,
+      "sha256": "1db0f9a46959f0682dd2e3b8870000dad30e70707fab2163f041fb39c72293f9"
+    },
+    "historical-836-reeval.csv": {
+      "bytes": 232671,
+      "sha256": "522ca3dd0607b85898b2cd79961278724d8a44f9816d6f61720041ba1f6eb1e9"
+    },
+    "historical-audit-summary.csv": {
+      "bytes": 22370,
+      "sha256": "07c2563bc31c72e03c0631637f5725aefb7b7eab7af662636d3a04ca3e71c4b2"
+    },
+    "immutable-protection-audit.csv": {
+      "bytes": 11940,
+      "sha256": "2e34dac62de30163308df3f3fb0eb1c195d221dce5553b36fd5008361eff90ab"
+    },
+    "independent-provenance.csv": {
+      "bytes": 3861,
+      "sha256": "3e6ba294baac8c69571c0ba19e350ac7f9c321cd2fffef96c646b1ecb3289bc8"
+    },
+    "index.html": {
+      "bytes": 188900,
+      "sha256": "42d87bc447e522ba83420045c8be4af4c1aae8c95a6fe32cb66b5e350b5e01af"
+    },
+    "indirect-release-audit.csv": {
+      "bytes": 1704,
+      "sha256": "8bf39406dcff3364f7fa8150f6d0384a06589eead9ae13f8824be83b02ec67c1"
+    },
+    "locked-slots.csv": {
+      "bytes": 15720,
+      "sha256": "92c18bc003db1acd63c8831d4516454c7f38820a8cd79f7fb093f8a4b43514ef"
+    },
+    "module-contribution.csv": {
+      "bytes": 2613,
+      "sha256": "323617ecf4b100872d8c4b2098aa589ffe86298195a78fefd6198d2e569690aa"
+    },
+    "navigation-ui-audit.csv": {
+      "bytes": 2291,
+      "sha256": "801e6d5cfb7b89592e91a3d8e2b158c481dadb3a5c60d78c6afc66df2c7047af"
+    },
+    "ocr-audit.csv": {
+      "bytes": 2139,
+      "sha256": "0e9b15ec8994d6105260e424f84c27b1064372b22b694d5659b4eb5eb1819dde"
+    },
+    "paired-comparisons.csv": {
+      "bytes": 30986,
+      "sha256": "ab48f2e436f3a4ff47762f29eeefcc790419fa8139098c7a41a23b5206c5d5cb"
+    },
+    "parameter-sensitivity.csv": {
+      "bytes": 6644,
+      "sha256": "81660295047e42d6b7a238259f30df00df348049675221a33c82104bfee8b0c8"
+    },
+    "per-category-metrics.csv": {
+      "bytes": 12088,
+      "sha256": "fb3b14f59ebba759b948cd839f4e3cd75c777ac24ab205b3cbe08018dc795a3a"
+    },
+    "per-condition-metrics.csv": {
+      "bytes": 1822,
+      "sha256": "3ceaed97523309cb177c67090e73bc925074127d1c0facbe4d20c12188653227"
+    },
+    "per-group-metrics.csv": {
+      "bytes": 3273,
+      "sha256": "454ee3680551e7c53d7b85e4b655e5b4283c6fc5f1d345c90e4350d6aa8283f4"
+    },
+    "per-slot-metrics.csv": {
+      "bytes": 314877,
+      "sha256": "ec9fe8b43a4a668c5c20d9094b87cef8c758382f11c07b11a92adef21979475b"
+    },
+    "per-variant-summary.csv": {
+      "bytes": 3414,
+      "sha256": "04afaa6f033f13bf929302d39ae5ebeac2ed9f149759dff3bcfeb26b1d499aa3"
+    },
+    "permission-transitions.csv": {
+      "bytes": 28586,
+      "sha256": "5f9acf9eca770000f96a1794e386283ca87f9a6104736f6af586754d0311276a"
+    },
+    "README.md": {
+      "bytes": 94954,
+      "sha256": "bbcc36b36860da8e66d7c1332adfb7ac3f35e521872a962b2c02d5546bb1c3cf"
+    },
+    "reproducibility-manifest.json": {
+      "bytes": 3638,
+      "sha256": "c8aca7ae5e71ae3048f93ca3ff2a8d6d9aab68652a5dff53d97a62a649c26687"
+    },
+    "road-fragmentation.csv": {
+      "bytes": 94774,
+      "sha256": "09229358d2f0509168727e555a33e907d6b33add04e176d244d12063616b7cbd"
+    },
+    "road-marking-audit.csv": {
+      "bytes": 2125,
+      "sha256": "4b5d8540139766ab4ba3a3f893ce38016e09ecea9ee4c7eacfea358e108c4e6d"
+    },
+    "runtime-profile.csv": {
+      "bytes": 2055,
+      "sha256": "87bb48401766dd7867df5c3a5645110fe25967ebd0df61562fcf1ef5d0bac1a4"
+    },
+    "scene-eligibility.csv": {
+      "bytes": 8078,
+      "sha256": "1d10b3e0c817940b3af617ca4d258e2c4b309e8486f8571bc727e4c198f3987a"
+    },
+    "selected-candidate.json": {
+      "bytes": 1858,
+      "sha256": "82dbecabc32fe64c007e0174b51ebc9844f4fa629c51537b093bfd8cdd367720"
+    },
+    "stage2-recomputation.csv": {
+      "bytes": 21803,
+      "sha256": "503d13c3b2466bb730bf1e28d9801bb5c84755aba79e7bf552d0e9dce87c41cd"
+    },
+    "targeted-failure-audit.csv": {
+      "bytes": 3275,
+      "sha256": "235f8c6186949893ab616c77b4cde9a231079aaf9d0ef59d4573af92af3d35ea"
+    },
+    "thin-structure-audit.csv": {
+      "bytes": 1748,
+      "sha256": "c9656079b2f8c6737f49f397a0cedf316637bbfd7124abfc85c93e0a23bff69f"
+    },
+    "visual-review.csv": {
+      "bytes": 73322,
+      "sha256": "f763a371955915ad1eeb2b111322c70e8144dbd6c4e2cf773da7f0645aa5dc92"
+    },
+    "wide-paint-audit.csv": {
+      "bytes": 1609,
+      "sha256": "8be95c83d5ff5bd0a8c850f059b2b32bcb5886b595e36f39a53993780f702334"
+    },
+    "xai-stability-summary.csv": {
+      "bytes": 349,
+      "sha256": "261be062d0233d6c754d468a8caa4dc0eab6b0d26259100372489d32dcdb22c5"
+    }
+  }
+}

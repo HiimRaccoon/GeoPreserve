@@ -1,0 +1,41 @@
+sample_id,condition,group,country,S0_scene,S0_status,S1_scene,S1_status,S2_scene,S2_status,S3_scene,S3_status,S3_elig_A,S3_elig_B,S3_elig_C,S3_elig_D,margin_in,margin_cov,sky_frac,road_frac,indoor_ade_frac,overhead_ade_frac,top_overhead_frac
+A01,A,Tail,Madagascar,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05049,0.0385,0.1694,0.16905,0.0,0.0,0.0
+A02,A,Medium,Kyrgyzstan,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05156,0.02945,0.38928,0.12241,0.0,0.0,0.0
+A03,A,Tail,Greenland,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.03918,0.03478,0.31972,0.0,0.0,0.0,0.0
+A04,A,Medium,Sri Lanka,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05359,0.04042,0.26803,0.0,0.0,0.0,0.0
+A05,A,Tail,Luxembourg,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05267,0.049,0.48719,0.09891,0.0,0.0,0.0
+A06,A,Medium,North Macedonia,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05153,0.03639,0.22828,0.0534,0.0,0.0,0.0
+A07,A,Tail,Jersey,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05015,0.03124,0.26351,0.11394,0.0,0.12676,0.0
+A08,A,Medium,Costa Rica,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05419,0.02718,0.12129,0.29161,0.0,0.0,0.0
+A09,A,Tail,San Marino,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05111,0.02387,0.12336,0.17313,0.0,0.0,0.0
+A10,A,Medium,Mongolia,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.03937,0.04688,0.44153,0.0,0.0,0.0,0.0
+B01,B,Tail,Faroe Islands,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05434,0.03721,0.27308,0.07339,0.0,0.0,0.0
+B02,B,Medium,Palestine,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.04146,0.03332,0.10116,0.28041,0.0,0.0042,0.00455
+B03,B,Tail,China,original_routing,eligible,indoor,ineligible,indoor,ineligible,indoor,ineligible,ineligible,ineligible,ineligible,ineligible,-0.04962,0.02252,0.08413,0.0,0.46241,0.10854,0.26091
+B04,B,Medium,Hong Kong,original_routing,eligible,underpass,ineligible,partially_covered_outdoor,caution,partially_covered_outdoor,caution,eligible,caution,eligible,eligible,0.05852,-0.00044,0.17464,0.20074,0.0,0.10732,0.24296
+B05,B,Tail,American Samoa,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.04401,0.01931,0.10057,0.28031,0.0,0.0,0.0
+B06,B,Medium,Reunion,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.04703,0.02237,0.1107,0.08285,0.0,0.00222,0.0
+B07,B,Tail,Andorra,original_routing,ineligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.04048,0.02812,0.0312,0.1598,0.0,0.00088,0.0
+B08,B,Medium,Slovenia,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05489,0.03735,0.00029,0.12076,0.0,0.0,0.0
+B09,B,Tail,Aland,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05896,0.02142,0.28392,0.2343,0.0,0.0,0.0
+B10,B,Medium,Estonia,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05188,0.03969,0.03765,0.26535,0.0,0.0,0.0
+C01,C,Tail,Curacao,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.04505,0.03145,0.44397,0.13901,0.0,0.0,0.0
+C02,C,Medium,Serbia,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05005,0.04129,0.20901,0.14693,0.0,0.0,0.0
+C03,C,Tail,Lebanon,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.04442,0.03515,0.0571,0.34532,0.0,0.0,0.0
+C04,C,Medium,Albania,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.0434,0.03855,0.19802,0.05175,0.0,0.0,0.0
+C05,C,Tail,Northern Mariana Islands,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.06235,0.02762,0.272,0.30742,0.0,0.0,0.0
+C06,C,Medium,Puerto Rico,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.04313,0.01608,0.00554,0.10381,0.0,0.0,0.0
+C07,C,Tail,Dominican Republic,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05373,0.03573,0.30901,0.11674,0.00188,0.0,0.0
+C08,C,Medium,Egypt,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.03282,0.05006,0.4271,0.0,0.00045,0.0,0.0
+C09,C,Tail,Isle of Man,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05077,0.03281,0.34889,0.18983,0.0,0.0,0.0
+C10,C,Medium,Laos,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.04173,0.03221,0.09592,0.21382,0.0,0.0,0.0
+D01,D,Tail,Macao,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.04195,0.03379,0.155,0.01585,0.0,0.0,0.0
+D02,D,Medium,United Arab Emirates,original_routing,eligible,underpass,eligible,underpass,eligible,underpass,eligible,eligible,ineligible,eligible,eligible,0.01725,0.01212,0.01404,0.3254,0.34259,0.34259,0.81024
+D03,D,Tail,Bhutan,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.04608,0.03345,0.07825,0.15568,0.0,0.0,0.0
+D04,D,Medium,Montenegro,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05145,0.04103,0.13578,0.13897,0.0,0.0,0.0
+D05,D,Tail,Vietnam,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.05333,0.03622,0.12881,0.26908,0.0,0.0,0.0
+D06,D,Medium,Guatemala,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.04252,0.02834,0.11276,0.11496,0.0,0.0,0.0
+D07,D,Tail,Pakistan,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.043,0.05718,0.46201,0.0,0.0,0.0,0.0
+D08,D,Medium,Uruguay,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.04193,0.03785,0.22817,0.31123,0.0,0.0,0.0
+D09,D,Tail,Guam,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.04028,0.02519,0.23085,0.11897,0.0,0.0,0.0
+D10,D,Medium,Ecuador,original_routing,eligible,open_outdoor,eligible,open_outdoor,eligible,open_outdoor,eligible,eligible,eligible,eligible,eligible,0.06268,0.03051,0.21234,0.16477,0.0,0.0,0.0

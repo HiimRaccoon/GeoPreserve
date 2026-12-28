@@ -1,0 +1,7 @@
+sample_id,orig_region_id,new_region_id,semantic_label,iou,orig_area_px,new_area_px,u_I0_orig_ctrl,u_I1_frozen_I0_ctrl,u_I1_new_ctrl,delta_total,delta_geometry_only,delta_control_realization_only,perm_I0,perm_I1_frozen_ctrl,perm_I1_new_ctrl,dominant_driver
+B09,r0008,r0008,road,0.94016,192076,202395,0.0,0.0,0.0,0.0,0.0,0.0,inpaint,inpaint,inpaint,geometry
+B09,d_s4_road_000,d_s4_road_000,road,0.79858,7656,9587,0.0,0.0,0.0,0.0,0.0,0.0,inpaint,inpaint,inpaint,geometry
+C05,r0007,r0007,road,0.5674,142105,250411,0.0,0.76646,1.10247,1.10247,0.76646,0.33601,inpaint,light_only,keep,geometry
+C05,d_s4_road_000,d_s4_road_000,road,0.93535,36346,38858,0.0,0.0,0.0,0.0,0.0,0.0,inpaint,inpaint,inpaint,geometry
+D06,r0001,r0001,road,0.88294,92781,95208,1.95105,1.06754,0.70103,-1.25002,-0.88351,-0.36651,keep,keep,light_only,geometry
+D06,r0006,r0006,sidewalk,0.99948,28712,28721,0.0,0.0,0.0,0.0,0.0,0.0,light_only,light_only,light_only,geometry

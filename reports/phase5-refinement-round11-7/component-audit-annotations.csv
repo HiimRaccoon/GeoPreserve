@@ -1,0 +1,121 @@
+blind_comp_id,comp_label,comp_note
+N001,NAV_UI_OVERLAY,Street View white navigation chevron left arm
+N002,FALSE_ASPHALT_CONCRETE_TEXTURE,light textured patch on worn asphalt/road surface
+N003,NAV_UI_OVERLAY,GeoGuessr bottom-right minimap UI box border frame
+N004,NAV_UI_OVERLAY,GeoGuessr bottom-right minimap UI box border frame
+N005,NAV_UI_OVERLAY,GeoGuessr bottom-right minimap UI box border frame
+N006,TRUE_OVERHEAD_CABLE_THIN,thin diagonal crane boom against harbor sky
+N007,FALSE_SHADOW_SUNLIGHT,sunlit asphalt strip between shadows of parked cars
+N008,TRUE_OVERHEAD_CABLE_THIN,overhead utility cable near top of pole against sky
+N009,FALSE_ASPHALT_CONCRETE_TEXTURE,tiny 3px speck on dark asphalt near cyan nav chevron
+N010,FALSE_ASPHALT_CONCRETE_TEXTURE,motion-blurred light streak on road shoulder surface
+N011,NAV_UI_OVERLAY,GeoGuessr bottom-right minimap UI box border frame
+N012,TRUE_ROAD_MARKING,white painted road line adjacent to circular UI masks
+N013,FALSE_SHADOW_SUNLIGHT,bright light glare/reflection on glossy indoor tiled floor
+N014,NAV_UI_OVERLAY,Street View semi-transparent X navigation cursor overlay
+N015,FALSE_ASPHALT_CONCRETE_TEXTURE,mottled light patch on blurred grey asphalt road
+N016,FALSE_BUILDING_OR_VEG_EDGE,sunlit concrete building roof/facade edge against sky
+N017,FALSE_BUILDING_OR_VEG_EDGE,vertical sunlit concrete building corner edge against sky
+N018,TRUE_WIDE_OR_COLORED_PAINT,teal/green colored bike lane paint on asphalt
+N019,TRUE_ROAD_MARKING,motion-blurred light painted road line next to grey UI mask
+N020,NAV_UI_OVERLAY,Street View white navigation chevron over grass/dirt
+N021,FALSE_BUILDING_OR_VEG_EDGE,sunlit white building facade and balcony wall edge
+N022,FALSE_ASPHALT_CONCRETE_TEXTURE,small light speck on dark blurred asphalt below crosswalk
+N023,NAV_UI_OVERLAY,Street View cyan navigation chevron on asphalt
+N024,TRUE_ROAD_MARKING,long crisp white painted road line
+N025,FALSE_ASPHALT_CONCRETE_TEXTURE,small sunlit concrete curb edge beside tree shadow
+N026,TRUE_ROAD_MARKING,white dashed lane marking between vehicles on city street
+N027,FALSE_GRAVEL_COBBLESTONE,light dusty strip on cobblestone/paver parking edge
+N028,TRUE_OVERHEAD_CABLE_THIN,thin vertical rod/pole extension against blue sky
+N029,FALSE_SHADOW_SUNLIGHT,dappled sunlight patch between tree shadows on asphalt
+N030,TRUE_FADED_MARKING,faded horizontal white stop/road line on asphalt
+N031,TRUE_ROAD_MARKING,crisp white painted road line adjacent to circular UI mask
+N032,FALSE_ASPHALT_CONCRETE_TEXTURE,light concrete/dusty gutter strip at base of stone wall
+N033,TRUE_OVERHEAD_CABLE_THIN,thin vertical pole/rod against bright overcast sky
+N034,NAV_UI_OVERLAY,Street View white navigation chevron on asphalt
+N035,FALSE_ASPHALT_CONCRETE_TEXTURE,small light blur streak on motion-blurred road surface
+N036,FALSE_GRAVEL_COBBLESTONE,tiny 6px speck on cobblestone inside nav chevron angle
+N037,FALSE_SHADOW_SUNLIGHT,dappled sunlight patches on tree-shadowed asphalt
+N038,FALSE_SHADOW_SUNLIGHT,small sunlit spot on shadowed concrete sidewalk
+N039,FALSE_ASPHALT_CONCRETE_TEXTURE,tiny 5px speck on concrete pavement near nav chevron
+N040,FALSE_SHADOW_SUNLIGHT,dappled sunlight patch on tree-shadowed asphalt
+N041,FALSE_ASPHALT_CONCRETE_TEXTURE,flush concrete roadside gutter/curb slab strip
+N042,FALSE_SHADOW_SUNLIGHT,bright reflection/glare on glossy blue-grey indoor floor
+N043,FALSE_SHADOW_SUNLIGHT,large bright sunlit road surface next to truck shadow
+N044,FALSE_ASPHALT_CONCRETE_TEXTURE,small light smudge on asphalt below yellow road line
+N045,TRUE_ROAD_MARKING,long horizontal white road edge marking across street
+N046,NAV_UI_OVERLAY,Street View white navigation chevron over grass/dirt
+N047,TRUE_ROAD_MARKING,long crisp white painted road line along rural curve
+N048,NAV_UI_OVERLAY,Street View white navigation chevron on grey asphalt
+N049,NAV_UI_OVERLAY,Street View white navigation chevron over dirt/gravel
+N050,FALSE_SHADOW_SUNLIGHT,sunlit road/concrete patch along shadow boundary
+N051,FALSE_ASPHALT_CONCRETE_TEXTURE,tiny 24px light speck on plain asphalt/concrete
+N052,TRUE_ROAD_MARKING,white painted road marking stripe next to car wheel
+N053,NAV_UI_OVERLAY,GeoGuessr bottom-right minimap UI box border frame
+N054,FALSE_SHADOW_SUNLIGHT,bright blown-out sunlit road at tree shadow boundary
+N055,NAV_UI_OVERLAY,top-edge UI overlay box border frame over foliage
+N056,FALSE_ASPHALT_CONCRETE_TEXTURE,small pale asphalt/shoulder edge texture near grass
+N057,NAV_UI_OVERLAY,Street View white navigation chevron on asphalt
+N058,FALSE_ASPHALT_CONCRETE_TEXTURE,faint light road shoulder/asphalt edge texture
+N059,FALSE_SHADOW_SUNLIGHT,large bright sunlit half of narrow street beside shadow
+N060,FALSE_SHADOW_SUNLIGHT,small sunlit spot between dark linear pole shadows
+N061,TRUE_ROAD_MARKING,white painted diagonal road stripe between UI masks
+N062,TRUE_WIDE_OR_COLORED_PAINT,teal/green colored bike lane paint next to UI masks
+N063,FALSE_SHADOW_SUNLIGHT,dappled sunlight patch at tree shadow boundary on road
+N064,FALSE_SHADOW_SUNLIGHT,bright sunlit patch on motion-blurred shadowed road
+N065,FALSE_ASPHALT_CONCRETE_TEXTURE,pale concrete/dusty roadside patch near grass and wall
+N066,FALSE_SHADOW_SUNLIGHT,bright sunlit horizontal strip across shadowed driveway
+N067,FALSE_ASPHALT_CONCRETE_TEXTURE,tiny 1px speck on pavement just above nav chevron
+N068,TRUE_ROAD_MARKING,yellow double and hatched painted road markings
+N069,FALSE_ASPHALT_CONCRETE_TEXTURE,light textured patch on dusty road surface near wheel
+N070,NAV_UI_OVERLAY,GeoGuessr bottom-right minimap UI box border frame
+N071,NAV_UI_OVERLAY,Street View white navigation chevron on grey asphalt
+N072,TRUE_OVERHEAD_CABLE_THIN,overhead utility power lines against overcast sky
+N073,FALSE_GRAVEL_COBBLESTONE,tiny 24px speck at roadside gravel/asphalt boundary
+N074,FALSE_ASPHALT_CONCRETE_TEXTURE,weathered concrete/asphalt texture along grassy gutter
+N075,TRUE_WIDE_OR_COLORED_PAINT,wide white painted zebra crosswalk block on asphalt
+N076,NAV_UI_OVERLAY,Street View white navigation chevron on asphalt/gravel
+N077,MIXED_OR_AMBIGUOUS,mixed white lane dash tip and surrounding dark asphalt/shadow
+N078,TRUE_FADED_MARKING,faded diagonal yellow painted road line on asphalt
+N079,FALSE_ASPHALT_CONCRETE_TEXTURE,tiny 19px speck on smooth tan-grey road surface
+N080,NAV_UI_OVERLAY,Street View white navigation chevron over rocky cliff
+N081,FALSE_SHADOW_SUNLIGHT,bright light reflection/glare streak on glossy indoor floor
+N082,NAV_UI_OVERLAY,Street View white navigation chevron on grey asphalt
+N083,FALSE_ASPHALT_CONCRETE_TEXTURE,tiny 1px speck on grey asphalt near cyan nav chevron
+N084,FALSE_BUILDING_OR_VEG_EDGE,building roofline/eave edge against cloudy sky
+N085,FALSE_ASPHALT_CONCRETE_TEXTURE,light sandy concrete/asphalt surface boundary
+N086,NAV_UI_OVERLAY,top-edge UI overlay box border frame over building
+N087,NAV_UI_OVERLAY,GeoGuessr bottom-right minimap UI box border frame
+N088,FALSE_SHADOW_SUNLIGHT,sunlit concrete road edge along dark diagonal shadow
+N089,FALSE_SHADOW_SUNLIGHT,thin dark linear pole/wire shadow across asphalt
+N090,FALSE_SHADOW_SUNLIGHT,sunlight/slatted shadow boundary on dark asphalt
+N091,FALSE_ASPHALT_CONCRETE_TEXTURE,unpainted concrete roadside curb stone along grass
+N092,TRUE_ROAD_MARKING,yellow painted double/hatched road line on asphalt
+N093,FALSE_SHADOW_SUNLIGHT,sunlit concrete edge along dark shadow next to UI mask
+N094,TRUE_OVERHEAD_CABLE_THIN,thin streetlamp head and arm against clear blue sky
+N095,TRUE_OVERHEAD_CABLE_THIN,overhead utility wire stretching across cloudy sky
+N096,TRUE_ROAD_MARKING,white painted diagonal road marking on dark asphalt
+N097,NAV_UI_OVERLAY,Street View white navigation chevron on dark asphalt
+N098,TRUE_OVERHEAD_CABLE_THIN,thin horizontal streetlamp arm against bright white sky
+N099,FALSE_ASPHALT_CONCRETE_TEXTURE,weathered concrete roadside drainage apron beside grass
+N100,TRUE_PHYSICAL_ARROW_OR_SYMBOL,painted circular road symbol/text marking behind car
+N101,NAV_UI_OVERLAY,GeoGuessr bottom-right minimap UI box border frame
+N102,NAV_UI_OVERLAY,Street View white navigation chevron over rocky cliff
+N103,TRUE_ROAD_MARKING,yellow painted double road line above nav chevron
+N104,FALSE_ASPHALT_CONCRETE_TEXTURE,small pale circular patch on rough grey asphalt
+N105,NAV_UI_OVERLAY,Street View white navigation chevron on stone pavement
+N106,FALSE_SHADOW_SUNLIGHT,bright blown-out sunlight patch on tree-shadowed road
+N107,FALSE_ASPHALT_CONCRETE_TEXTURE,tiny 19px light smudge on blurred asphalt above line
+N108,NAV_UI_OVERLAY,GeoGuessr bottom-right minimap UI box border frame
+N109,NAV_UI_OVERLAY,tip of Street View white navigation chevron arm
+N110,FALSE_SHADOW_SUNLIGHT,sunlit road surface along diagonal shadow boundary
+N111,NAV_UI_OVERLAY,Street View X navigation cursor hover box overlay
+N112,NAV_UI_OVERLAY,GeoGuessr bottom-right minimap UI box border frame
+N113,NAV_UI_OVERLAY,Street View white navigation chevron on dark asphalt
+N114,MIXED_OR_AMBIGUOUS,tiny 3px speck on red car touching nav chevron drop shadow
+N115,FALSE_SHADOW_SUNLIGHT,large light reflection/glare region on glossy indoor floor
+N116,FALSE_SHADOW_SUNLIGHT,bright sunlit street strip along building shadow edge
+N117,FALSE_BUILDING_OR_VEG_EDGE,grassy vegetation verge edge along unpaved shoulder
+N118,FALSE_BUILDING_OR_VEG_EDGE,distant horizon tree line vegetation strip against sky
+N119,NAV_UI_OVERLAY,UI button/footer border above Terms of Use bar
+N120,NAV_UI_OVERLAY,Street View white navigation chevron on cobblestone

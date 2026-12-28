@@ -1,0 +1,801 @@
+sample_id,point_index,fine_label,confidence,ambiguous_flag,reason
+A01,1,GRAVEL,high,False,Unpaved dirt/gravel road surface in shaded left foreground
+A01,2,SUNLIGHT,high,False,Bright sunlit patch on unpaved dirt/gravel road near right side
+A01,3,SUNLIGHT,medium,False,Sunlit streak on unpaved dirt/gravel road between tree shadows
+A01,4,SUNLIGHT,high,False,Bright sunlit patch on unpaved dirt/gravel road near vehicle rack
+A01,5,SUNLIGHT,high,False,Bright sunlit patch on unpaved dirt/gravel road
+A01,6,GRAVEL,high,False,Shaded unpaved dirt/gravel road surface in left-center foreground
+A01,7,GRAVEL,high,False,Unpaved dirt/gravel road surface just below white GSV navigation chevron
+A01,8,SUNLIGHT,medium,False,Sunlit streak on unpaved dirt/gravel road between shadow bands
+A01,9,GRAVEL,high,False,Unpaved dirt/gravel road surface adjacent to left GSV navigation chevron
+A01,10,VEGETATION_OR_TERRAIN,high,False,Dry woodland brush and tree branches along roadside
+A01,11,OTHER_PROTECTED,high,False,Bright white specular highlight on street-view vehicle roof rack at bottom right
+A01,12,SKY_OR_CLOUD,high,False,Plain pale blue sky at top
+A01,13,SKY_OR_CLOUD,high,False,Plain pale blue sky above treeline
+A01,14,SUNLIGHT,high,False,Bright sunlit patch on unpaved dirt/gravel road next to right border
+A01,15,SUNLIGHT,high,False,Bright sunlit patch on unpaved dirt/gravel road
+A01,16,SUNLIGHT,high,False,Bright sunlit patch on unpaved gravel road just above vehicle roof rack
+A01,17,GRAVEL,high,False,Unpaved dirt/gravel road surface in bottom foreground
+A01,18,NAV_UI_ARROW_OR_CHEVRON,medium,False,Dark neutral gray upper edge/drop-shadow directly touching white GSV navigation chevron
+A01,19,NAV_UI_ARROW_OR_CHEVRON,medium,False,Dark drop-shadow directly beneath vertex of white GSV navigation chevron
+A01,20,OTHER_PROTECTED,high,False,Dark shadowed part of street-view vehicle roof rack assembly at bottom right
+A01,21,GRAVEL,high,False,Shaded unpaved dirt/gravel road surface between sunlit patches
+A01,22,VEGETATION_OR_TERRAIN,high,False,Dry roadside brush and woodland edge vegetation
+A02,1,GRAVEL,high,False,Unpaved brown dirt/gravel shoulder on right side of asphalt road
+A02,2,GRAVEL,high,False,Unpaved dirt/gravel shoulder at left edge of asphalt road
+A02,3,GRAVEL,medium,False,Dusty brown dirt/gravel shoulder at right edge of asphalt road
+A02,4,TREE_SHADOW,high,False,Dark diagonal pole shadow cast across asphalt road
+A02,5,GRAVEL,high,False,Unpaved dirt/gravel roadside ground at far right edge
+A02,6,ASPHALT,high,False,Plain gray asphalt road surface in bottom foreground
+A02,7,VEGETATION_OR_TERRAIN,high,False,Autumn tree foliage on right roadside
+A02,8,SKY_OR_CLOUD,high,False,Plain pale blue sky above rusty bus shelter
+A02,9,GRAVEL,high,False,Unpaved dirt/gravel shoulder along left edge of asphalt road
+A02,10,GRAVEL,high,False,Unpaved brown dirt/gravel shoulder on right side of road
+A02,11,ASPHALT,medium,False,Dark shaded asphalt road edge directly beneath red-and-white roadside barrier
+A02,12,GRAVEL,high,False,Unpaved dirt/gravel shoulder along left edge of asphalt road
+A02,13,VEGETATION_OR_TERRAIN,high,False,Distant roadside trees and foliage along horizon behind oncoming vehicles
+A02,14,VEGETATION_OR_TERRAIN,high,False,Distant roadside trees and foliage along horizon behind oncoming vehicles
+A03,1,VEGETATION_OR_TERRAIN,high,False,Shadowed rocky mountain terrain underneath large metal pipeline
+A03,2,VEGETATION_OR_TERRAIN,high,False,Alpine grass and rocky terrain at bottom right
+A03,3,SKY_OR_CLOUD,high,False,Plain clear blue sky above left mountain ridge
+A03,4,VEGETATION_OR_TERRAIN,high,False,Sunlit pale tan alpine mountain rock face on left
+A03,5,NAV_UI_ARROW_OR_CHEVRON,medium,False,Dark drop-shadow and lower vertex edge of white GSV navigation chevron
+A03,6,NAV_UI_ARROW_OR_CHEVRON,high,False,Right arm of white Google Street View navigation chevron
+A03,7,VEGETATION_OR_TERRAIN,high,False,Shadowed rocky mountain terrain directly underneath metal pipeline
+A04,1,GRAVEL,high,False,Pale sandy dirt/gravel roadside shoulder along curving rural road
+A04,2,GRAVEL,high,False,Pale sandy dirt/gravel shoulder at edge of curving road
+A04,3,GRAVEL,high,False,Pale sandy dirt/gravel shoulder along edge of road
+A04,4,ASPHALT,high,False,Worn dusty gray asphalt road surface in bottom foreground
+A04,5,ASPHALT,high,False,Dusty gray asphalt road surface at far bottom left
+A04,6,GRAVEL,high,False,Sandy dirt/gravel shoulder along upper-left edge of road
+A04,7,VEGETATION_OR_TERRAIN,high,False,Dark shadowed dirt and rock cut embankment on far right
+A04,8,VEGETATION_OR_TERRAIN,high,False,Shadowed dirt and sparse grass at base of embankment at bottom right
+A04,9,VEGETATION_OR_TERRAIN,high,False,Dry grass and exposed earth on roadside embankment
+A04,10,VEGETATION_OR_TERRAIN,high,False,Dark shadowed earthen embankment slope on right
+A04,11,GRAVEL,high,False,Pale sandy dirt/gravel roadside shoulder along edge of road
+A04,12,GRAVEL,high,False,Pale sandy dirt/gravel roadside shoulder along edge of road
+A04,13,GRAVEL,high,False,Pale sandy dirt/gravel shoulder along curving road edge
+A04,14,GRAVEL,high,False,Pale sandy dirt/gravel shoulder along curving road edge
+A04,15,NAV_UI_ARROW_OR_CHEVRON,high,False,Bright white vertex of left Google Street View navigation chevron
+A04,16,VEGETATION_OR_TERRAIN,high,False,Roadside grass and soil inside open notch of left GSV navigation chevron
+A04,17,VEGETATION_OR_TERRAIN,high,False,Shadowed soil and sparse vegetation at bottom right below minimap
+A05,1,ASPHALT,high,False,Left edge of narrow unmarked rural asphalt road near distant crest
+A05,2,VEGETATION_OR_TERRAIN,medium,False,Grassy roadside verge right at distant crest of narrow road
+A05,3,ASPHALT,high,False,Right edge of unmarked narrow asphalt road adjacent to grass verge
+A05,4,ASPHALT,high,False,Left edge of unmarked narrow asphalt road adjacent to grass verge
+A05,5,ASPHALT,high,False,Plain gray asphalt road surface immediately adjacent to upper GSV navigation chevron
+A05,6,ASPHALT,medium,False,Right border of unmarked asphalt road touching grassy verge
+A05,7,ASPHALT,medium,False,Left border of unmarked asphalt road meeting soil/grass verge
+A05,8,ASPHALT,high,False,Plain gray asphalt road surface in center of lane
+A05,9,ASPHALT,high,False,Plain gray asphalt road surface in bottom foreground
+A05,10,VEGETATION_OR_TERRAIN,high,False,Plowed brown agricultural soil field at bottom right
+A05,11,VEGETATION_OR_TERRAIN,high,False,Plowed brown agricultural soil field on right
+A05,12,VEGETATION_OR_TERRAIN,high,False,Plowed brown agricultural soil field at bottom right
+A05,13,VEGETATION_OR_TERRAIN,high,False,Grassy field and meadow at bottom left foreground
+A05,14,ASPHALT,medium,False,Left border of unmarked asphalt road meeting grass verge
+A05,15,ASPHALT,medium,False,Right border of unmarked asphalt road meeting grass verge
+A05,16,NAV_UI_ARROW_OR_CHEVRON,high,False,White tip of right arm of upper Google Street View navigation chevron
+A05,17,ASPHALT,high,False,Plain gray asphalt road surface inside open arch of upper GSV navigation chevron
+A05,18,VEGETATION_OR_TERRAIN,high,False,Distant green treeline/hedgerow along horizon on right
+A05,19,VEGETATION_OR_TERRAIN,high,False,Plowed brown agricultural soil field at far right edge
+A05,20,ASPHALT,high,False,Right edge of unmarked asphalt road adjacent to grass verge
+A05,21,ASPHALT,high,False,Left edge of narrow unmarked rural asphalt road near distant crest
+A06,1,CONCRETE_OR_CURB,high,False,Unpainted light-gray concrete roadside curb along left edge of asphalt road
+A06,2,CONCRETE_OR_CURB,medium,False,Shaded edge/face of unpainted concrete curb at road bend
+A06,3,CONCRETE_OR_CURB,high,False,Unpainted light-gray concrete curb along left edge of road in foreground
+A06,4,ASPHALT,high,False,Dark gray asphalt road surface approaching bend
+A06,5,ASPHALT,high,False,Plain gray asphalt road surface on right half of lane
+A06,6,ASPHALT,high,False,Plain gray asphalt road surface in center-right of road
+A06,7,ASPHALT,high,False,Plain gray asphalt road surface near right gravel shoulder
+A06,8,ASPHALT,high,False,Plain gray asphalt road surface in lower middle of lane
+A06,9,ASPHALT,high,False,Plain gray asphalt road surface near left foreground
+A06,10,VEGETATION_OR_TERRAIN,high,False,Dark green tree foliage at far bottom right edge
+A06,11,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Black overhead power cable crossing overcast sky
+A06,12,SKY_OR_CLOUD,medium,False,Bright overcast sky gap visible through overhanging tree leaves
+A06,13,VEGETATION_OR_TERRAIN,high,False,Dark green tree foliage in upper right canopy
+A06,14,CONCRETE_OR_CURB,medium,False,Dirt-stained inner edge/lip of unpainted concrete curb along left side of road
+A06,15,CONCRETE_OR_CURB,medium,False,Dirt-stained inner edge/lip of unpainted concrete curb along left side of road
+A06,16,ASPHALT,high,False,Dark gray asphalt road surface near right gravel shoulder
+A06,17,CONCRETE_OR_CURB,medium,False,Unpainted concrete curb/low retaining wall at road bend
+A06,18,VEGETATION_OR_TERRAIN,high,False,Silhouetted dark tree foliage at top of canopy against sky
+A06,19,VEGETATION_OR_TERRAIN,high,False,Dark green tree foliage at far right edge
+A06,20,VEGETATION_OR_TERRAIN,high,False,Shaded roadside foliage and ground at bottom right
+A06,21,SKY_OR_CLOUD,high,False,Overcast pale gray sky gap between tree branches
+A07,1,ASPHALT,high,False,Plain gray asphalt road surface just right of yellow roadside edge line
+A07,2,ASPHALT,medium,False,Gray asphalt road surface immediately adjacent to right edge of yellow line
+A07,3,TRUE_YELLOW_MARKING,high,False,Yellow painted roadside edge line along left side of harbor road
+A07,4,ASPHALT,high,False,Plain gray asphalt road surface ahead of red car
+A07,5,ASPHALT,high,False,Plain gray asphalt road surface in middle-right foreground
+A07,6,ASPHALT,high,False,Sunlit gray asphalt road surface at bottom right
+A07,7,TREE_SHADOW,high,False,Shadow cast by white picket enclosure onto gray asphalt road edge
+A07,8,ASPHALT,high,False,Plain gray asphalt road surface in lower right foreground
+A07,9,ASPHALT,high,False,Plain gray asphalt road surface in bottom center foreground
+A07,10,TRUE_OVERHEAD_CABLE_OR_THIN,medium,False,Thin diagonal boat mast/spar or harbor flagpole silhouetted against blue sky
+A07,11,OTHER_PROTECTED,high,False,Dark rear trim/body of red hatchback car just below GSV navigation chevron
+A07,12,BUILDING_EDGE_OR_WALL,high,False,Stone retaining wall/step outside coastal cottage at bottom left
+A07,13,BUILDING_EDGE_OR_WALL,high,False,Edge of blue-gray wooden window shutter on stone cottage facade
+A07,14,ASPHALT,high,False,Plain gray asphalt road surface just right of yellow roadside edge line
+A07,15,TRUE_YELLOW_MARKING,medium,False,Right edge of yellow painted roadside edge line along left curb
+A07,16,ASPHALT,high,False,Sunlit gray asphalt road surface in front of white picket enclosure
+A07,17,ASPHALT,high,False,Plain gray asphalt road surface in front of white picket enclosure
+A07,18,NAV_UI_ARROW_OR_CHEVRON,high,False,Bright white/cyan Google Street View navigation chevron overlapping red car
+A07,19,OTHER_PROTECTED,high,False,Red hatchback car rear tailgate directly below GSV navigation chevron
+A07,20,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Thin dark diagonal boat mast/spar or harbor flagpole against blue sky
+A07,21,ASPHALT,high,False,Shaded gray asphalt road surface near parked motorcycles
+A07,22,TRUE_YELLOW_MARKING,medium,False,Right edge of yellow painted roadside edge line along left curb
+A08,1,TRUE_WHITE_MARKING,high,False,White painted bike-lane border line in tree shadow
+A08,2,ASPHALT,high,False,Dark gray asphalt road surface between zebra crosswalk bars
+A08,3,TRUE_LOW_SAT_COLORED_PAINT,high,False,Faded low-saturation teal/green painted bike lane surface on right
+A08,4,ASPHALT,high,False,Dark gray asphalt road gap just above bottom white zebra crosswalk bar
+A08,5,TRUE_WIDE_PAINT,high,False,Interior of wide foreground white zebra crosswalk bar in shadow
+A08,6,ASPHALT,high,False,Dark gray asphalt road gap between zebra crosswalk bars
+A08,7,TRUE_CURB_PAINT,high,False,Yellow painted roadside curb face
+A08,8,ASPHALT,high,False,Plain gray asphalt road surface to left of zebra crosswalk
+A08,9,TREE_SHADOW,high,False,Dark tree shadow cast across asphalt road in bottom-left foreground
+A08,10,VEGETATION_OR_TERRAIN,high,False,Shaded green grass and park foliage across street
+A08,11,BUILDING_EDGE_OR_WALL,high,False,Campus building facade and wall in far right background
+A08,12,ASPHALT,high,False,Dark shadowed asphalt gap between middle and bottom zebra crosswalk bars
+A08,13,ASPHALT,high,False,Dark gray asphalt gap between middle and bottom zebra crosswalk bars
+A08,14,TRUE_WIDE_PAINT,high,False,Interior of wide foreground white zebra crosswalk bar in shadow
+A08,15,TRUE_LOW_SAT_COLORED_PAINT,high,False,Faded low-saturation green/teal painted bike lane surface
+A08,16,ASPHALT,high,False,Dark shadowed asphalt gap directly below middle zebra crosswalk bar
+A08,17,TRUE_WIDE_PAINT,medium,False,Wide foreground white zebra crosswalk bar partially smudged by nadir blur
+A08,18,TRUE_WIDE_PAINT,high,False,Interior of wide middle white zebra crosswalk bar
+A08,19,TRUE_WIDE_PAINT,medium,False,Wide foreground white zebra crosswalk bar partially smudged by nadir blur
+A08,20,TRUE_WIDE_PAINT,high,False,Interior of wide foreground white zebra crosswalk bar in shadow
+A08,21,TRUE_WHITE_MARKING,high,False,White painted horizontal border line along bottom edge of green bike lane
+A08,22,ASPHALT,high,False,Gray asphalt gap between top and middle zebra crosswalk bars
+A08,23,TRUE_WIDE_PAINT,medium,False,Upper edge of wide middle white zebra crosswalk bar
+A09,1,NAV_UI_CROSSHAIR_X_OR_OVAL,medium,False,Left arm of translucent GSV navigation X cursor overlapping worn white painted centerline
+A09,2,TRUE_WHITE_MARKING,high,False,Bright white painted left roadside edge line
+A09,3,ASPHALT,high,False,Plain gray asphalt road surface just right of white left edge line
+A09,4,ASPHALT,high,False,Narrow gray asphalt gutter strip between white right edge line and sidewalk curb
+A09,5,CONCRETE_OR_CURB,high,False,Unpainted concrete sidewalk curb edge along right side of road
+A09,6,CONCRETE_OR_CURB,medium,False,Dark shadowed base/face of unpainted concrete sidewalk curb at bottom center
+A09,7,ASPHALT,high,False,Plain gray asphalt road surface in right lane
+A09,8,CONCRETE_OR_CURB,high,False,Unpainted concrete sidewalk along left side of road
+A09,9,ASPHALT,high,False,Plain gray asphalt road surface in left lane
+A09,10,VEGETATION_OR_TERRAIN,high,False,Roadside flowerbed groundcover foliage at bottom right
+A09,11,VEGETATION_OR_TERRAIN,high,False,Natural gray rock cliff face with ivy along roadside
+A09,12,VEGETATION_OR_TERRAIN,high,False,Dark evergreen tree branches silhouetted against overcast sky at upper left
+A09,13,VEGETATION_OR_TERRAIN,high,False,Natural gray rock cliff face along right roadside
+A09,14,CONCRETE_OR_CURB,medium,False,Distant unpainted concrete sidewalk/curb along left side of road behind red car
+A09,15,TRUE_WHITE_MARKING,medium,False,Distant white painted right roadside edge line along curving street
+A09,16,OTHER_PROTECTED,high,False,Streetlight lamp fixture head silhouetted against overcast sky at upper left
+A09,17,VEGETATION_OR_TERRAIN,high,False,Roadside flowerbed foliage at bottom right below minimap
+A09,18,VEGETATION_OR_TERRAIN,high,False,Roadside flowerbed with flowers and groundcover foliage
+A09,19,ASPHALT,high,False,Plain gray asphalt road surface just left of worn white centerline
+A10,1,GRAVEL,high,False,Unpaved brown dirt/gravel track surface in bottom foreground
+A10,2,SKY_OR_CLOUD,high,False,Overcast clouds and pale blue sky at upper left
+B01,1,CONCRETE_OR_CURB,med,False,Concrete curb/gutter edge bordering asphalt driveway
+B01,2,CONCRETE_OR_CURB,high,False,Sunlit light-grey concrete curb strip along driveway edge
+B01,3,CONCRETE_OR_CURB,med,False,Concrete sidewalk/curb surface beside utility box
+B01,4,BUILDING_EDGE_OR_WALL,med,False,Base of stone retaining wall meeting shaded road edge
+B01,5,ASPHALT,high,False,Sunlit grey asphalt road surface
+B01,6,ASPHALT,high,False,Grey asphalt pavement near grass verge
+B01,7,CONCRETE_OR_CURB,med,False,Paved concrete sidewalk/curb between masked UI icons near lamppost
+B01,8,ASPHALT,high,False,Asphalt driveway surface
+B01,9,ASPHALT,high,False,Grey asphalt road surface in foreground
+B01,10,VEGETATION_OR_TERRAIN,high,False,Green grass lawn above masked minimap
+B01,11,VEGETATION_OR_TERRAIN,high,False,Green grass lawn above masked minimap
+B01,12,SKY_OR_CLOUD,high,False,Cloud in blue sky
+B01,13,VEGETATION_OR_TERRAIN,high,False,Green grass lawn
+B01,14,CONCRETE_OR_CURB,med,False,Concrete sidewalk/curb edge in front of utility box
+B01,15,ASPHALT,med,False,Asphalt pavement directly below sidewalk curb edge
+B01,16,BUILDING_EDGE_OR_WALL,high,False,Lower stone retaining wall near road edge
+B01,17,CONCRETE_OR_CURB,med,False,Concrete curb/gutter edge bordering asphalt driveway
+B01,18,SKY_OR_CLOUD,high,False,Overcast sky/cloud beside pine branches
+B01,19,VEGETATION_OR_TERRAIN,high,False,Green grass lawn above masked minimap
+B01,20,VEGETATION_OR_TERRAIN,high,False,Green ivy groundcover foliage below masked minimap
+B01,21,VEGETATION_OR_TERRAIN,high,False,Green ivy groundcover foliage left of masked minimap
+B02,1,ASPHALT,high,False,Grey asphalt parking lot surface left of translucent UI X
+B02,2,ASPHALT,high,False,Grey asphalt parking lot surface left of translucent UI X
+B02,3,ASPHALT,high,False,Sunlit cracked asphalt pavement beside parked car
+B02,4,ASPHALT,high,False,Grey asphalt parking lot surface right of nav chevron
+B02,5,ASPHALT,high,False,Cracked grey asphalt surface in foreground
+B02,6,ASPHALT,high,False,Grey asphalt pavement below translucent UI X
+B02,7,ASPHALT,high,False,Asphalt road surface at bottom-right edge beside Terms of Use UI
+B02,8,ASPHALT,high,False,Grey asphalt parking lot surface right of nav chevron
+B02,9,ASPHALT,high,False,Sunlit grey asphalt pavement in front of parked blue car
+B02,10,OTHER_PROTECTED,med,False,Dark poster/signboard mounted on stone retaining wall
+B02,11,OTHER_PROTECTED,med,False,Dark lower border/shadow of wall-mounted signboard
+B02,12,BUILDING_EDGE_OR_WALL,high,False,Bright stone/plaster building wall above storefront awning
+B02,13,OTHER_PROTECTED,high,False,Metallic fender/hood of parked silver car
+B02,14,ASPHALT,high,False,Grey asphalt parking lot surface in foreground
+B02,15,NAV_UI_CROSSHAIR_X_OR_OVAL,high,False,Center of translucent white Street View navigation X overlay
+B02,16,BUILDING_EDGE_OR_WALL,high,False,Light stone/plaster wall corner beside wall posters
+B02,17,ASPHALT,high,False,Grey asphalt parking lot surface
+B02,18,ASPHALT,high,False,Shaded asphalt directly under parked blue car front bumper
+B03,1,OTHER_PROTECTED,high,False,Dark polished indoor museum tile floor near hallway corner
+B03,2,OTHER_PROTECTED,high,False,Dark polished indoor museum floor tile
+B03,3,OTHER_PROTECTED,high,False,Bright ceiling-light reflection on polished indoor museum floor beside nav chevron
+B03,4,BUILDING_EDGE_OR_WALL,high,False,Stone masonry interior wall base ledge beside floor
+B03,5,OTHER_PROTECTED,high,False,Polished indoor museum floor tile directly below white nav chevron
+B03,6,OTHER_PROTECTED,high,False,Polished indoor museum floor tile inside inner corner of white nav chevron
+B03,7,OTHER_PROTECTED,high,False,Dark polished indoor museum floor tile at bottom edge
+B03,8,OTHER_PROTECTED,high,False,Polished indoor museum floor with light reflection left of nav chevron
+B03,9,OTHER_PROTECTED,high,False,Dark polished indoor museum floor tile in front of display case
+B03,10,BUILDING_EDGE_OR_WALL,high,False,Stacked slate/stone interior museum wall below masked minimap
+B03,11,BUILDING_EDGE_OR_WALL,high,False,Blue-lit architectural grid ceiling lattice
+B03,12,BUILDING_EDGE_OR_WALL,high,False,Stacked stone interior museum wall
+B03,13,BUILDING_EDGE_OR_WALL,high,False,Stacked stone interior museum wall near top right
+B03,14,OTHER_PROTECTED,high,False,Dark blue-tinted polished indoor museum floor tile
+B03,15,OTHER_PROTECTED,high,False,Dark blue-tinted polished indoor museum floor tile
+B03,16,BUILDING_EDGE_OR_WALL,high,False,Dark recess in architectural grid ceiling
+B03,17,BUILDING_EDGE_OR_WALL,high,False,Stacked stone interior museum wall below masked minimap
+B03,18,OTHER_PROTECTED,high,False,Polished indoor museum floor tile beyond nav chevrons
+B03,19,BUILDING_EDGE_OR_WALL,high,False,Stacked stone interior museum wall beside masked minimap
+B04,1,TRUE_YELLOW_MARKING,high,False,Painted double yellow road line along left curb
+B04,2,TRUE_YELLOW_MARKING,high,False,Sunlit painted double yellow road line along left curb
+B04,3,TRUE_YELLOW_MARKING,high,False,Painted double yellow road line above nav chevron
+B04,4,ASPHALT,high,False,Grey asphalt road surface in foreground
+B04,5,ASPHALT,high,False,Grey asphalt road surface at bottom edge
+B04,6,ASPHALT,high,False,Grey asphalt road surface
+B04,7,CONCRETE_OR_CURB,med,False,Interlocking concrete/brick sidewalk pavement beside pedestrian railing
+B04,8,ASPHALT,high,False,Grey asphalt road surface below nav chevron
+B04,9,ASPHALT,high,False,Grey asphalt road surface below double yellow lines
+B04,10,OTHER_PROTECTED,high,False,Vertical metal signpost/pole under trees
+B04,11,SKY_OR_CLOUD,high,False,Clear light-blue sky beneath concrete pedestrian overpass
+B04,12,TRUE_YELLOW_MARKING,high,False,Painted double yellow road line
+B04,13,TRUE_YELLOW_MARKING,high,False,Painted double yellow road line
+B04,14,ASPHALT,med,False,Narrow asphalt gap between double yellow lines beside storm drain
+B04,15,ASPHALT,high,False,Narrow asphalt gap between double yellow road lines
+B04,16,ASPHALT,high,False,Asphalt road lane surface beside green taxi
+B04,17,ASPHALT,high,False,Bridge-shaded dark asphalt road surface
+B05,1,TRUE_WHITE_MARKING,high,False,Lower edge of solid white painted road edge line near nav chevron
+B05,2,TRUE_WHITE_MARKING,high,False,Solid white painted road edge line
+B05,3,ASPHALT,high,False,Wet grey asphalt road surface with sky sheen
+B05,4,ASPHALT,high,False,Wet grey asphalt road surface
+B05,5,OTHER_UI,high,False,Inside semi-transparent GeoGuessr GUESS UI button
+B05,6,ASPHALT,high,False,Wet grey asphalt road surface outside GUESS UI button
+B05,7,ASPHALT,high,False,Wet grey asphalt road surface
+B05,8,CONCRETE_OR_CURB,high,False,Wet concrete driveway apron/sidewalk in front of utility pole
+B05,9,ASPHALT,high,False,Dark wet asphalt road surface below white edge line
+B05,10,SKY_OR_CLOUD,med,False,Bright overcast sky immediately adjacent to wooden utility pole top
+B05,11,OTHER_PROTECTED,high,False,Dark wooden utility pole near top edge
+B05,12,VEGETATION_OR_TERRAIN,high,False,Green grass lawn beside parked car
+B05,13,BUILDING_EDGE_OR_WALL,high,False,Pitched white/grey roof gable edge of house
+B05,14,CONCRETE_OR_CURB,high,False,Bright sky reflection on wet concrete driveway apron
+B05,15,CONCRETE_OR_CURB,high,False,Wet concrete driveway apron edge above white road edge line
+B05,16,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Dark overhead power cable against overcast sky
+B05,17,ASPHALT,high,False,Wet grey asphalt road surface
+B05,18,CONCRETE_OR_CURB,high,False,Wet concrete driveway gutter/apron edge above white road edge line
+B05,19,CONCRETE_OR_CURB,high,False,Wet concrete driveway apron
+B05,20,CONCRETE_OR_CURB,high,False,Wet concrete courtyard/driveway slab in front of building
+B06,1,ASPHALT,high,False,Grey asphalt road surface between parallel yellow road lines
+B06,2,ASPHALT,high,False,Grey asphalt road surface above nav chevron
+B06,3,OTHER_PROTECTED,high,False,Street View camera vehicle body/mirror edge in foreground
+B06,4,ASPHALT,high,False,Grey asphalt road surface adjacent to white nav chevron
+B06,5,CONCRETE_OR_CURB,high,False,Concrete curb/sidewalk edge left of yellow road lines
+B06,6,ASPHALT,high,False,Grey asphalt road surface in center lane
+B06,7,ASPHALT,high,False,Dark shadowed asphalt road surface behind parked silver car
+B06,8,ASPHALT,high,False,Dark asphalt gutter beside right curb behind parked car
+B06,9,ASPHALT,high,False,Grey asphalt road surface in foreground
+B06,10,SKY_OR_CLOUD,high,False,Overcast sky between overhead utility cables
+B06,11,OTHER_PROTECTED,high,False,Dark storefront sign banner right of PUB RESTO text
+B06,12,CONCRETE_OR_CURB,high,False,Light-grey concrete curbstone along left sidewalk beside white car
+B06,13,BUILDING_EDGE_OR_WALL,high,False,Weathered dark wooden exterior building wall
+B06,14,TRUE_YELLOW_MARKING,med,False,Shaded yellow painted road line emerging from under parked car
+B06,15,ASPHALT,high,False,Dark shaded asphalt directly under parked car rear corner
+B06,16,ASPHALT,high,False,Grey asphalt road surface in mid-distance
+B06,17,ASPHALT,high,False,Grey asphalt road surface beside white road marking near bottom edge
+B06,18,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Thin overhead utility cable against overcast sky
+B06,19,OTHER_PROTECTED,high,False,Dark storefront sign banner just above RESTO lettering
+B06,20,ASPHALT,high,False,Grey asphalt road surface in middle of street
+B06,21,SKY_OR_CLOUD,high,False,Overcast sky beside building corner and overhead cables
+B07,1,TRUE_WHITE_MARKING,high,False,Solid white curving road centerline/edge line at right edge
+B07,2,ASPHALT,high,False,Grey asphalt road surface just above worn white painted road arrow
+B07,3,TRUE_PHYSICAL_ROAD_ARROW_OR_SYMBOL,high,False,Worn white painted physical road arrow/symbol junction on asphalt
+B07,4,ASPHALT,high,False,Grey asphalt road surface left of solid white line
+B07,5,ASPHALT,med,False,Dark asphalt smudge immediately adjacent to upper-right edge of worn road arrow
+B07,6,TRUE_PHYSICAL_ROAD_ARROW_OR_SYMBOL,high,False,Worn white painted physical road arrow/symbol horizontal bar on asphalt
+B07,7,CONCRETE_OR_CURB,high,False,Grey concrete sidewalk pavement at bottom edge
+B07,8,ASPHALT,high,False,Grey asphalt road surface right of curving white line
+B07,9,ASPHALT,high,False,Grey asphalt road surface at right edge of frame
+B07,10,BUILDING_EDGE_OR_WALL,high,False,Sunlit cream exterior wall/balcony corner of apartment building
+B07,11,BUILDING_EDGE_OR_WALL,high,False,Sunlit exterior wall/balcony edge of apartment building
+B07,12,BUILDING_EDGE_OR_WALL,high,False,Exterior stone masonry wall ledge of hotel building
+B07,13,BUILDING_EDGE_OR_WALL,high,False,Sunlit exterior building facade behind hanging flower basket
+B07,14,TRUE_PHYSICAL_ROAD_ARROW_OR_SYMBOL,high,False,Worn white painted physical road arrow/symbol beside GUESS UI button
+B07,15,TRUE_PHYSICAL_ROAD_ARROW_OR_SYMBOL,high,False,Worn white painted physical road arrow/symbol horizontal bar on asphalt
+B07,16,ASPHALT,high,False,Asphalt road surface near far-right frame edge
+B07,17,TRUE_PHYSICAL_ROAD_ARROW_OR_SYMBOL,high,False,Worn white painted physical road arrow/symbol horizontal bar on asphalt
+B07,18,BUILDING_EDGE_OR_WALL,high,False,Exterior brown roof fascia/balcony wall of apartment building
+B07,19,BUILDING_EDGE_OR_WALL,high,False,Exterior building roofline/fascia edge
+B07,20,BUILDING_EDGE_OR_WALL,high,False,Sunlit white exterior apartment building wall
+B07,21,BUILDING_EDGE_OR_WALL,high,False,Shaded exterior wall of hotel building
+B07,22,BUILDING_EDGE_OR_WALL,high,False,Sunlit exterior wall/balcony edge of apartment building
+B07,23,BUILDING_EDGE_OR_WALL,high,False,Exterior building wall corner edge
+B07,24,BUILDING_EDGE_OR_WALL,high,False,Bright sunlit white exterior apartment building wall
+B07,25,BUILDING_EDGE_OR_WALL,high,False,Bright sunlit white exterior apartment building wall
+B08,1,SUNLIGHT,high,False,Bright dappled sunlight patch on gravel road amidst tree shadows
+B08,2,TREE_SHADOW,med,False,Light dappled tree-shadow penumbra on sunlit gravel road
+B08,3,TREE_SHADOW,high,False,Dark cool-toned tree shadow cast across gravel road
+B08,4,GRAVEL,high,False,Overexposed bright sunlit gravel road surface beside translucent UI X
+B08,5,GRAVEL,high,False,Sunlit pale gravel road surface in foreground
+B08,6,GRAVEL,high,False,Sunlit pale gravel road edge near leafy verge
+B08,7,GRAVEL,high,False,Sunlit pale gravel road surface in foreground
+B08,8,GRAVEL,high,False,Overexposed bright sunlit gravel road surface
+B08,9,GRAVEL,high,False,Overexposed bright sunlit gravel road surface
+B08,10,VEGETATION_OR_TERRAIN,high,False,Dark green forest foliage at right edge beside masked minimap
+B08,11,VEGETATION_OR_TERRAIN,high,False,Dark green forest foliage at right edge beside masked minimap
+B08,12,VEGETATION_OR_TERRAIN,high,False,Dark green tree foliage near upper-right edge
+B08,13,VEGETATION_OR_TERRAIN,med,False,Shaded glossy tree foliage in forest canopy below top-right mask
+B08,14,SUNLIGHT,high,False,Bright dappled sunlight patch on gravel road at tree-shadow boundary
+B08,15,TREE_SHADOW,high,False,Dark cool-toned tree shadow cast across gravel road
+B08,16,VEGETATION_OR_TERRAIN,high,False,Dark shadowed forest canopy foliage at top edge
+B08,17,VEGETATION_OR_TERRAIN,high,False,Green forest foliage at right edge beside masked minimap
+B08,18,VEGETATION_OR_TERRAIN,high,False,Dark shadowed forest understory foliage above masked minimap
+B09,1,ASPHALT,high,False,Small light scuff/pebble on reddish-grey asphalt road surface right of nav chevron
+B09,2,ASPHALT,high,False,Reddish-grey asphalt in gap between dashed white right-edge markings
+B09,3,TRUE_WHITE_MARKING,high,False,Dashed white painted left road-edge marking
+B09,4,ASPHALT,high,False,Reddish-grey asphalt in gap between dashed white left-edge markings
+B09,5,ASPHALT,high,False,Reddish-grey asphalt road surface in foreground right lane
+B09,6,ASPHALT,high,False,Reddish-grey asphalt road surface at bottom center
+B09,7,ASPHALT,high,False,Reddish-grey asphalt road surface in right lane
+B09,8,ASPHALT,high,False,Reddish-grey asphalt road surface below nav chevrons
+B09,9,ASPHALT,high,False,Reddish-grey asphalt road surface beside dashed white right-edge line
+B09,10,VEGETATION_OR_TERRAIN,high,False,Grassy roadside embankment at corner of masked minimap
+B09,11,VEGETATION_OR_TERRAIN,high,False,Green roadside grass right of masked minimap
+B09,12,SKY_OR_CLOUD,high,False,Overcast grey cloud/sky above trees
+B09,13,VEGETATION_OR_TERRAIN,high,False,Dark shadowed forest tree foliage on left
+B09,14,ASPHALT,high,False,Reddish-grey asphalt in gap between distant dashed white left-edge markings
+B09,15,ASPHALT,high,False,Reddish-grey asphalt road surface in distant right lane near edge dashes
+B09,16,ASPHALT,high,False,Reddish-grey asphalt in gap between distant dashed white right-edge markings
+B09,17,ASPHALT,med,False,Reddish-grey asphalt immediately above distant dashed white right-edge marking
+B09,18,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Dark overhead power cable against overcast sky
+B09,19,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Overhead power cable against overcast sky near right edge
+B09,20,VEGETATION_OR_TERRAIN,high,False,Green grassy roadside embankment above masked minimap
+B09,21,VEGETATION_OR_TERRAIN,high,False,Green grassy roadside embankment above masked minimap
+B09,22,ASPHALT,high,False,Reddish-grey asphalt road surface in distant right lane
+B09,23,TRUE_WHITE_MARKING,high,False,Distant dashed white painted right-edge road marking
+B09,24,ASPHALT,high,False,Reddish-grey asphalt road surface in distant right lane
+B09,25,ASPHALT,high,False,Reddish-grey asphalt road surface beside distant oncoming car
+B10,1,ASPHALT,high,False,Bright sunlit light-grey asphalt road surface on left
+B10,2,ASPHALT,high,False,Bright sunlit light-grey asphalt road surface in foreground left
+B10,3,ASPHALT,high,False,Bright sunlit light-grey asphalt road surface beside parked car
+B10,4,ASPHALT,high,False,Sunlit light-grey asphalt road surface below dark asphalt patch
+B10,5,ASPHALT,med,True,Grey asphalt pixel immediately touching left tip of white Street View nav chevron; borderline with chevron edge
+B10,6,ASPHALT,high,False,Sunlit grey asphalt road surface at bottom right
+B10,7,ASPHALT,high,False,Grey asphalt road surface at edge of dark asphalt repair patch
+B10,8,TREE_SHADOW,high,False,Dark dappled tree shadow cast across concrete sidewalk
+B10,9,TREE_SHADOW,high,False,Dark tree shadow over left side of road
+B10,10,BUILDING_EDGE_OR_WALL,high,False,Dark shadowed roofline/eaves of apartment building
+B10,11,BUILDING_EDGE_OR_WALL,high,False,Dark shadowed building roof/facade edge
+B10,12,OTHER_PROTECTED,high,False,Front hood/bumper of parked silver car
+B10,13,VEGETATION_OR_TERRAIN,high,False,Dark green foreground tree foliage in front of apartment building
+B10,14,ASPHALT,high,False,Bright sunlit light-grey asphalt road surface on left
+B10,15,ASPHALT,high,False,Bright sunlit light-grey asphalt road surface
+B10,16,ASPHALT,high,False,Sunlit grey asphalt road surface at bottom right
+B10,17,TREE_SHADOW,high,False,Dark tree shadow cast across concrete sidewalk/curb
+B10,18,BUILDING_EDGE_OR_WALL,high,False,Exterior upper wall/cornice of apartment building
+B10,19,ASPHALT,high,False,Bright sunlit light-grey asphalt road surface on left
+B10,20,TREE_SHADOW,high,False,Dark tree shadow cast across distant asphalt street
+C01,1,NAV_UI_ARROW_OR_CHEVRON,high,False,Street View white navigation chevron on road
+C01,2,NAV_UI_ARROW_OR_CHEVRON,high,False,Dark drop shadow edge directly beneath Street View navigation chevron
+C01,3,NAV_UI_ARROW_OR_CHEVRON,high,False,Street View white navigation chevron on road
+C01,4,GRAVEL,medium,False,Dusty gravel and dirt road shoulder edge next to asphalt
+C01,5,OTHER_UI,high,False,Faint ©2018 Google Street View watermark overlay on road
+C01,6,OTHER_UI,high,False,Faint ©2018 Google Street View watermark overlay on road
+C01,7,ASPHALT,high,False,Plain asphalt road surface
+C01,8,ASPHALT,high,False,Plain asphalt road surface
+C01,9,ASPHALT,high,False,Plain asphalt road surface
+C01,10,NAV_UI_ARROW_OR_CHEVRON,high,False,Outer white edge of right Street View navigation chevron
+C01,11,NAV_UI_ARROW_OR_CHEVRON,high,False,Street View white navigation chevron
+C01,12,VEGETATION_OR_TERRAIN,high,False,Dark green tree foliage behind house roofline
+C01,13,VEGETATION_OR_TERRAIN,high,False,Dry brown roadside dirt and dry grass terrain
+C01,14,NAV_UI_ARROW_OR_CHEVRON,high,False,Dark drop shadow directly underneath Street View navigation chevron
+C01,15,NAV_UI_ARROW_OR_CHEVRON,high,False,Dark drop shadow directly underneath Street View navigation chevron
+C01,16,TRUE_OVERHEAD_CABLE_OR_THIN,medium,False,Thin distant utility pole/antenna crossarm against sky
+C02,1,ASPHALT,high,False,Sunlit asphalt road surface near shadow boundary
+C02,2,TREE_SHADOW,medium,False,Blue-tinted cast shadow across asphalt road
+C02,3,TREE_SHADOW,medium,False,Blue-tinted cast shadow across asphalt road
+C02,4,ASPHALT,high,False,Plain sunlit asphalt road surface
+C02,5,TREE_SHADOW,medium,False,Cast shadow across gravel and dirt roadside verge
+C02,6,CONCRETE_OR_CURB,high,False,Concrete curb gutter edge beside road
+C02,7,CONCRETE_OR_CURB,high,False,Concrete curb gutter edge beside road
+C02,8,CONCRETE_OR_CURB,high,False,Sunlit top face of concrete curb
+C02,9,ASPHALT,high,False,Plain sunlit asphalt road surface
+C02,10,BUILDING_EDGE_OR_WALL,high,False,Patterned concrete fence wall beside minimap box
+C02,11,GRAVEL,medium,False,Dusty gravel/dirt verge right of minimap box
+C02,12,VEGETATION_OR_TERRAIN,high,False,Brown tree trunk on lawn
+C02,13,SKY_OR_CLOUD,high,False,Clear blue sky
+C02,14,ASPHALT,high,False,Asphalt road surface beside left UI control
+C02,15,TREE_SHADOW,medium,False,Blue-tinted cast shadow edge on asphalt road
+C02,16,ASPHALT,high,False,Sunlit asphalt road surface next to shadow boundary
+C02,17,GRAVEL,medium,False,Dirt and gravel roadside verge edge
+C02,18,NAV_UI_ARROW_OR_CHEVRON,medium,True,Dark border/shadow at upper-right tip of left navigation chevron
+C02,19,VEGETATION_OR_TERRAIN,medium,True,Dry roadside grass immediately below lower tip of right navigation chevron
+C02,20,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Thin metal utility pole tip/rod against sky
+C02,21,VEGETATION_OR_TERRAIN,high,False,Sunlit grass lawn above minimap box
+C02,22,VEGETATION_OR_TERRAIN,high,False,Autumn tree foliage below top-right UI box
+C02,23,TREE_SHADOW,medium,False,Blue-tinted cast shadow across asphalt road
+C03,1,COBBLESTONE,high,False,Cobblestone street pavement below parked red car
+C03,2,COBBLESTONE,high,False,Cobblestone street pavement below parked SUV
+C03,3,CONCRETE_OR_CURB,medium,False,Concrete collar/rim around manhole cover in cobblestone street
+C03,4,COBBLESTONE,high,False,Cobblestone street pavement beside left UI control
+C03,5,COBBLESTONE,high,False,Cobblestone street pavement
+C03,6,COBBLESTONE,high,False,Cobblestone street pavement
+C03,7,COBBLESTONE,high,False,Cobblestone street pavement near parked car
+C03,8,COBBLESTONE,high,False,Cobblestone street pavement
+C03,9,COBBLESTONE,high,False,Cobblestone street pavement
+C03,10,BUILDING_EDGE_OR_WALL,high,False,Building facade/balcony edge at top of frame
+C03,11,BUILDING_EDGE_OR_WALL,high,False,Building facade/balcony edge at top of frame
+C03,12,BUILDING_EDGE_OR_WALL,high,False,Building balcony railing at top of frame
+C03,13,BUILDING_EDGE_OR_WALL,high,False,Apartment building concrete balcony railing
+C03,14,COBBLESTONE,high,False,Cobblestone street pavement
+C03,15,OTHER_PROTECTED,high,False,Black tire and undercarriage of parked silver car
+C03,16,NAV_UI_ARROW_OR_CHEVRON,high,False,Street View white navigation chevron on cobblestone street
+C03,17,COBBLESTONE,high,False,Cobblestone pavement immediately adjacent to tip of navigation chevron
+C03,18,BUILDING_EDGE_OR_WALL,high,False,Building roof parapet edge against sky
+C03,19,BUILDING_EDGE_OR_WALL,high,False,Building facade wall below top-right UI box
+C03,20,BUILDING_EDGE_OR_WALL,high,False,Building facade wall at top of frame
+C03,21,COBBLESTONE,high,False,Cobblestone street pavement
+C03,22,COBBLESTONE,high,False,Cobblestone street pavement
+C03,23,COBBLESTONE,high,False,Cobblestone street pavement
+C04,1,ASPHALT,high,False,Paved mountain asphalt road surface
+C04,2,ASPHALT,high,False,Paved mountain asphalt road surface
+C04,3,ASPHALT,high,False,Weathered asphalt road surface
+C04,4,ASPHALT,high,False,Paved asphalt road surface
+C04,5,ASPHALT,high,False,Paved asphalt road surface near left edge
+C04,6,ASPHALT,medium,False,Worn asphalt road surface near far shoulder edge
+C04,7,ASPHALT,high,False,Cracked asphalt road surface
+C04,8,ASPHALT,high,False,Plain asphalt road surface
+C04,9,ASPHALT,high,False,Plain asphalt road surface
+C04,10,VEGETATION_OR_TERRAIN,high,False,Rocky cliff face terrain beside minimap box
+C04,11,VEGETATION_OR_TERRAIN,high,False,Rocky cliff face terrain
+C04,12,VEGETATION_OR_TERRAIN,high,False,Rocky cliff face terrain
+C04,13,VEGETATION_OR_TERRAIN,high,False,Tree foliage branches at top of cliff
+C04,14,ASPHALT,high,False,Weathered asphalt road surface
+C04,15,ASPHALT,high,False,Asphalt road surface
+C04,16,NAV_UI_ARROW_OR_CHEVRON,medium,False,Vertex dark outline/shadow edge of left Street View navigation chevron
+C04,17,NAV_UI_ARROW_OR_CHEVRON,medium,False,Upper-left tip edge of right Street View navigation chevron
+C04,18,VEGETATION_OR_TERRAIN,high,False,Rocky cliff face terrain left of minimap box
+C04,19,ASPHALT,high,False,Weathered asphalt road surface
+C04,20,ASPHALT,high,False,Asphalt road surface beside left UI control
+C05,1,GRAVEL,high,False,Gravel and dirt roadside pullout
+C05,2,NAV_UI_ARROW_OR_CHEVRON,high,False,Dark drop shadow directly under Street View navigation chevron
+C05,3,ASPHALT,medium,True,Asphalt road surface inside inner elbow of navigation chevron
+C05,4,ASPHALT,high,False,Plain asphalt road surface
+C05,5,GRAVEL,high,False,Gravel and dirt roadside pullout
+C05,6,GRAVEL,high,False,Gravel and dirt roadside pullout
+C05,7,ASPHALT,high,False,Asphalt road surface at far left edge
+C05,8,GRAVEL,high,False,Gravel and dirt roadside pullout
+C05,9,ASPHALT,high,False,Plain asphalt road surface
+C05,10,TRUE_OVERHEAD_CABLE_OR_THIN,medium,False,Edge of dark diagonal overhead power cable against clouds
+C05,11,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Thin overhead utility wires against clouds
+C05,12,VEGETATION_OR_TERRAIN,high,False,Dark green roadside bushes above minimap box
+C05,13,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Faint thin vertical overhead utility wire against clouds
+C05,14,ASPHALT,high,False,Rough asphalt road surface beside right chevron
+C05,15,GRAVEL,high,False,Gravel and dirt roadside pullout near grass verge
+C05,16,GRAVEL,high,False,Gravel and dirt roadside pullout
+C05,17,GRAVEL,high,False,Gravel and dirt roadside pullout
+C05,18,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Faint thin horizontal overhead utility wire against clouds
+C05,19,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Thin horizontal overhead utility wire against clouds
+C05,20,ASPHALT,high,False,Plain asphalt road surface near left UI control
+C05,21,ASPHALT,high,False,Plain asphalt road surface
+C05,22,ASPHALT,high,False,Plain asphalt road surface
+C05,23,ASPHALT,high,False,Plain asphalt road surface
+C05,24,ASPHALT,high,False,Plain asphalt road surface
+C05,25,ASPHALT,high,False,Smooth asphalt road surface beside left UI control
+C05,26,GRAVEL,high,False,Gravel and dirt roadside pullout beside minimap box
+C05,27,ASPHALT,high,False,Plain asphalt road surface
+C06,1,SUNLIGHT,high,False,Bright blown-out dappled sunlight patch on shaded asphalt road
+C06,2,ASPHALT,high,False,Bright sky-lit asphalt road surface transitioning toward sunlight
+C06,3,TRUE_WHITE_MARKING,medium,False,Worn chipped edge of painted white solid road edge line
+C06,4,TREE_SHADOW,high,False,Dark tree-canopy shaded asphalt road beside minimap box
+C06,5,NAV_UI_CROSSHAIR_X_OR_OVAL,high,False,Translucent flat white Street View ground-projected X crosshair overlay
+C06,6,NAV_UI_CROSSHAIR_X_OR_OVAL,high,False,Translucent flat white Street View ground-projected X crosshair overlay
+C06,7,TREE_SHADOW,high,False,Dark tree-canopy shaded asphalt road in right lane
+C06,8,TREE_SHADOW,high,False,Dark tree-canopy shaded asphalt immediately left of white edge line
+C06,9,TREE_SHADOW,high,False,Dark tree-canopy shaded asphalt below Street View X crosshair
+C06,10,VEGETATION_OR_TERRAIN,high,False,Overhanging green tree foliage at top of frame
+C06,11,VEGETATION_OR_TERRAIN,high,False,Tree branch and foliage near top-right UI box
+C06,12,VEGETATION_OR_TERRAIN,high,False,Layered rocky cliff face beside road
+C06,13,VEGETATION_OR_TERRAIN,high,False,Shaded lower rocky cliff face beside road
+C06,14,TREE_SHADOW,high,False,Tree-canopy shaded asphalt road surface
+C06,15,TREE_SHADOW,high,False,Tree-canopy shaded asphalt road above Street View X crosshair
+C06,16,TREE_SHADOW,medium,False,Lighter dappled spot within tree-canopy shadow on asphalt road
+C06,17,TREE_SHADOW,high,False,Tree-canopy shaded asphalt road surface
+C06,18,GRAVEL,medium,False,Gravel and dirt roadside shoulder left of white edge line
+C06,19,ASPHALT,high,False,Asphalt road surface at bottom-right above Terms of Use bar
+C06,20,VEGETATION_OR_TERRAIN,high,False,Roadside foliage edge on right side of shaded road
+C06,21,SUNLIGHT,high,False,Bright sunlit patch at right edge of shaded road
+C06,22,VEGETATION_OR_TERRAIN,high,False,Green tree foliage below top-right UI box
+C06,23,VEGETATION_OR_TERRAIN,high,False,Green roadside foliage above minimap box
+C06,24,VEGETATION_OR_TERRAIN,high,False,Dark shaded foliage right of minimap box
+C06,25,TREE_SHADOW,high,False,Tree-canopy shaded asphalt road surface
+C06,26,VEGETATION_OR_TERRAIN,high,False,Sunlit green leaves above minimap box
+C06,27,TREE_SHADOW,high,False,Tree-canopy shaded asphalt road surface
+C07,1,CONCRETE_OR_CURB,high,False,Concrete gutter/curb lip on left side of street
+C07,2,CONCRETE_OR_CURB,high,False,Concrete curb face on left side of street
+C07,3,ASPHALT,high,False,Sunlit light-gray asphalt street surface near left curb
+C07,4,ASPHALT,high,False,Light-gray asphalt street surface
+C07,5,ASPHALT,high,False,Asphalt street surface near thin overhead wire shadow
+C07,6,ASPHALT,high,False,Plain light-gray asphalt street surface
+C07,7,ASPHALT,high,False,Sunlit light-gray asphalt street surface
+C07,8,ASPHALT,high,False,Plain light-gray asphalt street surface
+C07,9,CONCRETE_OR_CURB,high,False,Concrete curb and sidewalk apron on right side of street
+C07,10,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Dark overhead power cable against blue sky
+C07,11,BUILDING_EDGE_OR_WALL,high,False,Corrugated metal shop roller shutter above minimap box
+C07,12,BUILDING_EDGE_OR_WALL,high,False,House porch pillar and metal security grille
+C07,13,BUILDING_EDGE_OR_WALL,high,False,Corrugated metal shop roller shutter on storefront
+C07,14,ASPHALT,high,False,Asphalt street surface near right gutter
+C07,15,ASPHALT,high,False,Asphalt street surface near thin overhead wire shadow
+C07,16,NAV_UI_ARROW_OR_CHEVRON,high,False,Dark drop shadow directly under cyan Street View navigation chevron
+C07,17,ASPHALT,medium,True,Asphalt street surface immediately adjacent to tip of navigation chevron
+C07,18,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Dark overhead power cable against blue sky
+C07,19,BUILDING_EDGE_OR_WALL,high,False,Corrugated metal shop roller shutter above minimap box
+C07,20,BUILDING_EDGE_OR_WALL,high,False,Corrugated metal shop roller shutter above minimap box
+C07,21,BUILDING_EDGE_OR_WALL,high,False,Corrugated metal shop roller shutter right of minimap box
+C08,1,OTHER_PROTECTED,high,False,Tourist's red t-shirt below minimap box
+C08,2,OTHER_PROTECTED,high,False,Tourist's white shirt right of minimap box
+C08,3,SKY_OR_CLOUD,high,False,Hazy pale-blue sky above horizon
+C08,4,SKY_OR_CLOUD,high,False,Hazy pale sky at left edge
+C08,5,OTHER_PROTECTED,high,False,Blurred face/hair of tourist beside minimap box
+C09,1,CONCRETE_OR_CURB,high,False,Concrete coping edge atop low roadside stone retaining wall
+C09,2,CONCRETE_OR_CURB,high,False,Smooth concrete coping atop low roadside stone wall
+C09,3,CONCRETE_OR_CURB,high,False,Concrete coping edge atop low roadside stone retaining wall
+C09,4,CONCRETE_OR_CURB,high,False,Concrete coping atop low roadside stone wall between chevrons
+C09,5,ASPHALT,high,False,Paved tarmac/asphalt footpath next to roadside stone wall
+C09,6,ASPHALT,high,False,Asphalt road/driveway surface in front of blue metal gate
+C09,7,ASPHALT,high,False,Paved tarmac/asphalt footpath surface
+C09,8,ASPHALT,high,False,Paved tarmac/asphalt footpath surface
+C09,9,ASPHALT,high,False,Main asphalt street surface
+C09,10,VEGETATION_OR_TERRAIN,high,False,Green grass lawn left of minimap box
+C09,11,VEGETATION_OR_TERRAIN,high,False,Green garden bushes left of minimap box
+C09,12,SKY_OR_CLOUD,high,False,Uniform overcast gray sky
+C09,13,BUILDING_EDGE_OR_WALL,high,False,Roofline edge of green warehouse building against sky
+C09,14,CONCRETE_OR_CURB,medium,False,Weathered concrete wall coping edge bordering green lawn
+C09,15,CONCRETE_OR_CURB,medium,False,Weathered concrete wall coping edge bordering green lawn
+C09,16,CONCRETE_OR_CURB,medium,False,Weathered concrete wall coping edge bordering green lawn
+C09,17,CONCRETE_OR_CURB,medium,False,Weathered concrete wall coping edge bordering green lawn
+C09,18,CONCRETE_OR_CURB,high,False,Concrete coping edge atop low roadside stone retaining wall
+C09,19,CONCRETE_OR_CURB,high,False,Concrete coping edge atop low roadside stone retaining wall
+C09,20,ASPHALT,high,False,Asphalt road/driveway surface in front of blue metal gate
+C09,21,CONCRETE_OR_CURB,high,False,Concrete coping edge atop low roadside stone retaining wall
+C09,22,SKY_OR_CLOUD,high,False,Bright overcast white sky between tree branches and building
+C09,23,SKY_OR_CLOUD,high,False,Overcast white sky near tree branch edge
+C09,24,VEGETATION_OR_TERRAIN,high,False,Dark shaded tree foliage above minimap box
+C09,25,VEGETATION_OR_TERRAIN,high,False,Green grass lawn left of minimap box
+C09,26,VEGETATION_OR_TERRAIN,high,False,Dark green garden bushes near minimap box
+C09,27,VEGETATION_OR_TERRAIN,high,False,Dark shaded foliage right of minimap box
+C09,28,VEGETATION_OR_TERRAIN,high,False,Dark shaded bushes above minimap box
+C09,29,VEGETATION_OR_TERRAIN,high,False,Dark shaded bushes above minimap box
+C10,1,TRUE_WHITE_MARKING,high,False,Painted white dashed lane line on asphalt road
+C10,2,NAV_UI_ARROW_OR_CHEVRON,medium,False,Outer white corner/edge of Street View navigation chevron
+C10,3,SUNLIGHT,medium,False,Bright sunlit asphalt strip right next to front corner of green bus
+C10,4,ASPHALT,high,False,Plain dusty asphalt road surface
+C10,5,BUILDING_EDGE_OR_WALL,medium,False,Dark shaded storefront doorway/wall right of minimap box
+C10,6,ASPHALT,high,False,Plain dusty asphalt road surface
+C10,7,OTHER_PROTECTED,high,False,Dark gray tailgate of parked Toyota pickup truck
+C10,8,OTHER_PROTECTED,high,False,White body of parked car right of minimap box
+C10,9,BUILDING_EDGE_OR_WALL,high,False,Green-tinted glass curtain wall facade of commercial building
+C10,10,BUILDING_EDGE_OR_WALL,high,False,Tinted glass ground-floor window of commercial building
+C10,11,SUNLIGHT,medium,False,Bright sunlit asphalt strip between vehicle shadows left of white line
+C10,12,SUNLIGHT,medium,False,Bright sunlit asphalt strip between green bus shadow and pickup shadow
+C10,13,OTHER_PROTECTED,high,False,Dark tire/undercarriage of car in traffic
+C10,14,ASPHALT,high,False,Sunlit asphalt road surface right at sharp bus shadow boundary
+C10,15,BUILDING_EDGE_OR_WALL,high,False,White concrete roof parapet corner of commercial building
+C10,16,OTHER_PROTECTED,high,False,Dark gray tailgate of parked Toyota pickup truck
+C10,17,BUILDING_EDGE_OR_WALL,medium,False,Deep dark shadow inside storefront entrance above minimap box
+C10,18,BUILDING_EDGE_OR_WALL,medium,False,Dark shaded storefront base/step near red vending machine
+C10,19,SUNLIGHT,medium,False,Bright sunlit asphalt strip between green bus shadow and pickup shadow
+C10,20,SUNLIGHT,medium,False,Bright sunlit asphalt strip right next to green bus front corner
+D01,1,TRUE_WHITE_MARKING,high,False,Shaded white diagonal road marking stripe on left edge of road
+D01,2,CONCRETE_OR_CURB,high,False,Sunlit concrete sidewalk/driveway apron near curb
+D01,3,TRUE_WHITE_MARKING,medium,False,Rightmost dash of horizontal white crosswalk/dashed road marking near curb
+D01,4,ASPHALT,high,False,Dark shaded asphalt road surface next to nav crosshair overlay
+D01,5,ASPHALT,high,False,Sunlit asphalt road surface between navigation chevrons
+D01,6,ASPHALT,high,False,Dark shaded asphalt road surface
+D01,7,CONCRETE_OR_CURB,high,False,Concrete sidewalk paving tiles
+D01,8,CONCRETE_OR_CURB,high,False,Sunlit concrete sidewalk and curb edge
+D01,9,ASPHALT,high,False,Shaded asphalt road surface above diagonal marking
+D01,10,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Thin vertical streetlight pole and horizontal lamp arm against sky
+D01,11,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Thin vertical streetlight pole shaft
+D01,12,SKY_OR_CLOUD,high,False,Clear blue sky
+D01,13,BUILDING_EDGE_OR_WALL,high,False,Dark shaded underside of concrete building/overpass structure
+D01,14,CONCRETE_OR_CURB,high,False,Sunlit concrete curb/sidewalk edge along left roadside
+D01,15,ASPHALT,high,False,Dark shaded asphalt next to center dashed lane line
+D01,16,CONCRETE_OR_CURB,high,False,Concrete pavement slab and joint at driveway apron
+D01,17,ASPHALT,medium,False,Sunlit asphalt road surface at shadow transition near curb
+D01,18,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Thin vertical streetlight pole against sky
+D01,19,TRUE_WHITE_MARKING,medium,False,Horizontal white crosswalk/dashed road marking near curb
+D01,20,ASPHALT,high,False,Dark shaded asphalt immediately below white diagonal marking
+D02,1,TRUE_LOW_SAT_COLORED_PAINT,high,False,Low-saturation teal painted track runoff area
+D02,2,TRUE_LOW_SAT_COLORED_PAINT,high,False,Low-saturation teal painted track runoff area
+D02,3,TRUE_LOW_SAT_COLORED_PAINT,high,False,Low-saturation teal painted track runoff area
+D02,4,ASPHALT,high,False,Dark gray asphalt racetrack surface
+D02,5,TRUE_WHITE_MARKING,high,False,White painted track edge line at left frame edge
+D02,6,ASPHALT,high,False,Dark gray asphalt just below white track edge line
+D02,7,ASPHALT,high,False,Dark gray asphalt racetrack surface
+D02,8,OTHER_UI,high,False,Right rounded edge of GUESS UI button overlay
+D02,9,ASPHALT,high,False,Dark gray asphalt racetrack surface
+D02,10,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Thin vertical trackside light pole against sky
+D02,11,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Thin vertical trackside light pole against sky
+D02,12,BUILDING_EDGE_OR_WALL,high,False,White architectural overhead bridge facade/panel seam
+D02,13,ASPHALT,high,False,Dark paved shoulder between guardrail barrier and teal runoff paint
+D02,14,TRUE_LOW_SAT_COLORED_PAINT,high,False,Low-saturation teal painted track runoff area
+D02,15,TRUE_WHITE_MARKING,high,False,White painted track edge line bordering teal runoff
+D02,16,TRUE_LOW_SAT_COLORED_PAINT,medium,False,Teal painted track runoff strip at far-left image edge
+D02,17,TRUE_LOW_SAT_COLORED_PAINT,high,False,Low-saturation teal painted track runoff area
+D02,18,TRUE_CURB_PAINT,high,False,Painted racetrack curb block on right track edge
+D02,19,TRUE_CURB_PAINT,high,False,Painted white outer strip of red-and-white racetrack curb
+D02,20,OTHER_PROTECTED,medium,False,Distant track safety barrier wall at crest of straightaway
+D02,21,TRUE_CURB_PAINT,high,False,Painted racetrack curb block on right track edge
+D02,22,NAV_UI_ARROW_OR_CHEVRON,high,False,Dark outline/edge of lower Street View navigation chevron
+D02,23,NAV_UI_ARROW_OR_CHEVRON,high,False,Top apex edge of upper cyan Street View navigation chevron
+D02,24,NAV_UI_ARROW_OR_CHEVRON,high,False,White interior of lower Street View navigation chevron
+D02,25,NAV_UI_ARROW_OR_CHEVRON,high,False,White interior of lower Street View navigation chevron
+D02,26,SKY_OR_CLOUD,medium,False,Bright overcast sky immediately left of thin vertical light pole
+D02,27,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Thin vertical trackside light pole against sky
+D02,28,ASPHALT,high,False,Dark gray asphalt racetrack surface below white edge line
+D02,29,TRUE_LOW_SAT_COLORED_PAINT,high,False,Low-saturation teal painted track runoff area
+D02,30,TRUE_LOW_SAT_COLORED_PAINT,high,False,Low-saturation teal painted track runoff area
+D02,31,TRUE_LOW_SAT_COLORED_PAINT,high,False,Low-saturation teal painted track runoff area
+D03,1,ASPHALT,high,False,Dusty light-gray weathered asphalt road surface
+D03,2,ASPHALT,high,False,Dusty light-gray weathered asphalt road surface
+D03,3,ASPHALT,high,False,Worn gray asphalt road surface
+D03,4,ASPHALT,high,False,Worn gray asphalt near grassy roadside shoulder
+D03,5,ASPHALT,high,False,Dusty weathered asphalt road surface
+D03,6,ASPHALT,high,False,Light-gray worn asphalt road surface
+D03,7,ASPHALT,high,False,Dusty light-gray asphalt road surface
+D03,8,ASPHALT,high,False,Gray asphalt road surface
+D03,9,ASPHALT,high,False,Gray asphalt road surface
+D03,10,VEGETATION_OR_TERRAIN,high,False,Dark rocky cliff face above minimap boundary
+D03,11,VEGETATION_OR_TERRAIN,high,False,Light gray rocky cliff/terrain surface below minimap boundary
+D03,12,VEGETATION_OR_TERRAIN,high,False,Gray rocky cliff face
+D03,13,VEGETATION_OR_TERRAIN,high,False,Green vegetation/moss on rocky cliff wall
+D03,14,NAV_UI_CROSSHAIR_X_OR_OVAL,high,False,Lower-left arm of Street View X navigation overlay on road
+D03,15,ASPHALT,high,False,Worn light-gray asphalt road surface
+D03,16,VEGETATION_OR_TERRAIN,high,False,Rocky cliff terrain above minimap boundary
+D03,17,ASPHALT,high,False,Dusty light-gray asphalt road surface
+D03,18,NAV_UI_CROSSHAIR_X_OR_OVAL,high,False,Right arm of Street View X navigation overlay on road
+D04,1,ASPHALT,high,False,Bright sunlit light-gray asphalt road surface beside parked van
+D04,2,CONCRETE_OR_CURB,medium,False,Sunlit concrete curb/sidewalk edge along left side of road
+D04,3,ASPHALT,high,False,Sunlit asphalt road surface near parked van shadow edge
+D04,4,ASPHALT,high,False,Sunlit asphalt road surface near concrete gutter
+D04,5,ASPHALT,high,False,Sunlit light-gray asphalt road surface
+D04,6,ASPHALT,high,False,Sunlit light-gray asphalt road surface
+D04,7,TREE_SHADOW,high,False,Deep tree shadow cast on concrete sidewalk
+D04,8,TREE_SHADOW,high,False,Dappled tree shadow cast on concrete sidewalk
+D04,9,CONCRETE_OR_CURB,high,False,Sunlit concrete sidewalk at far-right edge
+D04,10,BUILDING_EDGE_OR_WALL,high,False,Plain exterior stucco building wall corner
+D04,11,VEGETATION_OR_TERRAIN,high,False,Dark shaded tree leaves below top-right UI boundary
+D04,12,SKY_OR_CLOUD,high,False,Clear blue sky above overhead wires
+D04,13,VEGETATION_OR_TERRAIN,high,False,Green tree canopy foliage
+D04,14,TREE_SHADOW,medium,False,Dark tree shadow on left roadside sidewalk/curb
+D04,15,CONCRETE_OR_CURB,medium,False,Concrete curb/sidewalk edge along left side of road
+D04,16,CONCRETE_OR_CURB,medium,False,Sunlit concrete curb/sidewalk ahead of parked van
+D04,17,CONCRETE_OR_CURB,medium,False,Sunlit concrete sidewalk/curb along distant left roadside
+D04,18,GRAVEL,high,False,Coarse gravel/pebbles around tree pit behind concrete curbstone
+D04,19,CONCRETE_OR_CURB,high,False,Bright sunlit concrete curbstone
+D04,20,CONCRETE_OR_CURB,high,False,Bright sunlit concrete curbstone
+D04,21,CONCRETE_OR_CURB,high,False,Bright sunlit concrete curbstone
+D04,22,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Thin curved overhead metal streetlight pole/arm against sky
+D04,23,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Thin curved overhead metal streetlight pole/arm against sky
+D04,24,VEGETATION_OR_TERRAIN,high,False,Dark shaded tree leaves below top-right UI boundary
+D04,25,VEGETATION_OR_TERRAIN,high,False,Dark shaded tree foliage below top-right UI boundary
+D04,26,VEGETATION_OR_TERRAIN,high,False,Green tree leaves below top-right UI boundary
+D04,27,VEGETATION_OR_TERRAIN,high,False,Green tree foliage above top-right UI boundary
+D04,28,VEGETATION_OR_TERRAIN,high,False,Dark shaded tree foliage above top-right UI boundary
+D04,29,VEGETATION_OR_TERRAIN,high,False,Green tree foliage above top-right UI boundary
+D05,1,ASPHALT,high,False,Asphalt road surface with light dappled shadow
+D05,2,ASPHALT,high,False,Sunlit asphalt road surface
+D05,3,ASPHALT,high,False,Sunlit asphalt road surface
+D05,4,ASPHALT,high,False,Asphalt road surface beside scooter rider
+D05,5,ASPHALT,high,False,Asphalt road surface between motorbikes
+D05,6,OTHER_PROTECTED,high,False,Motorbike handlebar and rider hand
+D05,7,ASPHALT,high,False,Asphalt road surface below faded double yellow center line
+D05,8,ASPHALT,high,False,Asphalt road surface
+D05,9,ASPHALT,high,False,Asphalt road surface beside scooter
+D05,10,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Overhead power cable against overcast sky
+D05,11,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Overhead power cable against overcast sky
+D05,12,VEGETATION_OR_TERRAIN,high,False,Green tree branches and foliage
+D05,13,OTHER_PROTECTED,medium,False,Privacy-blurred scooter/vehicle on right side of road
+D05,14,ASPHALT,medium,False,Asphalt road surface just behind oncoming motorbike rider shoulder
+D05,15,OTHER_PROTECTED,medium,False,Oncoming motorbike rider white sleeve/shoulder
+D05,16,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Overhead power cable against overcast sky
+D05,17,ASPHALT,high,False,Asphalt road surface at bottom-right margin between GUESS button and copyright bar
+D05,18,ASPHALT,medium,False,Sunlit asphalt road surface immediately above foreground rider forearm
+D05,19,TRUE_FADED_MARKING,high,False,Faded yellow double center road line
+D06,1,CONCRETE_OR_CURB,high,False,Bright sunlit concrete road surface beside parked pickup truck
+D06,2,CONCRETE_OR_CURB,high,False,Bright sunlit concrete road surface near shadow boundary
+D06,3,CONCRETE_OR_CURB,high,False,Bright sunlit concrete road surface near shadow boundary
+D06,4,CONCRETE_OR_CURB,high,False,Bright sunlit concrete road surface near slab joint
+D06,5,CONCRETE_OR_CURB,high,False,Bright sunlit concrete road surface
+D06,6,CONCRETE_OR_CURB,high,False,Shaded concrete road surface in building shadow
+D06,7,CONCRETE_OR_CURB,high,False,Shaded concrete road surface above navigation chevron
+D06,8,CONCRETE_OR_CURB,high,False,Shaded concrete sidewalk/threshold at garage entrance
+D06,9,CONCRETE_OR_CURB,high,False,Shaded concrete curb/gutter alongside green building
+D06,10,VEGETATION_OR_TERRAIN,high,False,Shaded tree foliage/branches above minimap
+D06,11,VEGETATION_OR_TERRAIN,high,False,Shaded green tree foliage above minimap
+D06,12,BUILDING_EDGE_OR_WALL,high,False,Brick masonry wall on lower facade of house
+D06,13,SKY_OR_CLOUD,high,False,Clear blue sky
+D06,14,CONCRETE_OR_CURB,high,False,Bright sunlit concrete road surface
+D06,15,CONCRETE_OR_CURB,high,False,Sunlit concrete road surface at building shadow edge
+D06,16,CONCRETE_OR_CURB,high,False,Sunlit concrete road surface at building shadow edge
+D06,17,CONCRETE_OR_CURB,high,False,Bright sunlit concrete road surface
+D06,18,CONCRETE_OR_CURB,medium,False,Bright sunlit concrete roadside/curb past green building corner
+D06,19,CONCRETE_OR_CURB,medium,False,Sunlit concrete/curb edge at end of green wall
+D06,20,VEGETATION_OR_TERRAIN,medium,False,Sunlit dirt/gravel roadside embankment past green building corner
+D06,21,CONCRETE_OR_CURB,high,False,Shaded concrete road surface near shadow boundary
+D06,22,NAV_UI_ARROW_OR_CHEVRON,high,False,Dark inner drop-shadow edge of cyan Street View navigation chevron
+D06,23,NAV_UI_ARROW_OR_CHEVRON,high,False,Cyan anti-aliased edge of Street View navigation chevron
+D06,24,NAV_UI_ARROW_OR_CHEVRON,high,False,Bright cyan interior of Street View navigation chevron
+D06,25,CONCRETE_OR_CURB,high,False,Sunlit concrete road surface at shadow edge right of navigation chevron
+D06,26,OTHER_PROTECTED,high,False,Red-and-white rear taillight on parked pickup truck
+D06,27,BUILDING_EDGE_OR_WALL,medium,False,Dark shaded porch/structure behind roadside vegetation
+D06,28,CONCRETE_OR_CURB,high,False,Shaded concrete road surface in building shadow
+D06,29,CONCRETE_OR_CURB,high,False,Bright sunlit concrete road surface
+D06,30,VEGETATION_OR_TERRAIN,high,False,Green tree foliage below top-right UI boundary
+D06,31,CONCRETE_OR_CURB,high,False,Bright sunlit concrete road surface
+D07,1,VEGETATION_OR_TERRAIN,high,False,Dry sandy dirt ground between graves
+D07,2,VEGETATION_OR_TERRAIN,high,False,Dry sandy dirt ground left of minimap
+D07,3,VEGETATION_OR_TERRAIN,high,False,Green scrub vegetation among graves
+D07,4,VEGETATION_OR_TERRAIN,high,False,Dry sandy dirt terrain in foreground
+D07,5,NAV_UI_ARROW_OR_CHEVRON,high,False,Dark drop-shadow border of white Street View navigation chevron
+D07,6,NAV_UI_ARROW_OR_CHEVRON,high,False,Dark drop-shadow edge at tip of white Street View navigation chevron
+D07,7,VEGETATION_OR_TERRAIN,high,False,Dry sandy dirt terrain outside bottom-right corner of minimap
+D08,1,SUNLIGHT,high,False,Bright shaft of direct golden sunlight on shaded road
+D08,2,SUNLIGHT,high,False,Direct golden sunlight patch on pavement adjacent to nav chevron
+D08,3,SUNLIGHT,high,False,Direct golden sunlight patch on shaded road
+D08,4,ASPHALT,high,False,Shaded dark road pavement just below nav X overlay
+D08,5,ASPHALT,high,False,Shaded dark road pavement just below nav X overlay
+D08,6,ASPHALT,medium,False,Dark shaded road pavement right inside left vertex of nav X overlay
+D08,7,ASPHALT,high,False,Dark shaded road pavement
+D08,8,CONCRETE_OR_CURB,medium,False,Shaded concrete sidewalk above yellow-black curb at right edge
+D08,9,ASPHALT,high,False,Dark shaded road pavement near painted curb
+D08,10,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Thin vertical rooftop flagpole against sky
+D08,11,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Thin vertical rooftop flagpole against sky
+D08,12,BUILDING_EDGE_OR_WALL,high,False,Neoclassical building facade cornice molding
+D08,13,SKY_OR_CLOUD,high,False,Clear pale blue-gray sky
+D08,14,SUNLIGHT,medium,False,Lower edge of sunlit band on distant road intersection
+D08,15,SUNLIGHT,medium,False,Golden sunlit band edge on distant road intersection
+D08,16,SUNLIGHT,high,False,Edge of golden sunlight shaft on shaded road
+D08,17,SUNLIGHT,high,False,Lower edge of golden sunlight shaft on shaded road
+D08,18,SUNLIGHT,high,False,Golden sunlit band across distant street
+D08,19,ASPHALT,high,False,Shaded gray road pavement near curb
+D08,20,SUNLIGHT,medium,False,Lower edge of sunlit band on distant road intersection
+D08,21,SUNLIGHT,high,False,Bright golden sunlight on distant intersection road
+D08,22,TRUE_OVERHEAD_CABLE_OR_THIN,high,False,Thin vertical rooftop flagpole against sky
+D08,23,BUILDING_EDGE_OR_WALL,high,False,Building roofline/cornice edge against sky
+D08,24,SUNLIGHT,high,False,Lower edge of golden sunlight shaft on shaded road
+D08,25,ASPHALT,high,False,Shaded dark road pavement at distant intersection
+D08,26,SUNLIGHT,medium,False,Lower edge of sunlit band on distant road intersection
+D08,27,SUNLIGHT,medium,False,Lower edge of sunlit band on distant road intersection
+D09,1,ASPHALT,high,False,Shaded asphalt driveway surface near sunlight edge
+D09,2,NAV_UI_ARROW_OR_CHEVRON,high,False,Upper arm of right-pointing white Street View navigation chevron
+D09,3,ASPHALT,high,False,Shaded asphalt driveway edge in midground
+D09,4,VEGETATION_OR_TERRAIN,high,False,Grass/weed strip bordering concrete curb on right of driveway
+D09,5,ASPHALT,high,False,Shaded gray asphalt driveway surface
+D09,6,ASPHALT,high,False,Shaded gray asphalt driveway surface
+D09,7,ASPHALT,high,False,Shaded asphalt/pavement apron below curb
+D09,8,ASPHALT,high,False,Gray paved driveway apron
+D09,9,ASPHALT,high,False,Paved street/apron below concrete curb
+D09,10,NAV_UI_ARROW_OR_CHEVRON,high,False,White interior of left-pointing Street View navigation chevron
+D09,11,GRAVEL,high,False,Dirt/gravel parking lot surface next to nav chevron
+D09,12,SKY_OR_CLOUD,high,False,Clear blue sky
+D09,13,VEGETATION_OR_TERRAIN,high,False,Green palm tree fronds
+D09,14,NAV_UI_ARROW_OR_CHEVRON,high,False,Upper edge of right-pointing white Street View navigation chevron
+D09,15,NAV_UI_ARROW_OR_CHEVRON,high,False,Dark drop-shadow border of left-pointing white Street View navigation chevron
+D09,16,TRUE_OVERHEAD_CABLE_OR_THIN,medium,False,Thin vertical pole rising from parking garage roof corner against sky
+D09,17,CONCRETE_OR_CURB,high,False,Weathered unpainted concrete curb edge
+D09,18,CONCRETE_OR_CURB,high,False,Weathered unpainted concrete curb edge
+D10,1,CONCRETE_OR_CURB,high,False,Concrete highway pavement just below far-right edge line
+D10,2,CONCRETE_OR_CURB,high,False,Concrete roadside drainage ditch edge beside nav chevron
+D10,3,CONCRETE_OR_CURB,high,False,Light-gray concrete highway shoulder pavement
+D10,4,CONCRETE_OR_CURB,high,False,Concrete highway pavement right of white edge line
+D10,5,CONCRETE_OR_CURB,high,False,Concrete highway shoulder pavement
+D10,6,CONCRETE_OR_CURB,high,False,Concrete highway pavement just below painted white road symbol
+D10,7,CONCRETE_OR_CURB,high,False,Wet concrete roadside drainage channel edge
+D10,8,CONCRETE_OR_CURB,medium,False,Wet concrete roadside drainage gutter with standing water
+D10,9,CONCRETE_OR_CURB,medium,False,Wet concrete roadside drainage gutter with standing water
+D10,10,SKY_OR_CLOUD,high,False,White-gray cloud in sky
+D10,11,VEGETATION_OR_TERRAIN,high,False,Exposed soil and grass on steep hillside embankment
+D10,12,CONCRETE_OR_CURB,high,False,Concrete roadside drainage gutter lip
+D10,13,CONCRETE_OR_CURB,medium,False,Wet concrete roadside drainage channel
+D10,14,CONCRETE_OR_CURB,high,False,Concrete highway shoulder pavement
+D10,15,TRUE_YELLOW_MARKING,high,False,Upper line of double yellow painted center road marking
+D10,16,CONCRETE_OR_CURB,high,False,Concrete highway lane pavement next to slab joint
+D10,17,CONCRETE_OR_CURB,high,False,Concrete highway lane pavement below nav X overlay

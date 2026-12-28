@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "slots_loaded": 40,
+  "boards_generated": 120,
+  "boards_expected": 120,
+  "mandatory_highlight_crops": 17,
+  "figures_generated": 7,
+  "missing_assets_count": 0,
+  "missing_assets": [],
+  "zero_cdn_offline_ready": true,
+  "blind_mode_present": true,
+  "native_1to1_zoom_present": true,
+  "all_checks_pass": true
+}

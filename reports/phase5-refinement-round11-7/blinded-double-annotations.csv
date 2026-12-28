@@ -1,0 +1,161 @@
+pass2_blind_id,sample_id,point_index,fine_label_pass1,fine_label_pass2,agree_exact,confidence_pass2,reason_pass2
+P001,A07,15,TRUE_YELLOW_MARKING,TRUE_YELLOW_MARKING,True,high,center pixel on yellow painted roadside edge line
+P002,C06,25,TREE_SHADOW,ASPHALT,False,high,blue-shaded asphalt road above Street View X cursor
+P003,B07,11,BUILDING_EDGE_OR_WALL,BUILDING_EDGE_OR_WALL,True,high,sunlit cream building facade wall near balcony
+P004,B03,10,BUILDING_EDGE_OR_WALL,OTHER_UI,False,high,translucent GeoGuessr GUESS UI pill bar below minimap mask
+P005,B04,7,CONCRETE_OR_CURB,OTHER_PROTECTED,False,high,metal bridge railing/guardrail vertical bar
+P006,D08,1,SUNLIGHT,SUNLIGHT,True,high,bright warm sunlit patch on shadowed asphalt street
+P007,A07,21,ASPHALT,ASPHALT,True,high,plain grey asphalt street near parked scooters
+P008,D10,17,CONCRETE_OR_CURB,ASPHALT,False,high,plain grey asphalt road surface below Street View X
+P009,B03,3,OTHER_PROTECTED,SUNLIGHT,False,medium,bright light glare/reflection on glossy indoor floor
+P010,C01,4,GRAVEL,ASPHALT,False,high,smooth grey asphalt road surface below dirt shoulder
+P011,C09,19,CONCRETE_OR_CURB,ASPHALT,False,high,rough grey-brown asphalt road near stone wall
+P012,A08,3,TRUE_LOW_SAT_COLORED_PAINT,TRUE_LOW_SAT_COLORED_PAINT,True,high,pale teal/green painted bike lane surface
+P013,C04,15,ASPHALT,ASPHALT,True,high,plain grey asphalt road adjacent to circular UI masks
+P014,B06,10,SKY_OR_CLOUD,SKY_OR_CLOUD,True,medium,bright overcast sky pixel just beside overhead utility cables
+P015,A09,17,VEGETATION_OR_TERRAIN,OTHER_UI,False,high,translucent GeoGuessr GUESS UI button directly below minimap mask
+P016,B04,16,ASPHALT,TRUE_FADED_MARKING,False,medium,faded horizontal white painted road marking at urban intersection
+P017,C03,14,COBBLESTONE,COBBLESTONE,True,high,grey rectangular cobblestone paver surface
+P018,C09,25,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,olive-green grass just outside left edge of grey minimap mask
+P019,B01,1,CONCRETE_OR_CURB,CONCRETE_OR_CURB,True,high,flush concrete roadside gutter/curb slab edge
+P020,D10,11,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,brown soil/dirt terrain with dry grass
+P021,B06,16,ASPHALT,ASPHALT,True,high,dark grey asphalt street adjacent to white lane dash
+P022,C09,16,CONCRETE_OR_CURB,ASPHALT,False,medium,motion-blurred dark grey-brown road surface near grassy verge
+P023,C09,11,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,dark green foliage just outside grey minimap mask
+P024,D05,15,OTHER_PROTECTED,OTHER_PROTECTED,True,high,motorcyclist light shirt/sleeve in street scene
+P025,D08,20,SUNLIGHT,ASPHALT,False,high,plain dark asphalt street surface
+P026,C02,16,ASPHALT,SUNLIGHT,False,medium,bright sunlit asphalt right at sharp diagonal shadow boundary
+P027,A05,2,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,medium,distant green-brown field/horizon at road vanishing point
+P028,B06,14,TRUE_YELLOW_MARKING,ASPHALT,False,high,dark asphalt gap between double yellow road lines
+P029,D02,27,TRUE_OVERHEAD_CABLE_OR_THIN,TRUE_OVERHEAD_CABLE_OR_THIN,True,high,thin vertical dark pole/rod against bright overcast sky
+P030,C04,17,NAV_UI_ARROW_OR_CHEVRON,NAV_UI_ARROW_OR_CHEVRON,True,medium,upper edge pixel of white Street View navigation chevron
+P031,B07,13,BUILDING_EDGE_OR_WALL,BUILDING_EDGE_OR_WALL,True,high,sunlit cream building facade wall behind flowers
+P032,D04,14,TREE_SHADOW,TREE_SHADOW,True,high,dark tree shadow across sunlit street pavement
+P033,A04,1,GRAVEL,CONCRETE_OR_CURB,False,medium,bright sunlit sandy concrete/shoulder surface
+P034,C03,13,BUILDING_EDGE_OR_WALL,BUILDING_EDGE_OR_WALL,True,high,beige apartment building balcony/facade wall
+P035,A07,20,TRUE_OVERHEAD_CABLE_OR_THIN,TRUE_OVERHEAD_CABLE_OR_THIN,True,high,thin diagonal crane boom against harbor sky
+P036,A06,3,CONCRETE_OR_CURB,CONCRETE_OR_CURB,True,high,bright sunlit unpainted concrete roadside curb block
+P037,B09,14,ASPHALT,ASPHALT,True,high,plain brownish-grey highway asphalt just left of white dash
+P038,A05,17,ASPHALT,ASPHALT,True,high,smooth grey-tan asphalt just above Street View nav chevron
+P039,D02,1,TRUE_LOW_SAT_COLORED_PAINT,TRUE_LOW_SAT_COLORED_PAINT,True,high,teal/green colored bike lane paint on asphalt
+P040,A06,2,CONCRETE_OR_CURB,ASPHALT,False,high,plain grey asphalt on narrow rural road
+P041,C03,19,BUILDING_EDGE_OR_WALL,BUILDING_EDGE_OR_WALL,True,high,tan apartment building wall below top grey UI mask
+P042,A06,13,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,dark green tree leaves/foliage
+P043,A02,5,GRAVEL,ASPHALT,False,medium,tan-grey road surface just outside right edge of grey minimap mask
+P044,A06,18,VEGETATION_OR_TERRAIN,TRUE_OVERHEAD_CABLE_OR_THIN,False,high,dark overhead utility cable against bright sky
+P045,A06,16,ASPHALT,ASPHALT,True,high,grey asphalt road edge adjacent to white gravel shoulder
+P046,D01,17,ASPHALT,TRUE_WHITE_MARKING,False,medium,white dashed lane line in street shadow
+P047,A01,15,SUNLIGHT,SUNLIGHT,True,high,bright sunlit patch on shadowed motion-blurred road
+P048,B02,11,OTHER_PROTECTED,TRUE_NONROAD_TEXT,False,medium,mounted poster/sign with text on stone retaining wall
+P049,A06,20,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,medium,dark foliage/ground between grey minimap mask and copyright bar
+P050,C10,11,SUNLIGHT,TRUE_WHITE_MARKING,False,high,white painted road line in front of bus and truck
+P051,C04,9,ASPHALT,ASPHALT,True,high,plain grey asphalt road surface
+P052,C03,5,COBBLESTONE,COBBLESTONE,True,high,grey rectangular cobblestone paver surface
+P053,C02,10,BUILDING_EDGE_OR_WALL,CONCRETE_OR_CURB,False,medium,concrete decorative fence/wall edge adjacent to grey minimap mask
+P054,D06,1,CONCRETE_OR_CURB,SUNLIGHT,False,high,bright blown-out sunlit road surface beside pickup truck shadow
+P055,D04,20,CONCRETE_OR_CURB,CONCRETE_OR_CURB,True,medium,bright sunlit concrete curb block around tree pit
+P056,D04,18,GRAVEL,CONCRETE_OR_CURB,False,high,grey concrete curbstone edge near tree pit
+P057,B08,12,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,dark green foliage below top grey UI mask
+P058,B06,20,ASPHALT,ASPHALT,True,high,neutral grey asphalt strip between double yellow road lines
+P059,D06,14,CONCRETE_OR_CURB,SUNLIGHT,False,high,bright blown-out sunlit street pavement beside building shadow
+P060,B09,11,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,olive-green grass/verge just outside right edge of minimap mask
+P061,B07,16,ASPHALT,ASPHALT,True,high,dark blurred asphalt road below horizontal white line
+P062,C05,6,GRAVEL,ASPHALT,False,high,weathered grey asphalt road surface
+P063,B01,16,BUILDING_EDGE_OR_WALL,CONCRETE_OR_CURB,False,medium,pale concrete/stone gutter edge at base of stone retaining wall
+P064,B09,22,ASPHALT,ASPHALT,True,high,plain brownish-grey highway asphalt surface
+P065,C09,18,CONCRETE_OR_CURB,ASPHALT,False,high,brownish-grey asphalt road below low stone wall
+P066,B01,17,CONCRETE_OR_CURB,ASPHALT,False,medium,grey-brown road surface just above flush concrete gutter strip
+P067,B10,3,ASPHALT,SUNLIGHT,False,high,bright sunlit concrete/asphalt road surface below car shadow
+P068,C02,19,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,brownish grass/dirt verge just below Street View nav chevron
+P069,C10,2,NAV_UI_ARROW_OR_CHEVRON,NAV_UI_ARROW_OR_CHEVRON,True,high,left bevel edge pixel of white Street View navigation chevron
+P070,B06,4,ASPHALT,ASPHALT,True,high,dark grey asphalt next to Street View navigation chevron
+P071,D03,15,ASPHALT,ASPHALT,True,high,light grey speckled asphalt/concrete road surface
+P072,B06,2,ASPHALT,ASPHALT,True,high,dark grey asphalt just above cyan Street View nav chevron
+P073,B06,12,CONCRETE_OR_CURB,OTHER_PROTECTED,False,medium,bright white car hood/front fender edge near yellow road line
+P074,B06,5,CONCRETE_OR_CURB,TRUE_YELLOW_MARKING,False,high,yellow painted diagonal hatched road marking
+P075,B03,5,OTHER_PROTECTED,OTHER_PROTECTED,True,high,dark glossy indoor tiled floor below Street View nav chevron
+P076,C07,1,CONCRETE_OR_CURB,CONCRETE_OR_CURB,True,high,sloped concrete roadside curb and gutter edge
+P077,B07,23,BUILDING_EDGE_OR_WALL,BUILDING_EDGE_OR_WALL,True,high,sunlit cream building wall near balcony
+P078,B09,8,ASPHALT,ASPHALT,True,high,plain dark brownish-grey asphalt road surface
+P079,A09,13,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,rough natural stone/rock cliff face
+P080,A05,12,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,brown plowed dirt field below grey minimap mask
+P081,A03,2,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,dark wet rock/terrain surface below grey minimap mask
+P082,D03,9,ASPHALT,ASPHALT,True,high,light grey asphalt road surface next to circular UI masks
+P083,A08,4,ASPHALT,ASPHALT,True,high,blue-grey asphalt just above white zebra crosswalk bar
+P084,C05,23,ASPHALT,ASPHALT,True,high,plain smooth grey asphalt road surface
+P085,D04,7,TREE_SHADOW,TREE_SHADOW,True,high,dark tree shadow cast on pavement
+P086,D05,11,TRUE_OVERHEAD_CABLE_OR_THIN,TRUE_OVERHEAD_CABLE_OR_THIN,True,high,thin dark overhead utility wire against grey sky
+P087,B05,5,OTHER_UI,OTHER_UI,True,high,translucent GeoGuessr GUESS UI button pill below minimap mask
+P088,D04,19,CONCRETE_OR_CURB,CONCRETE_OR_CURB,True,high,bright sunlit concrete curb block around tree pit
+P089,B10,11,BUILDING_EDGE_OR_WALL,BUILDING_EDGE_OR_WALL,True,high,dark shadowed window/facade of apartment building
+P090,C07,10,TRUE_OVERHEAD_CABLE_OR_THIN,TRUE_OVERHEAD_CABLE_OR_THIN,True,high,thick diagonal dark overhead power cable against sky
+P091,B03,9,OTHER_PROTECTED,OTHER_PROTECTED,True,high,dark glossy blue-grey indoor tiled floor
+P092,A04,3,GRAVEL,CONCRETE_OR_CURB,False,medium,bright tan sandy/concrete roadside surface
+P093,D02,31,TRUE_LOW_SAT_COLORED_PAINT,TRUE_LOW_SAT_COLORED_PAINT,True,high,teal/green colored bike lane paint on asphalt
+P094,C06,3,TRUE_WHITE_MARKING,TRUE_WHITE_MARKING,True,high,white painted road edge line in blue tree shadow
+P095,B04,8,ASPHALT,ASPHALT,True,high,plain grey-brown asphalt road surface
+P096,B07,21,BUILDING_EDGE_OR_WALL,BUILDING_EDGE_OR_WALL,True,high,shaded tan concrete building facade edge
+P097,C02,17,GRAVEL,VEGETATION_OR_TERRAIN,False,medium,dark dirt/grass roadside verge edge above pavement
+P098,C02,21,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,sunlit green grass lawn above grey minimap mask
+P099,A01,16,SUNLIGHT,SUNLIGHT,True,high,bright sunlit road patch near vehicle roof rail
+P100,B09,16,ASPHALT,ASPHALT,True,high,plain brownish-grey highway asphalt surface
+P101,C02,15,TREE_SHADOW,TREE_SHADOW,True,medium,cool-blue shadow on asphalt road at sharp shadow edge
+P102,A02,1,GRAVEL,ASPHALT,False,high,plain brownish-grey asphalt road surface
+P103,C03,12,BUILDING_EDGE_OR_WALL,BUILDING_EDGE_OR_WALL,True,high,shadowed apartment building balcony/wall
+P104,C08,3,SKY_OR_CLOUD,SKY_OR_CLOUD,True,high,overcast grey-blue sky above ruins
+P105,C10,12,SUNLIGHT,TRUE_WHITE_MARKING,False,high,white painted road line in front of bus
+P106,D02,2,TRUE_LOW_SAT_COLORED_PAINT,TRUE_LOW_SAT_COLORED_PAINT,True,high,teal/green colored bike lane paint adjacent to circular UI masks
+P107,C09,1,CONCRETE_OR_CURB,ASPHALT,False,high,plain brownish-grey asphalt road below stone wall
+P108,C04,7,ASPHALT,ASPHALT,True,high,plain dark grey asphalt road surface
+P109,D10,8,CONCRETE_OR_CURB,CONCRETE_OR_CURB,True,high,weathered concrete roadside drainage apron beside tall grass
+P110,D04,21,CONCRETE_OR_CURB,CONCRETE_OR_CURB,True,high,bright sunlit white concrete curbstone around tree pit
+P111,D08,14,SUNLIGHT,ASPHALT,False,high,plain dark asphalt street surface
+P112,C06,1,SUNLIGHT,SUNLIGHT,True,high,blown-out bright sunlight patch on tree-shadowed rural road
+P113,B04,17,ASPHALT,ASPHALT,True,high,dark grey asphalt street surface
+P114,D01,1,TRUE_WHITE_MARKING,ASPHALT,False,high,dark blue-grey asphalt adjacent to circular UI masks
+P115,B10,7,ASPHALT,ASPHALT,True,high,light grey asphalt street surface beside darker repair patch
+P116,B08,1,SUNLIGHT,SUNLIGHT,True,high,blown-out bright sunlight patch on rural road
+P117,C04,20,ASPHALT,ASPHALT,True,high,plain grey asphalt road adjacent to circular UI masks
+P118,A08,7,TRUE_CURB_PAINT,TRUE_CURB_PAINT,True,high,yellow painted roadside curb above crosswalk
+P119,B01,11,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,green grass lawn above grey minimap mask
+P120,C07,8,ASPHALT,ASPHALT,True,high,plain light grey asphalt/concrete road surface
+P121,A08,11,BUILDING_EDGE_OR_WALL,BUILDING_EDGE_OR_WALL,True,medium,grey concrete fence/building wall behind sidewalk
+P122,D07,3,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,green grass among stone cemetery monuments
+P123,D08,4,ASPHALT,ASPHALT,True,high,dark grey asphalt street below Street View X cursor
+P124,A04,4,ASPHALT,ASPHALT,True,high,smooth light grey asphalt road surface
+P125,A01,10,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,dry brown brush/vegetation beside grey minimap mask
+P126,A07,11,OTHER_PROTECTED,OTHER_PROTECTED,True,high,shadowed red car front bumper/body beneath cyan nav chevron
+P127,B05,3,ASPHALT,ASPHALT,True,high,rough grey asphalt street surface
+P128,C05,21,ASPHALT,ASPHALT,True,high,plain smooth grey asphalt street surface
+P129,A01,11,OTHER_PROTECTED,OTHER_PROTECTED,True,medium,bright sunlit white car body just outside grey minimap mask
+P130,C07,20,BUILDING_EDGE_OR_WALL,BUILDING_EDGE_OR_WALL,True,high,corrugated metal building shutter above grey minimap mask
+P131,C02,13,SKY_OR_CLOUD,SKY_OR_CLOUD,True,high,plain pale blue-grey sky
+P132,D08,25,ASPHALT,OTHER_PROTECTED,False,medium,dark vehicle/roadside structure at urban street intersection
+P133,B08,11,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,dark green foliage just outside right edge of grey minimap mask
+P134,B08,13,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,medium,foliage/sky-gap pixel right below top grey UI mask
+P135,D01,18,TRUE_OVERHEAD_CABLE_OR_THIN,TRUE_OVERHEAD_CABLE_OR_THIN,True,high,thin vertical streetlight pole against blue sky
+P136,A04,13,GRAVEL,CONCRETE_OR_CURB,False,medium,bright tan sandy/concrete roadside surface
+P137,C01,16,TRUE_OVERHEAD_CABLE_OR_THIN,SKY_OR_CLOUD,False,high,blue sky with light cloud above trees
+P138,D02,23,NAV_UI_ARROW_OR_CHEVRON,ASPHALT,False,high,dark grey asphalt just above cyan Street View nav chevron
+P139,C06,13,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,layered natural rocky cliff face
+P140,D06,31,CONCRETE_OR_CURB,SUNLIGHT,False,high,bright blown-out sunlit narrow street pavement
+P141,C10,6,ASPHALT,ASPHALT,True,high,smooth tan-grey asphalt street left of nav chevron
+P142,B09,6,ASPHALT,ASPHALT,True,high,plain dark brownish asphalt road surface
+P143,C06,17,TREE_SHADOW,ASPHALT,False,high,blue-shaded asphalt road above Street View X cursor
+P144,C01,14,NAV_UI_ARROW_OR_CHEVRON,NAV_UI_ARROW_OR_CHEVRON,True,medium,dark drop-shadow edge directly beneath white Street View nav chevron
+P145,D04,11,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,dark shadowed green ivy leaves below top grey UI mask
+P146,B10,9,TREE_SHADOW,TREE_SHADOW,True,medium,dark shadow on street edge beside circular UI masks
+P147,C03,21,COBBLESTONE,COBBLESTONE,True,high,grey rectangular cobblestone paver surface
+P148,B01,10,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,green grass lawn above grey minimap mask
+P149,D05,6,OTHER_PROTECTED,OTHER_PROTECTED,True,medium,motorcyclist handlebar/arm edge on street
+P150,A07,14,ASPHALT,ASPHALT,True,high,brownish-grey asphalt just below yellow road line
+P151,B02,16,BUILDING_EDGE_OR_WALL,BUILDING_EDGE_OR_WALL,True,high,bright light stone/masonry wall beside mounted poster
+P152,D04,24,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,dark green ivy foliage below top grey UI mask
+P153,D04,17,CONCRETE_OR_CURB,ASPHALT,False,high,light grey sunlit asphalt road surface
+P154,B09,23,TRUE_WHITE_MARKING,ASPHALT,False,high,light brownish-grey highway asphalt surface
+P155,A09,11,VEGETATION_OR_TERRAIN,VEGETATION_OR_TERRAIN,True,high,natural grey rock/cliff face beside grey minimap mask
+P156,B06,3,OTHER_PROTECTED,ASPHALT,False,medium,grey asphalt adjacent to white painted parking line and car mirror
+P157,D08,26,SUNLIGHT,ASPHALT,False,high,dark grey-brown asphalt street surface
+P158,B03,17,BUILDING_EDGE_OR_WALL,VEGETATION_OR_TERRAIN,False,high,dark layered rock terrain below grey minimap mask
+P159,B05,10,SKY_OR_CLOUD,SKY_OR_CLOUD,True,medium,bright cloudy sky pixel right beside utility pole top
+P160,B07,2,ASPHALT,ASPHALT,True,medium,dark grey asphalt right at top boundary of diagonal white road marking
