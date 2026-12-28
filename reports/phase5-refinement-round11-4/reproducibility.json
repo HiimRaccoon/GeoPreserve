@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-4-end-to-end-generation-validation",
+  "algorithm_version": "round11.4-e2e-generation-validation-v1",
+  "run_mode": "full_40slots",
+  "n_slots": 40,
+  "host": "h200node01",
+  "gpu_name": "NVIDIA H200 MIG 1g.18gb",
+  "total_wall_seconds": 2277.117,
+  "v0_orig_r42_exact_count": 40,
+  "v2_r1131_exact_count": 40,
+  "v3_r1131_exact_count": 40,
+  "v4_k_superset_count": 40,
+  "all_keep_zero_count": 40,
+  "all_ui_zero_count": 40,
+  "compute_log": [
+    {
+      "prep_id": "OF_640ap",
+      "model": "OF_ADE",
+      "preprocess": "official_640ap",
+      "inferences": 0,
+      "cache_hits": 40,
+      "wall_s": 0.0,
+      "peak_vram_gb": 0.0,
+      "official_argmax_parity": true,
+      "input_shape_sample": ""
+    },
+    {
+      "stage": "Stage2_StreetCLIP_P2_CRN",
+      "new_forwards": 0,
+      "cache_hits": 27556,
+      "wall_s": 295.192,
+      "peak_vram_gb": 1.719
+    },
+    {
+      "stage": "Stage3_R42_Differential_Diffusion",
+      "diff_new_proposals": 0,
+      "diff_cache_hits": 240,
+      "vae_only_new": 0,
+      "diff_infer_s": 0.0,
+      "cpu_composite_s": 775.824,
+      "wall_s": 887.609,
+      "peak_vram_gb": 0.031
+    },
+    {
+      "stage": "Stage4_GPU_Metrics_LPIPS_DINO_Depth_StreetCLIP_P2P3",
+      "unique_output_evals": 193,
+      "reused_output_evals": 47,
+      "wall_s": 1079.685,
+      "peak_vram_gb": 3.582
+    }
+  ],
+  "slot_meta": {
+    "A01": {
+      "sample_id": "A01",
+      "source_id": "Madagascar/canvas_1629400520.jpg",
+      "condition": "A",
+      "group": "Tail",
+      "country": "Madagascar"
+    },
+    "A02": {
+      "sample_id": "A02",
+      "source_id": "Kyrgyzstan/canvas_1629995601.jpg",
+      "condition": "A",
+      "group": "Medium",
+      "country": "Kyrgyzstan"
+    },
+    "A03": {
+      "sample_id": "A03",
+      "source_id": "Greenland/canvas_1630278169.jpg",
+      "condition": "A",
+      "group": "Tail",
+      "country": "Greenland"
+    },
+    "A04": {
+      "sample_id": "A04",
+      "source_id": "Sri Lanka/canvas_1630302826.jpg",
+      "condition": "A",
+      "group": "Medium",
+      "country": "Sri Lanka"
+    },
+    "A05": {
+      "sample_id": "A05",
+      "source_id": "Luxembourg/canvas_1629394359.jpg",
+      "condition": "A",
+      "group": "Tail",
+      "country": "Luxembourg"
+    },
+    "A06": {
+      "sample_id": "A06",
+      "source_id": "North Macedonia/canvas_1629574446.jpg",
+      "condition": "A",
+      "group": "Medium",
+      "country": "North Macedonia"
+    },
+    "A07": {
+      "sample_id": "A07",
+      "source_id": "Jersey/canvas_1629433771.jpg",
+      "condition": "A",
+      "group": "Tail",
+      "country": "Jersey"
+    },
+    "A08": {
+      "sample_id": "A08",
+      "source_id": "Costa Rica/canvas_1629504311.jpg",
+      "condition": "A",
+      "group": "Medium",
+      "country": "Costa Rica"
+    },
+    "A09": {
+      "sample_id": "A09",
+      "source_id": "San Marino/canvas_1630085552.jpg",
+      "condition": "A",
+      "group": "Tail",
+      "country": "San Marino"
+    },
+    "A10": {
+      "sample_id": "A10",
+      "source_id": "Mongolia/canvas_1630137304.jpg",
+      "condition": "A",
+      "group": "Medium",
+      "country": "Mongolia"
+    },
+    "B01": {
+      "sample_id": "B01",
+      "source_id": "Faroe Islands/canvas_1629435290.jpg",
+      "condition": "B",
+      "group": "Tail",
+      "country": "Faroe Islands"
+    },
+    "B02": {
+      "sample_id": "B02",
+      "source_id": "Palestine/canvas_1629450371.jpg",
+      "condition": "B",
+      "group": "Medium",
+      "country": "Palestine"
+    },
+    "B03": {
+      "sample_id": "B03",
+      "source_id": "China/canvas_1629510110.jpg",
+      "condition": "B",
+      "group": "Tail",
+      "country": "China"
+    },
+    "B04": {
+      "sample_id": "B04",
+      "source_id": "Hong Kong/canvas_1629914139.jpg",
+      "condition": "B",
+      "group": "Medium",
+      "country": "Hong Kong"
+    },
+    "B05": {
+      "sample_id": "B05",
+      "source_id": "American Samoa/canvas_1629548057.jpg",
+      "condition": "B",
+      "group": "Tail",
+      "country": "American Samoa"
+    },
+    "B06": {
+      "sample_id": "B06",
+      "source_id": "Reunion/canvas_1630211963.jpg",
+      "condition": "B",
+      "group": "Medium",
+      "country": "Reunion"
+    },
+    "B07": {
+      "sample_id": "B07",
+      "source_id": "Andorra/canvas_1629667693.jpg",
+      "condition": "B",
+      "group": "Tail",
+      "country": "Andorra"
+    },
+    "B08": {
+      "sample_id": "B08",
+      "source_id": "Slovenia/canvas_1630083750.jpg",
+      "condition": "B",
+      "group": "Medium",
+      "country": "Slovenia"
+    },
+    "B09": {
+      "sample_id": "B09",
+      "source_id": "Aland/canvas_1630266998.jpg",
+      "condition": "B",
+      "group": "Tail",
+      "country": "Aland"
+    },
+    "B10": {
+      "sample_id": "B10",
+      "source_id": "Estonia/canvas_1629791191.jpg",
+      "condition": "B",
+      "group": "Medium",
+      "country": "Estonia"
+    },
+    "C01": {
+      "sample_id": "C01",
+      "source_id": "Curacao/canvas_1629860095.jpg",
+      "condition": "C",
+      "group": "Tail",
+      "country": "Curacao"
+    },
+    "C02": {
+      "sample_id": "C02",
+      "source_id": "Serbia/canvas_1629864411.jpg",
+      "condition": "C",
+      "group": "Medium",
+      "country": "Serbia"
+    },
+    "C03": {
+      "sample_id": "C03",
+      "source_id": "Lebanon/canvas_1629481913.jpg",
+      "condition": "C",
+      "group": "Tail",
+      "country": "Lebanon"
+    },
+    "C04": {
+      "sample_id": "C04",
+      "source_id": "Albania/canvas_1629838267.jpg",
+      "condition": "C",
+      "group": "Medium",
+      "country": "Albania"
+    },
+    "C05": {
+      "sample_id": "C05",
+      "source_id": "Northern Mariana Islands/canvas_1629702321.jpg",
+      "condition": "C",
+      "group": "Tail",
+      "country": "Northern Mariana Islands"
+    },
+    "C06": {
+      "sample_id": "C06",
+      "source_id": "Puerto Rico/canvas_1630141942.jpg",
+      "condition": "C",
+      "group": "Medium",
+      "country": "Puerto Rico"
+    },
+    "C07": {
+      "sample_id": "C07",
+      "source_id": "Dominican Republic/canvas_1629425790.jpg",
+      "condition": "C",
+      "group": "Tail",
+      "country": "Dominican Republic"
+    },
+    "C08": {
+      "sample_id": "C08",
+      "source_id": "Egypt/canvas_1630068756.jpg",
+      "condition": "C",
+      "group": "Medium",
+      "country": "Egypt"
+    },
+    "C09": {
+      "sample_id": "C09",
+      "source_id": "Isle of Man/canvas_1629395310.jpg",
+      "condition": "C",
+      "group": "Tail",
+      "country": "Isle of Man"
+    },
+    "C10": {
+      "sample_id": "C10",
+      "source_id": "Laos/canvas_1629830200.jpg",
+      "condition": "C",
+      "group": "Medium",
+      "country": "Laos"
+    },
+    "D01": {
+      "sample_id": "D01",
+      "source_id": "Macao/canvas_1630102447.jpg",
+      "condition": "D",
+      "group": "Tail",
+      "country": "Macao"
+    },
+    "D02": {
+      "sample_id": "D02",
+      "source_id": "United Arab Emirates/canvas_1630076546.jpg",
+      "condition": "D",
+      "group": "Medium",
+      "country": "United Arab Emirates"
+    },
+    "D03": {
+      "sample_id": "D03",
+      "source_id": "Bhutan/canvas_1629700023.jpg",
+      "condition": "D",
+      "group": "Tail",
+      "country": "Bhutan"
+    },
+    "D04": {
+      "sample_id": "D04",
+      "source_id": "Montenegro/canvas_1629478236.jpg",
+      "condition": "D",
+      "group": "Medium",
+      "country": "Montenegro"
+    },
+    "D05": {
+      "sample_id": "D05",
+      "source_id": "Vietnam/canvas_1629415556.jpg",
+      "condition": "D",
+      "group": "Tail",
+      "country": "Vietnam"
+    },
+    "D06": {
+      "sample_id": "D06",
+      "source_id": "Guatemala/canvas_1630001150.jpg",
+      "condition": "D",
+      "group": "Medium",
+      "country": "Guatemala"
+    },
+    "D07": {
+      "sample_id": "D07",
+      "source_id": "Pakistan/canvas_1630276360.jpg",
+      "condition": "D",
+      "group": "Tail",
+      "country": "Pakistan"
+    },
+    "D08": {
+      "sample_id": "D08",
+      "source_id": "Uruguay/canvas_1629503020.jpg",
+      "condition": "D",
+      "group": "Medium",
+      "country": "Uruguay"
+    },
+    "D09": {
+      "sample_id": "D09",
+      "source_id": "Guam/canvas_1630037703.jpg",
+      "condition": "D",
+      "group": "Tail",
+      "country": "Guam"
+    },
+    "D10": {
+      "sample_id": "D10",
+      "source_id": "Ecuador/canvas_1630141714.jpg",
+      "condition": "D",
+      "group": "Medium",
+      "country": "Ecuador"
+    }
+  }
+}

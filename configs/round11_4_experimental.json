@@ -1,0 +1,1472 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-4-end-to-end-generation-validation",
+  "title": "GeoCERA Phase 5 Generation Refinement Round 11.4 \u2014 End-to-End Generation Validation of Hybrid Segmentation, Geographic XAI Stability & Post-XAI Guard",
+  "status": "experimental_locked_protocol",
+  "parent_commit": "2f9cc640c34715bc716f5a54577daccf68bcc153",
+  "base_config": "configs/base.json",
+  "r42_config": "configs/r42.json",
+  "sample_manifest": "reports/phase5-qualitative-b3/sample.jsonl",
+  "r42_parity_csv": "reports/phase5-r42-integration/parity-per-slot.csv",
+  "smoke_slots": [
+    "A08",
+    "B07",
+    "C05",
+    "D08"
+  ],
+  "variants": [
+    {
+      "variant": "V0_original",
+      "group": "parity_ref",
+      "segmentation": "original_stage1",
+      "controls_max": 8,
+      "seed_policy": "historical_r42_cache",
+      "post_xai_guard": false
+    },
+    {
+      "variant": "V0",
+      "group": "factorial",
+      "segmentation": "original_stage1",
+      "controls_max": 8,
+      "seed_policy": "mask_crn_rep0",
+      "post_xai_guard": false
+    },
+    {
+      "variant": "V1",
+      "group": "factorial",
+      "segmentation": "original_stage1",
+      "controls_max": 32,
+      "seed_policy": "mask_crn_rep0",
+      "post_xai_guard": false
+    },
+    {
+      "variant": "V2",
+      "group": "factorial",
+      "segmentation": "s4_cons",
+      "controls_max": 8,
+      "seed_policy": "mask_crn_rep0",
+      "post_xai_guard": false
+    },
+    {
+      "variant": "V3",
+      "group": "factorial",
+      "segmentation": "s4_cons",
+      "controls_max": 32,
+      "seed_policy": "mask_crn_rep0",
+      "post_xai_guard": false
+    },
+    {
+      "variant": "V4",
+      "group": "candidate",
+      "segmentation": "s4_cons",
+      "controls_max": 32,
+      "seed_policy": "mask_crn_rep0",
+      "post_xai_guard": true
+    }
+  ],
+  "stage2_xai": {
+    "root_seed": 42,
+    "crn_seed_stream": "area-control-r11-3-1-stability",
+    "replicate_seed": 0,
+    "nested_prefixes": [
+      8,
+      32
+    ],
+    "max_controls_draw": 32,
+    "allow_duplicate_controls": false,
+    "batch_size": 128,
+    "streetclip_preprocess": "P2_prepare_image_letterbox"
+  },
+  "stage3_r42_frozen": {
+    "mode": "adaptive_differential_r4_2",
+    "conditions": {
+      "A": {
+        "cfg": 6.5,
+        "depth_scale": 0.85,
+        "gain": 0.8
+      },
+      "B": {
+        "cfg": 7.0,
+        "depth_scale": 0.9,
+        "gain": 0.68
+      },
+      "C": {
+        "cfg": 7.0,
+        "depth_scale": 0.9,
+        "gain": 0.42
+      },
+      "D": {
+        "cfg": 7.5,
+        "depth_scale": 1.0,
+        "gain": 0.18
+      }
+    },
+    "steps": 50,
+    "scheduler": "dpmsolver++",
+    "bounds": {
+      "sky": [
+        0.45,
+        0.8
+      ],
+      "cloud": [
+        0.45,
+        0.8
+      ],
+      "road": [
+        0.0,
+        0.35
+      ],
+      "sidewalk": [
+        0.0,
+        0.3
+      ]
+    },
+    "gamma": 1.0,
+    "tau_light": 0.5,
+    "smoothing": {
+      "alpha": 0.24,
+      "sky_steps": 600,
+      "road_steps": 160
+    },
+    "grid_feather_px": 24,
+    "light_ratio_bounds": [
+      0.8,
+      1.2
+    ],
+    "s_light_only": 0.0
+  },
+  "e0_ui_guard": {
+    "provenance": "Derived from 40-image inter-frame mean/std profile of native 1536x662 GeoGuessr StreetView layout; general geometric template with zero per-slot/country hardcoding.",
+    "1536x662": {
+      "extra_capsules": [
+        {
+          "name": "guess_button_pill",
+          "x0": 1274.5,
+          "x1": 1487.5,
+          "y": 629.5,
+          "radius": 17.5
+        }
+      ],
+      "extra_rects": [
+        {
+          "name": "google_copyright_bar",
+          "xyxy": [
+            1375,
+            647,
+            1536,
+            662
+          ]
+        }
+      ]
+    }
+  },
+  "h1_compound_correction": {
+    "provenance": "Inherited from Round 11.1 E5 deterministic taxonomy rules (strictest-wins; zero T1/safety demotion).",
+    "known_editable_light": [
+      "building",
+      "house",
+      "storefront",
+      "tree",
+      "vegetation"
+    ],
+    "known_editable_road": [
+      "road",
+      "sidewalk"
+    ],
+    "known_editable_sky": [
+      "sky",
+      "cloud"
+    ],
+    "known_semantic_keep": [
+      "mountain",
+      "soil"
+    ],
+    "known_person_vehicle": [
+      "car",
+      "bus",
+      "truck",
+      "motorcycle",
+      "pedestrian"
+    ],
+    "known_t1": [
+      "traffic sign",
+      "street sign",
+      "bollard",
+      "utility pole",
+      "license plate",
+      "traffic light",
+      "written text",
+      "shop sign",
+      "road marking",
+      "lane marking"
+    ],
+    "synonym_map_deterministic": {
+      "text": "written text",
+      "traffic sign street sign": "street sign"
+    }
+  },
+  "dense_fusion": {
+    "eps": 1e-08,
+    "confidence_grid": [
+      0.5,
+      0.7,
+      0.9
+    ],
+    "primary_tau_conf": 0.7,
+    "min_new_cc_pixels": 64,
+    "keep_unknown_protected_in_denominator": true,
+    "allow_dense_override_stage1_editable": false,
+    "allow_dense_override_k_semantic": false,
+    "allow_dense_override_k_xai": false,
+    "allow_dense_remove_existing_protection": false,
+    "allow_m_guard_strictest_wins": true,
+    "primary_tau_add": 0.7,
+    "primary_tau_guard": 0.7,
+    "conservative_missing_evidence_dense_only": true,
+    "enable_h2a": false,
+    "enable_h2b": false
+  },
+  "post_xai_guard_g3": {
+    "apply_to_labels": [
+      "road",
+      "sidewalk"
+    ],
+    "white_nav_min_rgb": 210,
+    "white_nav_max_chroma_span": 35,
+    "white_nav_min_local_contrast": 42,
+    "colored_paint_min_sat": 0.32,
+    "colored_paint_min_val": 0.35,
+    "colored_paint_min_local_contrast": 20,
+    "dilate_radius_px": 2
+  },
+  "dense_models": {
+    "OF_ADE": {
+      "model_key": "H6_oneformer_ade",
+      "repo_id": "shi-labs/oneformer_ade20k_swin_large",
+      "revision": "4a5bac8e64f82681a12db2e151a4c2f4ce6092b2",
+      "architecture": "OneFormerForUniversalSegmentation",
+      "num_labels": 150,
+      "ignore_value": 255,
+      "license_code": "MIT (SHI-Labs OneFormer)",
+      "license_weights_and_dataset": "MIT weights; ADE20K BSD-3-Clause dataset terms",
+      "official_input_shape_1536x662": [
+        3,
+        640,
+        1484
+      ],
+      "preprocessor_config": {
+        "_max_size": 2560,
+        "class_info_file": "ade20k_panoptic.json",
+        "do_normalize": true,
+        "do_rescale": true,
+        "do_resize": true,
+        "ignore_index": 255,
+        "image_mean": [
+          0.48500001430511475,
+          0.4560000002384186,
+          0.4059999883174896
+        ],
+        "image_processor_type": "OneFormerImageProcessor",
+        "image_std": [
+          0.2290000021457672,
+          0.2239999920129776,
+          0.22499999403953552
+        ],
+        "num_labels": 150,
+        "num_text": null,
+        "processor_class": "OneFormerProcessor",
+        "reduce_labels": false,
+        "repo_path": "shi-labs/oneformer_demo",
+        "resample": 2,
+        "rescale_factor": 0.00392156862745098,
+        "size": {
+          "longest_edge": 2560,
+          "shortest_edge": 640
+        }
+      },
+      "weights": {
+        "pytorch_model.bin": {
+          "size_bytes": 879517517,
+          "sha256": "c0b2fe11dfecee6f2f1f315f466946e96f4e94813f3f6d660ff3747b83c28cc9"
+        }
+      },
+      "taxonomy_name": "ade20k_150"
+    }
+  },
+  "taxonomy_mappings": {
+    "ade20k_150": {
+      "0": {
+        "h5_label": "wall",
+        "h6_label": "wall",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "1": {
+        "h5_label": "building",
+        "h6_label": "building",
+        "policy_group": "editable",
+        "geocera_label": "building"
+      },
+      "2": {
+        "h5_label": "sky",
+        "h6_label": "sky",
+        "policy_group": "editable",
+        "geocera_label": "sky"
+      },
+      "3": {
+        "h5_label": "floor",
+        "h6_label": "floor",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "4": {
+        "h5_label": "tree",
+        "h6_label": "tree",
+        "policy_group": "editable",
+        "geocera_label": "tree"
+      },
+      "5": {
+        "h5_label": "ceiling",
+        "h6_label": "ceiling",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "6": {
+        "h5_label": "road",
+        "h6_label": "road, route",
+        "policy_group": "editable",
+        "geocera_label": "road"
+      },
+      "7": {
+        "h5_label": "bed ",
+        "h6_label": "bed",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "8": {
+        "h5_label": "windowpane",
+        "h6_label": "window ",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "9": {
+        "h5_label": "grass",
+        "h6_label": "grass",
+        "policy_group": "semantic_keep",
+        "geocera_label": "semantic_keep"
+      },
+      "10": {
+        "h5_label": "cabinet",
+        "h6_label": "cabinet",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "11": {
+        "h5_label": "sidewalk",
+        "h6_label": "sidewalk, pavement",
+        "policy_group": "editable",
+        "geocera_label": "sidewalk"
+      },
+      "12": {
+        "h5_label": "person",
+        "h6_label": "person",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "13": {
+        "h5_label": "earth",
+        "h6_label": "earth, ground",
+        "policy_group": "semantic_keep",
+        "geocera_label": "semantic_keep"
+      },
+      "14": {
+        "h5_label": "door",
+        "h6_label": "door",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "15": {
+        "h5_label": "table",
+        "h6_label": "table",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "16": {
+        "h5_label": "mountain",
+        "h6_label": "mountain, mount",
+        "policy_group": "semantic_keep",
+        "geocera_label": "semantic_keep"
+      },
+      "17": {
+        "h5_label": "plant",
+        "h6_label": "plant",
+        "policy_group": "editable",
+        "geocera_label": "vegetation"
+      },
+      "18": {
+        "h5_label": "curtain",
+        "h6_label": "curtain",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "19": {
+        "h5_label": "chair",
+        "h6_label": "chair",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "20": {
+        "h5_label": "car",
+        "h6_label": "car",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "21": {
+        "h5_label": "water",
+        "h6_label": "water",
+        "policy_group": "semantic_keep",
+        "geocera_label": "semantic_keep"
+      },
+      "22": {
+        "h5_label": "painting",
+        "h6_label": "painting, picture",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "23": {
+        "h5_label": "sofa",
+        "h6_label": "sofa",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "24": {
+        "h5_label": "shelf",
+        "h6_label": "shelf",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "25": {
+        "h5_label": "house",
+        "h6_label": "house",
+        "policy_group": "editable",
+        "geocera_label": "house"
+      },
+      "26": {
+        "h5_label": "sea",
+        "h6_label": "sea",
+        "policy_group": "semantic_keep",
+        "geocera_label": "semantic_keep"
+      },
+      "27": {
+        "h5_label": "mirror",
+        "h6_label": "mirror",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "28": {
+        "h5_label": "rug",
+        "h6_label": "rug",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "29": {
+        "h5_label": "field",
+        "h6_label": "field",
+        "policy_group": "semantic_keep",
+        "geocera_label": "semantic_keep"
+      },
+      "30": {
+        "h5_label": "armchair",
+        "h6_label": "armchair",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "31": {
+        "h5_label": "seat",
+        "h6_label": "seat",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "32": {
+        "h5_label": "fence",
+        "h6_label": "fence",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "33": {
+        "h5_label": "desk",
+        "h6_label": "desk",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "34": {
+        "h5_label": "rock",
+        "h6_label": "rock, stone",
+        "policy_group": "semantic_keep",
+        "geocera_label": "semantic_keep"
+      },
+      "35": {
+        "h5_label": "wardrobe",
+        "h6_label": "wardrobe, closet, press",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "36": {
+        "h5_label": "lamp",
+        "h6_label": "lamp",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "37": {
+        "h5_label": "bathtub",
+        "h6_label": "tub",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "38": {
+        "h5_label": "railing",
+        "h6_label": "rail",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "39": {
+        "h5_label": "cushion",
+        "h6_label": "cushion",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "40": {
+        "h5_label": "base",
+        "h6_label": "base, pedestal, stand",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "41": {
+        "h5_label": "box",
+        "h6_label": "box",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "42": {
+        "h5_label": "column",
+        "h6_label": "column, pillar",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "43": {
+        "h5_label": "signboard",
+        "h6_label": "signboard, sign",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "44": {
+        "h5_label": "chest of drawers",
+        "h6_label": "chest of drawers, chest, bureau, dresser",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "45": {
+        "h5_label": "counter",
+        "h6_label": "counter",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "46": {
+        "h5_label": "sand",
+        "h6_label": "sand",
+        "policy_group": "semantic_keep",
+        "geocera_label": "semantic_keep"
+      },
+      "47": {
+        "h5_label": "sink",
+        "h6_label": "sink",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "48": {
+        "h5_label": "skyscraper",
+        "h6_label": "skyscraper",
+        "policy_group": "editable",
+        "geocera_label": "building"
+      },
+      "49": {
+        "h5_label": "fireplace",
+        "h6_label": "fireplace",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "50": {
+        "h5_label": "refrigerator",
+        "h6_label": "refrigerator, icebox",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "51": {
+        "h5_label": "grandstand",
+        "h6_label": "grandstand, covered stand",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "52": {
+        "h5_label": "path",
+        "h6_label": "path",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "53": {
+        "h5_label": "stairs",
+        "h6_label": "stairs",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "54": {
+        "h5_label": "runway",
+        "h6_label": "runway",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "55": {
+        "h5_label": "case",
+        "h6_label": "case, display case, showcase, vitrine",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "56": {
+        "h5_label": "pool table",
+        "h6_label": "pool table, billiard table, snooker table",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "57": {
+        "h5_label": "pillow",
+        "h6_label": "pillow",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "58": {
+        "h5_label": "screen door",
+        "h6_label": "screen door, screen",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "59": {
+        "h5_label": "stairway",
+        "h6_label": "stairway, staircase",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "60": {
+        "h5_label": "river",
+        "h6_label": "river",
+        "policy_group": "semantic_keep",
+        "geocera_label": "semantic_keep"
+      },
+      "61": {
+        "h5_label": "bridge",
+        "h6_label": "bridge, span",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "62": {
+        "h5_label": "bookcase",
+        "h6_label": "bookcase",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "63": {
+        "h5_label": "blind",
+        "h6_label": "blind, screen",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "64": {
+        "h5_label": "coffee table",
+        "h6_label": "coffee table",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "65": {
+        "h5_label": "toilet",
+        "h6_label": "toilet, can, commode, crapper, pot, potty, stool, throne",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "66": {
+        "h5_label": "flower",
+        "h6_label": "flower",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "67": {
+        "h5_label": "book",
+        "h6_label": "book",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "68": {
+        "h5_label": "hill",
+        "h6_label": "hill",
+        "policy_group": "semantic_keep",
+        "geocera_label": "semantic_keep"
+      },
+      "69": {
+        "h5_label": "bench",
+        "h6_label": "bench",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "70": {
+        "h5_label": "countertop",
+        "h6_label": "countertop",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "71": {
+        "h5_label": "stove",
+        "h6_label": "stove",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "72": {
+        "h5_label": "palm",
+        "h6_label": "palm, palm tree",
+        "policy_group": "editable",
+        "geocera_label": "tree"
+      },
+      "73": {
+        "h5_label": "kitchen island",
+        "h6_label": "kitchen island",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "74": {
+        "h5_label": "computer",
+        "h6_label": "computer",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "75": {
+        "h5_label": "swivel chair",
+        "h6_label": "swivel chair",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "76": {
+        "h5_label": "boat",
+        "h6_label": "boat",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "77": {
+        "h5_label": "bar",
+        "h6_label": "bar",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "78": {
+        "h5_label": "arcade machine",
+        "h6_label": "arcade machine",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "79": {
+        "h5_label": "hovel",
+        "h6_label": "hovel, hut, hutch, shack, shanty",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "80": {
+        "h5_label": "bus",
+        "h6_label": "bus",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "81": {
+        "h5_label": "towel",
+        "h6_label": "towel",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "82": {
+        "h5_label": "light",
+        "h6_label": "light",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "83": {
+        "h5_label": "truck",
+        "h6_label": "truck",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "84": {
+        "h5_label": "tower",
+        "h6_label": "tower",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "85": {
+        "h5_label": "chandelier",
+        "h6_label": "chandelier",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "86": {
+        "h5_label": "awning",
+        "h6_label": "awning, sunshade, sunblind",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "87": {
+        "h5_label": "streetlight",
+        "h6_label": "street lamp",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "88": {
+        "h5_label": "booth",
+        "h6_label": "booth",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "89": {
+        "h5_label": "television receiver",
+        "h6_label": "tv",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "90": {
+        "h5_label": "airplane",
+        "h6_label": "plane",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "91": {
+        "h5_label": "dirt track",
+        "h6_label": "dirt track",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "92": {
+        "h5_label": "apparel",
+        "h6_label": "clothes",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "93": {
+        "h5_label": "pole",
+        "h6_label": "pole",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "94": {
+        "h5_label": "land",
+        "h6_label": "land, ground, soil",
+        "policy_group": "semantic_keep",
+        "geocera_label": "semantic_keep"
+      },
+      "95": {
+        "h5_label": "bannister",
+        "h6_label": "bannister, banister, balustrade, balusters, handrail",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "96": {
+        "h5_label": "escalator",
+        "h6_label": "escalator, moving staircase, moving stairway",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "97": {
+        "h5_label": "ottoman",
+        "h6_label": "ottoman, pouf, pouffe, puff, hassock",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "98": {
+        "h5_label": "bottle",
+        "h6_label": "bottle",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "99": {
+        "h5_label": "buffet",
+        "h6_label": "buffet, counter, sideboard",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "100": {
+        "h5_label": "poster",
+        "h6_label": "poster, posting, placard, notice, bill, card",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "101": {
+        "h5_label": "stage",
+        "h6_label": "stage",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "102": {
+        "h5_label": "van",
+        "h6_label": "van",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "103": {
+        "h5_label": "ship",
+        "h6_label": "ship",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "104": {
+        "h5_label": "fountain",
+        "h6_label": "fountain",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "105": {
+        "h5_label": "conveyer belt",
+        "h6_label": "conveyer belt, conveyor belt, conveyer, conveyor, transporter",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "106": {
+        "h5_label": "canopy",
+        "h6_label": "canopy",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "107": {
+        "h5_label": "washer",
+        "h6_label": "washer, automatic washer, washing machine",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "108": {
+        "h5_label": "plaything",
+        "h6_label": "plaything, toy",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "109": {
+        "h5_label": "swimming pool",
+        "h6_label": "pool",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "110": {
+        "h5_label": "stool",
+        "h6_label": "stool",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "111": {
+        "h5_label": "barrel",
+        "h6_label": "barrel, cask",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "112": {
+        "h5_label": "basket",
+        "h6_label": "basket, handbasket",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "113": {
+        "h5_label": "waterfall",
+        "h6_label": "falls",
+        "policy_group": "semantic_keep",
+        "geocera_label": "semantic_keep"
+      },
+      "114": {
+        "h5_label": "tent",
+        "h6_label": "tent",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "115": {
+        "h5_label": "bag",
+        "h6_label": "bag",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "116": {
+        "h5_label": "minibike",
+        "h6_label": "minibike, motorbike",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "117": {
+        "h5_label": "cradle",
+        "h6_label": "cradle",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "118": {
+        "h5_label": "oven",
+        "h6_label": "oven",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "119": {
+        "h5_label": "ball",
+        "h6_label": "ball",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "120": {
+        "h5_label": "food",
+        "h6_label": "food, solid food",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "121": {
+        "h5_label": "step",
+        "h6_label": "step, stair",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "122": {
+        "h5_label": "tank",
+        "h6_label": "tank, storage tank",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "123": {
+        "h5_label": "trade name",
+        "h6_label": "trade name",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "124": {
+        "h5_label": "microwave",
+        "h6_label": "microwave",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "125": {
+        "h5_label": "pot",
+        "h6_label": "pot",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "126": {
+        "h5_label": "animal",
+        "h6_label": "animal",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "127": {
+        "h5_label": "bicycle",
+        "h6_label": "bicycle",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "128": {
+        "h5_label": "lake",
+        "h6_label": "lake",
+        "policy_group": "semantic_keep",
+        "geocera_label": "semantic_keep"
+      },
+      "129": {
+        "h5_label": "dishwasher",
+        "h6_label": "dishwasher",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "130": {
+        "h5_label": "screen",
+        "h6_label": "screen",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "131": {
+        "h5_label": "blanket",
+        "h6_label": "blanket, cover",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "132": {
+        "h5_label": "sculpture",
+        "h6_label": "sculpture",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "133": {
+        "h5_label": "hood",
+        "h6_label": "hood, exhaust hood",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "134": {
+        "h5_label": "sconce",
+        "h6_label": "sconce",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "135": {
+        "h5_label": "vase",
+        "h6_label": "vase",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "136": {
+        "h5_label": "traffic light",
+        "h6_label": "traffic light",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "137": {
+        "h5_label": "tray",
+        "h6_label": "tray",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "138": {
+        "h5_label": "ashcan",
+        "h6_label": "trash can",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "139": {
+        "h5_label": "fan",
+        "h6_label": "fan",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "140": {
+        "h5_label": "pier",
+        "h6_label": "pier",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "141": {
+        "h5_label": "crt screen",
+        "h6_label": "crt screen",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "142": {
+        "h5_label": "plate",
+        "h6_label": "plate",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "143": {
+        "h5_label": "monitor",
+        "h6_label": "monitor",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "144": {
+        "h5_label": "bulletin board",
+        "h6_label": "bulletin board",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "145": {
+        "h5_label": "shower",
+        "h6_label": "shower",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "146": {
+        "h5_label": "radiator",
+        "h6_label": "radiator",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "147": {
+        "h5_label": "glass",
+        "h6_label": "glass, drinking glass",
+        "policy_group": "unknown_keep",
+        "geocera_label": "unknown_keep"
+      },
+      "148": {
+        "h5_label": "clock",
+        "h6_label": "clock",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      },
+      "149": {
+        "h5_label": "flag",
+        "h6_label": "flag",
+        "policy_group": "protected",
+        "geocera_label": "protected"
+      }
+    }
+  },
+  "evaluation": {
+    "streetclip_primary_preproc": "P2",
+    "streetclip_sensitivity_preproc": "P3",
+    "rgb_change_thresholds": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "overcast_cielab": {
+      "blue_sky_b_max": -8.0,
+      "blue_sky_chroma_min": 10.0,
+      "cloud_chroma_max": 12.0,
+      "cloud_b_min": -8.0,
+      "dark_shadow_L_max": 25.0,
+      "shadow_block_px": 64
+    },
+    "twilight_cielab": {
+      "warm_b_min": 10.0,
+      "warm_L_min": 30.0,
+      "cool_b_max": -5.0,
+      "oversat_chroma_min": 45.0,
+      "orange_cast_a_min": 15.0,
+      "orange_cast_b_min": 25.0
+    },
+    "prompts_A": {
+      "model_key": "streetclip",
+      "disjoint_from_generation_prompts": true,
+      "overcast_natural": [
+        "a street photo taken on a cloudy grey overcast day",
+        "an outdoor road scene beneath heavy gloomy overcast skies",
+        "a documentary street view under dull cloudy weather"
+      ],
+      "sunny_clear": [
+        "a street photo taken under bright clear blue sunny skies",
+        "an outdoor road scene in strong direct afternoon sunlight",
+        "a sunny clear day street view with crisp dark shadows"
+      ],
+      "artificial_overcast": [
+        "a heavily desaturated flat washed-out fake grey photo",
+        "a surreal artificial painting of dramatic CGI storm clouds"
+      ]
+    },
+    "prompts_B": {
+      "rainy_weather": [
+        "a street photograph taken during active rainfall",
+        "an outdoor road scene in wet rainy weather",
+        "a documentary street view with falling rain and wet pavement"
+      ],
+      "clear_dry": [
+        "a street photograph taken on a dry clear day",
+        "an outdoor road scene with completely dry asphalt in fair weather",
+        "a documentary street view on a dry rainless day"
+      ],
+      "wet_road": [
+        "a close view of wet rain-soaked asphalt road with water reflections",
+        "dark glistening wet pavement surface during rain"
+      ],
+      "dry_road": [
+        "a close view of dry matte road pavement with no water",
+        "completely dry unreflective road surface in dry weather"
+      ],
+      "natural_photo": [
+        "an authentic real-world documentary street photograph",
+        "a natural unedited candid outdoor road photograph"
+      ],
+      "artificial_filter": [
+        "a fake synthetic rain overlay filter added on top of a photo",
+        "an unnatural CGI image with artificial white rain lines and fake glare"
+      ],
+      "natural_rainy_photo": [
+        "a real outdoor street photograph taken naturally during rainy weather",
+        "an authentic unedited documentary road photo captured in natural rain",
+        "a genuine real-world camera photograph of a street scene in the rain"
+      ],
+      "artificial_rainy_photo": [
+        "a digitally altered street image with synthetic computer-generated rain effects",
+        "a synthetic CGI rendering or artificially edited photo of rainy weather",
+        "an unrealistic digitally composited image simulating rainy street weather"
+      ],
+      "natural_generic_photo": [
+        "an authentic real-world outdoor photograph captured by a physical camera",
+        "a natural unedited documentary street-level photograph",
+        "a genuine candid real photograph with natural optical appearance"
+      ],
+      "synthetic_generic_photo": [
+        "a synthetic computer-generated or digitally manipulated image",
+        "an artificial CGI image or heavily post-processed digital composite",
+        "a fake digitally edited picture with unnatural synthetic appearance"
+      ],
+      "outdoor_street_scene": [
+        "an outdoor street-level photograph of a road or open public thoroughfare",
+        "an exterior open-air view of an outdoor street scene under the sky",
+        "an outside urban or rural roadway scene in an open exterior environment"
+      ],
+      "indoor_enclosed_scene": [
+        "an indoor photograph taken inside an enclosed building interior with a ceiling",
+        "an interior room corridor or hall inside a closed indoor structure",
+        "an enclosed indoor space photographed from inside a building"
+      ]
+    },
+    "prompts_C": {
+      "model_key": "streetclip",
+      "disjoint_from_generation_prompts": true,
+      "twilight_natural": [
+        "a street photograph taken at dusk with soft sunset light on clouds",
+        "an outdoor road scene during evening twilight after sundown",
+        "a photograph of a street under a twilight sky with subtle golden clouds"
+      ],
+      "daytime_midday": [
+        "a street photograph taken in bright midday sunshine",
+        "an outdoor road scene under a bright daytime sky",
+        "a clear sunny afternoon street photograph"
+      ],
+      "artificial_orange": [
+        "an overly saturated orange and neon sky street photograph",
+        "a heavily edited surreal bright orange sunset photograph"
+      ],
+      "blue_hour_cool": [
+        "a dark blue evening sky over a quiet street after sunset",
+        "a cool blue twilight photograph of an outdoor street"
+      ]
+    },
+    "prompts_D": {
+      "night_vs_day": [
+        [
+          "a street photograph taken at night",
+          "a street photograph taken during the day"
+        ],
+        [
+          "a nighttime urban street view photo",
+          "a daytime urban street view photo"
+        ],
+        [
+          "an outdoor street scene photographed after dark",
+          "an outdoor street scene photographed in daylight"
+        ],
+        [
+          "a night street photograph with dark sky",
+          "a day street photograph with daytime sky"
+        ]
+      ],
+      "night_vs_darkened_day": [
+        [
+          "a realistic nighttime street photograph",
+          "a daytime street photograph with artificially reduced exposure"
+        ],
+        [
+          "a genuine night street scene photograph",
+          "a darkened daytime street scene photograph"
+        ],
+        [
+          "an authentic photograph captured at night",
+          "a daytime photograph dimmed to look like night"
+        ],
+        [
+          "a real night street view with natural low light",
+          "an underexposed daytime street view photo"
+        ]
+      ],
+      "natural_vs_artificial_night": [
+        [
+          "a natural nighttime street photograph",
+          "an artificially edited nighttime street photograph"
+        ],
+        [
+          "an unedited realistic night street photo",
+          "a digitally relit synthetic night street photo"
+        ],
+        [
+          "a documentary night street photograph",
+          "a computer-edited night street photograph"
+        ],
+        [
+          "an authentic low-light street photograph",
+          "a fake over-processed night street photograph"
+        ]
+      ]
+    }
+  },
+  "statistics": {
+    "n_bootstrap": 10000,
+    "n_permutations": 10000,
+    "seed": 42,
+    "paired_contrasts": [
+      [
+        "V1",
+        "V0"
+      ],
+      [
+        "V2",
+        "V0"
+      ],
+      [
+        "V3",
+        "V2"
+      ],
+      [
+        "V3",
+        "V1"
+      ],
+      [
+        "V4",
+        "V3"
+      ],
+      [
+        "V4",
+        "V0"
+      ],
+      [
+        "V4",
+        "V0_original"
+      ]
+    ],
+    "hypothesis_families": {
+      "factorial_main_and_interaction": [
+        [
+          "V1",
+          "V0"
+        ],
+        [
+          "V2",
+          "V0"
+        ],
+        [
+          "V3",
+          "V2"
+        ],
+        [
+          "V3",
+          "V1"
+        ]
+      ],
+      "guard_and_total": [
+        [
+          "V4",
+          "V3"
+        ],
+        [
+          "V4",
+          "V0"
+        ],
+        [
+          "V4",
+          "V0_original"
+        ]
+      ]
+    }
+  },
+  "visual_focus_slots": [
+    "A03",
+    "A07",
+    "A08",
+    "B02",
+    "B03",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "C01",
+    "C04",
+    "C05",
+    "C08",
+    "C09",
+    "C10",
+    "D01",
+    "D02",
+    "D04",
+    "D05",
+    "D08"
+  ]
+}
