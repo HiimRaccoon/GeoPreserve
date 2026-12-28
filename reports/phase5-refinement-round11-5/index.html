@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>GeoCERA Round 11.5 — Fine-Grained Protection & Scene Eligibility Gallery</title>
+<style>
+body{margin:0;background:#0e121a;color:#e6eef9;font-family:system-ui,-apple-system,sans-serif;}
+header{padding:12px 18px;background:#161d2b;border-bottom:1px solid #28334a;display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+select,button,input{background:#1f293d;color:#eef;border:1px solid #394a6d;border-radius:6px;padding:5px 9px;font-size:13px;}
+button.active{background:#27ae60;border-color:#2ecc71;color:#fff;font-weight:bold;}
+button.blind-on{background:#d35400;border-color:#e67e22;color:#fff;font-weight:bold;}
+.main{padding:14px 18px;max-width:1620px;margin:auto;}
+.toggles{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0 10px;padding:8px 12px;background:#141b28;border:1px solid #28334a;border-radius:6px;font-size:13px;}
+.toggles label{cursor:pointer;display:flex;align-items:center;gap:5px;}
+.cmp-wrap{position:relative;width:100%;max-width:1536px;overflow:auto;border:1px solid #2c3852;border-radius:8px;background:#000;}
+.cmp-inner{position:relative;display:inline-block;}
+.cmp-inner img.base-img{display:block;user-select:none;}
+.top-layer{position:absolute;top:0;left:0;overflow:hidden;border-right:2px solid #ffeb3b;}
+.mask-ov{position:absolute;top:0;left:0;pointer-events:none;display:none;}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 10px;}
+.badge{background:#1c2638;padding:4px 9px;border-radius:5px;font-size:12px;border:1px solid #324261;}
+.grid-boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;margin-top:16px;}
+.card{background:#161d2b;border:1px solid #28334a;border-radius:8px;overflow:hidden;cursor:pointer;}
+.card img{width:100%;display:block;}
+.card .cap{padding:7px 10px;font-size:12px;}
+</style></head><body>
+<header>
+  <strong>GeoCERA Round 11.5 Gallery (40 Slots: F0–F6 Guards + Scene Eligibility)</strong>
+  <label>Cond: <select id="condFilter"><option value="ALL">All (40)</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></label>
+  <label>Slot: <select id="slotSel"></select></label>
+  <button id="blindBtn">Blind Review: OFF (Revealed)</button>
+  <label>Left: <select id="leftSel"></select></label>
+  <label>Right: <select id="rightSel"></select></label>
+  <label>Split: <input id="splitRng" type="range" min="0" max="100" value="50"></label>
+  <button id="zoomBtn">Native 1:1 Zoom (1536×662)</button>
+</header>
+<div class="main">
+  <div id="metaBar" class="controls"></div>
+  <div class="toggles" id="toggleBar">
+    <strong>Toggle Live Guard Overlays:</strong>
+    <label style="color:#ff5c8a;"><input type="checkbox" id="chkText"> Text Guard (PP-OCRv5)</label>
+    <label style="color:#00e5ff;"><input type="checkbox" id="chkThin"> Thin Guard (DeepLSD)</label>
+    <label style="color:#ffd54f;"><input type="checkbox" id="chkPaint"> Road Paint Guard (CIELAB)</label>
+    <label style="color:#ce93d8;"><input type="checkbox" id="chkG3"> Baseline Guard G3</label>
+  </div>
+  <div class="cmp-wrap"><div class="cmp-inner" id="cmpInner">
+    <img id="imgRight" class="base-img" src="">
+    <div class="top-layer" id="topLayer"><img id="imgLeft" class="base-img" src=""></div>
+    <img id="ovText" class="mask-ov" src="">
+    <img id="ovThin" class="mask-ov" src="">
+    <img id="ovPaint" class="mask-ov" src="">
+    <img id="ovG3" class="mask-ov" src="">
+  </div></div>
+
+  <div id="revealSection">
+    <h3 style="margin-top:18px;">Native 1:1 Crop & Full 3×3 9-Panel Diagnostic Board</h3>
+    <img id="cropImg" style="max-width:100%;border:1px solid #2c3852;border-radius:6px;margin-bottom:10px;" src="">
+    <img id="boardImg" style="max-width:100%;border:1px solid #2c3852;border-radius:6px;" src="">
+  </div>
+  <h3 style="margin-top:22px;">All 40 Slots Index</h3>
+  <div class="grid-boards" id="gridBoards"></div>
+</div>
+<script>
+const SLOTS = [{"sid": "A01", "cond": "A", "group": "Tail", "country": "Madagascar", "f0": 81.43, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.0, "f5": 81.43, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.05, "m_cov": 0.038, "holes": 151, "blind_order": ["v4_klr.jpg", "final_klr.jpg", "thin_guard.jpg", "text_guard.jpg", "paint_guard.jpg"]}, {"sid": "A02", "cond": "A", "group": "Medium", "country": "Kyrgyzstan", "f0": 52.32, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.0, "f5": 52.32, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.052, "m_cov": 0.029, "holes": 1, "blind_order": ["paint_guard.jpg", "thin_guard.jpg", "v4_klr.jpg", "text_guard.jpg", "final_klr.jpg"]}, {"sid": "A03", "cond": "A", "group": "Tail", "country": "Greenland", "f0": 31.92, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.0, "f5": 31.91, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.039, "m_cov": 0.035, "holes": 0, "blind_order": ["text_guard.jpg", "paint_guard.jpg", "v4_klr.jpg", "final_klr.jpg", "thin_guard.jpg"]}, {"sid": "A04", "cond": "A", "group": "Medium", "country": "Sri Lanka", "f0": 27.47, "f1_loss": 0.0, "f2_loss": 0.06, "f3_loss": 0.0, "f5": 27.41, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.054, "m_cov": 0.04, "holes": 0, "blind_order": ["paint_guard.jpg", "v4_klr.jpg", "final_klr.jpg", "text_guard.jpg", "thin_guard.jpg"]}, {"sid": "A05", "cond": "A", "group": "Tail", "country": "Luxembourg", "f0": 58.24, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.0, "f5": 58.23, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.053, "m_cov": 0.049, "holes": 29, "blind_order": ["v4_klr.jpg", "paint_guard.jpg", "thin_guard.jpg", "final_klr.jpg", "text_guard.jpg"]}, {"sid": "A06", "cond": "A", "group": "Medium", "country": "North Macedonia", "f0": 70.11, "f1_loss": 0.0, "f2_loss": 0.39, "f3_loss": 0.0, "f5": 69.72, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.052, "m_cov": 0.036, "holes": 56, "blind_order": ["paint_guard.jpg", "text_guard.jpg", "final_klr.jpg", "v4_klr.jpg", "thin_guard.jpg"]}, {"sid": "A07", "cond": "A", "group": "Tail", "country": "Jersey", "f0": 59.69, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.04, "f5": 59.66, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.05, "m_cov": 0.031, "holes": 66, "blind_order": ["final_klr.jpg", "v4_klr.jpg", "paint_guard.jpg", "thin_guard.jpg", "text_guard.jpg"]}, {"sid": "A08", "cond": "A", "group": "Medium", "country": "Costa Rica", "f0": 60.7, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.08, "f5": 60.62, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.054, "m_cov": 0.027, "holes": 62, "blind_order": ["thin_guard.jpg", "text_guard.jpg", "v4_klr.jpg", "paint_guard.jpg", "final_klr.jpg"]}, {"sid": "A09", "cond": "A", "group": "Tail", "country": "San Marino", "f0": 48.31, "f1_loss": 0.0, "f2_loss": 0.02, "f3_loss": 0.26, "f5": 48.03, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.051, "m_cov": 0.024, "holes": 70, "blind_order": ["text_guard.jpg", "paint_guard.jpg", "v4_klr.jpg", "thin_guard.jpg", "final_klr.jpg"]}, {"sid": "A10", "cond": "A", "group": "Medium", "country": "Mongolia", "f0": 19.11, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.0, "f5": 19.11, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.039, "m_cov": 0.047, "holes": 0, "blind_order": ["v4_klr.jpg", "thin_guard.jpg", "paint_guard.jpg", "final_klr.jpg", "text_guard.jpg"]}, {"sid": "B01", "cond": "B", "group": "Tail", "country": "Faroe Islands", "f0": 71.32, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.01, "f5": 71.31, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.054, "m_cov": 0.037, "holes": 30, "blind_order": ["text_guard.jpg", "final_klr.jpg", "v4_klr.jpg", "thin_guard.jpg", "paint_guard.jpg"]}, {"sid": "B02", "cond": "B", "group": "Medium", "country": "Palestine", "f0": 53.87, "f1_loss": 0.18, "f2_loss": 0.02, "f3_loss": 0.09, "f5": 53.57, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.041, "m_cov": 0.033, "holes": 167, "blind_order": ["text_guard.jpg", "paint_guard.jpg", "v4_klr.jpg", "final_klr.jpg", "thin_guard.jpg"]}, {"sid": "B03", "cond": "B", "group": "Tail", "country": "China", "f0": 48.97, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.1, "f5": 48.87, "scene": "indoor", "elig": "ineligible", "m_in": -0.05, "m_cov": 0.023, "holes": 0, "blind_order": ["thin_guard.jpg", "v4_klr.jpg", "text_guard.jpg", "paint_guard.jpg", "final_klr.jpg"]}, {"sid": "B04", "cond": "B", "group": "Medium", "country": "Hong Kong", "f0": 57.0, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.14, "f5": 56.86, "scene": "underpass", "elig": "ineligible", "m_in": 0.059, "m_cov": -0.0, "holes": 176, "blind_order": ["paint_guard.jpg", "thin_guard.jpg", "v4_klr.jpg", "final_klr.jpg", "text_guard.jpg"]}, {"sid": "B05", "cond": "B", "group": "Tail", "country": "American Samoa", "f0": 53.02, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.6, "f5": 52.42, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.044, "m_cov": 0.019, "holes": 93, "blind_order": ["thin_guard.jpg", "final_klr.jpg", "text_guard.jpg", "paint_guard.jpg", "v4_klr.jpg"]}, {"sid": "B06", "cond": "B", "group": "Medium", "country": "Reunion", "f0": 79.21, "f1_loss": 0.03, "f2_loss": 0.02, "f3_loss": 0.01, "f5": 79.15, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.047, "m_cov": 0.022, "holes": 15, "blind_order": ["paint_guard.jpg", "v4_klr.jpg", "thin_guard.jpg", "text_guard.jpg", "final_klr.jpg"]}, {"sid": "B07", "cond": "B", "group": "Tail", "country": "Andorra", "f0": 78.91, "f1_loss": 0.29, "f2_loss": 0.03, "f3_loss": 0.16, "f5": 78.43, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.04, "m_cov": 0.028, "holes": 103, "blind_order": ["text_guard.jpg", "paint_guard.jpg", "v4_klr.jpg", "thin_guard.jpg", "final_klr.jpg"]}, {"sid": "B08", "cond": "B", "group": "Medium", "country": "Slovenia", "f0": 68.48, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.03, "f5": 68.45, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.055, "m_cov": 0.037, "holes": 30, "blind_order": ["v4_klr.jpg", "paint_guard.jpg", "thin_guard.jpg", "text_guard.jpg", "final_klr.jpg"]}, {"sid": "B09", "cond": "B", "group": "Tail", "country": "Aland", "f0": 66.68, "f1_loss": 0.0, "f2_loss": 0.04, "f3_loss": 0.06, "f5": 66.58, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.059, "m_cov": 0.021, "holes": 171, "blind_order": ["text_guard.jpg", "v4_klr.jpg", "thin_guard.jpg", "paint_guard.jpg", "final_klr.jpg"]}, {"sid": "B10", "cond": "B", "group": "Medium", "country": "Estonia", "f0": 55.09, "f1_loss": 0.0, "f2_loss": 0.03, "f3_loss": 0.63, "f5": 54.44, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.052, "m_cov": 0.04, "holes": 244, "blind_order": ["final_klr.jpg", "thin_guard.jpg", "v4_klr.jpg", "paint_guard.jpg", "text_guard.jpg"]}, {"sid": "C01", "cond": "C", "group": "Tail", "country": "Curacao", "f0": 71.7, "f1_loss": 0.0, "f2_loss": 0.01, "f3_loss": 0.0, "f5": 71.69, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.045, "m_cov": 0.031, "holes": 77, "blind_order": ["thin_guard.jpg", "paint_guard.jpg", "v4_klr.jpg", "text_guard.jpg", "final_klr.jpg"]}, {"sid": "C02", "cond": "C", "group": "Medium", "country": "Serbia", "f0": 62.03, "f1_loss": 0.0, "f2_loss": 0.02, "f3_loss": 0.01, "f5": 62.0, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.05, "m_cov": 0.041, "holes": 78, "blind_order": ["final_klr.jpg", "text_guard.jpg", "v4_klr.jpg", "paint_guard.jpg", "thin_guard.jpg"]}, {"sid": "C03", "cond": "C", "group": "Tail", "country": "Lebanon", "f0": 62.4, "f1_loss": 0.0, "f2_loss": 0.01, "f3_loss": 0.06, "f5": 62.32, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.044, "m_cov": 0.035, "holes": 258, "blind_order": ["thin_guard.jpg", "text_guard.jpg", "final_klr.jpg", "paint_guard.jpg", "v4_klr.jpg"]}, {"sid": "C04", "cond": "C", "group": "Medium", "country": "Albania", "f0": 32.2, "f1_loss": 0.0, "f2_loss": 0.02, "f3_loss": 0.0, "f5": 32.18, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.043, "m_cov": 0.039, "holes": 44, "blind_order": ["final_klr.jpg", "paint_guard.jpg", "v4_klr.jpg", "text_guard.jpg", "thin_guard.jpg"]}, {"sid": "C05", "cond": "C", "group": "Tail", "country": "Northern Mariana Islands", "f0": 66.1, "f1_loss": 0.0, "f2_loss": 0.82, "f3_loss": 0.0, "f5": 65.28, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.062, "m_cov": 0.028, "holes": 270, "blind_order": ["final_klr.jpg", "paint_guard.jpg", "text_guard.jpg", "thin_guard.jpg", "v4_klr.jpg"]}, {"sid": "C06", "cond": "C", "group": "Medium", "country": "Puerto Rico", "f0": 39.18, "f1_loss": 0.85, "f2_loss": 0.0, "f3_loss": 0.01, "f5": 38.32, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.043, "m_cov": 0.016, "holes": 28, "blind_order": ["thin_guard.jpg", "text_guard.jpg", "paint_guard.jpg", "v4_klr.jpg", "final_klr.jpg"]}, {"sid": "C07", "cond": "C", "group": "Tail", "country": "Dominican Republic", "f0": 87.42, "f1_loss": 0.0, "f2_loss": 0.03, "f3_loss": 0.24, "f5": 87.16, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.054, "m_cov": 0.036, "holes": 127, "blind_order": ["final_klr.jpg", "thin_guard.jpg", "text_guard.jpg", "paint_guard.jpg", "v4_klr.jpg"]}, {"sid": "C08", "cond": "C", "group": "Medium", "country": "Egypt", "f0": 38.68, "f1_loss": 0.0, "f2_loss": 0.01, "f3_loss": 0.0, "f5": 38.67, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.033, "m_cov": 0.05, "holes": 0, "blind_order": ["text_guard.jpg", "paint_guard.jpg", "thin_guard.jpg", "final_klr.jpg", "v4_klr.jpg"]}, {"sid": "C09", "cond": "C", "group": "Tail", "country": "Isle of Man", "f0": 77.52, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.0, "f5": 77.51, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.051, "m_cov": 0.033, "holes": 61, "blind_order": ["thin_guard.jpg", "final_klr.jpg", "paint_guard.jpg", "v4_klr.jpg", "text_guard.jpg"]}, {"sid": "C10", "cond": "C", "group": "Medium", "country": "Laos", "f0": 54.46, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.02, "f5": 54.44, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.042, "m_cov": 0.032, "holes": 9, "blind_order": ["final_klr.jpg", "thin_guard.jpg", "text_guard.jpg", "v4_klr.jpg", "paint_guard.jpg"]}, {"sid": "D01", "cond": "D", "group": "Tail", "country": "Macao", "f0": 64.32, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.35, "f5": 63.97, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.042, "m_cov": 0.034, "holes": 7, "blind_order": ["v4_klr.jpg", "text_guard.jpg", "paint_guard.jpg", "thin_guard.jpg", "final_klr.jpg"]}, {"sid": "D02", "cond": "D", "group": "Medium", "country": "United Arab Emirates", "f0": 33.7, "f1_loss": 0.0, "f2_loss": 0.04, "f3_loss": 0.12, "f5": 33.54, "scene": "underpass", "elig": "eligible", "m_in": 0.017, "m_cov": 0.012, "holes": 56, "blind_order": ["v4_klr.jpg", "thin_guard.jpg", "text_guard.jpg", "paint_guard.jpg", "final_klr.jpg"]}, {"sid": "D03", "cond": "D", "group": "Tail", "country": "Bhutan", "f0": 21.86, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.0, "f5": 21.86, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.046, "m_cov": 0.033, "holes": 106, "blind_order": ["v4_klr.jpg", "thin_guard.jpg", "paint_guard.jpg", "text_guard.jpg", "final_klr.jpg"]}, {"sid": "D04", "cond": "D", "group": "Medium", "country": "Montenegro", "f0": 76.1, "f1_loss": 0.07, "f2_loss": 0.02, "f3_loss": 0.66, "f5": 75.35, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.051, "m_cov": 0.041, "holes": 170, "blind_order": ["v4_klr.jpg", "thin_guard.jpg", "final_klr.jpg", "paint_guard.jpg", "text_guard.jpg"]}, {"sid": "D05", "cond": "D", "group": "Tail", "country": "Vietnam", "f0": 58.33, "f1_loss": 0.0, "f2_loss": 0.01, "f3_loss": 0.01, "f5": 58.3, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.053, "m_cov": 0.036, "holes": 162, "blind_order": ["final_klr.jpg", "thin_guard.jpg", "v4_klr.jpg", "text_guard.jpg", "paint_guard.jpg"]}, {"sid": "D06", "cond": "D", "group": "Medium", "country": "Guatemala", "f0": 74.56, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.0, "f5": 74.56, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.043, "m_cov": 0.028, "holes": 2, "blind_order": ["v4_klr.jpg", "final_klr.jpg", "text_guard.jpg", "paint_guard.jpg", "thin_guard.jpg"]}, {"sid": "D07", "cond": "D", "group": "Tail", "country": "Pakistan", "f0": 42.89, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.0, "f5": 42.89, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.043, "m_cov": 0.057, "holes": 0, "blind_order": ["thin_guard.jpg", "paint_guard.jpg", "v4_klr.jpg", "text_guard.jpg", "final_klr.jpg"]}, {"sid": "D08", "cond": "D", "group": "Medium", "country": "Uruguay", "f0": 88.73, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.25, "f5": 88.48, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.042, "m_cov": 0.038, "holes": 20, "blind_order": ["paint_guard.jpg", "text_guard.jpg", "final_klr.jpg", "thin_guard.jpg", "v4_klr.jpg"]}, {"sid": "D09", "cond": "D", "group": "Tail", "country": "Guam", "f0": 62.1, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.52, "f5": 61.57, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.04, "m_cov": 0.025, "holes": 19, "blind_order": ["text_guard.jpg", "thin_guard.jpg", "paint_guard.jpg", "final_klr.jpg", "v4_klr.jpg"]}, {"sid": "D10", "cond": "D", "group": "Medium", "country": "Ecuador", "f0": 23.04, "f1_loss": 0.0, "f2_loss": 0.0, "f3_loss": 0.0, "f5": 23.04, "scene": "open_outdoor", "elig": "eligible", "m_in": 0.063, "m_cov": 0.031, "holes": 6, "blind_order": ["text_guard.jpg", "v4_klr.jpg", "paint_guard.jpg", "final_klr.jpg", "thin_guard.jpg"]}];
+const ANON = ['Map A', 'Map B', 'Map C', 'Map D', 'Map E'];
+let nativeZoom = false;
+let blindMode = false;
+
+const condFilter = document.getElementById('condFilter');
+const slotSel = document.getElementById('slotSel');
+const leftSel = document.getElementById('leftSel');
+const rightSel = document.getElementById('rightSel');
+const splitRng = document.getElementById('splitRng');
+const imgLeft = document.getElementById('imgLeft');
+const imgRight = document.getElementById('imgRight');
+const topLayer = document.getElementById('topLayer');
+
+function populateSlots() {
+  const cf = condFilter.value;
+  slotSel.innerHTML = '';
+  SLOTS.filter(s => cf === 'ALL' || s.cond === cf).forEach(s => {
+    const o = document.createElement('option');
+    o.value = s.sid;
+    o.textContent = blindMode
+      ? `${s.sid} (${s.cond}, ${s.country}) [BLIND]`
+      : `${s.sid} (${s.cond}, ${s.country}) | V4:${s.f0}% -> F5:${s.f5}% | Scene:${s.scene}`;
+    slotSel.appendChild(o);
+  });
+}
+
+function populateSelects(s) {
+  const prevL = leftSel.value || 'orig_X.jpg';
+  const prevR = rightSel.value || 'combined_guard.jpg';
+  const opts = blindMode ? [
+    ['orig_X.jpg', 'Original X'],
+    ...s.blind_order.map((fn, i) => [fn, ANON[i]]),
+  ] : [
+    ['orig_X.jpg', '1. Original X'],
+    ['v4_klr.jpg', '2. V4 K/L/R (F0)'],
+    ['text_guard.jpg', '3. Text Guard (F1)'],
+    ['thin_guard.jpg', '4. Thin Guard (F2)'],
+    ['paint_guard.jpg', '5. Road Paint Guard (F3)'],
+    ['combined_guard.jpg', '6. Combined Guard (F5)'],
+    ['newly_protected.jpg', '7. Newly Protected (L/R->K)'],
+    ['final_klr.jpg', '8. Final K/L/R (F5)'],
+    ['fp_failure_diag.jpg', '9. FP/Failure Diagnostic'],
+  ];
+  leftSel.innerHTML = ''; rightSel.innerHTML = '';
+  opts.forEach(([v, t]) => {
+    const ol = document.createElement('option'); ol.value = v; ol.textContent = t; leftSel.appendChild(ol);
+    const or = document.createElement('option'); or.value = v; or.textContent = t; rightSel.appendChild(or);
+  });
+  leftSel.value = [...leftSel.options].some(o => o.value === prevL) ? prevL : 'orig_X.jpg';
+  rightSel.value = [...rightSel.options].some(o => o.value === prevR) ? prevR : (blindMode ? s.blind_order[0] : 'combined_guard.jpg');
+}
+
+function updateOverlays(s) {
+  const wCss = nativeZoom ? '1536px' : '100%';
+  const pairs = [['chkText','ovText','ov_text.png'],['chkThin','ovThin','ov_thin.png'],['chkPaint','ovPaint','ov_paint.png'],['chkG3','ovG3','ov_g3.png']];
+  pairs.forEach(([cid, oid, fn]) => {
+    const el = document.getElementById(oid);
+    el.src = `viz/${s.sid}/${fn}`;
+    el.style.width = wCss;
+    el.style.display = (!blindMode && document.getElementById(cid).checked) ? 'block' : 'none';
+  });
+}
+
+function updateImages(s) {
+  s = s || SLOTS.find(x => x.sid === slotSel.value) || SLOTS[0];
+  const wCss = nativeZoom ? '1536px' : '100%';
+  imgLeft.src = `viz/${s.sid}/${leftSel.value}`;
+  imgRight.src = `viz/${s.sid}/${rightSel.value}`;
+  imgLeft.style.width = wCss; imgRight.style.width = wCss;
+  document.getElementById('cropImg').src = `viz/${s.sid}/crop_1to1.jpg`;
+  document.getElementById('boardImg').src = `boards/${s.sid}_board.jpg`;
+  document.getElementById('toggleBar').style.display = blindMode ? 'none' : 'flex';
+  document.getElementById('revealSection').style.display = blindMode ? 'none' : 'block';
+  updateOverlays(s);
+  document.getElementById('metaBar').innerHTML = blindMode
+    ? `<span class="badge"><b>${s.sid}</b> (${s.cond}, ${s.country})</span><span class="badge" style="color:#f5b041;">BLIND REVIEW ACTIVE — Guard identities & metrics hidden until Reveal ID</span>`
+    : `<span class="badge"><b>${s.sid}</b> (${s.cond} / ${s.group} / ${s.country})</span>
+       <span class="badge">F0(V4)=${s.f0}% → F5=${s.f5}% (Txt:-${s.f1_loss}pp | Thn:-${s.f2_loss}pp | Pnt:-${s.f3_loss}pp)</span>
+       <span class="badge">Scene D3: <b>${s.scene}</b> (${s.elig}) | m_in=${s.m_in}, m_cov=${s.m_cov} | Road Holes: ${s.holes}</span>`;
+  topLayer.style.width = splitRng.value + '%';
+}
+
+function render() {
+  const s = SLOTS.find(x => x.sid === slotSel.value) || SLOTS[0];
+  populateSelects(s);
+  updateImages(s);
+}
+
+function renderIndex() {
+  const gb = document.getElementById('gridBoards'); gb.innerHTML = '';
+  const cf = condFilter.value;
+  SLOTS.filter(s => cf === 'ALL' || s.cond === cf).forEach(s => {
+    const d = document.createElement('div'); d.className = 'card';
+    d.innerHTML = blindMode
+      ? `<img loading="lazy" src="viz/${s.sid}/orig_X.jpg"><div class="cap"><b>${s.sid}</b> (${s.cond}, ${s.country}) — Blind Review</div>`
+      : `<img loading="lazy" src="boards/${s.sid}_board.jpg"><div class="cap"><b>${s.sid}</b> (${s.cond}, ${s.country}) | V4:${s.f0}%→F5:${s.f5}% | ${s.scene}</div>`;
+    d.onclick = () => { slotSel.value = s.sid; render(); window.scrollTo({top:0,behavior:'smooth'}); };
+    gb.appendChild(d);
+  });
+}
+
+condFilter.onchange = () => { populateSlots(); render(); renderIndex(); };
+slotSel.onchange = render;
+leftSel.onchange = () => updateImages();
+rightSel.onchange = () => updateImages();
+splitRng.oninput = () => { topLayer.style.width = splitRng.value + '%'; };
+['chkText','chkThin','chkPaint','chkG3'].forEach(id => document.getElementById(id).onchange = () => updateImages());
+document.getElementById('zoomBtn').onclick = () => { nativeZoom = !nativeZoom; document.getElementById('zoomBtn').classList.toggle('active', nativeZoom); updateImages(); };
+document.getElementById('blindBtn').onclick = () => {
+  blindMode = !blindMode;
+  document.getElementById('blindBtn').textContent = blindMode ? 'Blind Review: ON (Click to Reveal ID)' : 'Blind Review: OFF (Revealed)';
+  document.getElementById('blindBtn').classList.toggle('blind-on', blindMode);
+  const cur = slotSel.value; populateSlots(); slotSel.value = cur; render(); renderIndex();
+};
+
+populateSlots(); render(); renderIndex();
+</script></body></html>

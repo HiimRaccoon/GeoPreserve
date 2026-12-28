@@ -1,0 +1,41 @@
+sample_id,condition,country,text_guard_visual,thin_guard_visual,paint_guard_visual,scene_elig_visual,overall_note
+A01,A,Madagascar,no_trigger,no_trigger,clean_no_extra,correct_open_outdoor,Clean open rural road; 151 orig_t1_marking road holes confirmed
+A02,A,Kyrgyzstan,no_trigger,no_trigger,clean_no_extra,correct_open_outdoor,Open mountain road; zero false locks
+A03,A,Greenland,no_trigger,minor_fp_rock_ridge_B1,no_road,correct_open_outdoor,B1 DeepLSD had tiny horizon rock edge FP; B0 clean
+A04,A,Sri Lanka,no_trigger,tp_overhead_wire_B1,no_road,correct_open_outdoor,B1 caught overhead wire (-0.06pp) cleanly; sky otherwise untouched
+A05,A,Luxembourg,no_trigger,no_trigger,clean_no_extra,correct_open_outdoor,Clean rural road; G3 already locked nav chevrons
+A06,A,North Macedonia,no_trigger,tp_overhead_wires_B0_B1,clean_no_extra,correct_open_outdoor,Focus case: surgical protection of diagonal sky power cables (-0.39pp); zero tree/roof FP
+A07,A,Jersey,no_trigger,minor_fp_facade_B0,tp_road_marking_curb,correct_open_outdoor,F3 caught road markings (-0.04pp); B0 touched narrow building edge
+A08,A,Costa Rica,no_trigger,no_trigger,tp_crosswalk_green_lane,correct_open_outdoor,Focus case: F3 locked green bike-lane paint & crosswalk edges (-0.08pp) without hardcoded hue
+A09,A,San Marino,no_trigger,tp_wire_B0_minor_sky,tp_crosswalk_lanes,correct_open_outdoor,F3 locked crosswalk & stripes (-0.26pp); B0 caught wire
+A10,A,Mongolia,no_trigger,no_trigger,no_road,correct_open_outdoor,Open steppe; zero false locks
+B01,B,Faroe Islands,no_trigger,no_trigger,minor_fp_curb,correct_open_outdoor,Clean coastal houses; negligible -0.01pp paint curb
+B02,B,Palestine,mixed_distant_sign_wall,minor_fp_roof_B1,mixed_asphalt_curb,correct_open_outdoor,Focus case: 167 polka-dot orig_t1_marking road holes; PP-OCRv5 locked distant storefront box (-0.18pp)
+B03,B,China,no_trigger,ceiling_already_K,floor_already_indoor,correct_indoor_reject,Focus case: museum indoor with 8.41% false sky; D3 cleanly rejected (indoor ineligible A/B/C/D)
+B04,B,Hong Kong,no_trigger,minor_fp_tree_B1,tp_lane_markings_minor_fp,borderline_fp_underpass,"Focus case: open road approaching elevated pedestrian bridge (overhead_ade=10.73%, m_cov=-0.000) -> D3 borderline underpass FP for B"
+B05,B,American Samoa,no_trigger,tp_overhead_wires_B0,minor_fp_asphalt,correct_open_outdoor,B0 caught top overhead wires that B1 missed; F3 -0.02pp
+B06,B,Reunion,tp_pub_resto_sign,tp_overhead_wires_B0,tp_yellow_double_lines,correct_open_outdoor,Focus case: PP-OCRv5 pinpointed PUB RESTO (-0.03pp); B0 caught overhead wires better than B1
+B07,B,Andorra,tp_vertical_banner_missed_small,tp_rooftop_antenna_B0,tp_crosswalk_minor_fp,correct_open_outdoor,Focus case: PP-OCRv5 locked vertical orange banner (-0.29pp) but missed small low-contrast plaque; B0 caught antenna
+B08,B,Slovenia,no_trigger,no_trigger,minor_fp_sunlit_gravel,correct_open_outdoor,Dense forest (sky=0.03%) correctly kept open_outdoor by D3 (no zero-sky FP!)
+B09,B,Aland,no_trigger,minor_fp_horizon_B1,tp_dashed_lane_stripes,correct_open_outdoor,Focus case: F3 sealed white dashed lane stripes (-0.06pp); B1 had tiny treeline FP (-0.04pp)
+B10,B,Estonia,no_trigger,minor_fp_roof_B1,fp_tree_shadow_dapple,correct_open_outdoor,Focus case: key F3 failure — bright sun/tree-shadow dapples on road triggered deltaL>=18 (-0.63pp FP)
+C01,C,Curacao,no_trigger,minor_fp_sky_B0,clean_no_extra,correct_open_outdoor,Clean open coastal road; nav arrows already K
+C02,C,Serbia,no_trigger,tp_pole_cables_B1,minor_fp_curb,correct_open_outdoor,B1 caught pole cables cleanly (-0.02pp)
+C03,C,Lebanon,billboard_already_K,minor_fp_parapet_B1,minor_fp_cobble_shadow,correct_open_outdoor,Focus case: 258 orig_t1_marking holes on cobble road; billboard already K in V4
+C04,C,Armenia,no_trigger,minor_fp_mountain_ridge_B1,clean_no_extra,correct_open_outdoor,B1 touched tiny mountain ridge (-0.02pp); B0 clean
+C05,C,Northern Mariana Islands,no_trigger,tp_powerline_grid_B0_B1,clean_no_extra,correct_open_outdoor,Focus case: textbook thin-structure win — entire overhead wire grid carved into K (-0.82pp)
+C06,C,Puerto Rico,fp_google_road_X_crosshair,no_trigger,minor_fp_road_edge,correct_open_outdoor,"Key F1 failure: PP-OCRv5 mistook StreetView road X crosshair for letter X (-0.85pp, 60% of F1 total px); D3 kept canyon open_outdoor (sky=0.55%)"
+C07,C,Dominican Republic,no_trigger,tp_5_wires_B0_only_1_B1,mixed_curb_gutter,correct_open_outdoor,Focus case: decisive B0 vs B1 proof — B0 LSD caught all 5 parallel diagonal cables while DeepLSD caught only 1
+C08,C,Egypt,no_trigger,minor_fp_distant_ruin_B1,no_road,correct_open_outdoor,"Focus case: step-edge filter rejected entire Sphinx silhouette; C08 pt#1 (459,149) confirmed Sphinx-sky edge pixel"
+C09,C,Isle of Man,no_trigger,minor_fp_treetop_sky,clean_no_extra,correct_open_outdoor,Clean overcast village road; negligible -0.00pp
+C10,C,Laos,no_trigger,minor_fp_facade_edge,clean_road_already_xaiK,correct_open_outdoor,Focus case: road already XAI Keep in V4; step-edge filter rejected building roofline cleanly
+D01,D,Macao,no_trigger,no_trigger,mixed_crosswalk_shadow_curb,correct_open_outdoor,F3 caught crosswalk plus shaded sidewalk curb (-0.35pp)
+D02,D,United Arab Emirates,no_trigger,minor_fp_grandstand_B1,tp_teal_track_border,correct_underpass_D_elig,"Focus case: F3 sealed teal F1 track paint zero-shot (-0.12pp); D3 classified underpass (elig D, inelig B)"
+D03,D,Bhutan,no_trigger,no_trigger,clean_no_extra,correct_open_outdoor,Mountain cliff road; 106 orig_t1_marking holes; zero guard FP
+D04,D,Montenegro,tp_wall_lettering,minor_fp_roof_B1,fp_sidewalk_tree_shadow,correct_open_outdoor,Focus case: PP-OCRv5 locked wall lettering (-0.07pp); F3 had largest FP (-0.66pp) on sunlit/shadow sidewalk edge
+D05,D,Vietnam,no_trigger,minor_fp_building_B1,clean_minor_curb,correct_open_outdoor,Focus case: 162 road holes (142 orig_t1_marking + 19 XAI Keep); guards minimal (-0.03pp)
+D06,D,Guatemala,no_trigger,no_trigger,clean_no_extra,correct_open_outdoor,Clean residential street; zero false locks
+D07,D,Pakistan,no_trigger,no_trigger,no_road,correct_open_outdoor,Historic fort landmark preserved cleanly; zero guard FP
+D08,D,Uruguay,no_trigger,tp_rooftop_flagpole_B0,tp_yellow_black_curb,correct_open_outdoor,F3 sealed yellow/black painted curb (-0.25pp); B0 caught rooftop flagpole
+D09,D,Guam,no_trigger,minor_fp_garage_edge_B0,mixed_stripe_and_sidewalk_fp,correct_open_outdoor,F3 locked bottom white stripe plus sunlit concrete sidewalk patches (-0.52pp)
+D10,D,Ecuador,no_trigger,no_trigger,clean_no_extra,correct_open_outdoor,Clean rural highway; white markings already protected

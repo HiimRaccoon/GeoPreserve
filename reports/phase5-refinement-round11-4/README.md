@@ -307,3 +307,15 @@ Nguồn: [`gpu-accounting.csv`](gpu-accounting.csv) (trích xuất trực tiếp
 - [`safety-audit-historical-3sets.csv`](safety-audit-historical-3sets.csv), [`safety-audit-r11-3-1-320pt.csv`](safety-audit-r11-3-1-320pt.csv), `audit-points-*.csv` — 4 bộ kiểm toán an toàn (`1,600` điểm).
 - [`visual-review.csv`](visual-review.csv) — Log đánh giá trực quan đủ `40 / 40` slot.
 - `figures/` (`6` biểu đồ), `boards/` (`40` board so sánh `3×4`), `highlights/` (`16` slot tiêu biểu + crop `1:1`), `viz/` (`40` thư mục ảnh native + bản đồ chẩn đoán).
+
+---
+
+## 10. Hiệu đính Khoa học (Round 11.5 Audit Errata)
+
+> [!NOTE]
+> Các file CSV gốc của Round 11.4 được giữ nguyên chỉ-đọc để bảo toàn lịch sử thực nghiệm. Trong quá trình kiểm toán Round 11.5 (xem chi tiết tại [`../phase5-refinement-round11-5/README.md`](../phase5-refinement-round11-5/README.md#6-m%E1%BB%A5c-91--hi%E1%BB%87u-%C4%91%C3%ADnh-khoa-h%E1%BB%8Dc-round-114-errata-audit)), bốn điểm cần được diễn giải chuẩn xác hơn như sau:
+>
+> 1. **Mẫu số chung cố định `Ω \ U_guard`:** Trong bảng Round 11.4, `V0_original/V0/V1` dùng mẫu số `Ω \ U_orig` (`44.175%`) còn `V2/V3/V4` dùng `Ω \ U_guard` (`56.979%`), làm lệch hiệu số `+0.367 pp`. Khi tính lại toàn bộ `V0_original, V0–V4` trên cùng mẫu số `Ω \ U_guard` ([`r11-4-errata-common-denom-summary.csv`](../phase5-refinement-round11-5/r11-4-errata-common-denom-summary.csv), [`r11-4-errata-common-denom-paired.csv`](../phase5-refinement-round11-5/r11-4-errata-common-denom-paired.csv)): `V0_original = 44.542%`, `V0 = 44.706%`, `V1 = 45.836%`, `V2 = 55.535%`, `V3 = 57.036%`, `V4 = 56.979%`; hiệu số paired chính xác là **`V4 − V0_original = +12.437 pp`** (`95% CI [+7.692, +17.725]`, `p = 0.0001`) và **`V4 − V0 = +12.273 pp`** (`p = 0.0001`).
+> 2. **Diễn giải tỷ số `VAE_only` (`96.2%`):** Đây là tỷ số sai số tuyệt đối chuẩn hóa `MAE(VAE_only, T) / MAE(F, T)` trên vùng `L`, không phải phép phân rã nhân quả tuyến tính do SD1.5 VAE là phi tuyến; kết luận `Light-only` thụ động ở `S_L = 0` hầu như không tạo relighting từ UNet vẫn giữ nguyên nhờ `r(h, h_vae) = 0.970`.
+> 3. **Phân biệt `0` điểm nhạy cảm mới bị sửa `≥ 4` RGB với rò rỉ quyền tồn dư:** `V4` không tạo thêm điểm nhạy cảm nào bị sửa `≥ 4` RGB trên các bộ lịch sử, nhưng vẫn tồn tại rò rỉ quyền tồn dư ở mức mask (`5` điểm ở `R11.1`, `4` ở `R11.2`, `6` ở `R11.3`, `18` ở `R11.3.1`, chủ yếu tại `L`).
+> 4. **Điểm biên `C08 pt#1 (459, 149)`:** Xác minh trực tiếp tọa độ pixel nằm ngay ranh giới tiếp giáp đầu tượng Nhân Sư – bầu trời (`1–2 px` dịch biên raster hóa), không phải việc `V4` mở phần thân tượng Nhân Sư.

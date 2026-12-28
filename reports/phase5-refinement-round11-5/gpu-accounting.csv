@@ -1,0 +1,12 @@
+job_id,job_name,partition,qos,alloc_tres,state,exit_code,elapsed,elapsed_raw_s,gpu_hours_mig18,node,purpose
+522622,r11-5-sync,normal,mig1-18,"cpu=2,mem=4G,node=1",COMPLETED,0:0,00:00:29,29,0.0000,h200node01,Sync OF_ADE + PP-OCRv5_server_det + DeepLSD + isolated det-env to h200node01:/tmp
+522623,r11-5-smk,normal,mig1-18,"cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",FAILED,1:0,00:00:30,30,0.0083,h200node01,4-slot smoke attempt 1 (failed at PP-OCRv5 Paddle 3.3 onednn CPU bug; fixed via enable_mkldnn=False)
+522624,r11-5-smk,normal,mig1-18,"cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",COMPLETED,0:0,00:05:26,326,0.0906,h200node01,"4-slot smoke verified (4/4 F0==R11.4 V4, PP-OCRv5+LSD+DeepLSD+SceneElig OK)"
+522626,r11-5-get,normal,mig1-18,"cpu=2,mem=2G,node=1",COMPLETED,0:0,00:00:01,1,0.0000,h200node01,Stage smoke export tarball to login node
+522627,r11-5-s0of3,normal,mig1-18,"cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",COMPLETED,0:0,00:18:46,1126,0.3128,h200node01,Shard 0/3 (14 slots OF_640ap + PP-OCRv5 + LSD + DeepLSD + Stage 2 cache)
+522628,r11-5-s1of3,normal,mig1-18,"cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",COMPLETED,0:0,00:20:32,1232,0.3422,h200node01,Shard 1/3 (13 slots OF_640ap + PP-OCRv5 + LSD + DeepLSD + Stage 2 cache)
+522629,r11-5-s2of3,normal,mig1-18,"cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",COMPLETED,0:0,00:14:01,841,0.2336,h200node01,Shard 2/3 (13 slots OF_640ap + PP-OCRv5 + LSD + DeepLSD + Stage 2 cache)
+522647,r11-5-run,normal,mig1-18,"cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",COMPLETED,0:0,00:06:25,385,0.1069,h200node01,"Full 40-slot aggregator (100% cache hit, F0-F6 + C2 + ExpD + 400 blinded sheets + viz)"
+522648,r11-5-get,normal,mig1-18,"cpu=2,mem=2G,node=1",COMPLETED,0:0,00:00:03,3,0.0000,h200node01,Stage full 40-slot export tarball (64 MB) to login node
+522649,r11-5-cln,normal,mig1-18,"cpu=2,mem=1G,node=1",COMPLETED,0:0,00:00:02,2,0.0000,h200node01,Clean all /tmp/geocera-r11-5-* on h200node01
+TOTAL_GPU,6_GPU_JOBS,normal,mig1-18,MIG_1g.18gb,1_FAILED_5_COMPLETED,,01:05:40,3940,1.0944,h200node01,Total MIG 18GB GPU-hours including failed smoke attempt 522623 (zero SD1.5/ControlNet)
