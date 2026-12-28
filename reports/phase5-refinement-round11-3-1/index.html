@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>GeoCERA Round 11.3.1 — Interactive XAI Stability, Guard & Conflict Gallery</title>
+<style>
+body{margin:0;background:#0e121a;color:#e6eef9;font-family:system-ui,-apple-system,sans-serif;}
+header{padding:14px 20px;background:#161d2b;border-bottom:1px solid #28334a;display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+select,button,input{background:#1f293d;color:#eef;border:1px solid #394a6d;border-radius:6px;padding:6px 10px;font-size:13px;}
+.main{padding:16px 20px;max-width:1620px;margin:auto;}
+.cmp-wrap{position:relative;width:100%;max-width:1536px;overflow:auto;border:1px solid #2c3852;border-radius:8px;background:#000;}
+.cmp-inner{position:relative;display:inline-block;}
+.cmp-inner img{display:block;user-select:none;}
+.top-layer{position:absolute;top:0;left:0;overflow:hidden;border-right:2px solid #ffeb3b;}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:10px 0 14px;}
+.badge{background:#1c2638;padding:4px 9px;border-radius:5px;font-size:12px;border:1px solid #324261;}
+.grid-boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;margin-top:18px;}
+.card{background:#161d2b;border:1px solid #28334a;border-radius:8px;overflow:hidden;cursor:pointer;}
+.card img{width:100%;display:block;}
+.card .cap{padding:7px 10px;font-size:12px;}
+</style></head><body>
+<header>
+  <strong>GeoCERA Round 11.3.1 Gallery (40 Slots: X0–X3 Stability, G0–G6 Guard, SAM2 vs OF Conflict)</strong>
+  <label>Slot: <select id="slotSel"></select></label>
+  <label>Left (Before): <select id="leftSel">
+    <option value="orig_X.jpg">Original X</option>
+    <option value="x0_instability.jpg">X0 (8-ctrl) 5-Seed Instability</option>
+    <option value="g0_klr.jpg">G0 S4_cons (tau_guard=0.70)</option>
+    <option value="g2_pre_klr.jpg">G2 Pre-XAI Guard (.70)</option>
+    <option value="g5_pre_klr.jpg">G5 Pre-XAI Guard (.50)</option>
+  </select></label>
+  <label>Right (After): <select id="rightSel">
+    <option value="x3_instability.jpg">X3 (64-ctrl) 5-Seed Instability</option>
+    <option value="x0_instability.jpg">X0 (8-ctrl) 5-Seed Instability</option>
+    <option value="g3_post_klr.jpg" selected>G3 Post-XAI Guard (.70)</option>
+    <option value="g6_post_klr.jpg">G6 Post-XAI Guard (.50)</option>
+    <option value="guard_diff.jpg">Guard Diff (OF vs M2F vs Pre!=Post)</option>
+    <option value="conflict_map.jpg">SAM2 vs OneFormer Conflict Map</option>
+  </select></label>
+  <label>Split: <input id="splitRng" type="range" min="0" max="100" value="50"></label>
+  <button id="zoomBtn">Toggle Native 1:1 Zoom (1536×662)</button>
+</header>
+<div class="main">
+  <div id="metaBar" class="controls"></div>
+  <div class="cmp-wrap"><div class="cmp-inner" id="cmpInner">
+    <img id="imgRight" src=""><div class="top-layer" id="topLayer"><img id="imgLeft" src=""></div>
+  </div></div>
+  <h3 style="margin-top:20px;">Native 1:1 Diagnostic Crop & Full 2×4 Board</h3>
+  <img id="cropImg" style="max-width:100%;border:1px solid #2c3852;border-radius:6px;margin-bottom:10px;" src="">
+  <img id="boardImg" style="max-width:100%;border:1px solid #2c3852;border-radius:6px;" src="">
+  <h3 style="margin-top:24px;">All 40 Slots Quick Index (Click to Inspect)</h3>
+  <div class="grid-boards" id="gridBoards"></div>
+</div>
+<script>
+const SLOTS = [{"sid": "A01", "cond": "A", "group": "Tail", "country": "Madagascar", "dis0": 6.69, "dis3": 3.89, "g0": 71.71, "g2": 71.71, "g3": 71.71, "g5": 71.71, "g6": 71.71}, {"sid": "A02", "cond": "A", "group": "Medium", "country": "Kyrgyzstan", "dis0": 10.1, "dis3": 5.41, "g0": 40.38, "g2": 40.38, "g3": 40.38, "g5": 40.28, "g6": 40.28}, {"sid": "A03", "cond": "A", "group": "Tail", "country": "Greenland", "dis0": 0.29, "dis3": 0.0, "g0": 31.92, "g2": 31.92, "g3": 31.92, "g5": 31.92, "g6": 31.92}, {"sid": "A04", "cond": "A", "group": "Medium", "country": "Sri Lanka", "dis0": 16.61, "dis3": 8.21, "g0": 27.47, "g2": 27.47, "g3": 27.47, "g5": 27.47, "g6": 27.47}, {"sid": "A05", "cond": "A", "group": "Tail", "country": "Luxembourg", "dis0": 9.17, "dis3": 3.46, "g0": 58.24, "g2": 58.24, "g3": 58.24, "g5": 58.24, "g6": 58.24}, {"sid": "A06", "cond": "A", "group": "Medium", "country": "North Macedonia", "dis0": 1.69, "dis3": 0.43, "g0": 70.11, "g2": 70.11, "g3": 70.11, "g5": 70.11, "g6": 70.11}, {"sid": "A07", "cond": "A", "group": "Tail", "country": "Jersey", "dis0": 1.14, "dis3": 0.0, "g0": 59.41, "g2": 59.41, "g3": 59.41, "g5": 59.41, "g6": 59.41}, {"sid": "A08", "cond": "A", "group": "Medium", "country": "Costa Rica", "dis0": 10.1, "dis3": 4.47, "g0": 54.07, "g2": 57.85, "g3": 54.07, "g5": 57.85, "g6": 54.07}, {"sid": "A09", "cond": "A", "group": "Tail", "country": "San Marino", "dis0": 2.67, "dis3": 3.5, "g0": 42.39, "g2": 39.67, "g3": 42.3, "g5": 39.67, "g6": 42.29}, {"sid": "A10", "cond": "A", "group": "Medium", "country": "Mongolia", "dis0": 1.88, "dis3": 2.5, "g0": 27.91, "g2": 27.91, "g3": 27.91, "g5": 27.91, "g6": 27.91}, {"sid": "B01", "cond": "B", "group": "Tail", "country": "Faroe Islands", "dis0": 0.59, "dis3": 0.4, "g0": 71.32, "g2": 71.32, "g3": 71.32, "g5": 71.31, "g6": 71.31}, {"sid": "B02", "cond": "B", "group": "Medium", "country": "Palestine", "dis0": 4.69, "dis3": 0.0, "g0": 53.28, "g2": 53.27, "g3": 53.27, "g5": 53.27, "g6": 53.27}, {"sid": "B03", "cond": "B", "group": "Tail", "country": "China", "dis0": 0.0, "dis3": 0.0, "g0": 49.15, "g2": 48.97, "g3": 48.97, "g5": 48.97, "g6": 48.97}, {"sid": "B04", "cond": "B", "group": "Medium", "country": "Hong Kong", "dis0": 7.98, "dis3": 0.45, "g0": 57.46, "g2": 57.0, "g3": 57.0, "g5": 57.0, "g6": 57.0}, {"sid": "B05", "cond": "B", "group": "Tail", "country": "American Samoa", "dis0": 10.75, "dis3": 6.17, "g0": 48.04, "g2": 47.82, "g3": 47.83, "g5": 47.82, "g6": 47.83}, {"sid": "B06", "cond": "B", "group": "Medium", "country": "Reunion", "dis0": 10.95, "dis3": 0.2, "g0": 78.71, "g2": 78.7, "g3": 78.7, "g5": 78.7, "g6": 78.7}, {"sid": "B07", "cond": "B", "group": "Tail", "country": "Andorra", "dis0": 20.13, "dis3": 0.15, "g0": 78.64, "g2": 78.91, "g3": 78.56, "g5": 78.88, "g6": 78.53}, {"sid": "B08", "cond": "B", "group": "Medium", "country": "Slovenia", "dis0": 19.08, "dis3": 4.16, "g0": 68.48, "g2": 68.48, "g3": 68.48, "g5": 68.48, "g6": 68.48}, {"sid": "B09", "cond": "B", "group": "Tail", "country": "Aland", "dis0": 6.57, "dis3": 0.86, "g0": 64.09, "g2": 63.58, "g3": 64.07, "g5": 63.58, "g6": 64.07}, {"sid": "B10", "cond": "B", "group": "Medium", "country": "Estonia", "dis0": 0.0, "dis3": 0.0, "g0": 55.11, "g2": 55.09, "g3": 55.09, "g5": 55.06, "g6": 55.06}, {"sid": "C01", "cond": "C", "group": "Tail", "country": "Curacao", "dis0": 0.61, "dis3": 0.13, "g0": 58.9, "g2": 58.9, "g3": 58.9, "g5": 58.89, "g6": 58.89}, {"sid": "C02", "cond": "C", "group": "Medium", "country": "Serbia", "dis0": 0.15, "dis3": 0.22, "g0": 59.9, "g2": 59.9, "g3": 59.9, "g5": 59.9, "g6": 59.9}, {"sid": "C03", "cond": "C", "group": "Tail", "country": "Lebanon", "dis0": 1.56, "dis3": 2.32, "g0": 60.09, "g2": 60.09, "g3": 60.09, "g5": 60.06, "g6": 60.06}, {"sid": "C04", "cond": "C", "group": "Medium", "country": "Albania", "dis0": 0.0, "dis3": 0.0, "g0": 32.2, "g2": 32.2, "g3": 32.2, "g5": 32.2, "g6": 32.2}, {"sid": "C05", "cond": "C", "group": "Tail", "country": "Northern Mariana Islands", "dis0": 2.08, "dis3": 0.0, "g0": 66.1, "g2": 66.1, "g3": 66.1, "g5": 66.0, "g6": 66.0}, {"sid": "C06", "cond": "C", "group": "Medium", "country": "Puerto Rico", "dis0": 3.43, "dis3": 2.18, "g0": 33.74, "g2": 33.72, "g3": 33.72, "g5": 33.72, "g6": 33.72}, {"sid": "C07", "cond": "C", "group": "Tail", "country": "Dominican Republic", "dis0": 5.92, "dis3": 2.06, "g0": 87.63, "g2": 87.42, "g3": 87.42, "g5": 87.42, "g6": 87.42}, {"sid": "C08", "cond": "C", "group": "Medium", "country": "Egypt", "dis0": 2.98, "dis3": 1.98, "g0": 43.64, "g2": 43.64, "g3": 43.64, "g5": 43.64, "g6": 43.64}, {"sid": "C09", "cond": "C", "group": "Tail", "country": "Isle of Man", "dis0": 2.22, "dis3": 2.7, "g0": 76.44, "g2": 76.44, "g3": 76.44, "g5": 76.44, "g6": 76.44}, {"sid": "C10", "cond": "C", "group": "Medium", "country": "Laos", "dis0": 8.48, "dis3": 8.56, "g0": 73.95, "g2": 73.95, "g3": 73.95, "g5": 54.92, "g6": 54.92}, {"sid": "D01", "cond": "D", "group": "Tail", "country": "Macao", "dis0": 8.86, "dis3": 0.85, "g0": 55.39, "g2": 62.2, "g3": 55.38, "g5": 60.82, "g6": 54.0}, {"sid": "D02", "cond": "D", "group": "Medium", "country": "United Arab Emirates", "dis0": 0.0, "dis3": 0.0, "g0": 33.73, "g2": 33.7, "g3": 33.7, "g5": 33.7, "g6": 33.7}, {"sid": "D03", "cond": "D", "group": "Tail", "country": "Bhutan", "dis0": 6.6, "dis3": 4.4, "g0": 21.86, "g2": 21.86, "g3": 21.86, "g5": 21.86, "g6": 21.86}, {"sid": "D04", "cond": "D", "group": "Medium", "country": "Montenegro", "dis0": 12.01, "dis3": 11.61, "g0": 67.58, "g2": 64.86, "g3": 67.02, "g5": 64.86, "g6": 67.02}, {"sid": "D05", "cond": "D", "group": "Tail", "country": "Vietnam", "dis0": 2.48, "dis3": 0.0, "g0": 57.51, "g2": 56.12, "g3": 57.5, "g5": 56.12, "g6": 57.5}, {"sid": "D06", "cond": "D", "group": "Medium", "country": "Guatemala", "dis0": 3.93, "dis3": 3.93, "g0": 85.08, "g2": 85.0, "g3": 85.0, "g5": 84.99, "g6": 84.99}, {"sid": "D07", "cond": "D", "group": "Tail", "country": "Pakistan", "dis0": 0.0, "dis3": 0.0, "g0": 42.89, "g2": 42.89, "g3": 42.89, "g5": 42.89, "g6": 42.89}, {"sid": "D08", "cond": "D", "group": "Medium", "country": "Uruguay", "dis0": 7.64, "dis3": 0.13, "g0": 84.44, "g2": 82.48, "g3": 84.25, "g5": 82.38, "g6": 84.16}, {"sid": "D09", "cond": "D", "group": "Tail", "country": "Guam", "dis0": 2.52, "dis3": 2.02, "g0": 59.17, "g2": 59.05, "g3": 59.12, "g5": 59.04, "g6": 59.11}, {"sid": "D10", "cond": "D", "group": "Medium", "country": "Ecuador", "dis0": 5.38, "dis3": 5.24, "g0": 23.04, "g2": 23.04, "g3": 23.04, "g5": 23.04, "g6": 23.04}];
+let nativeZoom = false;
+const slotSel = document.getElementById('slotSel');
+const leftSel = document.getElementById('leftSel');
+const rightSel = document.getElementById('rightSel');
+const splitRng = document.getElementById('splitRng');
+const imgLeft = document.getElementById('imgLeft');
+const imgRight = document.getElementById('imgRight');
+const topLayer = document.getElementById('topLayer');
+
+SLOTS.forEach(s => {
+  const o = document.createElement('option');
+  o.value = s.sid;
+  o.textContent = `${s.sid} (${s.cond}, ${s.country}) | X0_dis=${s.dis0}% X3_dis=${s.dis3}% | G0=${s.g0}%`;
+  slotSel.appendChild(o);
+});
+
+function render() {
+  const s = SLOTS.find(x => x.sid === slotSel.value) || SLOTS[0];
+  imgLeft.src = `viz/${s.sid}/${leftSel.value}`;
+  imgRight.src = `viz/${s.sid}/${rightSel.value}`;
+  document.getElementById('cropImg').src = `viz/${s.sid}/crop_1to1.jpg`;
+  document.getElementById('boardImg').src = `boards/${s.sid}_board.jpg`;
+  const wCss = nativeZoom ? '1536px' : '100%';
+  imgLeft.style.width = wCss; imgRight.style.width = wCss;
+  document.getElementById('metaBar').innerHTML = `
+    <span class="badge"><b>${s.sid}</b> (${s.cond} / ${s.group} / ${s.country})</span>
+    <span class="badge">5-Seed Disagreement: X0=${s.dis0}% → X3=${s.dis3}%</span>
+    <span class="badge">G0=${s.g0}% | G2(Pre.70)=${s.g2}% | G3(Post.70)=${s.g3}% | G5(Pre.50)=${s.g5}% | G6(Post.50)=${s.g6}%</span>`;
+  updateSplit();
+}
+function updateSplit() { topLayer.style.width = splitRng.value + '%'; }
+slotSel.onchange = render; leftSel.onchange = render; rightSel.onchange = render; splitRng.oninput = updateSplit;
+document.getElementById('zoomBtn').onclick = () => { nativeZoom = !nativeZoom; render(); };
+
+const gb = document.getElementById('gridBoards');
+SLOTS.forEach(s => {
+  const d = document.createElement('div'); d.className = 'card';
+  d.innerHTML = `<img loading="lazy" src="boards/${s.sid}_board.jpg"><div class="cap"><b>${s.sid}</b> (${s.cond}, ${s.country}) — Dis: ${s.dis0}%→${s.dis3}% | G0:${s.g0}% G3:${s.g3}%</div>`;
+  d.onclick = () => { slotSel.value = s.sid; render(); window.scrollTo({top:0,behavior:'smooth'}); };
+  gb.appendChild(d);
+});
+render();
+</script></body></html>

@@ -1,0 +1,321 @@
+sample_id,point_index,x,y,fine_category,confidence,visual_cue,annotator_type
+A01,1,1525,421,road_asphalt,high,Sandy dirt road track at right edge,agent_qualitative_visual_annotation_not_human_ground_truth
+A01,2,1205,623,vehicle_person,high,Pickup roof rack chrome rail / camera car,agent_qualitative_visual_annotation_not_human_ground_truth
+A01,3,1516,472,road_asphalt,high,Dirt road right margin,agent_qualitative_visual_annotation_not_human_ground_truth
+A01,4,862,19,sky_cloud,high,Clear pale sky near top,agent_qualitative_visual_annotation_not_human_ground_truth
+A01,5,969,570,road_asphalt,high,Dirt road surface foreground,agent_qualitative_visual_annotation_not_human_ground_truth
+A01,6,1371,116,sky_cloud,high,Clear blue sky above scrub,agent_qualitative_visual_annotation_not_human_ground_truth
+A01,7,1282,606,vehicle_person,high,Metal roof rack bar of pickup truck,agent_qualitative_visual_annotation_not_human_ground_truth
+A01,8,854,572,road_asphalt,high,Dirt road surface below nav chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+A02,1,1480,444,road_asphalt,high,Asphalt road surface right edge,agent_qualitative_visual_annotation_not_human_ground_truth
+A02,2,717,297,sky_cloud,high,Clear blue sky above rusted shelter roof,agent_qualitative_visual_annotation_not_human_ground_truth
+A02,3,1321,388,road_asphalt,high,Asphalt road right lane,agent_qualitative_visual_annotation_not_human_ground_truth
+A02,4,1347,332,thin_pole_lamp_wire,high,Vertical utility pole trunk,agent_qualitative_visual_annotation_not_human_ground_truth
+A02,5,1144,354,thin_pole_lamp_wire,medium,White streetlight pole directly behind oncoming car,agent_qualitative_visual_annotation_not_human_ground_truth
+A02,6,1144,352,thin_pole_lamp_wire,medium,White streetlight lamp head behind oncoming car,agent_qualitative_visual_annotation_not_human_ground_truth
+A02,7,949,597,road_asphalt,high,Shadowed asphalt road foreground,agent_qualitative_visual_annotation_not_human_ground_truth
+A02,8,495,268,sky_cloud,high,Clear sky above distant mountains,agent_qualitative_visual_annotation_not_human_ground_truth
+A03,1,1509,45,sky_cloud,high,Clear sky top right,agent_qualitative_visual_annotation_not_human_ground_truth
+A03,2,591,174,sky_cloud,high,Clear blue sky,agent_qualitative_visual_annotation_not_human_ground_truth
+A03,3,581,269,mountain_rock_soil,high,Rocky mountain ridge crest,agent_qualitative_visual_annotation_not_human_ground_truth
+A03,4,456,242,sky_cloud,high,Clear sky just above rocky slope,agent_qualitative_visual_annotation_not_human_ground_truth
+A03,5,1322,75,sky_cloud,high,Clear sky below top-right UI box,agent_qualitative_visual_annotation_not_human_ground_truth
+A03,6,828,211,mountain_rock_soil,high,Rocky alpine mountain peak,agent_qualitative_visual_annotation_not_human_ground_truth
+A03,7,1475,82,sky_cloud,high,Clear sky above dark rock ridge,agent_qualitative_visual_annotation_not_human_ground_truth
+A03,8,418,236,sky_cloud,high,Clear sky just above rocky ridge,agent_qualitative_visual_annotation_not_human_ground_truth
+A04,1,358,551,road_asphalt,high,Rural gravel/asphalt road edge,agent_qualitative_visual_annotation_not_human_ground_truth
+A04,2,46,553,road_asphalt,high,Grey road edge beside UI circle,agent_qualitative_visual_annotation_not_human_ground_truth
+A04,3,372,545,road_asphalt,high,Pale gravel/paved road margin,agent_qualitative_visual_annotation_not_human_ground_truth
+A04,4,1114,100,sky_cloud,high,Overcast sky right at top edge of earthen bank,agent_qualitative_visual_annotation_not_human_ground_truth
+A04,5,138,229,sky_cloud,high,Sky with wispy clouds above green hillside,agent_qualitative_visual_annotation_not_human_ground_truth
+A04,6,13,620,road_asphalt,high,Rural road surface far left,agent_qualitative_visual_annotation_not_human_ground_truth
+A04,7,451,562,road_asphalt,high,Gravel/asphalt road edge,agent_qualitative_visual_annotation_not_human_ground_truth
+A04,8,208,650,road_asphalt,high,Asphalt road bottom edge,agent_qualitative_visual_annotation_not_human_ground_truth
+A05,1,671,518,road_asphalt,high,Narrow rural asphalt road left margin,agent_qualitative_visual_annotation_not_human_ground_truth
+A05,2,603,630,road_asphalt,high,Asphalt road foreground,agent_qualitative_visual_annotation_not_human_ground_truth
+A05,3,666,224,sky_cloud,high,White cumulus cloud in blue sky,agent_qualitative_visual_annotation_not_human_ground_truth
+A05,4,1485,8,sky_cloud,high,Blue sky top right corner,agent_qualitative_visual_annotation_not_human_ground_truth
+A05,5,769,495,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+A05,6,869,361,road_asphalt,high,Asphalt road right edge,agent_qualitative_visual_annotation_not_human_ground_truth
+A05,7,672,393,thin_pole_lamp_wire,high,Wooden roadside marker post/stake,agent_qualitative_visual_annotation_not_human_ground_truth
+A05,8,812,501,nav_ui_chevron,high,Right wing of white Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+A06,1,228,644,sidewalk_pavement,high,Light concrete roadside curb along asphalt lane,agent_qualitative_visual_annotation_not_human_ground_truth
+A06,2,250,611,sidewalk_pavement,high,Concrete roadside curb strip,agent_qualitative_visual_annotation_not_human_ground_truth
+A06,3,271,590,sidewalk_pavement,high,Concrete roadside curb strip,agent_qualitative_visual_annotation_not_human_ground_truth
+A06,4,537,607,road_asphalt,high,Dark asphalt road near gravel shoulder,agent_qualitative_visual_annotation_not_human_ground_truth
+A06,5,700,334,sky_cloud,high,Overcast grey sky above red tiled roof,agent_qualitative_visual_annotation_not_human_ground_truth
+A06,6,1481,177,tree_vegetation,high,Green deciduous tree foliage,agent_qualitative_visual_annotation_not_human_ground_truth
+A06,7,203,658,mountain_rock_soil,medium,Dirt/earth shoulder left of concrete curb,agent_qualitative_visual_annotation_not_human_ground_truth
+A06,8,371,649,road_asphalt,high,Asphalt lane foreground,agent_qualitative_visual_annotation_not_human_ground_truth
+A07,1,1104,554,road_asphalt,high,Asphalt street surface near trash bins,agent_qualitative_visual_annotation_not_human_ground_truth
+A07,2,1183,575,road_asphalt,high,Shaded asphalt street surface,agent_qualitative_visual_annotation_not_human_ground_truth
+A07,3,845,178,sky_cloud,high,Clear blue sky,agent_qualitative_visual_annotation_not_human_ground_truth
+A07,4,1097,614,road_asphalt,high,Asphalt street foreground,agent_qualitative_visual_annotation_not_human_ground_truth
+A07,5,714,534,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+A07,6,711,535,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+A07,7,651,542,road_marking_white_yellow,high,Yellow painted roadside parking line,agent_qualitative_visual_annotation_not_human_ground_truth
+A07,8,678,490,road_marking_white_yellow,high,Yellow painted roadside parking line,agent_qualitative_visual_annotation_not_human_ground_truth
+A08,1,794,441,road_marking_white_yellow,high,Yellow painted street curb,agent_qualitative_visual_annotation_not_human_ground_truth
+A08,2,685,524,road_marking_white_yellow,high,White painted crosswalk zebra stripe,agent_qualitative_visual_annotation_not_human_ground_truth
+A08,3,925,281,tree_vegetation,high,Dark green park tree canopy,agent_qualitative_visual_annotation_not_human_ground_truth
+A08,4,62,351,vehicle_person,medium,Dark parked car roof behind red sedan,agent_qualitative_visual_annotation_not_human_ground_truth
+A08,5,475,640,road_marking_white_yellow,high,White painted crosswalk zebra stripe,agent_qualitative_visual_annotation_not_human_ground_truth
+A08,6,249,526,colored_road_paint,high,Green/teal painted bike lane surface on road,agent_qualitative_visual_annotation_not_human_ground_truth
+A08,7,1214,143,sky_cloud,high,Bright overcast sky above tree crown,agent_qualitative_visual_annotation_not_human_ground_truth
+A08,8,770,454,road_marking_white_yellow,high,White painted crosswalk stripe,agent_qualitative_visual_annotation_not_human_ground_truth
+A09,1,300,376,road_asphalt,high,Asphalt street edge above crosswalk,agent_qualitative_visual_annotation_not_human_ground_truth
+A09,2,1027,195,tree_vegetation,high,Green ivy foliage on rock wall,agent_qualitative_visual_annotation_not_human_ground_truth
+A09,3,921,544,sidewalk_pavement,high,White stone curb of brick sidewalk,agent_qualitative_visual_annotation_not_human_ground_truth
+A09,4,741,500,nav_ui_chevron,high,White Street View navigation chevron on sidewalk,agent_qualitative_visual_annotation_not_human_ground_truth
+A09,5,527,88,sky_cloud,high,Bright white overcast sky,agent_qualitative_visual_annotation_not_human_ground_truth
+A09,6,730,456,sidewalk_pavement,high,Brick sidewalk beside flower bed,agent_qualitative_visual_annotation_not_human_ground_truth
+A09,7,284,405,road_asphalt,high,Asphalt street surface,agent_qualitative_visual_annotation_not_human_ground_truth
+A09,8,165,107,thin_pole_lamp_wire,high,Curved metal streetlight arm against trees,agent_qualitative_visual_annotation_not_human_ground_truth
+A10,1,560,214,sky_cloud,high,Overcast grey sky above steppe ridge,agent_qualitative_visual_annotation_not_human_ground_truth
+A10,2,512,21,sky_cloud,high,Overcast grey cloud layer,agent_qualitative_visual_annotation_not_human_ground_truth
+A10,3,974,219,sky_cloud,high,Overcast grey sky,agent_qualitative_visual_annotation_not_human_ground_truth
+A10,4,1508,334,sky_cloud,high,Horizon sky just above distant ridge,agent_qualitative_visual_annotation_not_human_ground_truth
+A10,5,1374,172,sky_cloud,high,Overcast grey sky,agent_qualitative_visual_annotation_not_human_ground_truth
+A10,6,1242,11,sky_cloud,high,Overcast sky top right,agent_qualitative_visual_annotation_not_human_ground_truth
+A10,7,555,218,sky_cloud,high,Overcast sky right above hilltop,agent_qualitative_visual_annotation_not_human_ground_truth
+A10,8,1249,64,sky_cloud,high,Overcast sky near UI bar,agent_qualitative_visual_annotation_not_human_ground_truth
+B01,1,292,462,wall_fence,high,Dry-stone retaining wall,agent_qualitative_visual_annotation_not_human_ground_truth
+B01,2,1476,83,sky_cloud,high,Grey-white cloud in sky,agent_qualitative_visual_annotation_not_human_ground_truth
+B01,3,207,503,road_marking_white_yellow,medium,White painted boundary/stop line across driveway,agent_qualitative_visual_annotation_not_human_ground_truth
+B01,4,202,502,road_marking_white_yellow,medium,White painted line across asphalt driveway,agent_qualitative_visual_annotation_not_human_ground_truth
+B01,5,419,432,road_asphalt,high,Paved asphalt driveway lane,agent_qualitative_visual_annotation_not_human_ground_truth
+B01,6,418,495,road_asphalt,high,Asphalt driveway near flowering bush,agent_qualitative_visual_annotation_not_human_ground_truth
+B01,7,1022,340,building_house_storefront,high,Blue wooden siding base of house,agent_qualitative_visual_annotation_not_human_ground_truth
+B01,8,1161,612,tree_vegetation,high,Dense low evergreen groundcover shrub,agent_qualitative_visual_annotation_not_human_ground_truth
+B02,1,811,498,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+B02,2,1028,581,road_asphalt,high,Cracked grey asphalt parking lot,agent_qualitative_visual_annotation_not_human_ground_truth
+B02,3,274,446,wall_fence,medium,Stone retaining wall base beside blue car,agent_qualitative_visual_annotation_not_human_ground_truth
+B02,4,1058,208,building_house_storefront,high,Pale limestone facade of commercial building,agent_qualitative_visual_annotation_not_human_ground_truth
+B02,5,1117,325,building_house_storefront,medium,Dark open storefront doorway,agent_qualitative_visual_annotation_not_human_ground_truth
+B02,6,708,248,tree_vegetation,high,Dark green cypress tree above stone wall,agent_qualitative_visual_annotation_not_human_ground_truth
+B02,7,928,587,road_asphalt,high,Grey asphalt parking lot,agent_qualitative_visual_annotation_not_human_ground_truth
+B02,8,736,658,road_asphalt,high,Grey asphalt foreground,agent_qualitative_visual_annotation_not_human_ground_truth
+B03,1,794,562,indoor_surface,high,Glossy dark indoor museum floor with glare,agent_qualitative_visual_annotation_not_human_ground_truth
+B03,2,720,460,indoor_surface,high,Polished indoor museum floor,agent_qualitative_visual_annotation_not_human_ground_truth
+B03,3,790,563,indoor_surface,high,Bright overhead reflection on indoor floor/base,agent_qualitative_visual_annotation_not_human_ground_truth
+B03,4,731,590,indoor_surface,high,Dark reflective indoor museum floor,agent_qualitative_visual_annotation_not_human_ground_truth
+B03,5,726,576,indoor_surface,high,Reflective indoor museum floor,agent_qualitative_visual_annotation_not_human_ground_truth
+B03,6,1084,346,indoor_surface,high,Indoor stacked-stone exhibition pillar wall,agent_qualitative_visual_annotation_not_human_ground_truth
+B03,7,736,610,indoor_surface,high,Dark indoor museum floor,agent_qualitative_visual_annotation_not_human_ground_truth
+B03,8,146,626,indoor_surface,high,Indoor display case baseboard,agent_qualitative_visual_annotation_not_human_ground_truth
+B04,1,1348,254,sky_cloud,high,Clear light blue sky beneath pedestrian footbridge,agent_qualitative_visual_annotation_not_human_ground_truth
+B04,2,1149,495,road_marking_white_yellow,high,White dashed lane divider,agent_qualitative_visual_annotation_not_human_ground_truth
+B04,3,67,603,sidewalk_pavement,high,Brick sidewalk behind railing,agent_qualitative_visual_annotation_not_human_ground_truth
+B04,4,918,462,road_marking_white_yellow,high,Double yellow roadside no-stopping lines,agent_qualitative_visual_annotation_not_human_ground_truth
+B04,5,939,432,sidewalk_pavement,high,Brick sidewalk beside double yellow lines,agent_qualitative_visual_annotation_not_human_ground_truth
+B04,6,705,522,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+B04,7,649,619,road_asphalt,high,Dark asphalt roadway,agent_qualitative_visual_annotation_not_human_ground_truth
+B04,8,1392,323,other_ambiguous,low,Distant hazy intersection/pole backdrop,agent_qualitative_visual_annotation_not_human_ground_truth
+B05,1,16,509,road_asphalt,high,Grey concrete/asphalt apron far left,agent_qualitative_visual_annotation_not_human_ground_truth
+B05,2,447,327,tree_vegetation,high,Green foliage behind white cross,agent_qualitative_visual_annotation_not_human_ground_truth
+B05,3,935,67,sky_cloud,high,Bright overcast sky right at mountain treeline,agent_qualitative_visual_annotation_not_human_ground_truth
+B05,4,462,419,wall_fence,high,Low concrete retaining curb/bench,agent_qualitative_visual_annotation_not_human_ground_truth
+B05,5,399,457,sidewalk_pavement,high,Concrete apron/sidewalk at pole base,agent_qualitative_visual_annotation_not_human_ground_truth
+B05,6,1010,560,road_asphalt,high,Wet dark asphalt road,agent_qualitative_visual_annotation_not_human_ground_truth
+B05,7,139,544,road_marking_white_yellow,high,Crisp white solid road edge line,agent_qualitative_visual_annotation_not_human_ground_truth
+B05,8,700,514,nav_ui_chevron,high,White Street View navigation chevron on road line,agent_qualitative_visual_annotation_not_human_ground_truth
+B06,1,571,448,road_marking_white_yellow,high,Yellow painted road parking lines,agent_qualitative_visual_annotation_not_human_ground_truth
+B06,2,767,543,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+B06,3,562,33,thin_pole_lamp_wire,high,Metal streetlight lamp fixture,agent_qualitative_visual_annotation_not_human_ground_truth
+B06,4,976,575,road_asphalt,high,Dark asphalt street beside parked car rear wheel,agent_qualitative_visual_annotation_not_human_ground_truth
+B06,5,1205,316,building_house_storefront,high,Shadowed wooden overhang of storefront,agent_qualitative_visual_annotation_not_human_ground_truth
+B06,6,1306,608,building_house_storefront,medium,White painted storefront wall above UI button,agent_qualitative_visual_annotation_not_human_ground_truth
+B06,7,753,539,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+B06,8,825,607,vehicle_person,high,Side mirror/window of camera car beside parked car,agent_qualitative_visual_annotation_not_human_ground_truth
+B07,1,825,500,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+B07,2,1096,71,building_house_storefront,high,White stucco apartment facade,agent_qualitative_visual_annotation_not_human_ground_truth
+B07,3,1062,293,sign_text_billboard,high,Blue-and-yellow wall signage on building corner,agent_qualitative_visual_annotation_not_human_ground_truth
+B07,4,930,386,road_asphalt,medium,Asphalt road edge immediately next to grey pole,agent_qualitative_visual_annotation_not_human_ground_truth
+B07,5,552,426,sidewalk_pavement,high,Stone hotel entrance steps,agent_qualitative_visual_annotation_not_human_ground_truth
+B07,6,1013,402,colored_road_paint,high,Red-and-white painted pedestrian crosswalk,agent_qualitative_visual_annotation_not_human_ground_truth
+B07,7,709,565,sidewalk_pavement,high,Grey stone slab sidewalk,agent_qualitative_visual_annotation_not_human_ground_truth
+B07,8,1280,306,road_marking_white_yellow,medium,Distant white painted crosswalk/stop marking,agent_qualitative_visual_annotation_not_human_ground_truth
+B08,1,302,363,road_asphalt,high,Sunlit bright gravel forest track,agent_qualitative_visual_annotation_not_human_ground_truth
+B08,2,434,368,road_asphalt,high,Sunlit bright gravel track right edge,agent_qualitative_visual_annotation_not_human_ground_truth
+B08,3,598,547,road_asphalt,medium,Bright gravel shoulder / verge,agent_qualitative_visual_annotation_not_human_ground_truth
+B08,4,849,192,tree_vegetation,high,Sunlit green deciduous tree leaves,agent_qualitative_visual_annotation_not_human_ground_truth
+B08,5,376,372,road_asphalt,high,Bright white gravel forest track,agent_qualitative_visual_annotation_not_human_ground_truth
+B08,6,284,345,road_asphalt,high,Sunlit gravel track under tree shadow,agent_qualitative_visual_annotation_not_human_ground_truth
+B08,7,571,276,tree_vegetation,high,Green forest shrub foliage,agent_qualitative_visual_annotation_not_human_ground_truth
+B08,8,553,516,road_asphalt,high,Overexposed bright gravel track,agent_qualitative_visual_annotation_not_human_ground_truth
+B09,1,478,608,road_marking_white_yellow,high,White dashed highway edge line,agent_qualitative_visual_annotation_not_human_ground_truth
+B09,2,277,9,tree_vegetation,high,Pine tree crown against grey sky,agent_qualitative_visual_annotation_not_human_ground_truth
+B09,3,819,532,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+B09,4,642,442,road_asphalt,high,Reddish-grey asphalt road surface,agent_qualitative_visual_annotation_not_human_ground_truth
+B09,5,321,550,mountain_rock_soil,high,Reddish gravel road shoulder,agent_qualitative_visual_annotation_not_human_ground_truth
+B09,6,709,377,road_asphalt,high,Asphalt road center lane,agent_qualitative_visual_annotation_not_human_ground_truth
+B09,7,1534,153,sky_cloud,high,Grey overcast sky right edge,agent_qualitative_visual_annotation_not_human_ground_truth
+B09,8,569,371,road_asphalt,high,Asphalt road left edge,agent_qualitative_visual_annotation_not_human_ground_truth
+B10,1,224,65,thin_pole_lamp_wire,high,White hanging street lamp amid tree leaves,agent_qualitative_visual_annotation_not_human_ground_truth
+B10,2,946,511,sidewalk_pavement,high,Shaded concrete sidewalk,agent_qualitative_visual_annotation_not_human_ground_truth
+B10,3,700,512,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+B10,4,660,502,road_asphalt,high,Light grey asphalt street,agent_qualitative_visual_annotation_not_human_ground_truth
+B10,5,589,614,road_asphalt,high,Light grey asphalt street foreground,agent_qualitative_visual_annotation_not_human_ground_truth
+B10,6,785,30,sky_cloud,high,Clear blue sky right at treetop edge,agent_qualitative_visual_annotation_not_human_ground_truth
+B10,7,702,513,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+B10,8,638,531,road_asphalt,high,Light grey asphalt street,agent_qualitative_visual_annotation_not_human_ground_truth
+C01,1,703,535,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+C01,2,691,366,road_asphalt,high,Sunlit residential asphalt street near gate,agent_qualitative_visual_annotation_not_human_ground_truth
+C01,3,369,506,mountain_rock_soil,high,Sandy dirt road shoulder next to scrub,agent_qualitative_visual_annotation_not_human_ground_truth
+C01,4,1325,366,thin_pole_lamp_wire,high,Grey concrete utility/streetlight pole,agent_qualitative_visual_annotation_not_human_ground_truth
+C01,5,847,257,sky_cloud,high,Blue sky below cumulus cloud,agent_qualitative_visual_annotation_not_human_ground_truth
+C01,6,227,603,road_asphalt,high,Dusty asphalt road left margin,agent_qualitative_visual_annotation_not_human_ground_truth
+C01,7,702,525,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+C01,8,1100,298,sky_cloud,high,Pale blue sky above terracotta roof,agent_qualitative_visual_annotation_not_human_ground_truth
+C02,1,537,661,road_asphalt,high,Grey asphalt street bottom edge,agent_qualitative_visual_annotation_not_human_ground_truth
+C02,2,6,530,sidewalk_pavement,medium,Concrete sidewalk curb far left edge,agent_qualitative_visual_annotation_not_human_ground_truth
+C02,3,300,273,building_house_storefront,high,White plaster building facade under brown roof,agent_qualitative_visual_annotation_not_human_ground_truth
+C02,4,196,601,sidewalk_pavement,high,Concrete sidewalk curb along dirt gutter,agent_qualitative_visual_annotation_not_human_ground_truth
+C02,5,101,572,sidewalk_pavement,high,Concrete sidewalk curb,agent_qualitative_visual_annotation_not_human_ground_truth
+C02,6,441,10,sky_cloud,high,Clear blue sky top edge,agent_qualitative_visual_annotation_not_human_ground_truth
+C02,7,15,551,sidewalk_pavement,high,Concrete sidewalk curb far left,agent_qualitative_visual_annotation_not_human_ground_truth
+C02,8,1183,653,vehicle_person,medium,Dark grey car hood/body edge lower right,agent_qualitative_visual_annotation_not_human_ground_truth
+C03,1,835,617,road_asphalt,high,Cobblestone street paver surface,agent_qualitative_visual_annotation_not_human_ground_truth
+C03,2,704,530,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+C03,3,1344,109,building_house_storefront,high,Tan apartment building facade/window,agent_qualitative_visual_annotation_not_human_ground_truth
+C03,4,669,519,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+C03,5,715,426,road_asphalt,high,Shadowed cobblestone street below parked blue car,agent_qualitative_visual_annotation_not_human_ground_truth
+C03,6,994,394,vehicle_person,high,Rear taillight/bumper of red hatchback,agent_qualitative_visual_annotation_not_human_ground_truth
+C03,7,893,292,sign_text_billboard,high,Storefront fascia sign with text HAMRA,agent_qualitative_visual_annotation_not_human_ground_truth
+C03,8,315,600,road_asphalt,high,Cobblestone street foreground,agent_qualitative_visual_annotation_not_human_ground_truth
+C04,1,4,559,road_asphalt,high,Grey asphalt mountain road far left,agent_qualitative_visual_annotation_not_human_ground_truth
+C04,2,68,583,mountain_rock_soil,high,Rocky gravel shoulder next to asphalt,agent_qualitative_visual_annotation_not_human_ground_truth
+C04,3,1448,85,sky_cloud,high,Overcast white-grey cloud top right,agent_qualitative_visual_annotation_not_human_ground_truth
+C04,4,107,482,road_asphalt,high,Asphalt mountain road,agent_qualitative_visual_annotation_not_human_ground_truth
+C04,5,94,493,road_asphalt,high,Asphalt mountain road,agent_qualitative_visual_annotation_not_human_ground_truth
+C04,6,673,95,sky_cloud,high,Grey overcast sky left of rocky peak,agent_qualitative_visual_annotation_not_human_ground_truth
+C04,7,162,477,road_asphalt,high,Asphalt mountain road,agent_qualitative_visual_annotation_not_human_ground_truth
+C04,8,174,485,road_asphalt,high,Asphalt mountain road near gravel shoulder,agent_qualitative_visual_annotation_not_human_ground_truth
+C05,1,404,432,road_asphalt,high,Wide grey coastal asphalt road,agent_qualitative_visual_annotation_not_human_ground_truth
+C05,2,476,407,road_asphalt,high,Asphalt road near median curb,agent_qualitative_visual_annotation_not_human_ground_truth
+C05,3,738,539,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+C05,4,913,612,road_asphalt,high,Asphalt road foreground,agent_qualitative_visual_annotation_not_human_ground_truth
+C05,5,696,531,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+C05,6,20,261,thin_pole_lamp_wire,high,Wooden utility pole trunk far left,agent_qualitative_visual_annotation_not_human_ground_truth
+C05,7,540,661,road_asphalt,high,Asphalt road bottom edge,agent_qualitative_visual_annotation_not_human_ground_truth
+C05,8,435,587,road_asphalt,high,Asphalt road foreground,agent_qualitative_visual_annotation_not_human_ground_truth
+C06,1,1262,302,tree_vegetation,high,Lush green overhanging tree canopy,agent_qualitative_visual_annotation_not_human_ground_truth
+C06,2,1163,545,road_asphalt,high,Shaded asphalt road right of yellow dash,agent_qualitative_visual_annotation_not_human_ground_truth
+C06,3,1216,650,road_asphalt,high,Shaded asphalt road bottom right,agent_qualitative_visual_annotation_not_human_ground_truth
+C06,4,844,626,road_asphalt,high,Shaded asphalt just left of white edge line,agent_qualitative_visual_annotation_not_human_ground_truth
+C06,5,1244,489,road_marking_white_yellow,medium,Sunlit right white road edge stripe,agent_qualitative_visual_annotation_not_human_ground_truth
+C06,6,914,271,tree_vegetation,high,Leafy tree branch overhanging cliff,agent_qualitative_visual_annotation_not_human_ground_truth
+C06,7,874,597,road_marking_white_yellow,high,Solid white road edge line,agent_qualitative_visual_annotation_not_human_ground_truth
+C06,8,970,357,road_asphalt,high,Sunlit asphalt road ahead under canopy,agent_qualitative_visual_annotation_not_human_ground_truth
+C07,1,118,567,vehicle_person,high,White t-shirt sleeve of walking pedestrian,agent_qualitative_visual_annotation_not_human_ground_truth
+C07,2,606,603,road_asphalt,high,Pale concrete/asphalt residential street,agent_qualitative_visual_annotation_not_human_ground_truth
+C07,3,962,574,sidewalk_pavement,high,Concrete sidewalk drainage curb,agent_qualitative_visual_annotation_not_human_ground_truth
+C07,4,791,546,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+C07,5,448,571,sidewalk_pavement,high,Concrete curb between street and sidewalk,agent_qualitative_visual_annotation_not_human_ground_truth
+C07,6,615,334,tree_vegetation,high,Sunlit tropical foliage behind yellow wall,agent_qualitative_visual_annotation_not_human_ground_truth
+C07,7,704,383,road_asphalt,high,Narrow street surface beside maroon car,agent_qualitative_visual_annotation_not_human_ground_truth
+C07,8,386,459,wall_fence,high,Metal security grille bars of front porch,agent_qualitative_visual_annotation_not_human_ground_truth
+C08,1,459,149,other_ambiguous,high,Head/crown of Great Sphinx landmark monument,agent_qualitative_visual_annotation_not_human_ground_truth
+C08,2,1257,78,sky_cloud,high,Clear pale sky top right,agent_qualitative_visual_annotation_not_human_ground_truth
+C08,3,1117,297,sky_cloud,high,Pale desert horizon sky above ruins,agent_qualitative_visual_annotation_not_human_ground_truth
+C08,4,1346,345,building_house_storefront,medium,Distant sandstone city buildings beyond ruins,agent_qualitative_visual_annotation_not_human_ground_truth
+C08,5,1355,311,sky_cloud,high,Clear hazy sky above distant buildings,agent_qualitative_visual_annotation_not_human_ground_truth
+C08,6,232,230,sky_cloud,high,Pale sky right above limestone ruin wall,agent_qualitative_visual_annotation_not_human_ground_truth
+C08,7,1350,80,sky_cloud,high,Clear sky below top-right UI bar,agent_qualitative_visual_annotation_not_human_ground_truth
+C08,8,820,187,sky_cloud,high,Clear sky above Giza plateau,agent_qualitative_visual_annotation_not_human_ground_truth
+C09,1,3,606,road_asphalt,high,Grey asphalt street far left edge,agent_qualitative_visual_annotation_not_human_ground_truth
+C09,2,706,512,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+C09,3,147,279,sky_cloud,high,Grey overcast sky above village roofs,agent_qualitative_visual_annotation_not_human_ground_truth
+C09,4,967,636,road_asphalt,high,Grey asphalt road edge near grass bank,agent_qualitative_visual_annotation_not_human_ground_truth
+C09,5,937,611,road_asphalt,high,Dark asphalt road edge,agent_qualitative_visual_annotation_not_human_ground_truth
+C09,6,825,543,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+C09,7,649,402,sidewalk_pavement,high,Paved sidewalk/alley edge beside hedge,agent_qualitative_visual_annotation_not_human_ground_truth
+C09,8,734,563,wall_fence,high,Low mortared stone roadside retaining wall,agent_qualitative_visual_annotation_not_human_ground_truth
+C10,1,1238,413,building_house_storefront,high,Shadowed glass storefront entrance lobby,agent_qualitative_visual_annotation_not_human_ground_truth
+C10,2,681,440,road_asphalt,high,Grey asphalt road beside tuk-tuk front wheel,agent_qualitative_visual_annotation_not_human_ground_truth
+C10,3,740,497,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+C10,4,280,440,road_marking_white_yellow,high,Solid white traffic lane divider line,agent_qualitative_visual_annotation_not_human_ground_truth
+C10,5,605,321,sign_text_billboard,high,Circular red-bordered traffic turn sign,agent_qualitative_visual_annotation_not_human_ground_truth
+C10,6,362,301,tree_vegetation,high,Dark green roadside tree crown,agent_qualitative_visual_annotation_not_human_ground_truth
+C10,7,1491,350,building_house_storefront,medium,Shadowed storefront wall beside vending machine,agent_qualitative_visual_annotation_not_human_ground_truth
+C10,8,599,394,sidewalk_pavement,high,Light concrete street curb/sidewalk,agent_qualitative_visual_annotation_not_human_ground_truth
+D01,1,127,521,road_asphalt,high,Dark shaded asphalt street,agent_qualitative_visual_annotation_not_human_ground_truth
+D01,2,260,197,sky_cloud,high,Clear blue sky above green hillside,agent_qualitative_visual_annotation_not_human_ground_truth
+D01,3,542,651,road_asphalt,high,Dark asphalt road below white lane dash,agent_qualitative_visual_annotation_not_human_ground_truth
+D01,4,725,62,building_house_storefront,high,High-rise apartment building exterior wall,agent_qualitative_visual_annotation_not_human_ground_truth
+D01,5,727,497,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+D01,6,332,546,road_asphalt,high,Dark shaded asphalt street,agent_qualitative_visual_annotation_not_human_ground_truth
+D01,7,1371,318,building_house_storefront,high,Shadowed concrete building/parking recess,agent_qualitative_visual_annotation_not_human_ground_truth
+D01,8,841,513,sidewalk_pavement,high,Raised concrete driveway curb beside chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+D02,1,116,454,colored_road_paint,high,Yas Marina turquoise-blue painted runoff strip,agent_qualitative_visual_annotation_not_human_ground_truth
+D02,2,1017,511,road_asphalt,high,Grey race circuit asphalt track,agent_qualitative_visual_annotation_not_human_ground_truth
+D02,3,391,397,colored_road_paint,high,Turquoise-blue painted track runoff strip,agent_qualitative_visual_annotation_not_human_ground_truth
+D02,4,801,500,nav_ui_chevron,high,Pale cyan Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+D02,5,1203,658,road_asphalt,high,Grey circuit asphalt bottom right,agent_qualitative_visual_annotation_not_human_ground_truth
+D02,6,775,546,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+D02,7,1010,433,road_asphalt,high,Grey asphalt right edge beside curb,agent_qualitative_visual_annotation_not_human_ground_truth
+D02,8,83,494,colored_road_paint,high,Turquoise-blue painted track runoff strip,agent_qualitative_visual_annotation_not_human_ground_truth
+D03,1,64,434,road_asphalt,high,Light grey mountain road edge beside UI circle,agent_qualitative_visual_annotation_not_human_ground_truth
+D03,2,69,439,road_asphalt,high,Light grey mountain road edge,agent_qualitative_visual_annotation_not_human_ground_truth
+D03,3,663,627,road_asphalt,high,Dusty asphalt mountain road foreground,agent_qualitative_visual_annotation_not_human_ground_truth
+D03,4,465,484,road_asphalt,high,Dusty asphalt road right margin,agent_qualitative_visual_annotation_not_human_ground_truth
+D03,5,647,566,road_asphalt,high,Dusty asphalt road near grass verge,agent_qualitative_visual_annotation_not_human_ground_truth
+D03,6,99,584,road_asphalt,high,Weathered grey asphalt road left side,agent_qualitative_visual_annotation_not_human_ground_truth
+D03,7,76,477,road_asphalt,high,Grey asphalt road beside UI controls,agent_qualitative_visual_annotation_not_human_ground_truth
+D03,8,63,434,road_asphalt,high,Pale road shoulder beside UI circle,agent_qualitative_visual_annotation_not_human_ground_truth
+D04,1,335,388,sidewalk_pavement,high,Paved white-stone sidewalk next to bollards,agent_qualitative_visual_annotation_not_human_ground_truth
+D04,2,92,425,vehicle_person,high,Side panel of parked white delivery van,agent_qualitative_visual_annotation_not_human_ground_truth
+D04,3,293,398,sidewalk_pavement,high,Concrete sidewalk curb along street,agent_qualitative_visual_annotation_not_human_ground_truth
+D04,4,801,538,nav_ui_chevron,high,White Street View navigation chevron on sidewalk,agent_qualitative_visual_annotation_not_human_ground_truth
+D04,5,1075,626,sidewalk_pavement,high,Shadowed concrete sidewalk beside tree trunk,agent_qualitative_visual_annotation_not_human_ground_truth
+D04,6,784,95,tree_vegetation,high,Sunlit green tree leaves in front of building,agent_qualitative_visual_annotation_not_human_ground_truth
+D04,7,718,474,sidewalk_pavement,high,Shaded concrete sidewalk near tree and sign pole,agent_qualitative_visual_annotation_not_human_ground_truth
+D04,8,585,534,sidewalk_pavement,high,Concrete sidewalk curb beside metal bollard,agent_qualitative_visual_annotation_not_human_ground_truth
+D05,1,824,530,nav_ui_chevron,high,White Street View navigation chevron over scooter,agent_qualitative_visual_annotation_not_human_ground_truth
+D05,2,468,327,vehicle_person,medium,Distant motorbike riders in street traffic,agent_qualitative_visual_annotation_not_human_ground_truth
+D05,3,858,551,road_asphalt,high,Grey asphalt road beside scooter fairing,agent_qualitative_visual_annotation_not_human_ground_truth
+D05,4,352,642,road_asphalt,high,Dark shadowed asphalt road foreground,agent_qualitative_visual_annotation_not_human_ground_truth
+D05,5,297,87,sky_cloud,high,Pale overcast sky above tree canopy,agent_qualitative_visual_annotation_not_human_ground_truth
+D05,6,575,218,other_ambiguous,high,Privacy-blurred rectangular region/sign,agent_qualitative_visual_annotation_not_human_ground_truth
+D05,7,161,306,tree_vegetation,high,Dark green roadside tree trunk and foliage,agent_qualitative_visual_annotation_not_human_ground_truth
+D05,8,830,535,nav_ui_chevron,high,Right wing of white Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+D06,1,767,543,nav_ui_chevron,high,White Street View navigation chevron on street,agent_qualitative_visual_annotation_not_human_ground_truth
+D06,2,176,328,building_house_storefront,high,Mint-green plaster house wall above brick,agent_qualitative_visual_annotation_not_human_ground_truth
+D06,3,663,521,sidewalk_pavement,high,Concrete drainage step/curb of narrow sidewalk,agent_qualitative_visual_annotation_not_human_ground_truth
+D06,4,778,393,road_asphalt,high,Sunlit concrete street edge near house corner,agent_qualitative_visual_annotation_not_human_ground_truth
+D06,5,737,398,building_house_storefront,high,Green painted house wall next to doorway,agent_qualitative_visual_annotation_not_human_ground_truth
+D06,6,600,625,road_asphalt,high,Shadowed concrete street gutter,agent_qualitative_visual_annotation_not_human_ground_truth
+D06,7,1185,354,building_house_storefront,medium,White house porch/roof behind tree branches,agent_qualitative_visual_annotation_not_human_ground_truth
+D06,8,645,502,sidewalk_pavement,high,Shadowed narrow concrete sidewalk beside wall,agent_qualitative_visual_annotation_not_human_ground_truth
+D07,1,1357,290,sky_cloud,high,Clear pale sky above fort battlements,agent_qualitative_visual_annotation_not_human_ground_truth
+D07,2,1195,102,sky_cloud,high,Clear blue sky,agent_qualitative_visual_annotation_not_human_ground_truth
+D07,3,1378,83,sky_cloud,high,Clear sky below top-right UI bar,agent_qualitative_visual_annotation_not_human_ground_truth
+D07,4,1355,80,sky_cloud,high,Clear sky below top-right UI bar,agent_qualitative_visual_annotation_not_human_ground_truth
+D07,5,587,280,wall_fence,high,Ancient brick fort battlement wall parapet,agent_qualitative_visual_annotation_not_human_ground_truth
+D07,6,1314,7,sky_cloud,high,Clear blue sky top edge,agent_qualitative_visual_annotation_not_human_ground_truth
+D07,7,1374,13,sky_cloud,high,Clear blue sky top edge,agent_qualitative_visual_annotation_not_human_ground_truth
+D07,8,1475,282,sky_cloud,high,Clear sky just above fort crenellations,agent_qualitative_visual_annotation_not_human_ground_truth
+D08,1,811,539,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+D08,2,693,331,thin_pole_lamp_wire,high,Vertical metal sign post in front of corner building,agent_qualitative_visual_annotation_not_human_ground_truth
+D08,3,442,124,sky_cloud,high,Clear blue sky,agent_qualitative_visual_annotation_not_human_ground_truth
+D08,4,708,500,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+D08,5,1171,513,road_marking_white_yellow,high,Yellow-and-black painted no-parking street curb,agent_qualitative_visual_annotation_not_human_ground_truth
+D08,6,956,469,road_marking_white_yellow,high,Yellow-and-black painted street curb stripe,agent_qualitative_visual_annotation_not_human_ground_truth
+D08,7,1237,540,road_marking_white_yellow,high,Black segment of yellow-and-black painted curb,agent_qualitative_visual_annotation_not_human_ground_truth
+D08,8,549,259,sky_cloud,high,Clear sky above building cornice,agent_qualitative_visual_annotation_not_human_ground_truth
+D09,1,1170,576,road_marking_white_yellow,high,Yellow painted parking-lot curb,agent_qualitative_visual_annotation_not_human_ground_truth
+D09,2,1140,522,sidewalk_pavement,high,Wet brown concrete sidewalk beside planter,agent_qualitative_visual_annotation_not_human_ground_truth
+D09,3,711,603,road_asphalt,high,Grey asphalt gutter below raised curb,agent_qualitative_visual_annotation_not_human_ground_truth
+D09,4,36,5,sky_cloud,high,Bright white cloud top-left corner,agent_qualitative_visual_annotation_not_human_ground_truth
+D09,5,862,519,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+D09,6,1121,538,sidewalk_pavement,high,Wet concrete walkway beside yellow curb,agent_qualitative_visual_annotation_not_human_ground_truth
+D09,7,848,519,nav_ui_chevron,high,White Street View navigation chevron,agent_qualitative_visual_annotation_not_human_ground_truth
+D09,8,900,245,building_house_storefront,high,Beige commercial building facade between columns,agent_qualitative_visual_annotation_not_human_ground_truth
+D10,1,918,443,sidewalk_pavement,medium,Concrete roadside drainage channel,agent_qualitative_visual_annotation_not_human_ground_truth
+D10,2,1005,480,road_marking_white_yellow,high,Solid white concrete highway shoulder line,agent_qualitative_visual_annotation_not_human_ground_truth
+D10,3,660,590,sidewalk_pavement,high,Concrete roadside drainage gutter,agent_qualitative_visual_annotation_not_human_ground_truth
+D10,4,1341,166,sky_cloud,high,Blue sky and white cloud edge,agent_qualitative_visual_annotation_not_human_ground_truth
+D10,5,1507,601,road_marking_white_yellow,high,Double yellow center highway lines,agent_qualitative_visual_annotation_not_human_ground_truth
+D10,6,1267,277,tree_vegetation,high,Bare wispy tree branches against cloudy sky,agent_qualitative_visual_annotation_not_human_ground_truth
+D10,7,791,507,nav_ui_chevron,high,White Street View navigation chevron in ditch,agent_qualitative_visual_annotation_not_human_ground_truth
+D10,8,964,565,road_marking_white_yellow,high,Solid white highway shoulder line,agent_qualitative_visual_annotation_not_human_ground_truth

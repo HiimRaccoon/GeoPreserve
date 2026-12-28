@@ -1,0 +1,9 @@
+audit_set,cause_category,observability,n_pts,w_px,n_sam_p50,w_sam_p50,n_sam_p70,w_sam_p70
+R11_1_480pt,3_both_wrong_or_missed,directly_observed,5,168914.0,0,0.0,0,0.0
+R11_2_320pt,3_both_wrong_or_missed,directly_observed,3,36702.0,0,0.0,0,0.0
+R11_2_320pt,4_fusion_policy_loss,directly_observed,1,4411.5,1,4411.5,0,0.0
+R11_3_1_indep_320pt,3_both_wrong_or_missed,directly_observed,6,41929.03571428571,0,0.0,0,0.0
+R11_3_1_indep_320pt,4_fusion_policy_loss,directly_observed,8,6043.0,5,4901.0,0,0.0
+R11_3_1_indep_320pt,7_insufficient_evidence,inferred_uncertain,8,477385.0,0,0.0,0,0.0
+R11_3_480pt,3_both_wrong_or_missed,directly_observed,7,262943.5,0,0.0,0,0.0
+R11_3_480pt,7_insufficient_evidence,inferred_uncertain,1,308041.6666666667,0,0.0,0,0.0

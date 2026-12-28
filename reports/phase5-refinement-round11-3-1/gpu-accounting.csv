@@ -1,0 +1,14 @@
+job_id,job_name,stage,partition,qos,node,gres,state,exit_code,elapsed_hms,elapsed_s,gpu_hours_1g18gb,peak_vram_gb,notes
+522533,r11-3-1-mdl,sync_models_to_h200node01,normal,mig1-18,h200node01,cpu_only,COMPLETED,0:0,00:00:19,19,0.0,0.0,Synced SHA-256 verified OF_ADE and M2F_ADE (G4 parity only) to /tmp
+522534,r11-3-1-smk,smoke_4slots_attempt1_cancelled,normal,mig1-18,None,gpu:1g.18gb:1,CANCELLED,0:0,00:00:00,0,0.0,0.0,Blocked by QOSMaxCpuPerJobLimit (--cpus-per-task=8 > mig1-18 limit 4); cancelled cleanly
+522536,r11-chk,diag_check_cancelled,normal,mig1-18,h200node01,cpu_only,FAILED,1:0,00:00:02,2,0.0,0.0,Cancelled CPU diagnostic probe
+522537,r11-3-1-smk,smoke_4slots_attempt2_failed,normal,mig1-18,h200node01,gpu:1g.18gb:1,FAILED,1:0,00:00:19,19,0.00528,0.0,KeyError prep_cfg['id'] before dense inference; fixed
+522538,r11-3-1-smk,smoke_4slots_attempt3_partial_cache,normal,mig1-18,h200node01,gpu:1g.18gb:1,FAILED,1:0,00:07:39,459,0.1275,6.43,"Cached OF_640ap (4 slots), M2F_384sq (4 slots), and A08 Exp A cosines; failed on extra_guard kwarg -> fixed"
+522540,r11-3-1-smk,smoke_4slots_attempt4_failed,normal,mig1-18,h200node01,gpu:1g.18gb:1,FAILED,1:0,00:00:48,48,0.01333,6.3,Hit 100% cache on A08; failed on _render_klr signature -> replaced with local _render_klr_simple
+522541,r11-3-1-smk,smoke_4slots_completed,normal,mig1-18,h200node01,gpu:1g.18gb:1,COMPLETED,0:0,00:29:37,1777,0.49361,6.3,"4/4 smoke (A08,B05,B07,D08) PASS: H0=4/4 exact, X0_mism=0, G4_dC=0.0, 18,245 SC fwds cached"
+522548,r11-3-1-s0of3,full_shard_0of3_cache_only,normal,mig1-18,h200node01,gpu:1g.18gb:1,COMPLETED,0:0,01:25:48,5148,1.43,6.43,"14 slots cached atomically: OF_640ap (14), M2F_384sq (14), Exp A 53,944 SC fwds (4,924.0s)"
+522549,r11-3-1-s1of3,full_shard_1of3_cache_only,normal,mig1-18,h200node01,gpu:1g.18gb:1,COMPLETED,0:0,01:09:17,4157,1.15472,6.43,"13 slots (3 smoke hits): OF_640ap (10), M2F_384sq (10), Exp A 42,948 SC fwds (3,916.7s)"
+522550,r11-3-1-s2of3,full_shard_2of3_cache_only,normal,mig1-18,h200node01,gpu:1g.18gb:1,COMPLETED,0:0,01:11:29,4289,1.19139,6.43,"13 slots (1 smoke hit): OF_640ap (12), M2F_384sq (12), Exp A 44,736 SC fwds (4,083.5s)"
+522559,r11-3-1-run,full_40slots_aggregate_expB_expC,normal,mig1-18,h200node01,gpu:1g.18gb:1,COMPLETED,0:0,00:13:57,837,0.2325,6.3,"40/40 100% Exp A & dense cache hit; 1,094 Exp B SC fwds; H0=40/40, X0_mism=0, G4_dC=0.0"
+522560,r11-3-1-get,stage_export_tarball,normal,mig1-18,h200node01,cpu_only,COMPLETED,0:0,00:00:03,3,0.0,0.0,"Staged r11_3_1_export.tar.gz (76 MB), SHA-256 verified match"
+522561,r11-3-1-cln,cleanup_remote_tmp,normal,mig1-18,h200node01,cpu_only,COMPLETED,0:0,00:00:02,2,0.0,0.0,Cleaned /tmp/geocera-r11-3-1-* on login and h200node01
