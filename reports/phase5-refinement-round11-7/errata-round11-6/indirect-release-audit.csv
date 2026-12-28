@@ -1,0 +1,116 @@
+sample_id,condition,country,split_role,point_index,x,y,fine_label,is_positive_marking,is_critical_geo,confidence,point_pixel_weight,variant,M0_mark,variant_mark,M0_prot,variant_prot,in_P_immutable,M0_cap,variant_cap,transition,in_historical_failure_csv,reason
+B05,B,American Samoa,locked_eval,3,398,486,CONCRETE,False,False,high,85489.67,M1,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete driveway apron
+B05,B,American Samoa,locked_eval,3,398,486,CONCRETE,False,False,high,85489.67,M2,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete driveway apron
+B05,B,American Samoa,locked_eval,3,398,486,CONCRETE,False,False,high,85489.67,M3,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete driveway apron
+B05,B,American Samoa,locked_eval,3,398,486,CONCRETE,False,False,high,85489.67,M4,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete driveway apron
+B05,B,American Samoa,locked_eval,3,398,486,CONCRETE,False,False,high,85489.67,M5,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete driveway apron
+B05,B,American Samoa,locked_eval,3,398,486,CONCRETE,False,False,high,85489.67,M6,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete driveway apron
+B05,B,American Samoa,locked_eval,3,398,486,CONCRETE,False,False,high,85489.67,M2-S,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete driveway apron
+B05,B,American Samoa,locked_eval,3,398,486,CONCRETE,False,False,high,85489.67,M0-U,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete driveway apron
+B05,B,American Samoa,locked_eval,11,653,443,CONCRETE,False,False,high,4025.5,M1,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete parking area
+B05,B,American Samoa,locked_eval,11,653,443,CONCRETE,False,False,high,4025.5,M2,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete parking area
+B05,B,American Samoa,locked_eval,11,653,443,CONCRETE,False,False,high,4025.5,M3,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete parking area
+B05,B,American Samoa,locked_eval,11,653,443,CONCRETE,False,False,high,4025.5,M4,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete parking area
+B05,B,American Samoa,locked_eval,11,653,443,CONCRETE,False,False,high,4025.5,M5,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete parking area
+B05,B,American Samoa,locked_eval,11,653,443,CONCRETE,False,False,high,4025.5,M6,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete parking area
+B05,B,American Samoa,locked_eval,11,653,443,CONCRETE,False,False,high,4025.5,M2-S,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete parking area
+B05,B,American Samoa,locked_eval,11,653,443,CONCRETE,False,False,high,4025.5,M0-U,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete parking area
+B05,B,American Samoa,locked_eval,12,928,395,CONCRETE,False,False,medium,288.5,M1,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,concrete building porch base
+B05,B,American Samoa,locked_eval,12,928,395,CONCRETE,False,False,medium,288.5,M2,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,concrete building porch base
+B05,B,American Samoa,locked_eval,12,928,395,CONCRETE,False,False,medium,288.5,M3,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,concrete building porch base
+B05,B,American Samoa,locked_eval,12,928,395,CONCRETE,False,False,medium,288.5,M4,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,concrete building porch base
+B05,B,American Samoa,locked_eval,12,928,395,CONCRETE,False,False,medium,288.5,M5,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,concrete building porch base
+B05,B,American Samoa,locked_eval,12,928,395,CONCRETE,False,False,medium,288.5,M6,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,concrete building porch base
+B05,B,American Samoa,locked_eval,12,928,395,CONCRETE,False,False,medium,288.5,M2-S,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,concrete building porch base
+B05,B,American Samoa,locked_eval,12,928,395,CONCRETE,False,False,medium,288.5,M0-U,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,concrete building porch base
+B05,B,American Samoa,locked_eval,17,796,489,CONCRETE,False,False,high,85489.67,M1,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete apron
+B05,B,American Samoa,locked_eval,17,796,489,CONCRETE,False,False,high,85489.67,M2,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete apron
+B05,B,American Samoa,locked_eval,17,796,489,CONCRETE,False,False,high,85489.67,M3,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete apron
+B05,B,American Samoa,locked_eval,17,796,489,CONCRETE,False,False,high,85489.67,M4,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete apron
+B05,B,American Samoa,locked_eval,17,796,489,CONCRETE,False,False,high,85489.67,M5,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete apron
+B05,B,American Samoa,locked_eval,17,796,489,CONCRETE,False,False,high,85489.67,M6,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete apron
+B05,B,American Samoa,locked_eval,17,796,489,CONCRETE,False,False,high,85489.67,M2-S,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete apron
+B05,B,American Samoa,locked_eval,17,796,489,CONCRETE,False,False,high,85489.67,M0-U,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,wet concrete apron
+B07,B,Andorra,locked_eval,3,1433,439,TRUE_MARKING,True,True,high,530.33,M1,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,bold white curved solid lane line
+B07,B,Andorra,locked_eval,4,1127,600,TRUE_MARKING,True,True,medium,530.33,M1,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,edge of white painted parking bay line
+B07,B,Andorra,locked_eval,12,1313,387,ASPHALT,False,False,high,68215.33,M1,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,dark asphalt
+B07,B,Andorra,locked_eval,12,1313,387,ASPHALT,False,False,high,68215.33,M3,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,dark asphalt
+B07,B,Andorra,locked_eval,12,1313,387,ASPHALT,False,False,high,68215.33,M2-S,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,dark asphalt
+B07,B,Andorra,locked_eval,13,1021,500,ASPHALT,False,False,high,68215.33,M1,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,asphalt road surface
+B07,B,Andorra,locked_eval,13,1021,500,ASPHALT,False,False,high,68215.33,M3,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,asphalt road surface
+B07,B,Andorra,locked_eval,13,1021,500,ASPHALT,False,False,high,68215.33,M2-S,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,asphalt road surface
+B07,B,Andorra,locked_eval,21,1103,583,TRUE_MARKING,True,True,high,530.33,M1,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,white painted diagonal parking line
+B09,B,Aland,locked_eval,4,708,343,TRUE_MARKING,True,True,medium,189.0,M1,False,False,False,False,False,KEEP,INPAINT,KEEP->INPAINT,False,distant right white dashed edge line
+B09,B,Aland,locked_eval,4,708,343,TRUE_MARKING,True,True,medium,189.0,M2,False,False,False,False,False,KEEP,INPAINT,KEEP->INPAINT,False,distant right white dashed edge line
+B09,B,Aland,locked_eval,4,708,343,TRUE_MARKING,True,True,medium,189.0,M3,False,False,False,False,False,KEEP,INPAINT,KEEP->INPAINT,False,distant right white dashed edge line
+B09,B,Aland,locked_eval,4,708,343,TRUE_MARKING,True,True,medium,189.0,M4,False,False,False,False,False,KEEP,INPAINT,KEEP->INPAINT,False,distant right white dashed edge line
+B09,B,Aland,locked_eval,4,708,343,TRUE_MARKING,True,True,medium,189.0,M5,False,False,False,False,False,KEEP,INPAINT,KEEP->INPAINT,False,distant right white dashed edge line
+B09,B,Aland,locked_eval,4,708,343,TRUE_MARKING,True,True,medium,189.0,M6,False,False,False,False,False,KEEP,INPAINT,KEEP->INPAINT,False,distant right white dashed edge line
+B09,B,Aland,locked_eval,4,708,343,TRUE_MARKING,True,True,medium,189.0,M0-D,False,False,False,False,False,KEEP,INPAINT,KEEP->INPAINT,False,distant right white dashed edge line
+B09,B,Aland,locked_eval,4,708,343,TRUE_MARKING,True,True,medium,189.0,M2-S,False,False,False,False,False,KEEP,INPAINT,KEEP->INPAINT,False,distant right white dashed edge line
+B09,B,Aland,locked_eval,4,708,343,TRUE_MARKING,True,True,medium,189.0,M0-U,False,False,False,False,False,KEEP,INPAINT,KEEP->INPAINT,False,distant right white dashed edge line
+C10,C,Laos,locked_eval,2,345,466,ASPHALT,False,False,high,1424.0,M0-U,False,False,False,False,False,KEEP,INPAINT,KEEP->INPAINT,False,sunlit asphalt at shadow edge
+C10,C,Laos,locked_eval,4,421,614,ASPHALT,False,False,high,1424.0,M0-U,False,False,False,False,False,KEEP,INPAINT,KEEP->INPAINT,False,sunlit asphalt at shadow edge
+C10,C,Laos,locked_eval,5,335,469,ASPHALT,False,False,high,1424.0,M0-U,False,False,False,False,False,KEEP,INPAINT,KEEP->INPAINT,False,sunlit asphalt road
+C10,C,Laos,locked_eval,8,334,516,SHADOW,False,False,high,66116.0,M0-U,False,False,False,False,False,KEEP,INPAINT,KEEP->INPAINT,False,bus shadow on asphalt
+C10,C,Laos,locked_eval,19,639,590,ASPHALT,False,False,high,66116.0,M0-U,False,False,False,False,False,KEEP,INPAINT,KEEP->INPAINT,False,asphalt beside white lane dash
+C10,C,Laos,locked_eval,21,519,533,ASPHALT,False,False,high,66116.0,M0-U,False,False,False,False,False,KEEP,INPAINT,KEEP->INPAINT,False,sunlit asphalt lane
+D03,D,Bhutan,calibration,2,165,409,CONCRETE,False,False,high,20.33,M2,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,sunlit dusty mountain road curve
+D03,D,Bhutan,calibration,2,165,409,CONCRETE,False,False,high,20.33,M5,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,sunlit dusty mountain road curve
+D03,D,Bhutan,calibration,2,165,409,CONCRETE,False,False,high,20.33,M6,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,sunlit dusty mountain road curve
+D03,D,Bhutan,calibration,2,165,409,CONCRETE,False,False,high,20.33,M0-D,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,sunlit dusty mountain road curve
+D03,D,Bhutan,calibration,2,165,409,CONCRETE,False,False,high,20.33,M2-S,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,sunlit dusty mountain road curve
+D03,D,Bhutan,calibration,4,64,441,CONCRETE,False,False,high,25.5,M2,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,sunlit dusty mountain road left
+D03,D,Bhutan,calibration,4,64,441,CONCRETE,False,False,high,25.5,M5,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,sunlit dusty mountain road left
+D03,D,Bhutan,calibration,4,64,441,CONCRETE,False,False,high,25.5,M6,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,sunlit dusty mountain road left
+D03,D,Bhutan,calibration,4,64,441,CONCRETE,False,False,high,25.5,M0-D,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,sunlit dusty mountain road left
+D03,D,Bhutan,calibration,4,64,441,CONCRETE,False,False,high,25.5,M2-S,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,sunlit dusty mountain road left
+D03,D,Bhutan,calibration,7,207,579,CONCRETE,False,False,high,34765.67,M2,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,worn mountain concrete/asphalt road
+D03,D,Bhutan,calibration,7,207,579,CONCRETE,False,False,high,34765.67,M5,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,worn mountain concrete/asphalt road
+D03,D,Bhutan,calibration,7,207,579,CONCRETE,False,False,high,34765.67,M6,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,worn mountain concrete/asphalt road
+D03,D,Bhutan,calibration,7,207,579,CONCRETE,False,False,high,34765.67,M0-D,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,worn mountain concrete/asphalt road
+D03,D,Bhutan,calibration,7,207,579,CONCRETE,False,False,high,34765.67,M2-S,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,worn mountain concrete/asphalt road
+D03,D,Bhutan,calibration,9,62,444,CONCRETE,False,False,high,25.5,M2,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,sunlit dusty mountain road left
+D03,D,Bhutan,calibration,9,62,444,CONCRETE,False,False,high,25.5,M5,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,sunlit dusty mountain road left
+D03,D,Bhutan,calibration,9,62,444,CONCRETE,False,False,high,25.5,M6,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,sunlit dusty mountain road left
+D03,D,Bhutan,calibration,9,62,444,CONCRETE,False,False,high,25.5,M0-D,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,sunlit dusty mountain road left
+D03,D,Bhutan,calibration,9,62,444,CONCRETE,False,False,high,25.5,M2-S,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,sunlit dusty mountain road left
+D03,D,Bhutan,calibration,15,3,553,CONCRETE,False,False,high,34765.67,M2,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,worn mountain road left
+D03,D,Bhutan,calibration,15,3,553,CONCRETE,False,False,high,34765.67,M5,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,worn mountain road left
+D03,D,Bhutan,calibration,15,3,553,CONCRETE,False,False,high,34765.67,M6,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,worn mountain road left
+D03,D,Bhutan,calibration,15,3,553,CONCRETE,False,False,high,34765.67,M0-D,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,worn mountain road left
+D03,D,Bhutan,calibration,15,3,553,CONCRETE,False,False,high,34765.67,M2-S,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,worn mountain road left
+D03,D,Bhutan,calibration,23,260,630,CONCRETE,False,False,high,34765.67,M2,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,worn mountain road surface
+D03,D,Bhutan,calibration,23,260,630,CONCRETE,False,False,high,34765.67,M5,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,worn mountain road surface
+D03,D,Bhutan,calibration,23,260,630,CONCRETE,False,False,high,34765.67,M6,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,worn mountain road surface
+D03,D,Bhutan,calibration,23,260,630,CONCRETE,False,False,high,34765.67,M0-D,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,worn mountain road surface
+D03,D,Bhutan,calibration,23,260,630,CONCRETE,False,False,high,34765.67,M2-S,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,worn mountain road surface
+D06,D,Guatemala,locked_eval,1,999,630,CONCRETE,False,False,high,41210.33,M2,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,bright sunlit concrete street
+D06,D,Guatemala,locked_eval,1,999,630,CONCRETE,False,False,high,41210.33,M3,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,bright sunlit concrete street
+D06,D,Guatemala,locked_eval,1,999,630,CONCRETE,False,False,high,41210.33,M4,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,bright sunlit concrete street
+D06,D,Guatemala,locked_eval,1,999,630,CONCRETE,False,False,high,41210.33,M0-D,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,bright sunlit concrete street
+D06,D,Guatemala,locked_eval,1,999,630,CONCRETE,False,False,high,41210.33,M2-S,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,bright sunlit concrete street
+D06,D,Guatemala,locked_eval,1,999,630,CONCRETE,False,False,high,41210.33,M0-U,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,bright sunlit concrete street
+D06,D,Guatemala,locked_eval,11,837,472,SHADOW,False,False,high,1825.0,M2,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,building shadow on concrete street
+D06,D,Guatemala,locked_eval,11,837,472,SHADOW,False,False,high,1825.0,M0-D,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,building shadow on concrete street
+D06,D,Guatemala,locked_eval,11,837,472,SHADOW,False,False,high,1825.0,M0-U,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,building shadow on concrete street
+D06,D,Guatemala,locked_eval,20,684,630,CONCRETE,False,False,high,1825.0,M0-D,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,bright sunlit concrete street
+D06,D,Guatemala,locked_eval,20,684,630,CONCRETE,False,False,high,1825.0,M0-U,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,bright sunlit concrete street
+D09,D,Guam,locked_eval,14,846,606,CONCRETE,False,False,high,1825.5,M1,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,concrete sidewalk curb
+D09,D,Guam,locked_eval,14,846,606,CONCRETE,False,False,high,1825.5,M0-D,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,concrete sidewalk curb
+D09,D,Guam,locked_eval,18,827,601,CONCRETE,False,False,high,33867.67,M1,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,concrete sidewalk slab
+D09,D,Guam,locked_eval,18,827,601,CONCRETE,False,False,high,33867.67,M0-D,False,False,False,False,False,LIGHT,INPAINT,LIGHT->INPAINT,False,concrete sidewalk slab
+D10,D,Ecuador,calibration,7,902,465,CONCRETE,False,False,high,337.67,M2,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,concrete left shoulder lane
+D10,D,Ecuador,calibration,7,902,465,CONCRETE,False,False,high,337.67,M0-U,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,concrete left shoulder lane
+D10,D,Ecuador,calibration,8,1133,528,CONCRETE,False,False,high,39934.33,M2,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,concrete highway pavement
+D10,D,Ecuador,calibration,8,1133,528,CONCRETE,False,False,high,39934.33,M5,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,concrete highway pavement
+D10,D,Ecuador,calibration,8,1133,528,CONCRETE,False,False,high,39934.33,M6,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,concrete highway pavement
+D10,D,Ecuador,calibration,8,1133,528,CONCRETE,False,False,high,39934.33,M0-U,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,concrete highway pavement
+D10,D,Ecuador,calibration,9,1002,539,CONCRETE,False,False,high,39934.33,M2,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,concrete highway beside white edge line
+D10,D,Ecuador,calibration,9,1002,539,CONCRETE,False,False,high,39934.33,M5,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,concrete highway beside white edge line
+D10,D,Ecuador,calibration,9,1002,539,CONCRETE,False,False,high,39934.33,M6,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,concrete highway beside white edge line
+D10,D,Ecuador,calibration,9,1002,539,CONCRETE,False,False,high,39934.33,M0-U,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,concrete highway beside white edge line
+D10,D,Ecuador,calibration,23,1268,423,CONCRETE,False,False,high,39934.33,M2,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,concrete highway near double yellow line
+D10,D,Ecuador,calibration,23,1268,423,CONCRETE,False,False,high,39934.33,M5,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,concrete highway near double yellow line
+D10,D,Ecuador,calibration,23,1268,423,CONCRETE,False,False,high,39934.33,M6,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,concrete highway near double yellow line
+D10,D,Ecuador,calibration,23,1268,423,CONCRETE,False,False,high,39934.33,M0-U,False,False,False,False,False,KEEP,LIGHT,KEEP->LIGHT,False,concrete highway near double yellow line
