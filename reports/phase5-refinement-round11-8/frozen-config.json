@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-8-independent-generalization-validation",
+  "frozen_from_commit": "40d9fa0353b36199b3a24f9128172e7dbd3861c7",
+  "selected_candidate": "I6",
+  "conservative_fallback": "I1",
+  "experimental_baseline": "I0",
+  "production_baseline": "B_original",
+  "controlled_diagnostic": "B_original_32",
+  "i6_specification": {
+    "stage1_base": "S4_cons (GroundingDINO Base + SAM2.1 Hiera Large + H1 compound correction + OneFormer Swin-L ADE20K official 640ap, tau_add=0.70, tau_guard=0.70, conservative missing-evidence)",
+    "marking_refinement": "M4 (Round 11.6) + Wide Paint D1 (scales [97,129,193]) + Low-Sat Colored Paint D2 + Faded/Distant Collinear Paint D3 + fixed circular dilation r=max(2, round(0.004*min(H,W)))",
+    "post_xai_guards": ["G3 (Round 11.3.1)", "Navigation UI U_nav (Round 11.7 Exp E)", "Thin-B0 LSD+Ridge (Round 11.5/11.7 Exp F)"],
+    "new_guards_placement": "post_xai",
+    "ocr_enabled": false,
+    "scene_eligibility": "S3 (D3 + caution + geometry, routing-only, zero pixel modification)",
+    "stage2_xai": "Frozen StreetCLIP P2 letterbox, 32 area-matched controls, CRN stream area-control-r11-3-1-stability, replicate_seed=0, batch_size=128, FP32 deterministic, tau_keep=1.0, tau_light=0.5"
+  },
+  "stage3_generation_enabled": false,
+  "tuning_prohibited": true
+}

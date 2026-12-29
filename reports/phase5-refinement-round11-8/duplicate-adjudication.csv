@@ -1,0 +1,6 @@
+pair_scope,source_a,source_b,dhash_hamming,dino_cosine,decision,reason
+intra_pool_same_class,Albania/canvas_1629541000.jpg,Albania/canvas_1629780994.jpg,0,1.0,MUTUAL_EXCLUSION_IN_SAMPLE,intra_pool_near_duplicate_pair
+intra_pool_same_class,Egypt/canvas_1630277939.jpg,Egypt/canvas_1630335720.jpg,9,0.96753,MUTUAL_EXCLUSION_IN_SAMPLE,intra_pool_near_duplicate_pair
+intra_pool_same_class,Malta/canvas_1629259314.jpg,Malta/canvas_1629547463.jpg,0,1.0,MUTUAL_EXCLUSION_IN_SAMPLE,intra_pool_near_duplicate_pair
+intra_pool_same_class,Senegal/canvas_1629688035.jpg,Senegal/canvas_1629699680.jpg,0,0.99969,MUTUAL_EXCLUSION_IN_SAMPLE,intra_pool_near_duplicate_pair
+intra_pool_same_class,Uganda/canvas_1629544533.jpg,Uganda/canvas_1629904359.jpg,0,0.99785,MUTUAL_EXCLUSION_IN_SAMPLE,intra_pool_near_duplicate_pair

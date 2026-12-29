@@ -1,0 +1,9 @@
+scene_bucket,eligible_pool_count,selected_160_count,cond_A,cond_B,cond_C,cond_D
+high_fragmentation_road,657,30,8,7,7,8
+no_road,337,29,8,8,6,7
+general_open_road,141,29,8,7,7,7
+low_sky_or_covered,100,28,6,7,8,7
+high_contrast_sun_shadow,21,17,4,5,5,3
+rural_vegetation,14,14,4,3,4,3
+urban_building,11,11,2,3,3,3
+low_light_dark,2,2,0,0,0,2

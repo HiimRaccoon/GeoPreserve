@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "reference_commit": "40d9fa0353b36199b3a24f9128172e7dbd3861c7",
+  "sha256": {
+    "configs/base.json": "09fdfda72c9017dc5a8564992b37110eeb599c176f12e9dafb5d0f75b2ce263b",
+    "configs/r42.json": "ca1044c0538f88a392083ce5f26f5a68bad9f9fc069c1625df6bc05bf044ac74",
+    "configs/round11_4_experimental.json": "9dba77a49714bd8e0e42b177c1c1f83977d5bde9b150bb61bc9bfabec8cd1cf8",
+    "configs/round11_5_experimental.json": "2a9a0ddf57d2febe628fc26761f45d4752166e59a2429827887e81e2b78c7932",
+    "configs/round11_6_experimental.json": "39be4b547d8a33031b7a954c7cca215c73e7cc6d3b6bdc0b847ac9fe81436399",
+    "configs/round11_7_experimental.json": "805cdb1d63f8a9b637b8103e28308466e3e52cb72c001eecf5b54443ac9fc2e4",
+    "configs/round11_8_validation.json": "41437aa90090c4b5c71e6bd950618f0beab16020d578cfec5cfaaf16dc5f4c67",
+    "src/geocera/experimental/round11_2.py": "9fff03779f4d411b8d973092b55ead10a164119b0fec9fa99ab9dab2c9bad455",
+    "src/geocera/experimental/round11_3.py": "be418d6cb047af1ddf7a1d3cf0c2d7d6378d30a9047104e6fc026b38bc194479",
+    "src/geocera/experimental/round11_3_1.py": "982d22c8b848950fe98ed2480146a102e664e8334638120edc9aa45577f33659",
+    "src/geocera/experimental/round11_5.py": "15ca7e767932626200023bcaebf5ec18aa934673a560327878762501f1671d90",
+    "src/geocera/experimental/round11_6.py": "4ef8b6d25bdbfb5a263997c74fec52a25e42efb2db239d1aa588bcc40c5c01e1",
+    "src/geocera/experimental/round11_7.py": "7dbbaa00121adc003490fc65ba3e3230506fe3a689ab4b53b410ff92f0d0a11c",
+    "reports/phase5-refinement-round11-7/selected-candidate.json": "82dbecabc32fe64c007e0174b51ebc9844f4fa629c51537b093bfd8cdd367720",
+    "reports/phase5-refinement-round11-7/conservative-fallback.json": "4ae4937bc146738079eaae0d30c780fb49ed51cf2e0967b141383c29d907e1a0",
+    "reports/phase5-refinement-round11-8/locked-160-sources.jsonl": "88040cea8e986d19a955c47151d6149463e807e629a7615b3374d28e273e4ad4",
+    "reports/phase5-refinement-round11-8/reserve-24-sources.jsonl": "e9b86a68fef4c8d21859585efff3b08ad97e53c74d2c2edeeafb76ec1ea71528"
+  }
+}

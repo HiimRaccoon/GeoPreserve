@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-8-independent-generalization-validation",
+  "preregistered_prior_to_inference": true,
+  "hard_engineering_requirements": {
+    "exact_unique_validation_sources": 160,
+    "development_40_overlap": 0,
+    "validation_or_test_split_leakage": 0,
+    "mandatory_source_variant_evaluations": 640,
+    "frozen_config_checksum_verified": true,
+    "historical_40_slot_parity_verified": true,
+    "existing_u0_protection_loss_px": 0,
+    "independent_immutable_t1_loss_px": 0,
+    "original_text_protection_loss_px": 0,
+    "unauthorized_immutable_release_px": 0,
+    "stale_xai_cache_reuse": 0,
+    "core_pipeline_files_modified": 0,
+    "phase6_interference": 0,
+    "all_round11_8_tests_passed": true,
+    "complete_160_visual_review_and_gallery": true
+  },
+  "proposed_engineering_research_targets": {
+    "disclaimer": "Engineering evaluation targets for GO / CONDITIONAL GO / NO-GO review; NOT assumed outcomes and NEVER enforced by tuning on validation.",
+    "global_editable_gain_vs_B_original_pp_min": 8.0,
+    "road_editable_gain_vs_I0_pp_min": 5.0,
+    "road_keep_cc_density_reduction_vs_I0_pct_min": 25.0,
+    "marking_recall_non_inferiority_margin_pp": 3.0,
+    "marking_recall_margin_provenance": "predeclared_engineering_tolerance (not an external clinical/standardized margin); requires CI check or INCONCLUSIVE/CONDITIONAL verdict if underpowered",
+    "thin_structure_recall_gain_vs_I0_pp_min": 5.0,
+    "ui_physical_arrow_misclassification_max": 0,
+    "vehicle_person_systematic_regression_allowed": false,
+    "unresolved_systematic_critical_geo_release_allowed": false,
+    "stage1_incremental_cpu_hours_1323_max": 3.0
+  },
+  "decision_policy": {
+    "GO_FOR_CORE_INTEGRATION_REVIEW": "All hard engineering requirements pass, positive generalization evidence across unseen sources, no unresolved severe geographic safety issue, acceptable recall/FP trade-off and compute cost. Still DOES NOT auto-promote to core.",
+    "CONDITIONAL_GO": "All hard engineering requirements pass with positive generalization, but localized failure modes, sunlight/shadow FP trade-offs, OCR-off text risk, or statistical power uncertainty remain and require explicit mitigation/review before integration.",
+    "NO_GO": "Any hard invariant failure, leakage, irreproducibility, severe systematic geographic regression (markings/UI/vehicles/text), or generalization failure."
+  }
+}

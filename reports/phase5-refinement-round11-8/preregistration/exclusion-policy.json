@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-8-independent-generalization-validation",
+  "preregistered_prior_to_inference": true,
+  "population_source": "Official frozen training augmentation source pool (1,323 unique sources in shared-manifest.jsonl / stage0-ui-masked, 100% split=='train'). Zero downstream validation/test images.",
+  "mandatory_exclusions": [
+    "All 40 locked development sources A01-D10 (reports/phase5-qualitative-b3/sample.jsonl)",
+    "Any exact duplicate by source_id, raw file SHA-256, or decoded Stage 0 RGB pixel SHA-256",
+    "Any confirmed near-duplicate vs the 40 development images (64-bit dHash Hamming <= 6, OR same class_id AND DINOv3 cosine >= 0.96)",
+    "Mutual exclusion within the 160-source sample for any intra-pool near-duplicate pair (dHash Hamming <= 6 OR same class_id AND DINOv3 cosine >= 0.96)"
+  ],
+  "explicitly_prohibited_exclusions": [
+    "NEVER exclude images because segmentation is hard, low-sky, no-road, heavy UI, heavy traffic, indoor, underpass, dark, faded markings, potential regression, or because I6 S3 predicts ineligible/caution.",
+    "NEVER replace an image after observing inference results unless raw file corruption/I/O failure occurs, in which case pull strictly from predeclared reserve-24-sources.jsonl and log in protocol-deviations.md."
+  ],
+  "unseen_definition_disclaimer": "Unseen in Round 11.8 means strictly excluded from Stage 1 development/tuning/threshold selection (Rounds 1-11.7) and disjoint from the 40 development sources (with exact/near-duplicate removal). These sources still belong to the training split that generated shared Stage 0/1/2 caches and DINOv3 country prototypes; therefore this set is NOT called an external out-of-distribution test set."
+}

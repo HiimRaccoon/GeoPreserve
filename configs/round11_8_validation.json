@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-8-independent-generalization-validation",
+  "algorithm_version": "r11.8-val-v1",
+  "validation_round": true,
+  "tuning_prohibited": true,
+  "branch": "geocera/phases-1-3",
+  "reference_commits": {
+    "round11_7_final": "40d9fa0353b36199b3a24f9128172e7dbd3861c7",
+    "round11_6_errata": "359a53cf24cec45e402c71342ef58116d48afd8b",
+    "round11_6_original": "2f991465f8508ab05c54dd0f65b28967f84b22c4"
+  },
+  "frozen_candidate_source": {
+    "variant_id": "I6",
+    "fallback_variant_id": "I1",
+    "baseline_variant_id": "I0",
+    "production_variant_id": "B_original",
+    "controlled_diagnostic_variant_id": "B_original_32",
+    "round11_7_config": "configs/round11_7_experimental.json",
+    "round11_6_config": "configs/round11_6_experimental.json",
+    "round11_5_config": "configs/round11_5_experimental.json",
+    "round11_4_config": "configs/round11_4_experimental.json",
+    "r42_config": "configs/r42.json",
+    "stage2_algorithm_frozen": true,
+    "stage3_generation_enabled": false,
+    "ocr_enabled": false
+  },
+  "mandatory_variants": ["B_original", "I0", "I1", "I6"],
+  "diagnostic_variants": ["B_original_32"],
+  "variant_specs": {
+    "B_original": {
+      "role": "production_baseline",
+      "label": "Original Production Stage 1 + Production Stage 2 (8 controls)",
+      "stage1_mode": "production",
+      "xai_controls": 8,
+      "routing_mode": "S0"
+    },
+    "B_original_32": {
+      "role": "controlled_diagnostic",
+      "label": "Original Production Stage 1 + Experimental 32-control XAI",
+      "stage1_mode": "production",
+      "xai_controls": 32,
+      "routing_mode": "S0"
+    },
+    "I0": {
+      "role": "experimental_baseline",
+      "label": "Round 11.4 V4 / Round 11.6 M0 (S4_cons + 32 controls + G3)",
+      "stage1_mode": "S4_cons_M0",
+      "xai_controls": 32,
+      "routing_mode": "S0"
+    },
+    "I1": {
+      "role": "conservative_fallback",
+      "label": "I0 + Round 11.6 M4 Road Marking Refinement",
+      "stage1_mode": "S4_cons_M4",
+      "xai_controls": 32,
+      "routing_mode": "S0"
+    },
+    "I6": {
+      "role": "frozen_selected_candidate",
+      "label": "Frozen Round 11.7 I6 (S4_cons + M4 + Wide/Faded + Post-XAI U_nav + Thin-B0 + S3, OCR OFF)",
+      "stage1_mode": "S4_cons_M4_WF_PostUI_PostThin",
+      "xai_controls": 32,
+      "routing_mode": "S3"
+    }
+  },
+  "sampling_protocol": {
+    "seed": 118042,
+    "n_validation_sources": 160,
+    "n_reserve_sources": 24,
+    "condition_quotas": {"A": 40, "B": 40, "C": 40, "D": 40},
+    "id_prefix": "V-",
+    "source_pool_policy": "frozen_training_augmentation_pool_1323_strictly_train_split",
+    "exclude_development_sample_jsonl": "reports/phase5-qualitative-b3/sample.jsonl",
+    "duplicate_policy": {
+      "exact_duplicate_checks": ["source_id", "file_sha256", "decoded_rgb_sha256"],
+      "near_duplicate_dhash_hamming_max": 6,
+      "near_duplicate_dino_cos_min_same_class": 0.92,
+      "near_duplicate_dino_cos_exclude_threshold": 0.96,
+      "never_use_i6_predictions_for_sampling": true
+    },
+    "group_target_quotas": {"Head": 0, "Medium": 96, "Tail": 64},
+    "group_quota_note": "Official 1,323 frozen augmentation source pool contains 0 Head sources (budget=0), 1,107 Medium (36 countries), and 216 Tail (27 countries). Quota boosts Tail share from 16.3% to 40.0% while ensuring all eligible countries (including valid singletons) are covered with max_per_country <= 4.",
+    "max_per_country": 4,
+    "ensure_all_eligible_countries_covered": true,
+    "independent_scene_descriptors_source": "stage0_rgb_and_production_stage1_only"
+  },
+  "independent_blinded_audit": {
+    "seed_stream": "r11.8-independent-blinded-audit-v1",
+    "set_a_probability_target_total": 2400,
+    "set_a_points_per_source": 15,
+    "set_b_targeted_target_total": 800,
+    "set_b_points_per_source": 5,
+    "total_unique_points_min": 3200,
+    "double_annotation_fraction": 0.20,
+    "double_annotation_min_points": 640,
+    "component_audit_target_total": 480,
+    "crop_size_px": 160,
+    "context_size_px": 360,
+    "weight_concentration_cap_note": "Disjoint 7-stratum probability allocation per source prevents single-source dominance (unlike A08 53.93% in R11.6).",
+    "fine_labels": [
+      "TRUE_WHITE_MARKING",
+      "TRUE_YELLOW_MARKING",
+      "TRUE_WIDE_PAINT",
+      "TRUE_LOW_SAT_COLORED_PAINT",
+      "TRUE_FADED_MARKING",
+      "TRUE_CURB_PAINT",
+      "TRUE_PHYSICAL_ROAD_ARROW_OR_SYMBOL",
+      "TRUE_OVERHEAD_CABLE_OR_THIN",
+      "TRUE_PHYSICAL_TEXT",
+      "TRUE_VEHICLE_OR_PERSON",
+      "NAV_UI_ARROW_OR_CHEVRON",
+      "NAV_UI_CROSSHAIR_X_OR_OVAL",
+      "OTHER_UI",
+      "OTHER_PROTECTED",
+      "ASPHALT",
+      "CONCRETE_OR_CURB",
+      "GRAVEL",
+      "COBBLESTONE",
+      "SUNLIGHT",
+      "TREE_SHADOW",
+      "SKY_OR_CLOUD",
+      "BUILDING_EDGE_OR_WALL",
+      "VEGETATION_OR_TERRAIN",
+      "INDOOR_OR_COVERED_SURFACE",
+      "AMBIGUOUS"
+    ],
+    "positive_marking_labels": [
+      "TRUE_WHITE_MARKING",
+      "TRUE_YELLOW_MARKING",
+      "TRUE_WIDE_PAINT",
+      "TRUE_LOW_SAT_COLORED_PAINT",
+      "TRUE_FADED_MARKING",
+      "TRUE_CURB_PAINT",
+      "TRUE_PHYSICAL_ROAD_ARROW_OR_SYMBOL"
+    ],
+    "positive_thin_labels": ["TRUE_OVERHEAD_CABLE_OR_THIN"],
+    "positive_text_labels": ["TRUE_PHYSICAL_TEXT"],
+    "positive_vehicle_person_labels": ["TRUE_VEHICLE_OR_PERSON"],
+    "positive_ui_labels": ["NAV_UI_ARROW_OR_CHEVRON", "NAV_UI_CROSSHAIR_X_OR_OVAL", "OTHER_UI"],
+    "negative_background_labels": [
+      "ASPHALT", "CONCRETE_OR_CURB", "GRAVEL", "COBBLESTONE",
+      "SUNLIGHT", "TREE_SHADOW", "SKY_OR_CLOUD",
+      "BUILDING_EDGE_OR_WALL", "VEGETATION_OR_TERRAIN", "INDOOR_OR_COVERED_SURFACE"
+    ],
+    "critical_geo_labels": [
+      "TRUE_WHITE_MARKING", "TRUE_YELLOW_MARKING", "TRUE_WIDE_PAINT",
+      "TRUE_LOW_SAT_COLORED_PAINT", "TRUE_FADED_MARKING", "TRUE_CURB_PAINT",
+      "TRUE_PHYSICAL_ROAD_ARROW_OR_SYMBOL", "TRUE_OVERHEAD_CABLE_OR_THIN",
+      "TRUE_PHYSICAL_TEXT", "TRUE_VEHICLE_OR_PERSON",
+      "NAV_UI_ARROW_OR_CHEVRON", "NAV_UI_CROSSHAIR_X_OR_OVAL", "OTHER_UI", "OTHER_PROTECTED"
+    ]
+  },
+  "statistical_testing": {
+    "bootstrap_resamples": 10000,
+    "permutation_resamples": 10000,
+    "seed": 118042,
+    "alpha": 0.05,
+    "non_inferiority_marking_margin_pp": 3.0,
+    "non_inferiority_margin_provenance": "predeclared_engineering_tolerance",
+    "holm_families": {
+      "primary_comparisons": ["I6 - I0", "I6 - I1", "I6 - B_original"],
+      "secondary_comparisons": ["I1 - I0", "I6 - B_original_32"]
+    }
+  },
+  "acceptance_criteria": {
+    "hard_engineering": {
+      "exact_validation_sources": 160,
+      "development_overlap": 0,
+      "val_test_leakage": 0,
+      "mandatory_evaluations": 640,
+      "u0_preservation_loss_px": 0,
+      "immutable_t1_loss_px": 0,
+      "original_text_loss_px": 0,
+      "stale_xai_reuse": 0,
+      "core_files_modified": 0
+    },
+    "research_targets": {
+      "global_editable_gain_vs_B_original_pp_min": 8.0,
+      "road_editable_gain_vs_I0_pp_min": 5.0,
+      "road_keep_cc_density_reduction_vs_I0_pct_min": 25.0,
+      "marking_recall_non_inferiority_margin_pp": 3.0,
+      "thin_recall_improvement_vs_I0_pp_min": 5.0,
+      "stage1_incremental_cpu_h_1323_max": 3.0
+    }
+  },
+  "xai_controlled_replay": {
+    "min_cases": 10,
+    "max_cases": 16,
+    "selection_rule": "Deterministic top-K sources ranked by (1) confirmed permission flip pixel impact |I6 vs I0| and (2) high-IoU (>=0.80) |delta_u| magnitude."
+  }
+}

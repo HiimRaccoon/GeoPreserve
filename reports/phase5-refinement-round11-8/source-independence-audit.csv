@@ -1,0 +1,161 @@
+sample_id,source_id,split,not_in_dev40,not_exact_file_dup_dev40,not_exact_rgb_dup_dev40,min_dhash_hamming_vs_dev40,max_dino_cos_same_class_vs_dev40,independence_pass
+V-A01,Aland/canvas_1629942585.jpg,train,True,True,True,16,0.45441,True
+V-A02,Bangladesh/canvas_1629313917.jpg,train,True,True,True,20,,True
+V-A03,Bolivia/canvas_1629301840.jpg,train,True,True,True,19,,True
+V-A04,Bolivia/canvas_1629448402.jpg,train,True,True,True,19,,True
+V-A05,Costa Rica/canvas_1629274595.jpg,train,True,True,True,20,0.48095,True
+V-A06,Costa Rica/canvas_1629388248.jpg,train,True,True,True,22,0.47985,True
+V-A07,Egypt/canvas_1629266023.jpg,train,True,True,True,19,0.48665,True
+V-A08,Egypt/canvas_1629302483.jpg,train,True,True,True,19,0.19171,True
+V-A09,Faroe Islands/canvas_1629913625.jpg,train,True,True,True,21,0.1086,True
+V-A10,Faroe Islands/canvas_1630048866.jpg,train,True,True,True,19,0.16467,True
+V-A11,Greenland/canvas_1629389511.jpg,train,True,True,True,23,0.03211,True
+V-A12,Greenland/canvas_1629691785.jpg,train,True,True,True,20,0.08816,True
+V-A13,Isle of Man/canvas_1629536948.jpg,train,True,True,True,22,0.26186,True
+V-A14,Jersey/canvas_1629537189.jpg,train,True,True,True,20,0.0347,True
+V-A15,Jersey/canvas_1629689398.jpg,train,True,True,True,20,0.35477,True
+V-A16,Kyrgyzstan/canvas_1629729904.jpg,train,True,True,True,17,0.25962,True
+V-A17,Luxembourg/canvas_1629720930.jpg,train,True,True,True,19,0.1799,True
+V-A18,Luxembourg/canvas_1629756455.jpg,train,True,True,True,21,0.1289,True
+V-A19,Macao/canvas_1629911872.jpg,train,True,True,True,19,0.23503,True
+V-A20,Malta/canvas_1629315354.jpg,train,True,True,True,20,,True
+V-A21,Malta/canvas_1629766201.jpg,train,True,True,True,14,,True
+V-A22,Monaco/canvas_1630063975.jpg,train,True,True,True,23,,True
+V-A23,Mongolia/canvas_1629450691.jpg,train,True,True,True,17,0.52649,True
+V-A24,Montenegro/canvas_1629766361.jpg,train,True,True,True,20,0.11788,True
+V-A25,Montenegro/canvas_1630302983.jpg,train,True,True,True,20,0.22376,True
+V-A26,Nigeria/canvas_1629387870.jpg,train,True,True,True,21,,True
+V-A27,North Macedonia/canvas_1629866913.jpg,train,True,True,True,19,0.02094,True
+V-A28,Northern Mariana Islands/canvas_1629697491.jpg,train,True,True,True,21,0.34365,True
+V-A29,Pakistan/canvas_1629280414.jpg,train,True,True,True,17,0.28554,True
+V-A30,Palestine/canvas_1629260927.jpg,train,True,True,True,17,0.34267,True
+V-A31,Reunion/canvas_1629258326.jpg,train,True,True,True,15,0.18515,True
+V-A32,Reunion/canvas_1629280262.jpg,train,True,True,True,21,0.14271,True
+V-A33,Slovenia/canvas_1629306224.jpg,train,True,True,True,21,0.20884,True
+V-A34,Tunisia/canvas_1629703941.jpg,train,True,True,True,24,,True
+V-A35,US Virgin Islands/canvas_1629858003.jpg,train,True,True,True,21,,True
+V-A36,Uganda/canvas_1629269512.jpg,train,True,True,True,24,,True
+V-A37,Ukraine/canvas_1629410340.jpg,train,True,True,True,24,,True
+V-A38,Ukraine/canvas_1629683185.jpg,train,True,True,True,19,,True
+V-A39,United Arab Emirates/canvas_1629277122.jpg,train,True,True,True,20,0.18167,True
+V-A40,Vietnam/canvas_1629282260.jpg,train,True,True,True,21,0.30417,True
+V-B01,Albania/canvas_1629568346.jpg,train,True,True,True,16,0.16352,True
+V-B02,American Samoa/canvas_1630125422.jpg,train,True,True,True,21,0.40656,True
+V-B03,Andorra/canvas_1629709452.jpg,train,True,True,True,20,0.38789,True
+V-B04,Bangladesh/canvas_1629840771.jpg,train,True,True,True,15,,True
+V-B05,Bangladesh/canvas_1629904250.jpg,train,True,True,True,19,,True
+V-B06,Costa Rica/canvas_1629272464.jpg,train,True,True,True,23,0.5198,True
+V-B07,Curacao/canvas_1629283902.jpg,train,True,True,True,20,0.50789,True
+V-B08,Curacao/canvas_1630120063.jpg,train,True,True,True,24,0.28642,True
+V-B09,Dominican Republic/canvas_1629782300.jpg,train,True,True,True,14,0.47316,True
+V-B10,Egypt/canvas_1629275592.jpg,train,True,True,True,24,0.21188,True
+V-B11,Estonia/canvas_1629908641.jpg,train,True,True,True,20,0.12259,True
+V-B12,Eswatini/canvas_1629790002.jpg,train,True,True,True,16,,True
+V-B13,Faroe Islands/canvas_1629783036.jpg,train,True,True,True,19,0.16709,True
+V-B14,Ghana/canvas_1629419662.jpg,train,True,True,True,18,,True
+V-B15,Ghana/canvas_1630274836.jpg,train,True,True,True,20,,True
+V-B16,Greenland/canvas_1629776868.jpg,train,True,True,True,19,0.35662,True
+V-B17,Guam/canvas_1629355636.jpg,train,True,True,True,16,0.1927,True
+V-B18,Guatemala/canvas_1629930307.jpg,train,True,True,True,16,0.33295,True
+V-B19,Kyrgyzstan/canvas_1629409134.jpg,train,True,True,True,19,0.20468,True
+V-B20,Laos/canvas_1629689999.jpg,train,True,True,True,19,0.11949,True
+V-B21,Lesotho/canvas_1629307079.jpg,train,True,True,True,16,,True
+V-B22,Lesotho/canvas_1629392958.jpg,train,True,True,True,20,,True
+V-B23,Luxembourg/canvas_1629499939.jpg,train,True,True,True,17,0.44492,True
+V-B24,Macao/canvas_1629541913.jpg,train,True,True,True,21,0.27919,True
+V-B25,Macao/canvas_1629780584.jpg,train,True,True,True,19,0.33936,True
+V-B26,Madagascar/canvas_1629772513.jpg,train,True,True,True,18,0.03728,True
+V-B27,Martinique/canvas_1629328768.jpg,train,True,True,True,20,,True
+V-B28,North Macedonia/canvas_1629258141.jpg,train,True,True,True,22,0.24077,True
+V-B29,North Macedonia/canvas_1630004284.jpg,train,True,True,True,16,0.25232,True
+V-B30,Pakistan/canvas_1629304250.jpg,train,True,True,True,23,0.181,True
+V-B31,Pakistan/canvas_1629832063.jpg,train,True,True,True,17,0.1213,True
+V-B32,Palestine/canvas_1629264051.jpg,train,True,True,True,19,0.32649,True
+V-B33,Puerto Rico/canvas_1629274164.jpg,train,True,True,True,21,-0.02096,True
+V-B34,Serbia/canvas_1629315162.jpg,train,True,True,True,23,0.05246,True
+V-B35,Serbia/canvas_1629425860.jpg,train,True,True,True,20,0.17055,True
+V-B36,Sri Lanka/canvas_1629691424.jpg,train,True,True,True,19,0.24882,True
+V-B37,Sri Lanka/canvas_1629873729.jpg,train,True,True,True,21,0.31487,True
+V-B38,Tunisia/canvas_1629301058.jpg,train,True,True,True,20,,True
+V-B39,US Virgin Islands/canvas_1629752382.jpg,train,True,True,True,17,,True
+V-B40,Uganda/canvas_1630080779.jpg,train,True,True,True,19,,True
+V-C01,Albania/canvas_1629416860.jpg,train,True,True,True,18,0.12355,True
+V-C02,American Samoa/canvas_1629271395.jpg,train,True,True,True,23,0.44093,True
+V-C03,Andorra/canvas_1629277172.jpg,train,True,True,True,20,0.21498,True
+V-C04,Bhutan/canvas_1629262074.jpg,train,True,True,True,17,0.24195,True
+V-C05,Bhutan/canvas_1629527767.jpg,train,True,True,True,21,0.11515,True
+V-C06,Cambodia/canvas_1629404527.jpg,train,True,True,True,18,,True
+V-C07,Cambodia/canvas_1629833900.jpg,train,True,True,True,23,,True
+V-C08,China/canvas_1629477592.jpg,train,True,True,True,19,0.32246,True
+V-C09,China/canvas_1629699211.jpg,train,True,True,True,23,0.08435,True
+V-C10,Curacao/canvas_1629719298.jpg,train,True,True,True,16,0.61843,True
+V-C11,Dominican Republic/canvas_1630020140.jpg,train,True,True,True,22,0.56163,True
+V-C12,Estonia/canvas_1629931149.jpg,train,True,True,True,17,0.32773,True
+V-C13,Eswatini/canvas_1629520815.jpg,train,True,True,True,17,,True
+V-C14,Eswatini/canvas_1629846594.jpg,train,True,True,True,17,,True
+V-C15,Ghana/canvas_1629259773.jpg,train,True,True,True,21,,True
+V-C16,Guam/canvas_1629307996.jpg,train,True,True,True,19,0.10714,True
+V-C17,Guatemala/canvas_1629261367.jpg,train,True,True,True,16,0.10308,True
+V-C18,Guatemala/canvas_1629263137.jpg,train,True,True,True,19,0.30765,True
+V-C19,Iceland/canvas_1629347801.jpg,train,True,True,True,15,,True
+V-C20,Iceland/canvas_1629852718.jpg,train,True,True,True,20,,True
+V-C21,Iraq/canvas_1629523298.jpg,train,True,True,True,19,,True
+V-C22,Jordan/canvas_1629730477.jpg,train,True,True,True,18,,True
+V-C23,Latvia/canvas_1629519647.jpg,train,True,True,True,19,,True
+V-C24,Lebanon/canvas_1629827531.jpg,train,True,True,True,20,0.54067,True
+V-C25,Madagascar/canvas_1629421630.jpg,train,True,True,True,22,0.21139,True
+V-C26,Mongolia/canvas_1629326057.jpg,train,True,True,True,20,0.26824,True
+V-C27,Myanmar/canvas_1629852883.jpg,train,True,True,True,22,,True
+V-C28,Northern Mariana Islands/canvas_1629312854.jpg,train,True,True,True,23,0.58396,True
+V-C29,Palestine/canvas_1629284449.jpg,train,True,True,True,20,0.35215,True
+V-C30,Puerto Rico/canvas_1629477718.jpg,train,True,True,True,16,0.17429,True
+V-C31,San Marino/canvas_1629355746.jpg,train,True,True,True,19,0.38014,True
+V-C32,Senegal/canvas_1629515644.jpg,train,True,True,True,22,,True
+V-C33,Serbia/canvas_1629269987.jpg,train,True,True,True,25,0.08356,True
+V-C34,Slovakia/canvas_1630105214.jpg,train,True,True,True,22,,True
+V-C35,Slovenia/canvas_1629281612.jpg,train,True,True,True,21,0.1852,True
+V-C36,Uganda/canvas_1629914839.jpg,train,True,True,True,15,,True
+V-C37,United Arab Emirates/canvas_1629258709.jpg,train,True,True,True,18,0.18324,True
+V-C38,Uruguay/canvas_1629686386.jpg,train,True,True,True,23,0.38188,True
+V-C39,Uruguay/canvas_1629746801.jpg,train,True,True,True,25,0.23942,True
+V-C40,Vietnam/canvas_1629967222.jpg,train,True,True,True,18,0.37496,True
+V-D01,Aland/canvas_1629777324.jpg,train,True,True,True,22,0.2764,True
+V-D02,Aland/canvas_1629786076.jpg,train,True,True,True,16,0.80339,True
+V-D03,Albania/canvas_1629319286.jpg,train,True,True,True,21,0.44293,True
+V-D04,American Samoa/canvas_1629620150.jpg,train,True,True,True,22,0.53967,True
+V-D05,Andorra/canvas_1629408265.jpg,train,True,True,True,24,0.29482,True
+V-D06,Bermuda/canvas_1629939285.jpg,train,True,True,True,18,,True
+V-D07,Bhutan/canvas_1629701776.jpg,train,True,True,True,16,0.24334,True
+V-D08,Bolivia/canvas_1629388899.jpg,train,True,True,True,20,,True
+V-D09,China/canvas_1629737736.jpg,train,True,True,True,20,0.00759,True
+V-D10,Dominican Republic/canvas_1629874287.jpg,train,True,True,True,21,0.34911,True
+V-D11,Ecuador/canvas_1629416710.jpg,train,True,True,True,19,0.33464,True
+V-D12,Ecuador/canvas_1629835741.jpg,train,True,True,True,19,0.33328,True
+V-D13,Estonia/canvas_1630017717.jpg,train,True,True,True,18,0.08718,True
+V-D14,Hong Kong/canvas_1629271163.jpg,train,True,True,True,18,0.30697,True
+V-D15,Hong Kong/canvas_1629907273.jpg,train,True,True,True,23,0.24096,True
+V-D16,Hong Kong/canvas_1630103709.jpg,train,True,True,True,20,0.47071,True
+V-D17,Iceland/canvas_1629275282.jpg,train,True,True,True,18,,True
+V-D18,Isle of Man/canvas_1629350961.jpg,train,True,True,True,23,0.33577,True
+V-D19,Isle of Man/canvas_1629445830.jpg,train,True,True,True,19,0.28323,True
+V-D20,Jersey/canvas_1629282585.jpg,train,True,True,True,17,0.09455,True
+V-D21,Jordan/canvas_1629305216.jpg,train,True,True,True,19,,True
+V-D22,Laos/canvas_1629274547.jpg,train,True,True,True,21,0.35241,True
+V-D23,Latvia/canvas_1629303295.jpg,train,True,True,True,18,,True
+V-D24,Latvia/canvas_1629326266.jpg,train,True,True,True,21,,True
+V-D25,Lebanon/canvas_1629701265.jpg,train,True,True,True,22,0.21444,True
+V-D26,Madagascar/canvas_1629513172.jpg,train,True,True,True,14,0.016,True
+V-D27,Montenegro/canvas_1629550049.jpg,train,True,True,True,19,0.04844,True
+V-D28,Northern Mariana Islands/canvas_1629318488.jpg,train,True,True,True,19,0.5104,True
+V-D29,Paraguay/canvas_1630216530.jpg,train,True,True,True,15,,True
+V-D30,Puerto Rico/canvas_1629262017.jpg,train,True,True,True,22,0.17233,True
+V-D31,Reunion/canvas_1629259439.jpg,train,True,True,True,21,0.00022,True
+V-D32,Senegal/canvas_1629319146.jpg,train,True,True,True,17,,True
+V-D33,Senegal/canvas_1630286321.jpg,train,True,True,True,20,,True
+V-D34,Slovakia/canvas_1629314420.jpg,train,True,True,True,20,,True
+V-D35,Slovenia/canvas_1629965774.jpg,train,True,True,True,21,0.34146,True
+V-D36,Sri Lanka/canvas_1629933283.jpg,train,True,True,True,19,0.4969,True
+V-D37,Ukraine/canvas_1629731430.jpg,train,True,True,True,19,,True
+V-D38,United Arab Emirates/canvas_1630214641.jpg,train,True,True,True,22,0.31586,True
+V-D39,Uruguay/canvas_1629421354.jpg,train,True,True,True,20,0.33513,True
+V-D40,Vietnam/canvas_1630220332.jpg,train,True,True,True,21,0.54838,True

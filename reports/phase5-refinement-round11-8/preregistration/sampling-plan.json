@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-8-independent-generalization-validation",
+  "preregistered_prior_to_inference": true,
+  "seed": 118042,
+  "population": {
+    "source": "Official frozen training augmentation source pool (shared-manifest.jsonl / stage0-ui-masked)",
+    "total_sources": 1323,
+    "split": "train (100%; 0 val, 0 test)",
+    "total_countries": 63,
+    "group_breakdown": {"Head": 0, "Medium": 1107, "Tail": 216},
+    "head_class_note": "Official GeoCERA augmentation budget allocates 0 slots to Head classes; therefore all 1,323 frozen augmentation sources belong to Medium (36 countries) and Tail (27 countries, including 7 singletons)."
+  },
+  "exclusions_applied": {
+    "development_40_excluded": 40,
+    "exact_duplicates_excluded": 0,
+    "near_duplicates_vs_dev40_excluded": 0,
+    "intra_pool_near_duplicate_pairs_mutual_exclusion": 5,
+    "eligible_unseen_pool": 1283
+  },
+  "locked_sample_summary": {
+    "n_validation_sources": 160,
+    "n_reserve_sources": 24,
+    "condition_quotas": {"A": 40, "B": 40, "C": 40, "D": 40},
+    "id_range": "V-A01..V-A40, V-B01..V-B40, V-C01..V-C40, V-D01..V-D40",
+    "unique_countries_covered": 63,
+    "max_sources_single_country": 3,
+    "group_counts": {"Head": 0, "Medium": 96, "Tail": 64},
+    "scene_bucket_counts_independent": {
+      "high_fragmentation_road": 30,
+      "no_road": 29,
+      "general_open_road": 29,
+      "low_sky_or_covered": 28,
+      "high_contrast_sun_shadow": 17,
+      "rural_vegetation": 14,
+      "urban_building": 11,
+      "low_light_dark": 2
+    },
+    "manifest_sha256": "88040cea8e986d19",
+    "never_used_i6_for_sampling": true
+  }
+}

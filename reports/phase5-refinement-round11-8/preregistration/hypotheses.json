@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-8-independent-generalization-validation",
+  "preregistered_prior_to_inference": true,
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Frozen candidate I6 preserves a statistically significant paired editable coverage gain over B_original and I0 on 160 unseen training sources under the common denominator Omega\\U0.",
+      "primary_comparison": "I6 - I0 and I6 - B_original",
+      "metric": "E_u0_frac, road_editable_frac"
+    },
+    {
+      "id": "H2",
+      "statement": "The Stage 1 segmentation improvements of I6 contribute meaningfully beyond the Stage 2 control-count change (8 vs 32 controls), measurable via controlled diagnostic B_original_32.",
+      "primary_comparison": "I6 - B_original_32 vs B_original_32 - B_original",
+      "metric": "E_u0_frac, road_editable_frac, road_keep_cc"
+    },
+    {
+      "id": "H3",
+      "statement": "I6 reduces road fragmentation (Road Keep CC density per MP road) by >= 25% relative to I0 across unseen asphalt, gravel, cobblestone, and rural roads without causing systematic physical road marking loss.",
+      "primary_comparison": "I6 - I0",
+      "metric": "cc_density_per_mp_road, Set A probability marking Final KEEP recall"
+    },
+    {
+      "id": "H4",
+      "statement": "Wide, low-saturation colored, and faded paint refinement in I6 improves physical marking recall relative to M4 (I1) on unseen sources, while maintaining non-inferiority within a predeclared 3.0 pp engineering tolerance relative to I0 on probability-weighted Set A.",
+      "primary_comparison": "I6 vs I1 and I6 vs I0",
+      "metric": "Set A unweighted & HT-ratio Final KEEP marking recall"
+    },
+    {
+      "id": "H5",
+      "statement": "Post-XAI Thin-B0 generalizes to unseen overhead wire/cable scenes with positive thin-structure recall gain over I0/I1 while suppressing roof/horizon/mountain ridge step-edge false positives.",
+      "primary_comparison": "I6 vs I0",
+      "metric": "thin_structure_recall, thin_precision"
+    },
+    {
+      "id": "H6",
+      "statement": "Post-XAI Navigation UI Guard (U_nav) distinguishes digital Street View chevrons from physical painted road arrows with near-zero physical-arrow misclassification.",
+      "primary_comparison": "U_nav confusion matrix on physical arrows vs digital UI",
+      "metric": "ui_precision, physical_arrow_fp_rate"
+    },
+    {
+      "id": "H7",
+      "statement": "Scene Eligibility S3 improves indoor rejection over S0 without introducing widespread false rejection of open outdoor, forest, bridge, or underpass scenes.",
+      "primary_comparison": "S3 vs S0 across 160x4=640 routing decisions",
+      "metric": "indoor_detection_rate, outdoor_retention_rate, caution_rate"
+    },
+    {
+      "id": "H8",
+      "statement": "Stage 1 mask geometry changes continue to induce localized Stage 2 XAI permission flips (geometry + control realization + tiny-region merges), which must be quantified diagnostically for Round 12 without altering Stage 2 in Round 11.8.",
+      "primary_comparison": "I0 <-> I1 <-> I6 region correspondence & controlled frozen-control replay (>=10 cases)",
+      "metric": "permission_flip_rate, high_iou_flip_count, tiny_region_merge_count"
+    }
+  ]
+}

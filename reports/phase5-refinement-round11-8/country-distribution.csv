@@ -1,0 +1,64 @@
+class_id,country,group,pool_total_sources,eligible_unseen_sources,selected_160_count,cond_A,cond_B,cond_C,cond_D
+0,Aland,Tail,7,6,3,1,0,0,2
+1,Albania,Medium,33,32,3,0,1,1,1
+2,American Samoa,Tail,12,11,3,0,1,1,1
+3,Andorra,Tail,11,10,3,0,1,1,1
+9,Bangladesh,Medium,16,16,3,1,2,0,0
+13,Bhutan,Tail,16,15,3,0,0,2,1
+14,Bolivia,Medium,8,8,3,2,0,0,1
+21,China,Tail,11,10,3,0,0,2,1
+23,Costa Rica,Medium,21,20,3,2,1,0,0
+25,Curacao,Tail,7,6,3,0,2,1,0
+28,Dominican Republic,Tail,18,17,3,0,1,1,1
+30,Egypt,Medium,21,20,3,2,1,0,0
+31,Estonia,Medium,21,20,3,0,1,1,1
+32,Eswatini,Medium,50,50,3,0,1,2,0
+33,Faroe Islands,Tail,7,6,3,2,1,0,0
+37,Ghana,Medium,15,15,3,0,2,1,0
+40,Greenland,Tail,9,8,3,2,1,0,0
+42,Guatemala,Medium,37,36,3,0,1,2,0
+43,Hong Kong,Medium,48,47,3,0,0,0,3
+45,Iceland,Medium,44,44,3,0,0,2,1
+50,Isle of Man,Tail,9,8,3,1,0,0,2
+54,Jersey,Tail,10,9,3,2,0,0,1
+59,Latvia,Medium,7,7,3,0,0,1,2
+63,Luxembourg,Tail,19,18,3,2,1,0,0
+64,Macao,Tail,11,10,3,1,2,0,0
+65,Madagascar,Tail,11,10,3,0,1,1,1
+72,Montenegro,Medium,26,25,3,2,0,0,1
+79,North Macedonia,Medium,27,26,3,1,2,0,0
+80,Northern Mariana Islands,Tail,8,7,3,1,0,1,1
+82,Pakistan,Tail,15,14,3,1,2,0,0
+83,Palestine,Medium,36,35,3,1,1,1,0
+90,Puerto Rico,Medium,36,35,3,0,1,1,1
+92,Reunion,Medium,23,22,3,2,0,0,1
+96,Senegal,Medium,41,41,3,0,0,1,2
+97,Serbia,Medium,50,49,3,0,2,1,0
+100,Slovenia,Medium,48,47,3,1,0,1,1
+106,Sri Lanka,Medium,33,32,3,0,2,0,1
+116,Uganda,Medium,43,43,3,1,1,1,0
+117,Ukraine,Medium,8,8,3,2,0,0,1
+118,United Arab Emirates,Medium,44,43,3,1,0,1,1
+121,Uruguay,Medium,45,44,3,0,0,2,1
+123,Vietnam,Tail,11,10,3,1,0,1,1
+18,Cambodia,Medium,6,6,2,0,0,2,0
+29,Ecuador,Medium,25,24,2,0,0,0,2
+41,Guam,Tail,6,5,2,0,1,1,0
+55,Jordan,Medium,33,33,2,0,0,1,1
+57,Kyrgyzstan,Medium,42,41,2,1,1,0,0
+58,Laos,Medium,49,48,2,0,1,0,1
+60,Lebanon,Tail,6,5,2,0,0,1,1
+61,Lesotho,Medium,49,49,2,0,2,0,0
+67,Malta,Medium,43,43,2,2,0,0,0
+71,Mongolia,Medium,33,32,2,1,0,1,0
+99,Slovakia,Medium,14,14,2,0,0,1,1
+113,Tunisia,Medium,31,31,2,1,1,0,0
+115,US Virgin Islands,Tail,4,4,2,1,1,0,0
+12,Bermuda,Tail,1,1,1,0,0,0,1
+48,Iraq,Tail,1,1,1,0,0,1,0
+68,Martinique,Tail,1,1,1,0,1,0,0
+70,Monaco,Tail,1,1,1,1,0,0,0
+74,Myanmar,Tail,1,1,1,0,0,1,0
+78,Nigeria,Medium,1,1,1,1,0,0,0
+84,Paraguay,Tail,1,1,1,0,0,0,1
+95,San Marino,Tail,2,1,1,0,0,1,0

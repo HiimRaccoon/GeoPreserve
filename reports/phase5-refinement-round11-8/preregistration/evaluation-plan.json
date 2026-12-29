@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-8-independent-generalization-validation",
+  "preregistered_prior_to_inference": true,
+  "mandatory_matrix": {
+    "variants": ["B_original", "I0", "I1", "I6"],
+    "n_sources": 160,
+    "total_mandatory_evals": 640
+  },
+  "controlled_diagnostic": {
+    "variant": "B_original_32",
+    "purpose": "Original production Stage 1 evaluated with the exact 32-control experimental XAI protocol used by I0/I1/I6, cleanly separating Stage 1 segmentation gain from 8-vs-32 control count differences (Q5).",
+    "n_sources": 160
+  },
+  "routing_evaluation": {
+    "conditions": ["A", "B", "C", "D"],
+    "n_sources": 160,
+    "total_routing_decisions": 640,
+    "retain_ineligible_in_raw_segmentation_audit": true
+  },
+  "common_denominator_policy": [
+    "Omega_full (full native image)",
+    "Omega_minus_U0 (historical primary common denominator)",
+    "Omega_minus_U_union (fixed per-source union of U0 and U_nav across all variants)",
+    "Fixed road support (union reference, N/A when road_px == 0)",
+    "Fixed sidewalk support",
+    "Fixed sky support"
+  ],
+  "four_layer_safety_distinction": [
+    "Layer 1: Raw marking mask (M_mark)",
+    "Layer 2: Combined Stage 1 protection (P_S1)",
+    "Layer 3: Final Stage 2 permission (K / L / R)",
+    "Layer 4: Direct Stage 1 release vs Indirect Stage 2 flip, strictly separating KEEP->LIGHT from KEEP->INPAINT and LIGHT->INPAINT"
+  ],
+  "blinded_audit_design": {
+    "set_a_probability_points": 2400,
+    "set_b_targeted_points": 800,
+    "total_unique_points": 3200,
+    "independent_pass2_double_annotations": 640,
+    "component_level_audit_cases": 480,
+    "strict_isolation": "Blind contact sheets hide variant, mask, prediction, stratum, and country; saved prior to revealing predictions.",
+    "honest_provenance": "AI-based multi-instance blinded visual audit with independent Pass-2 shuffled context (NOT claimed as human ground truth)."
+  },
+  "xai_stability_diagnostics": {
+    "pairs": ["I0<->I1", "I1<->I6", "I0<->I6"],
+    "controlled_frozen_control_replay_min_cases": 10,
+    "diagnostic_only_no_stage2_modification": true
+  }
+}

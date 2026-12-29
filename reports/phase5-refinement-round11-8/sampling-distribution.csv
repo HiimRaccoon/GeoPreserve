@@ -1,0 +1,16 @@
+dimension,key,count
+condition_x_group,A_Head,0
+condition_x_group,A_Medium,24
+condition_x_group,A_Tail,16
+condition_x_group,B_Head,0
+condition_x_group,B_Medium,24
+condition_x_group,B_Tail,16
+condition_x_group,C_Head,0
+condition_x_group,C_Medium,24
+condition_x_group,C_Tail,16
+condition_x_group,D_Head,0
+condition_x_group,D_Medium,24
+condition_x_group,D_Tail,16
+group_total,Head,0
+group_total,Medium,96
+group_total,Tail,64

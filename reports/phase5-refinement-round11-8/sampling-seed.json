@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "seed": 118042,
+  "source_pool_total": 1323,
+  "dev40_excluded": 40,
+  "exact_duplicates_excluded": 0,
+  "near_duplicates_vs_dev_excluded": 0,
+  "intra_pool_conflict_pairs": 5,
+  "eligible_pool_size": 1283,
+  "selected_count": 160,
+  "reserve_count": 24,
+  "unique_countries_selected": 63,
+  "group_counts_selected": {
+    "Tail": 64,
+    "Medium": 96
+  },
+  "scene_counts_selected": {
+    "no_road": 29,
+    "general_open_road": 29,
+    "high_contrast_sun_shadow": 17,
+    "high_fragmentation_road": 30,
+    "low_sky_or_covered": 28,
+    "rural_vegetation": 14,
+    "urban_building": 11,
+    "low_light_dark": 2
+  },
+  "max_sources_single_country": 3
+}

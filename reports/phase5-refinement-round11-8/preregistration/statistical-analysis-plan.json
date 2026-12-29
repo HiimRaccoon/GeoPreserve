@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-8-independent-generalization-validation",
+  "preregistered_prior_to_inference": true,
+  "primary_comparisons": ["I6 - I0", "I6 - I1", "I6 - B_original"],
+  "secondary_comparisons": ["I1 - I0", "I6 - B_original_32"],
+  "resampling": {
+    "bootstrap_resamples": 10000,
+    "permutation_resamples": 10000,
+    "seed": 118042,
+    "source_clustered_bootstrap": true,
+    "country_clustered_sensitivity": true
+  },
+  "multiple_testing": {
+    "method": "Holm-Bonferroni",
+    "alpha": 0.05,
+    "families": {
+      "primary_comparisons": ["I6 - I0", "I6 - I1", "I6 - B_original"],
+      "secondary_comparisons": ["I1 - I0", "I6 - B_original_32"]
+    }
+  },
+  "weighting_and_separation": {
+    "set_a_only_for_population_ht": true,
+    "never_mix_set_b_into_ht_population_recall": true,
+    "report_ess_and_top1_source_weight_share": true,
+    "report_loso_sensitivity": true,
+    "separate_macro_image_macro_country_micro_point": true,
+    "separate_eligible_only_and_all_160_results": true
+  },
+  "zero_event_uncertainty": "When 0 regressions are observed out of n independent units, report rule-of-three / Clopper-Pearson upper 95% confidence bound; never assert true failure probability == 0.",
+  "generalization_gap_discipline": "Compare matched paired improvements (I6 - I0) on Dev-40 vs Val-160 with 95% CI; never directly compare Dev-40 combined targeted recall against Val-160 probability Set A recall."
+}

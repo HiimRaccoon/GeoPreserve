@@ -1,0 +1,6 @@
+pair_scope,source_a,source_b,country_a,country_b,same_class,dhash_hamming,dino_cosine
+intra_pool_same_class,Albania/canvas_1629541000.jpg,Albania/canvas_1629780994.jpg,Albania,Albania,True,0,1.0
+intra_pool_same_class,Egypt/canvas_1630277939.jpg,Egypt/canvas_1630335720.jpg,Egypt,Egypt,True,9,0.96753
+intra_pool_same_class,Malta/canvas_1629259314.jpg,Malta/canvas_1629547463.jpg,Malta,Malta,True,0,1.0
+intra_pool_same_class,Senegal/canvas_1629688035.jpg,Senegal/canvas_1629699680.jpg,Senegal,Senegal,True,0,0.99969
+intra_pool_same_class,Uganda/canvas_1629544533.jpg,Uganda/canvas_1629904359.jpg,Uganda,Uganda,True,0,0.99785
