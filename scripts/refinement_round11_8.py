@@ -97,6 +97,7 @@ from geocera.experimental.round11_8 import (
     select_r11_8_components,
     verify_frozen_checksums,
 )
+from geocera.experimental.round11_9 import extract_original_text_t1_mask
 from refinement_round11_2 import (
     BatchedP2StreetCLIP,
     _read_csv,
@@ -256,8 +257,8 @@ def _evaluate_slot_stage1_and_stage2(
             veg_s1 |= m0
         elif lbl in ("vehicle", "car", "motorcycle", "person", "pedestrian", "bicycle", "bus", "truck"):
             veh_s1 |= m0
-        if lbl in {"text", "sign", "street_sign", "traffic_sign", "billboard"}:
-            p_text_orig |= circular_dilate(m0, r_t1) & non_u0
+    # Fixed R11.9 diagnostic extraction: match space-separated GroundingDINO T1 text/sign labels
+    p_text_orig = extract_original_text_t1_mask(s1_rows, s1_masks, u_guard)["mask_selected"]
 
     h1_m0 = apply_h1_compound_correction(s1_rows, s1_masks, r114_cfg["h1_compound_correction"])
     road_full = (road_t2 | (of_agg["mapped_pred"] == rd_idx)) & non_u0
@@ -1152,6 +1153,7 @@ def cmd_run_gpu(args: argparse.Namespace) -> None:
                 res_r["fused_bases"]["I0"], res_r["res_by_base"]["I0"], res_r["offs_by_base"]["I0"],
                 res_r["fused_bases"]["I6_base"], res_r["res_by_base"]["I6_base"], res_r["offs_by_base"]["I6_base"],
                 res_r["reg_cos_ug"], scorer,
+                variant_b_label="I6_base",
             )
             xai_replay_all.extend(rep_rows)
             del rgb_x, s1_masks, of_agg, res_r

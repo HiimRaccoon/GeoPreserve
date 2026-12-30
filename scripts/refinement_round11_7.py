@@ -92,6 +92,7 @@ from geocera.experimental.round11_7 import (
     sample_r11_7_blinded_audit_points,
     verify_r11_7_safety_invariants,
 )
+from geocera.experimental.round11_9 import classify_replay_attribution
 from refinement_round11_2 import (
     BatchedP2StreetCLIP,
     _cap_name,
@@ -317,6 +318,8 @@ def _run_controlled_frozen_ctrl_replay(
     offs_i1: dict[int, dict[str, Any]],
     reg_cos: dict[str, np.ndarray],
     scorer: BatchedP2StreetCLIP,
+    *,
+    variant_b_label: str = "I1",
 ) -> list[dict[str, Any]]:
     """Disentangle Δ_total = Δ_geometry + Δ_control_realization on focus cases (C05, D06, B09).
 
@@ -387,15 +390,15 @@ def _run_controlled_frozen_ctrl_replay(
         u_fc = ev_fc["B3"]["u"]
         p_fc = ev_fc["permissions"][cond]["B3"]
 
-        if u_i0 is not None and u_i1 is not None and u_fc is not None:
-            d_tot = float(u_i1) - float(u_i0)
-            d_geom = float(u_fc) - float(u_i0)
-            d_ctrl = float(u_i1) - float(u_fc)
-        else:
-            d_tot = d_geom = d_ctrl = float("nan")
+        attr = classify_replay_attribution(
+            u_i0, u_fc, u_i1, p_i0, p_fc, p_i1,
+            iou=iou, orig_area_px=int(masks0[best_i].sum()), new_area_px=int(masks1[j].sum()),
+        )
 
         replay_rows.append({
             "sample_id": sid,
+            "variant_a": "I0",
+            "variant_b": variant_b_label,
             "orig_region_id": str(rows0[best_i]["region_id"]),
             "new_region_id": str(r1["region_id"]),
             "semantic_label": str(r1["semantic_label"]),
@@ -403,18 +406,19 @@ def _run_controlled_frozen_ctrl_replay(
             "orig_area_px": int(masks0[best_i].sum()),
             "new_area_px": int(masks1[j].sum()),
             "u_I0_orig_ctrl": round(float(u_i0), 5) if u_i0 is not None else "",
-            "u_I1_frozen_I0_ctrl": round(float(u_fc), 5) if u_fc is not None else "",
-            "u_I1_new_ctrl": round(float(u_i1), 5) if u_i1 is not None else "",
-            "delta_total": round(d_tot, 5) if math.isfinite(d_tot) else "",
-            "delta_geometry_only": round(d_geom, 5) if math.isfinite(d_geom) else "",
-            "delta_control_realization_only": round(d_ctrl, 5) if math.isfinite(d_ctrl) else "",
+            "u_new_frozen_I0_ctrl": round(float(u_fc), 5) if u_fc is not None else "",
+            "u_new_new_ctrl": round(float(u_i1), 5) if u_i1 is not None else "",
+            "delta_total": attr["delta_total"],
+            "delta_geometry_only": attr["delta_geometry_only"],
+            "delta_control_realization_only": attr["delta_control_realization_only"],
             "perm_I0": p_i0,
-            "perm_I1_frozen_ctrl": p_fc,
-            "perm_I1_new_ctrl": p_i1,
-            "dominant_driver": (
-                "geometry" if (math.isfinite(d_geom) and math.isfinite(d_ctrl) and abs(d_geom) >= abs(d_ctrl))
-                else ("control_realization" if math.isfinite(d_ctrl) else "missing_u")
-            ),
+            "perm_new_frozen_ctrl": p_fc,
+            "perm_new_new_ctrl": p_i1,
+            "dominant_driver": attr["numeric_driver"],
+            "actual_permission_flip": attr["actual_permission_flip"],
+            "permission_flip_driver": attr["permission_flip_driver"],
+            "offset_replay_validity_risk": attr["offset_replay_validity_risk"],
+            "offset_risk_reasons": attr["offset_risk_reasons"],
         })
     return replay_rows
 
