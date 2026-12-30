@@ -1,0 +1,13 @@
+sample_id,point_index,audit_set,x,y,fine_label,B_original_cap,I0_cap,I1_cap,I6_cap,transition,mechanism,severity
+V-A01,8,probability_stratified,724,400,TRUE_FADED_MARKING,KEEP,KEEP,LIGHT,LIGHT,KEEP_to_LIGHT,direct_stage1_release,MODERATE_LIGHT
+V-A01,17,targeted_failure,713,406,TRUE_FADED_MARKING,KEEP,KEEP,LIGHT,LIGHT,KEEP_to_LIGHT,direct_stage1_release,MODERATE_LIGHT
+V-A31,6,probability_stratified,878,640,TRUE_WHITE_MARKING,KEEP,KEEP,LIGHT,LIGHT,KEEP_to_LIGHT,direct_stage1_release,MODERATE_LIGHT
+V-B18,16,targeted_failure,782,373,TRUE_VEHICLE_OR_PERSON,KEEP,KEEP,LIGHT,INPAINT,KEEP_to_INPAINT,indirect_stage2_xai_flip,HIGH_INPAINT
+V-B22,6,probability_stratified,799,644,TRUE_VEHICLE_OR_PERSON,KEEP,KEEP,INPAINT,INPAINT,KEEP_to_INPAINT,direct_stage1_release,HIGH_INPAINT
+V-B25,16,targeted_failure,739,571,TRUE_VEHICLE_OR_PERSON,KEEP,LIGHT,INPAINT,INPAINT,LIGHT_to_INPAINT,indirect_stage2_xai_flip,HIGH_INPAINT
+V-C02,6,probability_stratified,1335,604,OTHER_UI,KEEP,KEEP,INPAINT,INPAINT,KEEP_to_INPAINT,direct_stage1_release,HIGH_INPAINT
+V-C11,6,probability_stratified,1405,608,OTHER_UI,KEEP,KEEP,LIGHT,INPAINT,KEEP_to_INPAINT,direct_stage1_release,HIGH_INPAINT
+V-C11,18,targeted_failure,1436,608,OTHER_UI,KEEP,KEEP,LIGHT,INPAINT,KEEP_to_INPAINT,direct_stage1_release,HIGH_INPAINT
+V-D03,7,probability_stratified,648,458,TRUE_WHITE_MARKING,KEEP,KEEP,LIGHT,INPAINT,KEEP_to_INPAINT,direct_stage1_release,HIGH_INPAINT
+V-D27,6,probability_stratified,698,441,NAV_UI_CROSSHAIR_X_OR_OVAL,KEEP,KEEP,LIGHT,LIGHT,KEEP_to_LIGHT,direct_stage1_release,MODERATE_LIGHT
+V-D27,17,targeted_failure,695,442,NAV_UI_CROSSHAIR_X_OR_OVAL,KEEP,KEEP,LIGHT,LIGHT,KEEP_to_LIGHT,direct_stage1_release,MODERATE_LIGHT

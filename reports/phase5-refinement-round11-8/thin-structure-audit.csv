@@ -1,0 +1,161 @@
+sample_id,condition,group,country,n_total_segs,n_sky_raw_segs,n_kept_segs,n_step_edge_rejected,guard_px,new_K_from_L_px,new_K_from_R_px,overlap_road_marking_px
+V-A01,A,Tail,Aland,1672,39,1,38,93,0,7,0
+V-A02,A,Medium,Bangladesh,2853,88,13,75,2357,1,387,0
+V-A03,A,Medium,Bolivia,2969,152,7,145,1457,0,0,0
+V-A04,A,Medium,Bolivia,1631,88,0,88,0,0,0,0
+V-A05,A,Medium,Costa Rica,3148,11,1,10,128,0,0,0
+V-A06,A,Medium,Costa Rica,4151,70,4,66,378,92,200,0
+V-A07,A,Medium,Egypt,833,30,0,30,0,0,0,0
+V-A08,A,Medium,Egypt,1729,40,3,37,675,0,483,0
+V-A09,A,Tail,Faroe Islands,896,39,0,39,0,0,0,0
+V-A10,A,Tail,Faroe Islands,643,61,0,61,0,0,0,0
+V-A11,A,Tail,Greenland,2054,30,0,30,0,0,0,0
+V-A12,A,Tail,Greenland,1740,35,0,35,0,0,0,0
+V-A13,A,Tail,Isle of Man,1454,63,1,62,97,0,0,0
+V-A14,A,Tail,Jersey,2436,53,1,52,93,93,0,0
+V-A15,A,Tail,Jersey,1948,16,0,16,0,0,0,0
+V-A16,A,Medium,Kyrgyzstan,3634,107,3,104,316,164,133,0
+V-A17,A,Tail,Luxembourg,1988,40,0,40,0,0,0,0
+V-A18,A,Tail,Luxembourg,1529,34,0,34,0,0,0,0
+V-A19,A,Tail,Macao,1395,30,0,30,0,0,0,0
+V-A20,A,Medium,Malta,2292,130,8,122,1452,434,897,0
+V-A21,A,Medium,Malta,1720,25,2,23,543,0,0,0
+V-A22,A,Tail,Monaco,4459,21,4,17,502,313,56,0
+V-A23,A,Medium,Mongolia,1737,38,0,38,0,0,0,0
+V-A24,A,Medium,Montenegro,1973,5,0,5,0,0,0,0
+V-A25,A,Medium,Montenegro,3568,274,4,270,1597,0,1546,0
+V-A26,A,Medium,Nigeria,1761,182,19,163,3407,0,1,0
+V-A27,A,Medium,North Macedonia,2604,56,1,55,69,63,0,0
+V-A28,A,Tail,Northern Mariana Islands,3431,74,0,74,0,0,0,0
+V-A29,A,Tail,Pakistan,1181,20,0,20,0,0,0,0
+V-A30,A,Medium,Palestine,1263,58,1,57,128,0,0,0
+V-A31,A,Medium,Reunion,1267,53,0,53,0,0,0,0
+V-A32,A,Medium,Reunion,1583,145,0,145,0,0,0,0
+V-A33,A,Medium,Slovenia,2275,87,10,77,2674,0,2662,0
+V-A34,A,Medium,Tunisia,1887,79,4,75,1027,10,318,0
+V-A35,A,Tail,US Virgin Islands,2249,24,0,24,0,0,0,0
+V-A36,A,Medium,Uganda,1201,61,1,60,88,58,30,0
+V-A37,A,Medium,Ukraine,2000,52,0,52,0,0,0,0
+V-A38,A,Medium,Ukraine,2423,58,1,57,93,0,0,0
+V-A39,A,Medium,United Arab Emirates,1230,38,5,33,725,200,16,0
+V-A40,A,Tail,Vietnam,2839,258,24,234,4519,0,3440,0
+V-B01,B,Medium,Albania,1564,26,0,26,0,0,0,0
+V-B02,B,Tail,American Samoa,1139,57,1,56,603,15,12,0
+V-B03,B,Tail,Andorra,2937,64,0,64,0,0,0,0
+V-B04,B,Medium,Bangladesh,4598,0,0,0,0,0,0,0
+V-B05,B,Medium,Bangladesh,2872,161,2,159,230,0,3,0
+V-B06,B,Medium,Costa Rica,3252,33,3,30,319,319,0,0
+V-B07,B,Tail,Curacao,1012,33,1,32,75,0,0,0
+V-B08,B,Tail,Curacao,1941,116,4,112,1050,0,957,0
+V-B09,B,Tail,Dominican Republic,3288,66,3,63,278,277,0,0
+V-B10,B,Medium,Egypt,1743,10,0,10,0,0,0,0
+V-B11,B,Medium,Estonia,2659,12,0,12,0,0,0,0
+V-B12,B,Medium,Eswatini,722,47,4,43,603,0,0,0
+V-B13,B,Tail,Faroe Islands,1748,43,0,43,0,0,0,0
+V-B14,B,Medium,Ghana,1238,39,0,39,0,0,0,0
+V-B15,B,Medium,Ghana,1296,56,0,56,0,0,0,0
+V-B16,B,Tail,Greenland,1172,35,0,35,0,0,0,0
+V-B17,B,Tail,Guam,1872,33,1,32,128,0,0,0
+V-B18,B,Medium,Guatemala,2120,30,2,28,343,75,0,0
+V-B19,B,Medium,Kyrgyzstan,4509,10,1,9,88,0,0,0
+V-B20,B,Medium,Laos,3116,112,10,102,2430,83,719,0
+V-B21,B,Medium,Lesotho,1629,182,5,177,2330,0,1,0
+V-B22,B,Medium,Lesotho,2109,145,0,145,0,0,0,0
+V-B23,B,Tail,Luxembourg,1679,21,0,21,0,0,0,0
+V-B24,B,Tail,Macao,2036,134,5,129,1011,0,0,0
+V-B25,B,Tail,Macao,3125,17,0,17,0,0,0,0
+V-B26,B,Tail,Madagascar,2351,38,0,38,0,0,0,0
+V-B27,B,Tail,Martinique,2454,83,4,79,596,0,0,0
+V-B28,B,Medium,North Macedonia,1139,36,0,36,0,0,0,0
+V-B29,B,Medium,North Macedonia,2025,60,0,60,0,0,0,0
+V-B30,B,Tail,Pakistan,2657,18,0,18,0,0,0,0
+V-B31,B,Tail,Pakistan,2787,13,0,13,0,0,0,0
+V-B32,B,Medium,Palestine,1587,32,0,32,0,0,0,0
+V-B33,B,Medium,Puerto Rico,920,104,0,104,0,0,0,0
+V-B34,B,Medium,Serbia,2146,1,0,1,0,0,0,0
+V-B35,B,Medium,Serbia,1768,30,1,29,213,0,0,0
+V-B36,B,Medium,Sri Lanka,1505,132,26,106,9418,774,4892,0
+V-B37,B,Medium,Sri Lanka,2538,106,5,101,1334,14,1107,0
+V-B38,B,Medium,Tunisia,2030,94,0,94,0,0,0,0
+V-B39,B,Tail,US Virgin Islands,1786,195,15,180,4065,0,74,0
+V-B40,B,Medium,Uganda,1721,71,1,70,39,39,0,0
+V-C01,C,Medium,Albania,2696,22,0,22,0,0,0,0
+V-C02,C,Tail,American Samoa,2409,53,3,50,371,171,0,0
+V-C03,C,Tail,Andorra,1360,24,2,22,226,1,0,0
+V-C04,C,Tail,Bhutan,1931,67,5,62,493,0,0,0
+V-C05,C,Tail,Bhutan,2492,48,0,48,0,0,0,0
+V-C06,C,Medium,Cambodia,3709,56,0,56,0,0,0,0
+V-C07,C,Medium,Cambodia,1843,90,2,88,235,58,0,0
+V-C08,C,Tail,China,299,0,0,0,0,0,0,0
+V-C09,C,Tail,China,3417,69,8,61,933,100,2,0
+V-C10,C,Tail,Curacao,2017,56,6,50,1364,106,23,0
+V-C11,C,Tail,Dominican Republic,2616,218,15,203,7007,2,6265,0
+V-C12,C,Medium,Estonia,2935,1,0,1,0,0,0,0
+V-C13,C,Medium,Eswatini,3290,109,16,93,3127,469,406,0
+V-C14,C,Medium,Eswatini,2114,156,0,156,0,0,0,0
+V-C15,C,Medium,Ghana,1539,121,1,120,98,98,0,0
+V-C16,C,Tail,Guam,1563,30,0,30,0,0,0,0
+V-C17,C,Medium,Guatemala,1048,144,1,143,119,43,0,0
+V-C18,C,Medium,Guatemala,2028,67,7,60,2801,21,2548,0
+V-C19,C,Medium,Iceland,644,6,0,6,0,0,0,0
+V-C20,C,Medium,Iceland,2010,47,6,41,1027,83,0,0
+V-C21,C,Tail,Iraq,1512,0,0,0,0,0,0,0
+V-C22,C,Medium,Jordan,2814,116,21,95,8107,0,7176,0
+V-C23,C,Medium,Latvia,3381,272,17,255,1998,1062,0,0
+V-C24,C,Tail,Lebanon,2936,41,3,38,435,310,0,0
+V-C25,C,Tail,Madagascar,3965,301,40,261,5467,0,4510,0
+V-C26,C,Medium,Mongolia,1416,52,6,46,1958,0,1958,0
+V-C27,C,Tail,Myanmar,3428,139,5,134,525,17,404,0
+V-C28,C,Tail,Northern Mariana Islands,1524,142,5,137,923,0,185,0
+V-C29,C,Medium,Palestine,1310,46,1,45,118,0,0,0
+V-C30,C,Medium,Puerto Rico,1856,149,1,148,533,0,532,0
+V-C31,C,Tail,San Marino,2026,23,1,22,93,0,0,0
+V-C32,C,Medium,Senegal,1768,59,4,55,603,202,2,0
+V-C33,C,Medium,Serbia,2394,41,0,41,0,0,0,0
+V-C34,C,Medium,Slovakia,2093,4,0,4,0,0,0,0
+V-C35,C,Medium,Slovenia,2275,61,8,53,2765,5,566,0
+V-C36,C,Medium,Uganda,1279,23,0,23,0,0,0,0
+V-C37,C,Medium,United Arab Emirates,1335,40,1,39,153,0,24,0
+V-C38,C,Medium,Uruguay,2940,190,25,165,3186,190,1568,0
+V-C39,C,Medium,Uruguay,2157,102,1,101,163,122,11,0
+V-C40,C,Tail,Vietnam,3289,45,0,45,0,0,0,0
+V-D01,D,Tail,Aland,1869,51,1,50,89,89,0,0
+V-D02,D,Tail,Aland,1051,144,1,143,128,0,128,0
+V-D03,D,Medium,Albania,1943,26,0,26,0,0,0,0
+V-D04,D,Tail,American Samoa,1055,73,6,67,3545,427,3,0
+V-D05,D,Tail,Andorra,1551,41,0,41,0,0,0,0
+V-D06,D,Tail,Bermuda,2673,18,0,18,0,0,0,0
+V-D07,D,Tail,Bhutan,2046,39,0,39,0,0,0,0
+V-D08,D,Medium,Bolivia,2014,190,5,185,847,0,309,0
+V-D09,D,Tail,China,1221,58,4,54,947,0,34,0
+V-D10,D,Tail,Dominican Republic,2667,67,4,63,983,0,85,0
+V-D11,D,Medium,Ecuador,807,67,1,66,223,0,0,0
+V-D12,D,Medium,Ecuador,1380,182,0,182,0,0,0,0
+V-D13,D,Medium,Estonia,3059,9,3,6,338,332,0,0
+V-D14,D,Medium,Hong Kong,2702,22,0,22,0,0,0,0
+V-D15,D,Medium,Hong Kong,3653,65,5,60,1476,789,214,0
+V-D16,D,Medium,Hong Kong,3278,27,2,25,452,0,1,0
+V-D17,D,Medium,Iceland,1040,32,2,30,193,80,0,0
+V-D18,D,Tail,Isle of Man,1685,73,0,73,0,0,0,0
+V-D19,D,Tail,Isle of Man,2507,59,0,59,0,0,0,0
+V-D20,D,Tail,Jersey,3213,11,0,11,0,0,0,0
+V-D21,D,Medium,Jordan,1652,33,1,32,103,0,0,0
+V-D22,D,Medium,Laos,2687,149,14,135,5847,319,3252,0
+V-D23,D,Medium,Latvia,1566,21,2,19,309,0,0,0
+V-D24,D,Medium,Latvia,3353,12,1,11,60,0,0,0
+V-D25,D,Tail,Lebanon,2077,27,0,27,0,0,0,0
+V-D26,D,Tail,Madagascar,1934,71,1,70,113,0,0,0
+V-D27,D,Medium,Montenegro,110,11,0,11,0,0,0,0
+V-D28,D,Tail,Northern Mariana Islands,2855,32,1,31,113,0,0,0
+V-D29,D,Tail,Paraguay,1614,19,0,19,0,0,0,0
+V-D30,D,Medium,Puerto Rico,2534,183,6,177,1592,0,115,0
+V-D31,D,Medium,Reunion,1265,15,0,15,0,0,0,0
+V-D32,D,Medium,Senegal,816,27,0,27,0,0,0,0
+V-D33,D,Medium,Senegal,2026,121,9,112,1806,0,1038,0
+V-D34,D,Medium,Slovakia,2423,193,20,173,10826,3462,1999,0
+V-D35,D,Medium,Slovenia,2539,66,1,65,103,0,43,0
+V-D36,D,Medium,Sri Lanka,3527,82,4,78,725,0,514,0
+V-D37,D,Medium,Ukraine,3051,21,0,21,0,0,0,0
+V-D38,D,Medium,United Arab Emirates,259,24,0,24,0,0,0,0
+V-D39,D,Medium,Uruguay,3743,117,6,111,2882,360,2432,0
+V-D40,D,Tail,Vietnam,2440,3,1,2,76,0,0,0

@@ -1,0 +1,4 @@
+pair,n_regions_total,n_identical,n_geometry_changed,n_threshold_crossings,n_sources_with_crossing,crossing_pixels_total,n_high_sensitivity,n_tiny_region_merges,n_low_tau_lt_0005,n_negative_raw_I,abs_delta_u_median,abs_delta_u_p95,n_ctrl_changed_in_crossings
+I0_to_I1,5520,4713,623,78,50,5171487,48,94,1302,921,0.03735,2.36623,58
+I1_to_I6,5531,5122,409,44,28,1893800,44,2,1300,919,0.02373,1.00094,25
+I0_to_I6,5531,4689,683,83,46,4467408,46,86,1300,919,0.04196,2.28727,51

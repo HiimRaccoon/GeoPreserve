@@ -1,0 +1,3 @@
+sample_id,point_index,audit_set,x,y,fine_label,B_original_cap,I0_cap,I1_cap,I6_cap,I6_keeps_text,I6_exposes_to_inpaint
+V-B40,11,probability_stratified,1059,306,TRUE_PHYSICAL_TEXT,KEEP,KEEP,KEEP,KEEP,True,False
+V-D05,10,probability_stratified,873,196,TRUE_PHYSICAL_TEXT,LIGHT,KEEP,KEEP,KEEP,True,False

@@ -1,0 +1,161 @@
+sample_id,condition,group,country,class_id,confuser_id,weak_confuser,caution,margin,nonpositive_margin,caution_reasons
+V-A01,A,Tail,Aland,0,108,False,True,-0.000243,True,"top1_mismatch,nonpositive_margin"
+V-A02,A,Medium,Bangladesh,9,86,True,False,0.098826,False,weak_confuser
+V-A03,A,Medium,Bolivia,14,85,False,True,-0.014005,True,"top1_mismatch,nonpositive_margin"
+V-A04,A,Medium,Bolivia,14,85,False,False,0.024295,False,top1_mismatch
+V-A05,A,Medium,Costa Rica,23,98,False,True,-0.006346,True,"top1_mismatch,nonpositive_margin"
+V-A06,A,Medium,Costa Rica,23,98,False,False,0.022096,False,top1_mismatch
+V-A07,A,Medium,Egypt,30,113,True,False,0.043242,False,weak_confuser
+V-A08,A,Medium,Egypt,30,113,True,False,0.022449,False,weak_confuser
+V-A09,A,Tail,Faroe Islands,33,45,False,False,0.038855,False,
+V-A10,A,Tail,Faroe Islands,33,45,False,False,0.061811,False,
+V-A11,A,Tail,Greenland,40,45,False,True,-0.006431,True,"top1_mismatch,nonpositive_margin"
+V-A12,A,Tail,Greenland,40,45,False,False,0.060962,False,
+V-A13,A,Tail,Isle of Man,50,49,False,False,0.021242,False,
+V-A14,A,Tail,Jersey,54,119,True,False,0.013877,False,weak_confuser
+V-A15,A,Tail,Jersey,54,119,True,False,0.012015,False,weak_confuser
+V-A16,A,Medium,Kyrgyzstan,57,117,False,False,0.054464,False,
+V-A17,A,Tail,Luxembourg,63,35,True,False,0.039527,False,weak_confuser
+V-A18,A,Tail,Luxembourg,63,35,True,True,-5.3e-05,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-A19,A,Tail,Macao,64,43,False,False,0.008465,False,top1_mismatch
+V-A20,A,Medium,Malta,67,51,True,False,0.03853,False,weak_confuser
+V-A21,A,Medium,Malta,67,51,True,False,0.037266,False,weak_confuser
+V-A22,A,Tail,Monaco,70,60,True,False,0.089726,False,weak_confuser
+V-A23,A,Medium,Mongolia,71,57,False,False,0.044089,False,
+V-A24,A,Medium,Montenegro,72,52,True,False,0.010817,False,"top1_mismatch,weak_confuser"
+V-A25,A,Medium,Montenegro,72,52,True,True,-0.06273,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-A26,A,Medium,Nigeria,78,56,False,False,0.072579,False,
+V-A27,A,Medium,North Macedonia,79,114,False,False,0.037369,False,top1_mismatch
+V-A28,A,Tail,Northern Mariana Islands,80,16,False,False,0.126813,False,
+V-A29,A,Tail,Pakistan,82,46,False,False,0.010213,False,
+V-A30,A,Medium,Palestine,83,55,True,False,0.007092,False,weak_confuser
+V-A31,A,Medium,Reunion,92,42,True,False,0.091679,False,weak_confuser
+V-A32,A,Medium,Reunion,92,42,True,False,0.06379,False,weak_confuser
+V-A33,A,Medium,Slovenia,100,99,True,False,0.019002,False,weak_confuser
+V-A34,A,Medium,Tunisia,113,55,True,False,0.031979,False,weak_confuser
+V-A35,A,Tail,US Virgin Islands,115,92,False,False,0.05648,False,
+V-A36,A,Medium,Uganda,116,56,False,False,0.04804,False,
+V-A37,A,Medium,Ukraine,117,94,False,False,0.009434,False,
+V-A38,A,Medium,Ukraine,117,94,False,True,-0.010275,True,"top1_mismatch,nonpositive_margin"
+V-A39,A,Medium,United Arab Emirates,118,113,False,False,0.059238,False,
+V-A40,A,Tail,Vietnam,123,58,False,True,-0.006995,True,"top1_mismatch,nonpositive_margin"
+V-B01,B,Medium,Albania,1,114,False,False,0.02433,False,top1_mismatch
+V-B02,B,Tail,American Samoa,2,86,True,False,0.115754,False,weak_confuser
+V-B03,B,Tail,Andorra,3,1,False,False,0.142825,False,
+V-B04,B,Medium,Bangladesh,9,86,True,False,0.033028,False,"top1_mismatch,weak_confuser"
+V-B05,B,Medium,Bangladesh,9,86,True,False,0.06011,False,"top1_mismatch,weak_confuser"
+V-B06,B,Medium,Costa Rica,23,98,False,False,0.063204,False,
+V-B07,B,Tail,Curacao,25,16,False,False,0.086612,False,
+V-B08,B,Tail,Curacao,25,16,False,False,0.024322,False,
+V-B09,B,Tail,Dominican Republic,28,90,False,False,0.048797,False,
+V-B10,B,Medium,Egypt,30,113,True,True,-0.03075,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-B11,B,Medium,Estonia,31,59,True,False,0.009439,False,weak_confuser
+V-B12,B,Medium,Eswatini,32,16,True,False,0.101741,False,weak_confuser
+V-B13,B,Tail,Faroe Islands,33,45,False,False,0.044587,False,
+V-B14,B,Medium,Ghana,37,56,False,False,0.0667,False,
+V-B15,B,Medium,Ghana,37,56,False,False,0.021123,False,top1_mismatch
+V-B16,B,Tail,Greenland,40,45,False,False,0.055546,False,
+V-B17,B,Tail,Guam,41,90,False,True,-0.014611,True,"top1_mismatch,nonpositive_margin"
+V-B18,B,Medium,Guatemala,42,29,True,False,0.009932,False,"top1_mismatch,weak_confuser"
+V-B19,B,Medium,Kyrgyzstan,57,117,False,False,0.013277,False,top1_mismatch
+V-B20,B,Medium,Laos,58,47,False,False,0.047035,False,
+V-B21,B,Medium,Lesotho,61,101,False,False,0.016076,False,
+V-B22,B,Medium,Lesotho,61,101,False,False,0.058613,False,
+V-B23,B,Tail,Luxembourg,63,35,True,False,0.028044,False,weak_confuser
+V-B24,B,Tail,Macao,64,43,False,False,0.058707,False,
+V-B25,B,Tail,Macao,64,43,False,False,0.012727,False,top1_mismatch
+V-B26,B,Tail,Madagascar,65,116,True,False,0.052722,False,"top1_mismatch,weak_confuser"
+V-B27,B,Tail,Martinique,68,109,True,False,0.020385,False,"top1_mismatch,weak_confuser"
+V-B28,B,Medium,North Macedonia,79,114,False,False,0.023126,False,top1_mismatch
+V-B29,B,Medium,North Macedonia,79,114,False,False,0.016214,False,top1_mismatch
+V-B30,B,Tail,Pakistan,82,46,False,False,0.019244,False,
+V-B31,B,Tail,Pakistan,82,46,False,False,0.020135,False,
+V-B32,B,Medium,Palestine,83,55,True,True,-0.008419,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-B33,B,Medium,Puerto Rico,90,42,True,False,0.089177,False,weak_confuser
+V-B34,B,Medium,Serbia,97,99,True,True,-0.006868,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-B35,B,Medium,Serbia,97,99,True,False,0.03062,False,"top1_mismatch,weak_confuser"
+V-B36,B,Medium,Sri Lanka,106,112,True,False,0.034738,False,"top1_mismatch,weak_confuser"
+V-B37,B,Medium,Sri Lanka,106,112,True,False,0.071167,False,weak_confuser
+V-B38,B,Medium,Tunisia,113,55,True,False,0.059398,False,weak_confuser
+V-B39,B,Tail,US Virgin Islands,115,92,False,False,0.045029,False,top1_mismatch
+V-B40,B,Medium,Uganda,116,56,False,False,0.032704,False,
+V-C01,C,Medium,Albania,1,114,False,False,0.028409,False,top1_mismatch
+V-C02,C,Tail,American Samoa,2,86,True,False,0.102437,False,weak_confuser
+V-C03,C,Tail,Andorra,3,1,False,False,0.084027,False,
+V-C04,C,Tail,Bhutan,13,1,True,False,0.061183,False,"top1_mismatch,weak_confuser"
+V-C05,C,Tail,Bhutan,13,1,True,True,-0.051553,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-C06,C,Medium,Cambodia,18,112,True,False,0.024377,False,weak_confuser
+V-C07,C,Medium,Cambodia,18,112,True,False,0.025754,False,weak_confuser
+V-C08,C,Tail,China,21,103,False,False,0.003902,False,top1_mismatch
+V-C09,C,Tail,China,21,103,False,True,-0.052052,True,"top1_mismatch,nonpositive_margin"
+V-C10,C,Tail,Curacao,25,16,False,False,0.078551,False,
+V-C11,C,Tail,Dominican Republic,28,90,False,False,0.042849,False,
+V-C12,C,Medium,Estonia,31,59,True,False,0.009131,False,"top1_mismatch,weak_confuser"
+V-C13,C,Medium,Eswatini,32,16,True,False,0.041497,False,"top1_mismatch,weak_confuser"
+V-C14,C,Medium,Eswatini,32,16,True,False,0.08263,False,"top1_mismatch,weak_confuser"
+V-C15,C,Medium,Ghana,37,56,False,False,0.038862,False,
+V-C16,C,Tail,Guam,41,90,False,True,-0.01712,True,"top1_mismatch,nonpositive_margin"
+V-C17,C,Medium,Guatemala,42,29,True,True,-0.009353,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-C18,C,Medium,Guatemala,42,29,True,False,0.000466,False,weak_confuser
+V-C19,C,Medium,Iceland,45,81,True,True,-0.014006,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-C20,C,Medium,Iceland,45,81,True,False,0.042539,False,weak_confuser
+V-C21,C,Tail,Iraq,48,21,True,True,-0.027582,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-C22,C,Medium,Jordan,55,113,False,False,0.042667,False,
+V-C23,C,Medium,Latvia,59,31,True,True,-0.003753,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-C24,C,Tail,Lebanon,60,51,False,False,0.043335,False,
+V-C25,C,Tail,Madagascar,65,116,True,False,0.04903,False,"top1_mismatch,weak_confuser"
+V-C26,C,Medium,Mongolia,71,57,False,False,0.023372,False,
+V-C27,C,Tail,Myanmar,74,112,True,False,0.005338,False,"top1_mismatch,weak_confuser"
+V-C28,C,Tail,Northern Mariana Islands,80,16,False,False,0.107645,False,top1_mismatch
+V-C29,C,Medium,Palestine,83,55,True,True,-0.003343,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-C30,C,Medium,Puerto Rico,90,42,True,False,0.020097,False,"top1_mismatch,weak_confuser"
+V-C31,C,Tail,San Marino,95,109,True,False,0.028529,False,"top1_mismatch,weak_confuser"
+V-C32,C,Medium,Senegal,96,37,True,True,-0.000778,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-C33,C,Medium,Serbia,97,99,True,True,-0.023439,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-C34,C,Medium,Slovakia,99,26,True,True,-0.001935,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-C35,C,Medium,Slovenia,100,99,True,False,0.007701,False,weak_confuser
+V-C36,C,Medium,Uganda,116,56,False,True,-0.001149,True,"top1_mismatch,nonpositive_margin"
+V-C37,C,Medium,United Arab Emirates,118,113,False,False,0.11864,False,
+V-C38,C,Medium,Uruguay,121,5,False,True,-0.022484,True,"top1_mismatch,nonpositive_margin"
+V-C39,C,Medium,Uruguay,121,5,False,False,0.015648,False,
+V-C40,C,Tail,Vietnam,123,58,False,False,0.041834,False,
+V-D01,D,Tail,Aland,0,108,False,True,-0.004767,True,"top1_mismatch,nonpositive_margin"
+V-D02,D,Tail,Aland,0,108,False,True,-0.002395,True,"top1_mismatch,nonpositive_margin"
+V-D03,D,Medium,Albania,1,114,False,False,0.056835,False,
+V-D04,D,Tail,American Samoa,2,86,True,False,0.09075,False,weak_confuser
+V-D05,D,Tail,Andorra,3,1,False,False,0.096346,False,
+V-D06,D,Tail,Bermuda,12,80,True,False,0.007217,False,weak_confuser
+V-D07,D,Tail,Bhutan,13,1,True,False,0.033552,False,weak_confuser
+V-D08,D,Medium,Bolivia,14,85,False,True,-0.021943,True,"top1_mismatch,nonpositive_margin"
+V-D09,D,Tail,China,21,103,False,True,-0.019301,True,"top1_mismatch,nonpositive_margin"
+V-D10,D,Tail,Dominican Republic,28,90,False,False,0.003334,False,top1_mismatch
+V-D11,D,Medium,Ecuador,29,22,False,False,0.016461,False,
+V-D12,D,Medium,Ecuador,29,22,False,False,0.02879,False,top1_mismatch
+V-D13,D,Medium,Estonia,31,59,True,True,-0.003518,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-D14,D,Medium,Hong Kong,43,64,False,True,-0.017774,True,"top1_mismatch,nonpositive_margin"
+V-D15,D,Medium,Hong Kong,43,64,False,False,0.000836,False,top1_mismatch
+V-D16,D,Medium,Hong Kong,43,64,False,False,0.011779,False,
+V-D17,D,Medium,Iceland,45,81,True,False,0.033344,False,weak_confuser
+V-D18,D,Tail,Isle of Man,50,49,False,False,0.000321,False,top1_mismatch
+V-D19,D,Tail,Isle of Man,50,49,False,False,0.016342,False,
+V-D20,D,Tail,Jersey,54,119,True,False,0.013348,False,"top1_mismatch,weak_confuser"
+V-D21,D,Medium,Jordan,55,113,False,False,0.024933,False,
+V-D22,D,Medium,Laos,58,47,False,False,0.084793,False,
+V-D23,D,Medium,Latvia,59,31,True,True,-0.011981,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-D24,D,Medium,Latvia,59,31,True,True,-0.011616,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-D25,D,Tail,Lebanon,60,51,False,False,0.016537,False,
+V-D26,D,Tail,Madagascar,65,116,True,False,0.024948,False,"top1_mismatch,weak_confuser"
+V-D27,D,Medium,Montenegro,72,52,True,True,-0.032417,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-D28,D,Tail,Northern Mariana Islands,80,16,False,False,0.056286,False,top1_mismatch
+V-D29,D,Tail,Paraguay,84,15,True,True,-0.021795,True,"top1_mismatch,nonpositive_margin,weak_confuser"
+V-D30,D,Medium,Puerto Rico,90,42,True,False,0.061557,False,"top1_mismatch,weak_confuser"
+V-D31,D,Medium,Reunion,92,42,True,False,0.0498,False,"top1_mismatch,weak_confuser"
+V-D32,D,Medium,Senegal,96,37,True,False,0.025867,False,weak_confuser
+V-D33,D,Medium,Senegal,96,37,True,False,0.051786,False,"top1_mismatch,weak_confuser"
+V-D34,D,Medium,Slovakia,99,26,True,False,0.019472,False,"top1_mismatch,weak_confuser"
+V-D35,D,Medium,Slovenia,100,99,True,False,0.010273,False,weak_confuser
+V-D36,D,Medium,Sri Lanka,106,112,True,False,0.004779,False,"top1_mismatch,weak_confuser"
+V-D37,D,Medium,Ukraine,117,94,False,True,-0.007647,True,"top1_mismatch,nonpositive_margin"
+V-D38,D,Medium,United Arab Emirates,118,113,False,False,0.000488,False,top1_mismatch
+V-D39,D,Medium,Uruguay,121,5,False,True,-0.007692,True,"top1_mismatch,nonpositive_margin"
+V-D40,D,Tail,Vietnam,123,58,False,False,0.010666,False,top1_mismatch

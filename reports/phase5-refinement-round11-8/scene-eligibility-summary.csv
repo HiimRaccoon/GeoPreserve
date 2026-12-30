@@ -1,0 +1,8 @@
+true_scene_category,S3_predicted_scene,count
+indoor,indoor,2
+open_outdoor,open_outdoor,153
+open_outdoor,underpass,1
+tunnel,open_outdoor,1
+tunnel,tunnel,1
+tunnel,underpass,1
+underpass,underpass,1

@@ -1,0 +1,8 @@
+stratum,n_pts,n_sources,ess,ess_ratio,weight_min,weight_median,weight_max,top1_source,top1_weight_share
+A1_nav_ui_union,79,79,70.83,0.8965,644.0,2455.0,3868.0,V-C08,0.02347
+A2_thin_union,92,92,28.71,0.312,39.0,538.0,10826.0,V-D34,0.0858
+A3_road_marking_union,493,133,110.98,0.2251,10.0,2779.5,98676.67,V-D26,0.12537
+A4_road_released_union,270,131,93.28,0.3455,11.0,6537.0,124194.5,V-D21,0.05048
+A5_unprotected_road,511,144,349.39,0.6837,27.0,35886.33,106929.67,V-A27,0.01657
+A6_vehicle_person_imm,321,131,104.47,0.3255,2.0,7203.5,124347.5,V-B32,0.04991
+A7_nonroad_sky_bld_veg_bg,634,160,559.91,0.8831,62890.2,207164.21,301405.33,V-D31,0.00793

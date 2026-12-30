@@ -1,0 +1,18 @@
+JobID,JobName,State,Partition,QOS,AllocTRES,Elapsed,ElapsedRaw,MaxRSS,ExitCode,Start,End
+523097,r118-parity,CANCELLED by 659443856,normal,mig1-18,,00:00:00,0,,0:0,None,2026-12-29T13:50:41
+523098,r118-smoke,CANCELLED by 659443856,normal,mig1-18,,00:00:00,0,,0:0,None,2026-12-29T13:50:41
+523109,r118-parity,CANCELLED by 659443856,normal,mig2-35,,00:00:00,0,,0:0,None,2026-12-29T13:52:34
+523110,r118-smoke,CANCELLED by 659443856,normal,mig2-35,,00:00:00,0,,0:0,None,2026-12-29T13:52:34
+523131,r118-all,FAILED,normal,mig2-35,"billing=2,cpu=4,gres/gpu:2g.35gb=1,gres/gpu=1,mem=24G,node=1",00:00:08,8,,1:0,2026-12-30T09:15:43,2026-12-30T09:15:51
+523131.batch,batch,FAILED,,,"cpu=4,gres/gpu:2g.35gb=1,gres/gpu=1,mem=24G,node=1",00:00:08,8,9188K,1:0,2026-12-30T09:15:43,2026-12-30T09:15:51
+530203,r118-all,CANCELLED by 659443856,normal,mig2-35,,00:00:00,0,,0:0,None,2026-12-30T10:08:46
+530204,r118-parity,COMPLETED,normal,mig1-18,"billing=1,cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",00:38:30,2310,,0:0,2026-12-30T11:16:14,2026-12-30T11:54:44
+530204.batch,batch,COMPLETED,,,"cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",00:38:30,2310,6055284K,0:0,2026-12-30T11:16:14,2026-12-30T11:54:44
+530205,r118-shard-0of2,COMPLETED,normal,mig1-18,"billing=1,cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",01:52:42,6762,,0:0,2026-12-30T11:16:14,2026-12-30T13:08:56
+530205.batch,batch,COMPLETED,,,"cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",01:52:42,6762,5191872K,0:0,2026-12-30T11:16:14,2026-12-30T13:08:56
+530206,r118-shard-1of2,COMPLETED,normal,mig1-18,"billing=1,cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",01:50:13,6613,,0:0,2026-12-30T11:16:14,2026-12-30T13:06:27
+530206.batch,batch,COMPLETED,,,"cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",01:50:13,6613,4960772K,0:0,2026-12-30T11:16:14,2026-12-30T13:06:27
+530207,r118-run,FAILED,normal,mig1-18,"billing=1,cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",00:00:37,37,,1:0,2026-12-30T13:09:14,2026-12-30T13:09:51
+530207.batch,batch,FAILED,,,"cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",00:00:37,37,2534824K,1:0,2026-12-30T13:09:14,2026-12-30T13:09:51
+530247,r118-run,COMPLETED,normal,mig1-18,"billing=1,cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",00:42:06,2526,,0:0,2026-12-30T13:19:44,2026-12-30T14:01:50
+530247.batch,batch,COMPLETED,,,"cpu=4,gres/gpu:1g.18gb=1,gres/gpu=1,mem=24G,node=1",00:42:06,2526,4435088K,0:0,2026-12-30T13:19:44,2026-12-30T14:01:50

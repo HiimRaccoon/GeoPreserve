@@ -1,0 +1,161 @@
+sample_id,true_scene_category,scene_note_en
+V-A01,open_outdoor,Rural two-lane asphalt road flanked by grassy fields and farm buildings under clear sky
+V-A02,open_outdoor,Narrow outdoor alley flanked by concrete walls and small buildings with rubble and overhead wires
+V-A03,open_outdoor,Urban street scene with multi-story commercial buildings and tiled sidewalk and parked car and utility wires
+V-A04,open_outdoor,Open hillside scrubland with cacti and green shrubs and gravel roadside under partly cloudy sky
+V-A05,open_outdoor,Urban roadside grassy median with trees and concrete walkway and white bollards beside asphalt road
+V-A06,open_outdoor,Tree-lined paved pedestrian path beside a multi-lane asphalt road with white markings and billboards
+V-A07,open_outdoor,Open paved plaza near the Giza Pyramids with horse riders and carriages and tourists under hazy sky
+V-A08,open_outdoor,Urban street flanked by stone walls and apartment buildings and trees with pedestrians and overhead wires
+V-A09,open_outdoor,Coastal two-lane asphalt highway beside a fjord and steep green hills with metal guardrail
+V-A10,open_outdoor,Coastal grassy embankment beside a fjord and distant hills under cloudy sky with foreground guardrail
+V-A11,open_outdoor,Person standing aboard a moving motorboat on open sea with wake and outboard engine under hazy sky
+V-A12,open_outdoor,Town asphalt roadway flanked by red wooden apartment buildings and parked cars under overcast sky
+V-A13,open_outdoor,Rural asphalt road bordered by green grassy embankment and fields with distant farmhouse under cloudy sky
+V-A14,open_outdoor,Narrow rural asphalt lane flanked by overhanging trees on left and grassy bank and farmland on right
+V-A15,open_outdoor,Narrow rural asphalt lane beside a stone cottage and steep vegetated bank with dappled tree shadows
+V-A16,open_outdoor,Urban sidewalk and asphalt street beside a metal construction fence with trees and pedestrians
+V-A17,open_outdoor,Village asphalt street flanked by stone and stucco houses and cobblestone sidewalks under blue sky
+V-A18,open_outdoor,Urban street canyon with stone and modern buildings and parked vans and painted road text
+V-A19,underpass,Multi-lane asphalt roadway passing beneath an elevated concrete highway overpass with daylight on both sides
+V-A20,open_outdoor,Narrow residential asphalt street lined with limestone buildings and parked vehicles and yellow markings
+V-A21,open_outdoor,Open divided asphalt road bordered by pine trees and concrete curbs under overcast sky
+V-A22,open_outdoor,Open urban street plaza in front of restaurant awnings with parked cars and pedestrians
+V-A23,open_outdoor,Open arid barren hillside with dry grass dirt mound wire fence and tripod shadow
+V-A24,open_outdoor,Open narrow rural paved lane between grassy field and woodland with dappled tree shadows
+V-A25,open_outdoor,Open narrow rural asphalt lane flanked by tall green hedges and overhead utility wires
+V-A26,open_outdoor,Open unpaved sandy dirt street in residential neighborhood with concrete block walls and lattice towers
+V-A27,open_outdoor,Open urban civic building facade with interlocking brick paver plaza and asphalt street
+V-A28,open_outdoor,Open narrow sunlit white gravel and limestone lane bordered by dense tropical trees
+V-A29,open_outdoor,Open historic monument stone-tiled terrace overlooking rural plains under hazy sky
+V-A30,open_outdoor,Open urban highway and access lane beside stone retaining wall leading toward an underpass ahead
+V-A31,open_outdoor,Open multi-lane highway bridge with steel guardrails cliff wall and cloudy sky
+V-A32,open_outdoor,Open divided asphalt highway with concrete median barrier and ambulance on left shoulder
+V-A33,open_outdoor,Open rural European village asphalt lane with houses utility wire and large tree
+V-A34,open_outdoor,Open urban street corner with weathered arched plaster-and-stone facade utility pole and vehicles
+V-A35,open_outdoor,Open curved hillside asphalt road with concrete curb red guardrail and lush trees
+V-A36,open_outdoor,Open rural asphalt road with red dirt shoulders green lawn and overcast sky
+V-A37,open_outdoor,Open two-lane asphalt highway bridge with metal railings and roadside trees
+V-A38,open_outdoor,Open urban parkside asphalt road with grassy verge trees streetlight and parked cars
+V-A39,open_outdoor,Open urban street with brick-paved sidewalk compound wall guard booth and parked cars
+V-A40,open_outdoor,Open residential concrete-paved alley intersection with utility pole overhead cables and trees
+V-B01,open_outdoor,Coastal grassy hillside dirt track overlooking ocean under overcast sky
+V-B02,open_outdoor,"Multi-lane coastal road with yellow painted median lines, vehicles, and mountain backdrop"
+V-B03,open_outdoor,"Mountain village road beside stone-and-timber building, parked car, and dumpster"
+V-B04,open_outdoor,Tree-lined urban street in front of Regent College Dhaka with parked cars and pedestrian
+V-B05,open_outdoor,"Rural paved road with striped bus on left, cut logs on right, and auto-rickshaws ahead"
+V-B06,open_outdoor,Urban parkway with white concrete bollards in grass foreground and multi-lane road behind
+V-B07,open_outdoor,Paved road flanked by green scrub on left and long white wall on right under cloudy sky
+V-B08,open_outdoor,"Commercial street with two-story building, parked cars, cyclist, pedestrian, and overhead wires"
+V-B09,open_outdoor,Rural unpaved gravel lane lined with overhanging trees and a light-blue house ahead
+V-B10,open_outdoor,Limestone-walled urban street with pedestrian walking ahead and parked cars on left
+V-B11,open_outdoor,Overgrown paved lane beside weathered white-brick building and dense green trees
+V-B12,open_outdoor,Open highway through dry grassland at golden hour with yellow and white lines and power poles
+V-B13,open_outdoor,Mountain highway approaching a tunnel entrance between grassy slopes and guardrails
+V-B14,open_outdoor,Rural paved highway with red dirt shoulders and green bush under overcast sky
+V-B15,open_outdoor,Two-lane rural paved road through green woodland with white edge lines and warning sign
+V-B16,open_outdoor,Mountain pass asphalt road flanked by snowbanks and rocky alpine slopes
+V-B17,open_outdoor,"Parkside concrete sidewalk alongside low red stone retaining wall, grassy slope, and lamps"
+V-B18,open_outdoor,Colonial cobblestone street lined with colorful painted buildings and parked white sedan
+V-B19,open_outdoor,Tree-lined urban parkway street with cracked sunlit asphalt and parked cars
+V-B20,open_outdoor,Narrow residential dirt lane between metal-gated house on left and white masonry wall on right
+V-B21,open_outdoor,"Rural residential area with dirt ground, bushes, concrete block houses, overhead wires, and cloudy sky"
+V-B22,open_outdoor,"Mountain paved highway with white centerline, yellow edge lines, metal guardrail, and grassy hills"
+V-B23,open_outdoor,"Residential street with white house, cobblestone driveway and gutters, green trash bins, and blue sky"
+V-B24,open_outdoor,"Portside paved street with parked cars, blue truck, harbor boats, weathered buildings, and overcast sky"
+V-B25,open_outdoor,"Busy urban intersection with cobblestone sidewalks, road markings, scooter rider, pedestrians, and tall buildings"
+V-B26,open_outdoor,Steep narrow concrete hillside footpath beside a stone retaining wall overlooking a valley
+V-B27,open_outdoor,"Outdoor industrial heritage park with concrete walkways, historic boilers and gears, steel tower, and trees"
+V-B28,open_outdoor,"Rural two-lane asphalt highway with white markings, passing silver SUV with roof box, and green hills"
+V-B29,open_outdoor,Mountain paved road with concrete drainage gutter winding through pine forest under blue sky
+V-B30,open_outdoor,Historic brick and plaster pavilion on a raised platform surrounded by trees under blue sky
+V-B31,open_outdoor,Historic weathered brick and plaster arched wall along a concrete courtyard with Trekker shadow
+V-B32,open_outdoor,"Multi-lane divided curved road with concrete median, painted arrows and X markings, and arid hills"
+V-B33,open_outdoor,"Coastal stone fort promenade with concrete walkway, green lawns, pedestrians, ocean, and cloudy sky"
+V-B34,open_outdoor,"Tree-lined residential street with paved road, concrete sidewalk, buildings, and foreground occluding leaves"
+V-B35,open_outdoor,"Suburban street with concrete driveway apron, asphalt road, parked cars, houses, and blue sky"
+V-B36,open_outdoor,"Small town street with motorcyclist, parked motorbikes, bicycle, stone storefronts, and overhead wires"
+V-B37,open_outdoor,"Narrow rural paved road with wet muddy shoulders, stone wall, white van, lush vegetation, and power lines"
+V-B38,open_outdoor,"Sunny paved street intersection with white garden walls, palm trees, multi-story house, and blue sky"
+V-B39,open_outdoor,"Apartment complex parking lot with parked cars, white stall lines, turquoise buildings, palm tree, and clouds"
+V-B40,open_outdoor,"Rural roadside paved road with dusty gravel shoulder, motorcyclist, green shop, stone wall, and tall trees"
+V-C01,open_outdoor,"Hillside cobblestone and concrete courtyard with pine trees, dumpsters, parked vehicles, and stone-arch building under clear blue sky."
+V-C02,open_outdoor,"Tropical two-lane asphalt street with double yellow center lines, concrete curb, house, palm trees, green hills, and overcast sky."
+V-C03,open_outdoor,"Mountain asphalt road with metal guardrail, Street View navigation chevrons, pine and autumn trees, rocky slopes, and clear sky."
+V-C04,open_outdoor,"Narrow gravel rural path across green grassy fields with distant pedestrian, trees, mountains, and overcast sky."
+V-C05,open_outdoor,"Urban asphalt street beside a construction site with backhoe, parked cars, traditional building, and partly cloudy blue sky."
+V-C06,open_outdoor,Straight red dirt and gravel rural road bordered by dense green trees and bushes under partly cloudy blue sky.
+V-C07,open_outdoor,"Wide asphalt commercial street outside Crown Casino with faded white X marking, parked cars, overhead wires, and overcast sky."
+V-C08,indoor,"Indoor museum gallery with beige-gray walls, wooden trim, and illuminated glass display case containing ceramic bowls."
+V-C09,open_outdoor,"Sloped concrete urban street with stone masonry retaining wall, yellow edge line, parked vehicles, and bright sky."
+V-C10,open_outdoor,"Residential concrete street with faded white X marking, blue-and-white boundary wall, palm trees, streetlight, and partly cloudy sky."
+V-C11,open_outdoor,"Neighborhood asphalt street with green concrete houses, corrugated metal fence, overhead power lines, and partly cloudy sky."
+V-C12,open_outdoor,"Tree-lined urban asphalt street with dappled tree shadows, distant brick building, and partly cloudy sky."
+V-C13,open_outdoor,"Two-lane asphalt road with faded white center line, concrete curb and sidewalk, overhead wires, tree shadows, and bright sky."
+V-C14,open_outdoor,"Winding mountain asphalt road with concrete drainage curb, red earth embankment, grassy slopes, and blue sky with clouds."
+V-C15,open_outdoor,"Unpaved red dirt rural road bordered by dense green bushes, overhead utility lines, and overcast gray sky."
+V-C16,open_outdoor,"Asphalt road with orange-and-white traffic cones, metal guardrail, dense roadside trees, and cloudy sky."
+V-C17,open_outdoor,"Divided asphalt highway with white left edge line, yellow right edge line, grassy median, overhead wires, and cloudy sky."
+V-C18,open_outdoor,"Curved concrete highway with white lane markings, concrete gutter, metal guardrail, overhead wires, and blue sky with clouds."
+V-C19,tunnel,"Covered highway tunnel with concrete walls, ceiling beams and lights, two-lane asphalt road, cars, and bright exit ahead."
+V-C20,open_outdoor,"Residential street with terraced houses, red and corrugated roofs, wooden and white fences, parked vans, and overcast sky."
+V-C21,indoor,"Indoor museum gallery with stone reliefs, wall map, and wooden/glass doorway"
+V-C22,open_outdoor,"Open outdoor urban street with parked cars, shopfronts, stone buildings, and overhead power lines"
+V-C23,open_outdoor,Open outdoor pine forest alongside an unpaved dirt/gravel track
+V-C24,open_outdoor,"Open outdoor city intersection paved with cobblestone pavers, parked cars, and multi-story buildings"
+V-C25,open_outdoor,Open outdoor rocky hiking trail lined with tall reeds and hikers ahead
+V-C26,open_outdoor,"Open outdoor unpaved gravel yard with wooden fences, parked sedan, and overhead wire"
+V-C27,open_outdoor,"Open outdoor rural dirt/gravel road bordered by trees, scrubland, and a fence"
+V-C28,open_outdoor,"Open outdoor wide asphalt road and parking area with utility poles, trees, parked cars, and a white church"
+V-C29,open_outdoor,"Open outdoor residential hillside street with parked car, houses, hedges, and Street View road markers"
+V-C30,open_outdoor,"Open outdoor asphalt road alongside a metal guardrail, green vegetation, and overhead utility wires"
+V-C31,open_outdoor,"Open outdoor curving rural asphalt road with white edge lines, green hillside pasture, and cloudy sky"
+V-C32,open_outdoor,"Open outdoor rural two-lane asphalt road with white markings, dense roadside vegetation, oncoming SUV, and overhead wires"
+V-C33,open_outdoor,"Open outdoor McDonald's parking lot with cobblestone parking bays, asphalt drive lane, road markings, parked cars, and pedestrians"
+V-C34,open_outdoor,"Open outdoor curving asphalt road bordered by a concrete retaining wall, forest trees, and an articulated truck ahead"
+V-C35,open_outdoor,"Open outdoor residential lane with houses, metal garden fences, concrete/asphalt street, and overhead wires"
+V-C36,open_outdoor,Open outdoor unpaved dirt/gravel track through savanna scrubland with vehicle roof/hood visible at bottom
+V-C37,open_outdoor,"Open outdoor multi-lane divided urban highway with yellow and white road markings, guardrails, traffic, and distant city skyline"
+V-C38,open_outdoor,"Open outdoor urban residential street lined with bare trees, parked cars, sidewalks, and masonry buildings"
+V-C39,open_outdoor,Open outdoor street shoulder and concrete sidewalk in front of modern urban buildings with parked cars and trees
+V-C40,open_outdoor,"Open outdoor narrow urban alley with concrete roadway, motorbikes, pedestrians, metal gates, and dense overhead wires"
+V-D01,open_outdoor,"Town street with reddish asphalt crosswalk, library building with clock tower, sidewalks, and trees under blue sky"
+V-D02,open_outdoor,Two-lane rural asphalt road with white dashed center and edge lines bordered by grassy fields and woods under cloudy sky
+V-D03,open_outdoor,Rural two-lane asphalt road beside a rocky hillside cut on the left and open valley on the right under clear sky
+V-D04,open_outdoor,"Coastal road with concrete driveway, teal-roofed building, palm trees, overhead wires, and mountain under overcast sky"
+V-D05,open_outdoor,"Urban street outside red Temple Bar pub facade with shaded sidewalk, yellow road line, and sunlit buildings"
+V-D06,open_outdoor,Grassy clearing with dirt patches bordered by dense palms and green brush under overcast sky
+V-D07,open_outdoor,Unpaved gravel track leading toward a small gate across a grassy valley with forested mountains under cloudy sky
+V-D08,open_outdoor,"Urban intersection with concrete footbridge over ditch, white van, overhead utility wires, multi-story building, and mountains"
+V-D09,open_outdoor,"Highway bridge over water with white railings, guardrails, street lights, cars, and city skyline under blue sky"
+V-D10,open_outdoor,"Uphill rural paved road flanked by dense tropical vegetation, roadside debris, parked car, and overhead wires"
+V-D11,open_outdoor,Rural two-lane asphalt highway with double yellow center line and white edge lines through dry scrubland under cloudy sky
+V-D12,open_outdoor,"Highland asphalt highway with white concrete curb, metal guardrail, white edge line, and grassy hills under blue sky"
+V-D13,open_outdoor,Narrow rural asphalt forest road bordered by dense evergreen trees and grassy verges under bright overcast sky
+V-D14,open_outdoor,"Urban street with blue-and-yellow facade, multi-story apartments, double white center line, vans, and red taxi"
+V-D15,open_outdoor,"Courtyard driveway paved with pink-and-white grid tiles beside an apartment building, stone wall, and parked cars"
+V-D16,open_outdoor,"Urban uphill street junction with green minibus, pedestrian railings, stone retaining wall, footbridge, and high-rise apartments"
+V-D17,open_outdoor,Asphalt parking lot with white parking stall markings beside a white modernist building and streetlamps under clear sky
+V-D18,open_outdoor,"Lakeside concrete promenade with green railings, cream stone wall, park lawn, trees, and water under cloudy blue sky"
+V-D19,open_outdoor,Green rural pasture behind a dry-stone wall with hedgerow trees and distant hill under partly cloudy sky
+V-D20,open_outdoor,"Tree-lined paved lane fork with hedge, wooden shelter, No Entry sign, yellow edge line, and weeping willow"
+V-D21,open_outdoor,Open outdoor ancient stone ruins plaza with paved stone floor and columns
+V-D22,open_outdoor,Open outdoor town street with shops overhead power lines trees and parked motorbikes
+V-D23,open_outdoor,Open outdoor rural residential lane with paved road brick house lawn and overcast sky
+V-D24,open_outdoor,Open outdoor forest trail edge with grass conifers and sunlit clearing
+V-D25,open_outdoor,Open outdoor rocky hillside dirt trail overlooking valley under clear blue sky
+V-D26,open_outdoor,Open outdoor stone palace terrace with gravel promenade brick balustrade and tree branch
+V-D27,tunnel,Inside dark highway tunnel with asphalt lanes solid lane line overhead lights and curved walls
+V-D28,open_outdoor,Open outdoor tropical rural paved road flanked by lush green vegetation and utility poles
+V-D29,open_outdoor,Open outdoor rural gravel road flanked by dry grass and scrub bushes under clear sky
+V-D30,open_outdoor,Open outdoor highway beside grassy slope with metal guardrail and utility lines
+V-D31,open_outdoor,Open outdoor hillside dense green scrub and trees beside barbed-wire fence
+V-D32,open_outdoor,Open outdoor semi-rural road with dirt shoulder grassy field and compound walls
+V-D33,open_outdoor,Open outdoor urban residential street with asphalt road sidewalks multi-story buildings and overhead wires
+V-D34,open_outdoor,Open outdoor residential street with patterned stone paver walkway concrete fence houses and utility lines
+V-D35,open_outdoor,Open outdoor hillside village asphalt road with stone retaining wall lawn trees and houses
+V-D36,open_outdoor,Open outdoor hillside narrow asphalt road flanked by dense vegetation and overhead wires
+V-D37,open_outdoor,Open outdoor European cobblestone street with stone building facade sidewalks parked SUV and street trees
+V-D38,tunnel,Inside enclosed road tunnel with asphalt roadway striped curb yellow wall strip lighting and ceiling
+V-D39,open_outdoor,Open outdoor tree-lined urban intersection with dappled shadows on asphalt brick building and traffic
+V-D40,open_outdoor,Open outdoor tree-lined urban avenue with asphalt road silver SUV motorbike and multi-story buildings

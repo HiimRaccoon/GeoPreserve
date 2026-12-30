@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "n_sources_indexed": 160,
+  "n_boards": 480,
+  "n_crops": 332,
+  "n_figures": 20,
+  "unique_vietnamese_explanations": 160,
+  "zero_external_cdn_links": true,
+  "n_missing_assets": 0,
+  "missing_assets_sample": [],
+  "asset_check_passed": true,
+  "browser_functional_test_status": "not_run_here_run_separately",
+  "js_syntax_check_node": "PASS"
+}
