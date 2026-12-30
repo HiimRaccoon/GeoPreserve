@@ -1,0 +1,25 @@
+{
+  "n_total_audit_points": 3200,
+  "n_r119_ambiguous": 20,
+  "n_r118_p1_ambiguous_missed": 8,
+  "n_unresolved_core_28": 28,
+  "n_r118_p2_ambiguous_p1_bg": 14,
+  "n_human_review_queue": 54,
+  "n_confirmed_k2r": 6,
+  "n_unresolved_k2r": 5,
+  "n_overturned_k2r": 3,
+  "pool_summary": {
+    "eligible_unseen_pool_r118": 1283,
+    "locked_val_160_now_tainted": 160,
+    "reserve_24_count": 24,
+    "reserve_24_countries": 19,
+    "remaining_untouched_total_incl_reserve": 1123,
+    "remaining_untouched_excl_reserve": 1099,
+    "remaining_medium": 991,
+    "remaining_tail": 132,
+    "remaining_unique_countries": 55,
+    "reserve_24_sufficient": false,
+    "recommended_fresh_n_sources": 96,
+    "recommended_dense_subpanel_n": 48
+  }
+}

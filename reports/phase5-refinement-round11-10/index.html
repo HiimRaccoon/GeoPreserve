@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>GeoCERA Round 11.10 — Annotation Completion & Evaluation Redesign Hub</title>
+<style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1120;color:#e2e8f0;margin:0;padding:18px 24px}
+    h1,h2{color:#f8fafc;margin:0 0 10px} a{color:#38bdf8;text-decoration:none} a:hover{text-decoration:underline}
+    .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#1e293b;padding:12px;border-radius:10px;margin:12px 0;position:sticky;top:0;z-index:20;border:1px solid #334155}
+    select,input,button,textarea{background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:6px 10px;font-size:13px}
+    button{cursor:pointer;background:#2563eb;border-color:#3b82f6;font-weight:600}
+    button.grn{background:#15803d;border-color:#22c55e} button.amb{background:#b45309;border-color:#f59e0b} button.sec{background:#334155;border-color:#475569}
+    .card{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:14px;margin-bottom:16px}
+    .card.p0{border-left:4px solid #f59e0b} .card.p1{border-left:4px solid #3b82f6} .card.done{border-color:#22c55e}
+    .row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+    .panel{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px}
+    .panel h4{margin:0 0 6px;font-size:12px;color:#94a3b8;font-weight:600}
+    canvas{display:block;border:1px solid #475569;image-rendering:pixelated;image-rendering:crisp-edges;background:#121212}
+    .ovimg{max-width:440px;height:auto;border-radius:4px;border:1px solid #475569;cursor:zoom-in}
+    .klrimg{width:100%;max-width:624px;height:auto;border-radius:4px;border:1px solid #475569;margin-top:8px}
+    .badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-right:4px}
+    .b-amb{background:#78350f;color:#fde68a} .b-blu{background:#1e3a8a;color:#bfdbfe} .b-grn{background:#14532d;color:#bbf7d0} .b-red{background:#7f1d1d;color:#fecaca}
+    .swatch{display:inline-block;width:14px;height:14px;border:1px solid #fff;vertical-align:middle;margin-right:4px;border-radius:3px}
+    .ctrl{margin-top:10px;padding-top:10px;border-top:1px solid #1f2937;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .qbtns{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+    .qbtns button{padding:3px 7px;font-size:11px;background:#1e293b;border-color:#475569;font-weight:500}
+    .qbtns button.active{background:#16a34a;border-color:#4ade80;color:#fff;font-weight:700}
+    .ai-box{margin-top:8px;padding:8px 10px;background:#1e293b;border-radius:6px;font-size:12.5px;line-height:1.5;color:#cbd5e1}
+    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;justify-content:center;align-items:center;padding:20px}
+    .modal img{max-width:96vw;max-height:92vh;width:auto;cursor:zoom-out}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:14px}
+    </style></head><body>
+<h1>GeoCERA Phase 5 — Round 11.10: Annotation Completion & Evaluation Methodology Redesign</h1>
+<div class="bar" style="position:static">
+  <a href="human-annotation-gallery.html"><button class="grn">Mở Interactive Human Annotation Gallery (54 điểm, Blind Mode + Pixel Zoom + Export)</button></a>
+</div>
+<p>Phán quyết giữ nguyên: <b>HOLD FOR TARGETED VALIDATION</b>. Pool Train chưa chạm tới còn <b>1123</b> nguồn (55 quốc gia; Reserve-24 không đủ lực thống kê).</p>
+<h2>5 Biểu đồ phân tích độ nhạy, trọng số HT, phân bổ PPS/Neyman & Power Simulation</h2>
+<div class="grid2">
+  <div class="card"><img style="width:100%" src="figures/fig01_ambiguity_bounds_and_lopo.png"></div>
+  <div class="card"><img style="width:100%" src="figures/fig02_top_influential_points.png"></div>
+  <div class="card"><img style="width:100%" src="figures/fig03_weight_explosion_vs_pps.png"></div>
+  <div class="card"><img style="width:100%" src="figures/fig04_power_and_sample_size_curves.png"></div>
+  <div class="card"><img style="width:100%" src="figures/fig05_regression_status_breakdown.png"></div>
+</div>
+</body></html>
