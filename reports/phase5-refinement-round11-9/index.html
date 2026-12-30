@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>GeoCERA Round 11.9 — Independent Evidence Audit Hub</title>
+<style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1120;color:#e2e8f0;margin:0;padding:18px 24px}
+    h1,h2{color:#f8fafc;margin:0 0 10px} a{color:#38bdf8;text-decoration:none} a:hover{text-decoration:underline}
+    .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#1e293b;padding:12px;border-radius:10px;margin:12px 0}
+    select,input,button{background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:6px 10px;font-size:13px}
+    button{cursor:pointer;background:#2563eb;border-color:#3b82f6;font-weight:600}
+    button.sec{background:#334155;border-color:#475569}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(540px,1fr));gap:14px}
+    .card{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:12px}
+    .card.amb{border-color:#f59e0b} .card.high{border-color:#ef4444}
+    .meta{font-size:12.5px;line-height:1.5;margin-top:8px;color:#cbd5e1}
+    .badge{display:inline-block;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:700;margin-right:4px}
+    .b-red{background:#7f1d1d;color:#fecaca} .b-amb{background:#78350f;color:#fde68a}
+    .b-grn{background:#14532d;color:#bbf7d0} .b-blu{background:#1e3a8a;color:#bfdbfe}
+    img{width:100%;height:auto;border-radius:6px;border:1px solid #334155;margin-top:6px;cursor:zoom-in}
+    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99;justify-content:center;align-items:center;padding:20px}
+    .modal img{max-width:96vw;max-height:92vh;width:auto;cursor:zoom-out}
+    .hidden{display:none}
+    table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+    th,td{border:1px solid #334155;padding:6px 8px;text-align:left} th{background:#1e293b}
+    </style></head><body>
+<h1>GeoCERA Phase 5 — Round 11.9: Independent Evidence Audit & Acceptance Reassessment</h1>
+<div class="bar">
+  <a href="adjudication-gallery.html"><button>Mở Blind Adjudication Gallery (144 điểm)</button></a>
+  <a href="safety-regression-gallery.html"><button>Mở Safety Regression Gallery (31 điểm)</button></a>
+</div>
+<h2>Biểu đồ chẩn đoán chính</h2>
+<div class="grid">
+  <div class="card"><img src="figures/fig01_production_safety_transitions.png" onclick="window.open(this.src)"></div>
+  <div class="card"><img src="figures/fig02_marking_sensitivity_and_vc33.png" onclick="window.open(this.src)"></div>
+  <div class="card"><img src="figures/fig03_semantic_group_uncertainty_ess.png" onclick="window.open(this.src)"></div>
+  <div class="card"><img src="figures/fig04_xai_replay_reattribution.png" onclick="window.open(this.src)"></div>
+  <div class="card"><img src="figures/fig05_light_vs_inpaint_and_tradeoff.png" onclick="window.open(this.src)"></div>
+</div>
+<h2>Ma trận tiêu chí nghiệm thu cập nhật (9 Hard Gates + 6 Research Targets)</h2>
+<table><thead><tr><th>ID</th><th>Tiêu chí</th><th>Mục tiêu</th><th>R11.8</th><th>R11.9</th><th>Bằng chứng kiểm toán</th></tr></thead>
+<tbody><tr><td>HG1</td><td>Exact 160 unique validation sources</td><td>160</td><td>PASS</td><td><b>PASS</b></td><td>160 unique unseen sources verified (63/63 countries, 40/40/40/40 conditions)</td></tr><tr><td>HG2</td><td>Development-40 overlap</td><td>0</td><td>PASS</td><td><b>PASS</b></td><td>0 overlap with Dev-40 verified</td></tr><tr><td>HG3</td><td>Validation/Test split leakage</td><td>0</td><td>PASS</td><td><b>PASS</b></td><td>0 val/test sources (100% train split)</td></tr><tr><td>HG4</td><td>Mandatory evaluations (4 x 160)</td><td>640</td><td>PASS</td><td><b>PASS</b></td><td>640 mandatory + 160 B_original_32 (note: B_original_32 lacks point-level audit column)</td></tr><tr><td>HG5</td><td>Existing U0 preservation loss (px)</td><td>0 px</td><td>PASS</td><td><b>PASS</b></td><td>0 px U0 loss across 480/480 checks (caveat: 10px gap outside U0 at bottom-right exists in Stage 0)</td></tr><tr><td>HG6</td><td>Independent immutable T1 loss (px)</td><td>0 px</td><td>PASS</td><td><b>PASS</b></td><td>0 px loss across 437,081 P_other_T1 px (62/160 sources verified directly from PNG masks)</td></tr><tr><td>HG7</td><td>Original text protection loss (px)</td><td>0 px</td><td>PASS</td><td><b>VACUOUS_UNVERIFIED_DIRECTLY</b></td><td>BUG CONFIRMED: scripts/refinement_round11_8.py:259 used underscore set matching 0/160 sources (mask_text_orig empty 160/160). Indirectly subsumed by P_other_T1 (0/437,081 px loss), but dedicated text-subset audit is vacuous; OCR OFF & n=2 text audit pts.</td></tr><tr><td>HG8</td><td>Stale XAI cache reuse</td><td>0</td><td>PASS</td><td><b>PASS</b></td><td>0 stale XAI reuse (content-addressed SHA-256 key per RGB + masks + controls)</td></tr><tr><td>HG9</td><td>Core pipeline files modified</td><td>0</td><td>PASS</td><td><b>PASS</b></td><td>0 core pipeline files modified</td></tr><tr><td>RT1</td><td>Global Editable gain I6 - B_original (Omega\U0)</td><td>>= +8.0 pp</td><td>PASS</td><td><b>PASS_WITH_CAVEAT</b></td><td>+12.56 pp [+10.63, +14.67], p_H=0.0003. Caveat: 66.5% (+8.36 pp) is Light-only (weak Stage 3 impact); Stage 1 vs 32-ctrl split (83.4%/16.6%) lacks factorial cell I6_8ctrl.</td></tr><tr><td>RT2</td><td>Road Editable gain I6 - I0</td><td>>= +5.0 pp</td><td>PASS</td><td><b>PASS</b></td><td>+7.91 pp (57.39% -> 65.30%), p_H=0.0026; note I1 already achieves +8.55 pp (65.94%).</td></tr><tr><td>RT3</td><td>Road Keep CC density reduction I6 vs I0</td><td>>= 25.0% reduction</td><td>MISS</td><td><b>MISS</b></td><td>-7.2% (-41.32 CC/MP, p_H=0.6596); missed -25% target (21.0% Dev-40 retention).</td></tr><tr><td>RT4</td><td>Marking recall non-inferiority I6 vs I0 (margin -3.0 pp)</td><td>delta >= -3.0 pp (with CI check)</td><td>PASS</td><td><b>UNDERPOWERED_INCONCLUSIVE</b></td><td>Set A HT: Pass-1=+7.47 pp (CI [-0.62, +21.83], src_ESS=12.95); Pass-2_640=-14.31 pp; Adjudicated_Strict=-13.25 pp (CI [-44.84, +26.79], src_ESS=8.24). CI lower bound breaches -3.0 pp -> UNDERPOWERED/INCONCLUSIVE per acceptance-criteria.json line 28!</td></tr><tr><td>RT5</td><td>Thin-structure recall improvement I6 vs I0</td><td>>= +5.0 pp (estimator unspecified in prereg)</td><td>PASS</td><td><b>ESTIMATOR_AMBIGUOUS_AND_UNDERPOWERED_ON_SETA</b></td><td>Prereg did NOT specify Set A HT vs Combined. Combined unweighted (targeted, non-probability): Pass-1 +43.24 pp / Adj +42.11 pp. Probability Set A HT: Pass-1 +2.42 pp (src_ESS=4.22) / Adj +2.40 pp (CI [+0.54, +13.64], src_ESS=4.27). Cannot generalize Combined to population.</td></tr><tr><td>RT6</td><td>Stage 1 incremental CPU cost (1,323 sources)</td><td><= 3.0 CPU-h</td><td>PASS</td><td><b>PASS</b></td><td>0.977 CPU-h (2.657 s/img including OpenCV LSD).</td></tr></tbody></table>
+</body></html>

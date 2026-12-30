@@ -1,0 +1,39 @@
+{
+  "n_adjudicated": 144,
+  "adj_agree": {
+    "n_adjudicated": 144,
+    "alpha_beta_fine_exact": 0.83333,
+    "alpha_beta_fine_kappa": 0.81074,
+    "alpha_beta_group_exact": 0.88889,
+    "alpha_beta_group_kappa": 0.85196,
+    "alpha_beta_marking_exact": 0.97222,
+    "alpha_beta_marking_kappa": 0.90883,
+    "n_confirmed_exact": 116,
+    "n_confirmed_group": 8,
+    "n_ambiguous_human_review": 20
+  },
+  "n_reg_register": 31,
+  "reg_vs_B_orig_p1": 23,
+  "reg_vs_B_orig_adj_confirmed": 18,
+  "mk_p1_delta_pp": 7.47,
+  "mk_p2_delta_pp": -14.31,
+  "mk_adj_delta_pp": -13.25,
+  "mk_adj_ci95_pp": [
+    -44.84,
+    26.79
+  ],
+  "replay_numeric_counts": {
+    "geometry_dominant": 14,
+    "control_dominant": 6,
+    "no_effect": 7,
+    "mixed_tie": 2,
+    "missing_invalid_u": 5
+  },
+  "replay_perm_flip_counts": {
+    "flip_by_geometry_only": 12,
+    "flip_by_control_only": 6,
+    "no_perm_flip": 11,
+    "flip_under_missing_u": 4,
+    "no_perm_flip_missing_u": 1
+  }
+}

@@ -1,0 +1,16 @@
+category,id,criterion,prereg_target,r11_8_status,r11_9_status,r11_9_evidence
+Hard_Gate,HG1,Exact 160 unique validation sources,160,PASS,PASS,"160 unique unseen sources verified (63/63 countries, 40/40/40/40 conditions)"
+Hard_Gate,HG2,Development-40 overlap,0,PASS,PASS,0 overlap with Dev-40 verified
+Hard_Gate,HG3,Validation/Test split leakage,0,PASS,PASS,0 val/test sources (100% train split)
+Hard_Gate,HG4,Mandatory evaluations (4 x 160),640,PASS,PASS,640 mandatory + 160 B_original_32 (note: B_original_32 lacks point-level audit column)
+Hard_Gate,HG5,Existing U0 preservation loss (px),0 px,PASS,PASS,0 px U0 loss across 480/480 checks (caveat: 10px gap outside U0 at bottom-right exists in Stage 0)
+Hard_Gate,HG6,Independent immutable T1 loss (px),0 px,PASS,PASS,"0 px loss across 437,081 P_other_T1 px (62/160 sources verified directly from PNG masks)"
+Hard_Gate,HG7,Original text protection loss (px),0 px,PASS,VACUOUS_UNVERIFIED_DIRECTLY,"BUG CONFIRMED: scripts/refinement_round11_8.py:259 used underscore set matching 0/160 sources (mask_text_orig empty 160/160). Indirectly subsumed by P_other_T1 (0/437,081 px loss), but dedicated text-subset audit is vacuous; OCR OFF & n=2 text audit pts."
+Hard_Gate,HG8,Stale XAI cache reuse,0,PASS,PASS,0 stale XAI reuse (content-addressed SHA-256 key per RGB + masks + controls)
+Hard_Gate,HG9,Core pipeline files modified,0,PASS,PASS,0 core pipeline files modified
+Research_Target,RT1,Global Editable gain I6 - B_original (Omega\U0),>= +8.0 pp,PASS,PASS_WITH_CAVEAT,"+12.56 pp [+10.63, +14.67], p_H=0.0003. Caveat: 66.5% (+8.36 pp) is Light-only (weak Stage 3 impact); Stage 1 vs 32-ctrl split (83.4%/16.6%) lacks factorial cell I6_8ctrl."
+Research_Target,RT2,Road Editable gain I6 - I0,>= +5.0 pp,PASS,PASS,"+7.91 pp (57.39% -> 65.30%), p_H=0.0026; note I1 already achieves +8.55 pp (65.94%)."
+Research_Target,RT3,Road Keep CC density reduction I6 vs I0,>= 25.0% reduction,MISS,MISS,"-7.2% (-41.32 CC/MP, p_H=0.6596); missed -25% target (21.0% Dev-40 retention)."
+Research_Target,RT4,Marking recall non-inferiority I6 vs I0 (margin -3.0 pp),delta >= -3.0 pp (with CI check),PASS,UNDERPOWERED_INCONCLUSIVE,"Set A HT: Pass-1=+7.47 pp (CI [-0.62, +21.83], src_ESS=12.95); Pass-2_640=-14.31 pp; Adjudicated_Strict=-13.25 pp (CI [-44.84, +26.79], src_ESS=8.24). CI lower bound breaches -3.0 pp -> UNDERPOWERED/INCONCLUSIVE per acceptance-criteria.json line 28!"
+Research_Target,RT5,Thin-structure recall improvement I6 vs I0,>= +5.0 pp (estimator unspecified in prereg),PASS,ESTIMATOR_AMBIGUOUS_AND_UNDERPOWERED_ON_SETA,"Prereg did NOT specify Set A HT vs Combined. Combined unweighted (targeted, non-probability): Pass-1 +43.24 pp / Adj +42.11 pp. Probability Set A HT: Pass-1 +2.42 pp (src_ESS=4.22) / Adj +2.40 pp (CI [+0.54, +13.64], src_ESS=4.27). Cannot generalize Combined to population."
+Research_Target,RT6,"Stage 1 incremental CPU cost (1,323 sources)",<= 3.0 CPU-h,PASS,PASS,0.977 CPU-h (2.657 s/img including OpenCV LSD).
