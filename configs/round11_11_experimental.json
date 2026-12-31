@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phase5-refinement-round11-11-final-stage1-ablation",
+  "algorithm_version": "r11.11-v1",
+  "preregistered_before_execution": true,
+  "branch": "geocera/phases-1-3",
+  "official_baseline_unchanged": "R4.2",
+  "purpose": "Evaluate the true net value of Experiment D (Wide / Low-Saturation / Faded Paint) by head-to-head ablation of I6 vs I6_noWF alongside B_original, B_original_32, I0, and I1 on locked Dev-40 and retrospective Val-160, and lock one fixed Stage 1 experimental baseline for Round 12.",
+  "retrospective_disclaimer": "Dev-40 (40 slots) and Val-160 (160 slots) have been previously observed; Val-160 is strictly a retrospective diagnostic cohort, NOT an independent unseen generalization claim. Untouched 1,123 Train sources and Val/Test classifier splits are NEVER accessed.",
+  "datasets": {
+    "dev_40": {
+      "manifest": "reports/phase5-qualitative-b3/sample.jsonl",
+      "n_slots": 40,
+      "role": "development_parity_and_ablation"
+    },
+    "val_160": {
+      "manifest": "reports/phase5-refinement-round11-8/locked-160-sources.jsonl",
+      "n_slots": 160,
+      "role": "retrospective_diagnostic_only"
+    }
+  },
+  "variants": [
+    "B_original",
+    "B_original_32",
+    "I0",
+    "I1",
+    "I6_noWF",
+    "I6"
+  ],
+  "variant_definitions": {
+    "B_original": {
+      "stage1": "production_legacy_v1",
+      "stage2_controls": 8,
+      "post_xai_guards": [],
+      "routing": "S0"
+    },
+    "B_original_32": {
+      "stage1": "production_legacy_v1",
+      "stage2_controls": 32,
+      "post_xai_guards": [],
+      "routing": "S0"
+    },
+    "I0": {
+      "stage1": "S4_cons (U_guard + H1 + OF_640ap + conservative_missing_evidence)",
+      "stage2_controls": 32,
+      "post_xai_guards": ["G3"],
+      "routing": "S0"
+    },
+    "I1": {
+      "stage1": "I0 + M4_road_marking_refinement",
+      "stage2_controls": 32,
+      "post_xai_guards": ["G3"],
+      "routing": "S0"
+    },
+    "I6_noWF": {
+      "stage1": "I0 + M4_road_marking_refinement (identical Stage 1 & Stage 2 XAI to I1; Exp D OFF)",
+      "stage2_controls": 32,
+      "post_xai_guards": ["G3", "U_nav", "Thin-B0"],
+      "routing": "S3_routing_only"
+    },
+    "I6": {
+      "stage1": "I0 + M4 + Exp_D_Wide_LowSat_Faded_Paint (independent Stage 2 XAI recomputed for modified masks)",
+      "stage2_controls": 32,
+      "post_xai_guards": ["G3", "U_nav", "Thin-B0"],
+      "routing": "S3_routing_only"
+    }
+  },
+  "frozen_dependencies": [
+    "configs/base.json",
+    "configs/r42.json",
+    "configs/round11_4_experimental.json",
+    "configs/round11_5_experimental.json",
+    "configs/round11_6_experimental.json",
+    "configs/round11_7_experimental.json",
+    "configs/round11_8_validation.json"
+  ],
+  "invariants": {
+    "no_new_marking_heuristics": true,
+    "ocr_enabled": false,
+    "no_stale_xai_reuse": true,
+    "stage2_controls_matched_i6_vs_i6_nowf": 32,
+    "keep_u0_loss_px": 0,
+    "keep_other_t1_loss_px": 0,
+    "keep_immutable_release_px": 0,
+    "stage3_generation_enabled": false
+  },
+  "selection_policy_for_r12_stage1_baseline": {
+    "rule": "Prefer simpler I6_noWF over I6 unless Exp D demonstrates clear, robust geographic preservation gain (marking recall and Inpaint leakage reduction) that outweighs its false-positive burden, indirect Stage 2 perturbation footprint, fragmentation, and architectural complexity.",
+    "not_production_integration_decision": true
+  }
+}
