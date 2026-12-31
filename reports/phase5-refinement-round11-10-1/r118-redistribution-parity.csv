@@ -1,0 +1,8 @@
+stratum,real_r118_setA_pts,sim_with_redistribution_pts,diff_exact_vs_real,total_area_px
+A1_nav_ui_union,79,79,0,164790
+A2_thin_union,92,92,0,126175
+A3_road_marking_union,493,493,0,2361220
+A4_road_released_union,270,270,0,4920957
+A5_unprotected_road,511,511,0,19359352
+A6_vehicle_person_imm,321,321,0,4982960
+A7_nonroad_sky_bld_veg_bg,634,634,0,119021026

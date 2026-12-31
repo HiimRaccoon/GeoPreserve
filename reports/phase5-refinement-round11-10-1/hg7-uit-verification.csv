@@ -1,0 +1,201 @@
+split,sample_id,source_id,country,condition,n_t1_detections,n_t1_marking_cand,p_other_t1_px,text_and_signs_px,written_text_only_px,loss_text_signs_vs_p_other_t1_px,loss_written_only_vs_p_other_t1_px,loss_text_signs_vs_i6_final_K_px,loss_written_only_vs_i6_final_K_px,hg7_status_text_signs,hg7_status_written_only,matched_t1_labels,all_t1_labels
+Dev-40,A01,Madagascar/canvas_1629400520.jpg,,,4,3,131,131,131,0,0,,,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:unknown:text:1;written_text:unknown:text:1,lane marking:2;road marking:1;unknown:text:1
+Dev-40,A02,Kyrgyzstan/canvas_1629995601.jpg,,,6,5,4569,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:3;road marking:1;unknown:road:1;utility pole:1
+Dev-40,A03,Greenland/canvas_1630278169.jpg,,,1,1,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:road:1
+Dev-40,A04,Sri Lanka/canvas_1630302826.jpg,,,3,1,6448,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,road marking:1;utility pole:2
+Dev-40,A05,Luxembourg/canvas_1629394359.jpg,,,3,3,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Dev-40,A06,North Macedonia/canvas_1629574446.jpg,,,4,3,2791,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1;utility pole:1
+Dev-40,A07,Jersey/canvas_1629433771.jpg,,,5,2,10849,2452,116,0,0,,,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:unknown:traffic sign street sign:1;text_or_sign:written text:1;written_text:written text:1,lane marking:1;road marking:1;unknown:traffic sign street sign:1;utility pole:1;written text:1
+Dev-40,A08,Costa Rica/canvas_1629504311.jpg,,,2,2,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1
+Dev-40,A09,San Marino/canvas_1630085552.jpg,,,5,3,2809,2116,2116,0,0,,,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:written text:1;written_text:written text:1,lane marking:1;road marking:1;unknown:road:1;utility pole:1;written text:1
+Dev-40,A10,Mongolia/canvas_1630137304.jpg,,,4,4,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:2
+Dev-40,B01,Faroe Islands/canvas_1629435290.jpg,,,4,3,5586,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:1;utility pole:1
+Dev-40,B02,Palestine/canvas_1629450371.jpg,,,4,3,1468,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1;utility pole:1
+Dev-40,B03,China/canvas_1629510110.jpg,,,3,3,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:1
+Dev-40,B04,Hong Kong/canvas_1629914139.jpg,,,4,3,3548,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1;utility pole:1
+Dev-40,B05,American Samoa/canvas_1629548057.jpg,,,2,1,12621,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:road:1;utility pole:1
+Dev-40,B06,Reunion/canvas_1630211963.jpg,,,3,2,3256,3256,3256,0,0,,,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:written text:1;written_text:written text:1,lane marking:1;road marking:1;written text:1
+Dev-40,B07,Andorra/canvas_1629667693.jpg,,,4,3,8963,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1;utility pole:1
+Dev-40,B08,Slovenia/canvas_1630083750.jpg,,,3,3,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Dev-40,B09,Aland/canvas_1630266998.jpg,,,4,3,741,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1;utility pole:1
+Dev-40,B10,Estonia/canvas_1629791191.jpg,,,2,2,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1
+Dev-40,C01,Curacao/canvas_1629860095.jpg,,,6,5,2878,2878,0,0,0,,,PASS_NON_VACUOUS,NO_GDINO_WRITTEN_TEXT_DETECTION,text_or_sign:street sign:1,lane marking:3;road marking:1;street sign:1;unknown:road:1
+Dev-40,C02,Serbia/canvas_1629864411.jpg,,,4,3,7213,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1;utility pole:1
+Dev-40,C03,Lebanon/canvas_1629481913.jpg,,,4,3,6086,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1;utility pole:1
+Dev-40,C04,Albania/canvas_1629838267.jpg,,,5,5,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:3;road marking:1;unknown:road:1
+Dev-40,C05,Northern Mariana Islands/canvas_1629702321.jpg,,,6,4,12620,1975,0,0,0,,,PASS_NON_VACUOUS,NO_GDINO_WRITTEN_TEXT_DETECTION,text_or_sign:street sign:1,lane marking:2;street sign:1;unknown:road:2;utility pole:1
+Dev-40,C06,Puerto Rico/canvas_1630141942.jpg,,,5,5,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1;unknown:road:2
+Dev-40,C07,Dominican Republic/canvas_1629425790.jpg,,,4,3,2507,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1;utility pole:1
+Dev-40,C08,Egypt/canvas_1630068756.jpg,,,2,2,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:1
+Dev-40,C09,Isle of Man/canvas_1629395310.jpg,,,1,1,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:road:1
+Dev-40,C10,Laos/canvas_1629830200.jpg,,,2,2,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:1
+Dev-40,D01,Macao/canvas_1630102447.jpg,,,2,2,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:1
+Dev-40,D02,United Arab Emirates/canvas_1630076546.jpg,,,2,2,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:1
+Dev-40,D03,Bhutan/canvas_1629700023.jpg,,,6,5,110,110,110,0,0,,,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:unknown:text:1;written_text:unknown:text:1,lane marking:3;road marking:2;unknown:text:1
+Dev-40,D04,Montenegro/canvas_1629478236.jpg,,,4,2,7787,3818,0,0,0,,,PASS_NON_VACUOUS,NO_GDINO_WRITTEN_TEXT_DETECTION,text_or_sign:street sign:1,lane marking:1;road marking:1;street sign:1;utility pole:1
+Dev-40,D05,Vietnam/canvas_1629415556.jpg,,,2,2,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1
+Dev-40,D06,Guatemala/canvas_1630001150.jpg,,,2,2,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1
+Dev-40,D07,Pakistan/canvas_1630276360.jpg,,,0,0,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,
+Dev-40,D08,Uruguay/canvas_1629503020.jpg,,,2,2,0,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1
+Dev-40,D09,Guam/canvas_1630037703.jpg,,,4,3,1656,0,0,0,0,,,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:1;utility pole:1
+Dev-40,D10,Ecuador/canvas_1630141714.jpg,,,4,3,148,148,148,0,0,,,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:unknown:text:1;written_text:unknown:text:1,lane marking:1;road marking:1;unknown:road:1;unknown:text:1
+Val-160,V-A01,Aland/canvas_1629942585.jpg,Aland,A,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-A02,Bangladesh/canvas_1629313917.jpg,Bangladesh,A,5,3,5559,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:1;utility pole:2
+Val-160,V-A03,Bolivia/canvas_1629301840.jpg,Bolivia,A,1,0,18239,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,utility pole:1
+Val-160,V-A04,Bolivia/canvas_1629448402.jpg,Bolivia,A,4,4,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:2
+Val-160,V-A05,Costa Rica/canvas_1629274595.jpg,Costa Rica,A,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1
+Val-160,V-A06,Costa Rica/canvas_1629388248.jpg,Costa Rica,A,1,1,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,road marking:1
+Val-160,V-A07,Egypt/canvas_1629266023.jpg,Egypt,A,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:1
+Val-160,V-A08,Egypt/canvas_1629302483.jpg,Egypt,A,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1
+Val-160,V-A09,Faroe Islands/canvas_1629913625.jpg,Faroe Islands,A,4,4,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1;unknown:road:1
+Val-160,V-A10,Faroe Islands/canvas_1630048866.jpg,Faroe Islands,A,5,5,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1;unknown:road:2
+Val-160,V-A11,Greenland/canvas_1629389511.jpg,Greenland,A,0,0,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,
+Val-160,V-A12,Greenland/canvas_1629691785.jpg,Greenland,A,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:1
+Val-160,V-A13,Isle of Man/canvas_1629536948.jpg,Isle of Man,A,5,5,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:3;road marking:1;unknown:road:1
+Val-160,V-A14,Jersey/canvas_1629537189.jpg,Jersey,A,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-A15,Jersey/canvas_1629689398.jpg,Jersey,A,5,5,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:3;road marking:1;unknown:road:1
+Val-160,V-A16,Kyrgyzstan/canvas_1629729904.jpg,Kyrgyzstan,A,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:1
+Val-160,V-A17,Luxembourg/canvas_1629720930.jpg,Luxembourg,A,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-A18,Luxembourg/canvas_1629756455.jpg,Luxembourg,A,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:1
+Val-160,V-A19,Macao/canvas_1629911872.jpg,Macao,A,2,1,2554,2554,2554,0,0,0,0,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:written text:1;written_text:written text:1,unknown:road:1;written text:1
+Val-160,V-A20,Malta/canvas_1629315354.jpg,Malta,A,1,1,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,road marking:1
+Val-160,V-A21,Malta/canvas_1629766201.jpg,Malta,A,5,4,692,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1;unknown:road:1;utility pole:1
+Val-160,V-A22,Monaco/canvas_1630063975.jpg,Monaco,A,1,0,3220,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,utility pole:1
+Val-160,V-A23,Mongolia/canvas_1629450691.jpg,Mongolia,A,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2
+Val-160,V-A24,Montenegro/canvas_1629766361.jpg,Montenegro,A,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-A25,Montenegro/canvas_1630302983.jpg,Montenegro,A,7,5,5831,119,119,0,0,0,0,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:written text:1;written_text:written text:1,lane marking:3;road marking:1;unknown:road:1;utility pole:1;written text:1
+Val-160,V-A26,Nigeria/canvas_1629387870.jpg,Nigeria,A,6,1,49766,102,102,0,0,0,0,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:written text:1;written_text:written text:1,lane marking:1;utility pole:4;written text:1
+Val-160,V-A27,North Macedonia/canvas_1629866913.jpg,North Macedonia,A,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2
+Val-160,V-A28,Northern Mariana Islands/canvas_1629697491.jpg,Northern Mariana Islands,A,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-A29,Pakistan/canvas_1629280414.jpg,Pakistan,A,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:2
+Val-160,V-A30,Palestine/canvas_1629260927.jpg,Palestine,A,8,5,20924,14602,12511,0,0,0,0,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:unknown:traffic sign street sign shop sign:1;text_or_sign:written text:1;written_text:written text:1,lane marking:1;road marking:1;unknown:lane:1;unknown:road:2;unknown:traffic sign street sign shop sign:1;utility pole:1;written text:1
+Val-160,V-A31,Reunion/canvas_1629258326.jpg,Reunion,A,5,3,10084,10084,0,0,0,0,0,PASS_NON_VACUOUS,NO_GDINO_WRITTEN_TEXT_DETECTION,text_or_sign:street sign:1;text_or_sign:unknown:traffic sign shop sign:1,lane marking:1;road marking:1;street sign:1;unknown:road:1;unknown:traffic sign shop sign:1
+Val-160,V-A32,Reunion/canvas_1629280262.jpg,Reunion,A,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-A33,Slovenia/canvas_1629306224.jpg,Slovenia,A,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-A34,Tunisia/canvas_1629703941.jpg,Tunisia,A,2,0,17177,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,utility pole:2
+Val-160,V-A35,US Virgin Islands/canvas_1629858003.jpg,US Virgin Islands,A,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1
+Val-160,V-A36,Uganda/canvas_1629269512.jpg,Uganda,A,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:1
+Val-160,V-A37,Ukraine/canvas_1629410340.jpg,Ukraine,A,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:1
+Val-160,V-A38,Ukraine/canvas_1629683185.jpg,Ukraine,A,3,2,3668,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;utility pole:1
+Val-160,V-A39,United Arab Emirates/canvas_1629277122.jpg,United Arab Emirates,A,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-A40,Vietnam/canvas_1629282260.jpg,Vietnam,A,4,3,16684,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1;utility pole:1
+Val-160,V-B01,Albania/canvas_1629568346.jpg,Albania,B,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1
+Val-160,V-B02,American Samoa/canvas_1630125422.jpg,American Samoa,B,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:1
+Val-160,V-B03,Andorra/canvas_1629709452.jpg,Andorra,B,3,2,4558,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;utility pole:1
+Val-160,V-B04,Bangladesh/canvas_1629840771.jpg,Bangladesh,B,1,1,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:road:1
+Val-160,V-B05,Bangladesh/canvas_1629904250.jpg,Bangladesh,B,4,3,2434,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1;utility pole:1
+Val-160,V-B06,Costa Rica/canvas_1629272464.jpg,Costa Rica,B,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1
+Val-160,V-B07,Curacao/canvas_1629283902.jpg,Curacao,B,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:lane:1;unknown:road:1
+Val-160,V-B08,Curacao/canvas_1630120063.jpg,Curacao,B,2,0,9819,3794,0,0,0,0,0,PASS_NON_VACUOUS,NO_GDINO_WRITTEN_TEXT_DETECTION,text_or_sign:shop sign:1,shop sign:1;utility pole:1
+Val-160,V-B09,Dominican Republic/canvas_1629782300.jpg,Dominican Republic,B,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-B10,Egypt/canvas_1629275592.jpg,Egypt,B,1,1,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:road:1
+Val-160,V-B11,Estonia/canvas_1629908641.jpg,Estonia,B,6,6,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:3;road marking:1;unknown:lane:1;unknown:road:1
+Val-160,V-B12,Eswatini/canvas_1629790002.jpg,Eswatini,B,6,3,5915,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:2;utility pole:3
+Val-160,V-B13,Faroe Islands/canvas_1629783036.jpg,Faroe Islands,B,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-B14,Ghana/canvas_1629419662.jpg,Ghana,B,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:1
+Val-160,V-B15,Ghana/canvas_1630274836.jpg,Ghana,B,4,3,1564,1564,0,0,0,0,0,PASS_NON_VACUOUS,NO_GDINO_WRITTEN_TEXT_DETECTION,text_or_sign:unknown:traffic sign street sign:1,lane marking:1;road marking:2;unknown:traffic sign street sign:1
+Val-160,V-B16,Greenland/canvas_1629776868.jpg,Greenland,B,5,5,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:3;road marking:1;unknown:road:1
+Val-160,V-B17,Guam/canvas_1629355636.jpg,Guam,B,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1
+Val-160,V-B18,Guatemala/canvas_1629930307.jpg,Guatemala,B,3,2,4417,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:1;utility pole:1
+Val-160,V-B19,Kyrgyzstan/canvas_1629409134.jpg,Kyrgyzstan,B,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1
+Val-160,V-B20,Laos/canvas_1629689999.jpg,Laos,B,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-B21,Lesotho/canvas_1629307079.jpg,Lesotho,B,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:1
+Val-160,V-B22,Lesotho/canvas_1629392958.jpg,Lesotho,B,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1
+Val-160,V-B23,Luxembourg/canvas_1629499939.jpg,Luxembourg,B,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1
+Val-160,V-B24,Macao/canvas_1629541913.jpg,Macao,B,4,3,5378,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:1;utility pole:1
+Val-160,V-B25,Macao/canvas_1629780584.jpg,Macao,B,3,2,145,145,145,0,0,0,0,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:written text:1;written_text:written text:1,lane marking:1;road marking:1;written text:1
+Val-160,V-B26,Madagascar/canvas_1629772513.jpg,Madagascar,B,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-B27,Martinique/canvas_1629328768.jpg,Martinique,B,2,1,18483,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;utility pole:1
+Val-160,V-B28,North Macedonia/canvas_1629258141.jpg,North Macedonia,B,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:lane:1;unknown:road:1
+Val-160,V-B29,North Macedonia/canvas_1630004284.jpg,North Macedonia,B,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-B30,Pakistan/canvas_1629304250.jpg,Pakistan,B,0,0,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,
+Val-160,V-B31,Pakistan/canvas_1629832063.jpg,Pakistan,B,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1
+Val-160,V-B32,Palestine/canvas_1629264051.jpg,Palestine,B,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:lane:1;unknown:road:1
+Val-160,V-B33,Puerto Rico/canvas_1629274164.jpg,Puerto Rico,B,1,1,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:road:1
+Val-160,V-B34,Serbia/canvas_1629315162.jpg,Serbia,B,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-B35,Serbia/canvas_1629425860.jpg,Serbia,B,3,2,1546,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;utility pole:1
+Val-160,V-B36,Sri Lanka/canvas_1629691424.jpg,Sri Lanka,B,3,2,2762,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;utility pole:1
+Val-160,V-B37,Sri Lanka/canvas_1629873729.jpg,Sri Lanka,B,8,6,6188,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:5;unknown:road:1;utility pole:2
+Val-160,V-B38,Tunisia/canvas_1629301058.jpg,Tunisia,B,1,1,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:road:1
+Val-160,V-B39,US Virgin Islands/canvas_1629752382.jpg,US Virgin Islands,B,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1
+Val-160,V-B40,Uganda/canvas_1630080779.jpg,Uganda,B,4,3,5403,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1;utility pole:1
+Val-160,V-C01,Albania/canvas_1629416860.jpg,Albania,C,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2
+Val-160,V-C02,American Samoa/canvas_1629271395.jpg,American Samoa,C,1,1,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:road:1
+Val-160,V-C03,Andorra/canvas_1629277172.jpg,Andorra,C,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-C04,Bhutan/canvas_1629262074.jpg,Bhutan,C,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-C05,Bhutan/canvas_1629527767.jpg,Bhutan,C,1,1,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:road:1
+Val-160,V-C06,Cambodia/canvas_1629404527.jpg,Cambodia,C,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-C07,Cambodia/canvas_1629833900.jpg,Cambodia,C,5,4,1843,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:3;unknown:road:1;utility pole:1
+Val-160,V-C08,China/canvas_1629477592.jpg,China,C,1,1,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1
+Val-160,V-C09,China/canvas_1629699211.jpg,China,C,1,1,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,road marking:1
+Val-160,V-C10,Curacao/canvas_1629719298.jpg,Curacao,C,5,4,818,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1;unknown:road:1;utility pole:1
+Val-160,V-C11,Dominican Republic/canvas_1630020140.jpg,Dominican Republic,C,4,3,2349,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:1;utility pole:1
+Val-160,V-C12,Estonia/canvas_1629931149.jpg,Estonia,C,1,1,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,road marking:1
+Val-160,V-C13,Eswatini/canvas_1629520815.jpg,Eswatini,C,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-C14,Eswatini/canvas_1629846594.jpg,Eswatini,C,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-C15,Ghana/canvas_1629259773.jpg,Ghana,C,2,1,480,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:road:1;utility pole:1
+Val-160,V-C16,Guam/canvas_1629307996.jpg,Guam,C,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:2
+Val-160,V-C17,Guatemala/canvas_1629261367.jpg,Guatemala,C,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:2
+Val-160,V-C18,Guatemala/canvas_1629263137.jpg,Guatemala,C,4,2,1365,115,115,0,0,0,0,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:written text:1;written_text:written text:1,lane marking:1;unknown:road:1;utility pole:1;written text:1
+Val-160,V-C19,Iceland/canvas_1629347801.jpg,Iceland,C,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:1
+Val-160,V-C20,Iceland/canvas_1629852718.jpg,Iceland,C,1,0,1509,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,utility pole:1
+Val-160,V-C21,Iraq/canvas_1629523298.jpg,Iraq,C,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1
+Val-160,V-C22,Jordan/canvas_1629730477.jpg,Jordan,C,2,1,8634,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,road marking:1;utility pole:1
+Val-160,V-C23,Latvia/canvas_1629519647.jpg,Latvia,C,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:1
+Val-160,V-C24,Lebanon/canvas_1629827531.jpg,Lebanon,C,2,1,7086,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:road:1;utility pole:1
+Val-160,V-C25,Madagascar/canvas_1629421630.jpg,Madagascar,C,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1
+Val-160,V-C26,Mongolia/canvas_1629326057.jpg,Mongolia,C,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1
+Val-160,V-C27,Myanmar/canvas_1629852883.jpg,Myanmar,C,5,5,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:3;road marking:1;unknown:road:1
+Val-160,V-C28,Northern Mariana Islands/canvas_1629312854.jpg,Northern Mariana Islands,C,5,2,12059,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;utility pole:3
+Val-160,V-C29,Palestine/canvas_1629284449.jpg,Palestine,C,5,5,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:4;road marking:1
+Val-160,V-C30,Puerto Rico/canvas_1629477718.jpg,Puerto Rico,C,5,3,5876,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:1;utility pole:2
+Val-160,V-C31,San Marino/canvas_1629355746.jpg,San Marino,C,6,5,838,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:3;road marking:2;utility pole:1
+Val-160,V-C32,Senegal/canvas_1629515644.jpg,Senegal,C,5,3,4489,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1;utility pole:2
+Val-160,V-C33,Serbia/canvas_1629269987.jpg,Serbia,C,1,1,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:road:1
+Val-160,V-C34,Slovakia/canvas_1630105214.jpg,Slovakia,C,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:1
+Val-160,V-C35,Slovenia/canvas_1629281612.jpg,Slovenia,C,3,2,1400,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:1;utility pole:1
+Val-160,V-C36,Uganda/canvas_1629914839.jpg,Uganda,C,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1
+Val-160,V-C37,United Arab Emirates/canvas_1629258709.jpg,United Arab Emirates,C,2,1,2728,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:road:1;utility pole:1
+Val-160,V-C38,Uruguay/canvas_1629686386.jpg,Uruguay,C,4,3,8335,8335,0,0,0,0,0,PASS_NON_VACUOUS,NO_GDINO_WRITTEN_TEXT_DETECTION,text_or_sign:street sign:1,lane marking:2;road marking:1;street sign:1
+Val-160,V-C39,Uruguay/canvas_1629746801.jpg,Uruguay,C,1,1,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,unknown:road:1
+Val-160,V-C40,Vietnam/canvas_1629967222.jpg,Vietnam,C,2,1,30850,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,road marking:1;utility pole:1
+Val-160,V-D01,Aland/canvas_1629777324.jpg,Aland,D,5,1,5805,5805,0,0,0,0,0,PASS_NON_VACUOUS,NO_GDINO_WRITTEN_TEXT_DETECTION,text_or_sign:street sign:2;text_or_sign:traffic sign:2,road marking:1;street sign:2;traffic sign:2
+Val-160,V-D02,Aland/canvas_1629786076.jpg,Aland,D,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:2
+Val-160,V-D03,Albania/canvas_1629319286.jpg,Albania,D,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:2
+Val-160,V-D04,American Samoa/canvas_1629620150.jpg,American Samoa,D,4,4,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:3;unknown:road:1
+Val-160,V-D05,Andorra/canvas_1629408265.jpg,Andorra,D,0,0,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,
+Val-160,V-D06,Bermuda/canvas_1629939285.jpg,Bermuda,D,4,4,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:2
+Val-160,V-D07,Bhutan/canvas_1629701776.jpg,Bhutan,D,4,4,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1;unknown:lane:1
+Val-160,V-D08,Bolivia/canvas_1629388899.jpg,Bolivia,D,6,1,18066,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,traffic light:2;unknown:road:1;utility pole:3
+Val-160,V-D09,China/canvas_1629737736.jpg,China,D,6,3,10115,2972,2972,0,0,0,0,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:unknown:text:1;written_text:unknown:text:1,lane marking:1;road marking:1;unknown:road:1;unknown:text:1;utility pole:2
+Val-160,V-D10,Dominican Republic/canvas_1629874287.jpg,Dominican Republic,D,4,4,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:2
+Val-160,V-D11,Ecuador/canvas_1629416710.jpg,Ecuador,D,7,3,6690,1566,1566,0,0,0,0,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:written text:1;written_text:written text:1,lane marking:1;road marking:1;unknown:road:1;utility pole:3;written text:1
+Val-160,V-D12,Ecuador/canvas_1629835741.jpg,Ecuador,D,1,1,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1
+Val-160,V-D13,Estonia/canvas_1630017717.jpg,Estonia,D,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-D14,Hong Kong/canvas_1629271163.jpg,Hong Kong,D,3,2,1018,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;utility pole:1
+Val-160,V-D15,Hong Kong/canvas_1629907273.jpg,Hong Kong,D,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1
+Val-160,V-D16,Hong Kong/canvas_1630103709.jpg,Hong Kong,D,5,1,11484,5761,124,0,0,0,0,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:street sign:1;text_or_sign:written text:1;written_text:written text:1,street sign:1;traffic light:1;unknown:road:1;utility pole:1;written text:1
+Val-160,V-D17,Iceland/canvas_1629275282.jpg,Iceland,D,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1
+Val-160,V-D18,Isle of Man/canvas_1629350961.jpg,Isle of Man,D,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:1
+Val-160,V-D19,Isle of Man/canvas_1629445830.jpg,Isle of Man,D,1,0,1047,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,utility pole:1
+Val-160,V-D20,Jersey/canvas_1629282585.jpg,Jersey,D,7,7,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1;unknown:lane:1;unknown:road:3
+Val-160,V-D21,Jordan/canvas_1629305216.jpg,Jordan,D,4,3,1116,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1;utility pole:1
+Val-160,V-D22,Laos/canvas_1629274547.jpg,Laos,D,5,3,6294,129,129,0,0,0,0,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:written text:1;written_text:written text:1,lane marking:1;road marking:1;unknown:road:1;utility pole:1;written text:1
+Val-160,V-D23,Latvia/canvas_1629303295.jpg,Latvia,D,7,6,1992,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:4;road marking:1;unknown:road:1;utility pole:1
+Val-160,V-D24,Latvia/canvas_1629326266.jpg,Latvia,D,4,4,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:2
+Val-160,V-D25,Lebanon/canvas_1629701265.jpg,Lebanon,D,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:1
+Val-160,V-D26,Madagascar/canvas_1629513172.jpg,Madagascar,D,4,3,901,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1;utility pole:1
+Val-160,V-D27,Montenegro/canvas_1629550049.jpg,Montenegro,D,4,3,2577,2577,2577,0,0,0,0,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:written text:1;written_text:written text:1,lane marking:1;road marking:1;unknown:road:1;written text:1
+Val-160,V-D28,Northern Mariana Islands/canvas_1629318488.jpg,Northern Mariana Islands,D,5,3,1856,246,246,0,0,0,0,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:written text:1;written_text:written text:1,lane marking:1;road marking:1;unknown:road:1;utility pole:1;written text:1
+Val-160,V-D29,Paraguay/canvas_1630216530.jpg,Paraguay,D,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;road marking:1;unknown:road:1
+Val-160,V-D30,Puerto Rico/canvas_1629262017.jpg,Puerto Rico,D,7,2,11562,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:1;utility pole:5
+Val-160,V-D31,Reunion/canvas_1629259439.jpg,Reunion,D,4,4,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1;unknown:road:1
+Val-160,V-D32,Senegal/canvas_1629319146.jpg,Senegal,D,4,3,849,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;unknown:road:1;utility pole:1
+Val-160,V-D33,Senegal/canvas_1630286321.jpg,Senegal,D,5,3,3274,49,49,0,0,0,0,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:written text:1;written_text:written text:1,lane marking:2;road marking:1;utility pole:1;written text:1
+Val-160,V-D34,Slovakia/canvas_1629314420.jpg,Slovakia,D,3,2,14324,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:1;utility pole:1
+Val-160,V-D35,Slovenia/canvas_1629965774.jpg,Slovenia,D,5,4,2224,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:3;road marking:1;utility pole:1
+Val-160,V-D36,Sri Lanka/canvas_1629933283.jpg,Sri Lanka,D,5,3,3208,126,126,0,0,0,0,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:written text:1;written_text:written text:1,lane marking:1;road marking:1;unknown:road:1;utility pole:1;written text:1
+Val-160,V-D37,Ukraine/canvas_1629731430.jpg,Ukraine,D,3,2,15674,15674,0,0,0,0,0,PASS_NON_VACUOUS,NO_GDINO_WRITTEN_TEXT_DETECTION,text_or_sign:street sign:1,lane marking:1;road marking:1;street sign:1
+Val-160,V-D38,United Arab Emirates/canvas_1630214641.jpg,United Arab Emirates,D,5,4,3336,3336,3336,0,0,0,0,PASS_NON_VACUOUS,PASS_NON_VACUOUS,text_or_sign:written text:1;written_text:written text:1,lane marking:2;road marking:1;unknown:road:1;written text:1
+Val-160,V-D39,Uruguay/canvas_1629421354.jpg,Uruguay,D,3,3,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:2;road marking:1
+Val-160,V-D40,Vietnam/canvas_1630220332.jpg,Vietnam,D,2,2,0,0,0,0,0,0,0,NO_GDINO_TEXT_SIGN_DETECTION,NO_GDINO_WRITTEN_TEXT_DETECTION,,lane marking:1;unknown:road:1

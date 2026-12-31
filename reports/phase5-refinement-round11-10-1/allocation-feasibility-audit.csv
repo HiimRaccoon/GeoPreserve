@@ -1,0 +1,8 @@
+scenario,n_strata,area_ratio_max_over_min,budget_pts,min_quota,target_max_w_ratio,target_min_ess,min_achievable_w_ratio,feasible_any_allocation,min_budget_for_target_ratio,neyman_w_ratio_all_strata,neyman_expected_ess,feasible_neyman_all_constraints
+R11.10_Protocol_7strata_B1920_q40_R15,7,943.3,1920,40,15.0,30.0,26.12,False,3264,30.04,115.92,False
+R11.10_README_7strata_B1920_q40_R12,7,943.3,1920,40,12.0,65.0,26.12,False,4060,30.04,115.92,False
+R11.10_ExecSum_7strata_B1800_q40_R12,7,943.3,1800,40,12.0,65.0,27.98,False,4060,32.17,108.37,False
+Relax_MinQuota_7strata_B1920_q20_R15,7,943.3,1920,20,15.0,30.0,12.7,True,1632,14.56,117.99,True
+Relax_MinQuota_7strata_B1920_q15_R15,7,943.3,1920,15,15.0,30.0,9.48,True,1224,10.83,118.42,True
+Collapsed_5strata_B1920_q40_R15,5,44.88,1920,40,15.0,30.0,1.19,True,280,3.62,120.89,True
+Collapsed_5strata_B1920_q40_R12,5,44.88,1920,40,12.0,65.0,1.19,True,310,3.62,120.89,True

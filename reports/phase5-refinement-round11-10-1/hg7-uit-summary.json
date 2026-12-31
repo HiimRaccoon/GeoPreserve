@@ -1,0 +1,53 @@
+{
+  "shared_manifest": "/datastore/binhvp/BuiTrongTan/GeoCERA/artifacts/shared/runs/c2-markings-checked-09fdfda72c90/shared-manifest.jsonl",
+  "shared_sha256": "6c0d0337e46694651713cd76e44dc43591b485b3b131abcd721bb88ff797f233",
+  "wall_seconds_cpu": 36.106,
+  "gpu_hours": 0.0,
+  "re_segmentation_runs": 0,
+  "splits": {
+    "Dev-40": {
+      "n_sources": 40,
+      "n_with_text_and_signs": 9,
+      "total_text_and_signs_px": 16884,
+      "total_loss_text_signs_vs_p_other_t1_px": 0,
+      "n_with_written_text_only": 6,
+      "total_written_text_only_px": 5877,
+      "total_loss_written_only_vs_p_other_t1_px": 0,
+      "n_with_i6_final_K_checked": 0,
+      "total_loss_text_signs_vs_i6_final_K_px": 0,
+      "total_loss_written_only_vs_i6_final_K_px": 0,
+      "hg7_verdict": "PASS_NON_VACUOUS"
+    },
+    "Val-160": {
+      "n_sources": 160,
+      "n_with_text_and_signs": 21,
+      "total_text_and_signs_px": 79655,
+      "total_loss_text_signs_vs_p_other_t1_px": 0,
+      "n_with_written_text_only": 15,
+      "total_written_text_only_px": 26671,
+      "total_loss_written_only_vs_p_other_t1_px": 0,
+      "n_with_i6_final_K_checked": 160,
+      "total_loss_text_signs_vs_i6_final_K_px": 0,
+      "total_loss_written_only_vs_i6_final_K_px": 0,
+      "hg7_verdict": "PASS_NON_VACUOUS"
+    }
+  },
+  "matched_label_counts": {
+    "Dev-40:text_or_sign:street sign": 3,
+    "Dev-40:text_or_sign:unknown:text": 3,
+    "Dev-40:text_or_sign:unknown:traffic sign street sign": 1,
+    "Dev-40:text_or_sign:written text": 3,
+    "Dev-40:written_text:unknown:text": 3,
+    "Dev-40:written_text:written text": 3,
+    "Val-160:text_or_sign:shop sign": 1,
+    "Val-160:text_or_sign:street sign": 6,
+    "Val-160:text_or_sign:traffic sign": 2,
+    "Val-160:text_or_sign:unknown:text": 1,
+    "Val-160:text_or_sign:unknown:traffic sign shop sign": 1,
+    "Val-160:text_or_sign:unknown:traffic sign street sign": 1,
+    "Val-160:text_or_sign:unknown:traffic sign street sign shop sign": 1,
+    "Val-160:text_or_sign:written text": 14,
+    "Val-160:written_text:unknown:text": 1,
+    "Val-160:written_text:written text": 14
+  }
+}

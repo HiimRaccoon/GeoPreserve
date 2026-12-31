@@ -1056,7 +1056,7 @@ function buildExportRows() {{
       human_label: st.human_label || '',
       human_uncertain: !!st.human_uncertain,
       human_note: (st.human_note || '').replace(/[\\r\\n,]+/g, '; '),
-      annotation_provenance: 'HUMAN_GROUND_TRUTH',
+      annotation_provenance: st.human_label ? 'HUMAN_GROUND_TRUTH' : 'PENDING_HUMAN_GROUND_TRUTH',
       annotated_at_utc: st.human_label ? ts : '',
     }};
   }});

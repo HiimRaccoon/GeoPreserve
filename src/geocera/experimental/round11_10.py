@@ -292,93 +292,320 @@ def compute_lopo_and_weight_diagnostics(
 # ---------------------------------------------------------------------------
 
 
+R11_8_NOMINAL_QUOTAS: dict[str, int] = {
+    "A1_nav_ui_union": 1,
+    "A2_thin_union": 1,
+    "A3_road_marking_union": 3,
+    "A4_road_released_union": 2,
+    "A5_unprotected_road": 3,
+    "A6_vehicle_person_imm": 2,
+    "A7_nonroad_sky_bld_veg_bg": 3,
+}
+
+R11_8_REDISTRIBUTION_FILL_ORDER: tuple[str, ...] = (
+    "A3_road_marking_union",
+    "A5_unprotected_road",
+    "A6_vehicle_person_imm",
+    "A7_nonroad_sky_bld_veg_bg",
+    "A4_road_released_union",
+)
+
+
+def reallocate_r118_image_quotas(
+    stratum_areas: dict[str, float],
+    nominal_quotas: dict[str, int] | None = None,
+    fill_order: tuple[str, ...] = R11_8_REDISTRIBUTION_FILL_ORDER,
+) -> dict[str, int]:
+    """Reproduce Round 11.8's EXACT empty-stratum quota redistribution (`round11_8.py:524-549`).
+
+    Guarantees sum(quotas.values()) == sum(nominal_quotas.values()) (15 pts/source) whenever
+    total non-zero pixels across fill_order strata >= nominal budget.
+    """
+    nom = nominal_quotas or R11_8_NOMINAL_QUOTAS
+    quotas: dict[str, int] = {}
+    spare = 0
+    for sname, q in nom.items():
+        cnt = int(round(max(0.0, float(stratum_areas.get(sname, 0.0)))))
+        if cnt == 0:
+            quotas[sname] = 0
+            spare += q
+        else:
+            take = min(q, cnt)
+            quotas[sname] = take
+            spare += q - take
+
+    while spare > 0:
+        progressed = False
+        for fn in fill_order:
+            if spare <= 0:
+                break
+            cnt = int(round(max(0.0, float(stratum_areas.get(fn, 0.0)))))
+            if cnt > quotas.get(fn, 0):
+                quotas[fn] = quotas.get(fn, 0) + 1
+                spare -= 1
+                progressed = True
+        if not progressed:
+            break
+    return quotas
+
+
 def simulate_allocation_ess_comparison(
     stratum_areas_by_src: list[dict[str, float]],
     stratum_pos_rates: dict[str, float],
     total_points_budget: int = 2400,
+    *,
+    use_r118_redistribution: bool = True,
 ) -> dict[str, Any]:
-    """Compare R11.8's fixed per-image stratum quota against pooled PPS (area-proportional)
-    and Neyman-optimal allocation across the SAME real Val-160 stratum pixel areas.
-
-    Demonstrates mathematically why R11.8 suffered weight explosion and how PPS/Neyman
-    restores high ESS and low max/min weight ratios at identical annotation cost.
+    """Compare R11.8's fixed per-image stratum quota (WITH exact empty-stratum redistribution!)
+    against pooled PPS (area-proportional) and Neyman-optimal allocation across the SAME real
+    Val-160 stratum pixel areas at IDENTICAL total point budget (2,400 points for 160 images).
     """
     n_src = len(stratum_areas_by_src)
     strata = sorted(stratum_pos_rates.keys())
-    # Pooled total pixel area per stratum across all images
     A_h = {s: float(sum(r.get(s, 0.0) for r in stratum_areas_by_src)) for s in strata}
     A_tot = sum(A_h.values())
 
-    # 1. R11.8 fixed per-image quotas (approximate expected positive weights per stratum)
-    r118_q = {
-        "A1_nav_ui_union": 1, "A2_thin_union": 1, "A3_road_marking_union": 3,
-        "A4_road_released_union": 2, "A5_unprotected_road": 3,
-        "A6_vehicle_person_imm": 2, "A7_nonroad_sky_bld_veg_bg": 3,
-    }
-    r118_w: list[float] = []
-    for r in stratum_areas_by_src:
-        for s in strata:
-            a = r.get(s, 0.0)
-            q = r118_q.get(s, 1)
-            if a > 0 and q > 0:
-                p_s = stratum_pos_rates[s]
-                w = a / float(q)
-                # Expected number of positive hits proportional to q * p_s
-                r118_w.extend([w] * max(0, int(round(q * p_s * 10))))
+    # 1. R11.8 per-image quotas (exact empty-stratum redistribution vs legacy non-redistributed)
+    nom_q = {s: R11_8_NOMINAL_QUOTAS.get(s, 1) for s in strata}
+    fill_ord = tuple(s for s in R11_8_REDISTRIBUTION_FILL_ORDER if s in nom_q) + tuple(
+        s for s in strata if s not in R11_8_REDISTRIBUTION_FILL_ORDER
+    )
 
-    # 2. Pooled PPS (equal pixel weight across the entire population: n_h ∝ A_h)
+    def _eval_r118_per_image(redistribute: bool) -> dict[str, Any]:
+        r118_sw = 0.0
+        r118_sw2 = 0.0
+        r118_pos = 0.0
+        r118_ws: list[float] = []
+        tot_alloc = 0
+        alloc_by_stratum: Counter[str] = Counter()
+        for r in stratum_areas_by_src:
+            if redistribute:
+                q_map = reallocate_r118_image_quotas(r, nominal_quotas=nom_q, fill_order=fill_ord)
+            else:
+                q_map = {s: (min(nom_q[s], int(round(r.get(s, 0.0)))) if r.get(s, 0.0) > 0 else 0) for s in strata}
+            for s in strata:
+                a = float(r.get(s, 0.0))
+                q = int(q_map.get(s, 0))
+                if a > 0.0 and q > 0:
+                    tot_alloc += q
+                    alloc_by_stratum[s] += q
+                    if stratum_pos_rates[s] > 0.0:
+                        w = a / float(q)
+                        ep = q * stratum_pos_rates[s]
+                        r118_pos += ep
+                        r118_sw += ep * w
+                        r118_sw2 += ep * (w ** 2)
+                        r118_ws.append(w)
+        return {
+            "total_allocated_pts": int(tot_alloc),
+            "allocation": {s: int(alloc_by_stratum[s]) for s in strata},
+            "expected_pos_pts": round(r118_pos, 1),
+            "expected_ess": round((r118_sw ** 2) / max(r118_sw2, 1e-12), 2),
+            "w_max_over_min": round(max(r118_ws) / max(min(r118_ws), 1e-12), 2) if r118_ws else 0.0,
+        }
+
+    r118_exact = _eval_r118_per_image(redistribute=use_r118_redistribution)
+    r118_no_redist = _eval_r118_per_image(redistribute=False)
+
+    # 2. Pooled PPS (equal pixel weight across the entire population: n_h proportional to A_h)
     n_pps = {s: max(1, int(round(total_points_budget * A_h[s] / max(A_tot, 1.0)))) for s in strata}
+    # Adjust largest stratum so sum(n_pps) == total_points_budget EXACTLY
+    diff_pps = total_points_budget - sum(n_pps.values())
+    if diff_pps != 0 and strata:
+        top_s = max(strata, key=lambda s: n_pps[s])
+        n_pps[top_s] = max(1, n_pps[top_s] + diff_pps)
     w_pps_by_s = {s: A_h[s] / float(n_pps[s]) for s in strata}
 
-    # 3. Neyman allocation for rare-feature recall (n_h ∝ A_h * sqrt(p_h * (1 - p_h)), with floor 20/stratum)
+    # 3. Neyman allocation for rare-feature recall (n_h proportional to A_h * sqrt(p_h * (1 - p_h)), floor 20)
     ney_score = {s: A_h[s] * math.sqrt(max(stratum_pos_rates[s] * (1.0 - stratum_pos_rates[s]), 1e-4)) for s in strata}
     ney_tot = sum(ney_score.values())
     n_ney = {s: max(20, int(round(total_points_budget * ney_score[s] / max(ney_tot, 1e-9)))) for s in strata}
-    # Rescale to exact budget
     scale = float(total_points_budget) / float(sum(n_ney.values()))
     n_ney = {s: max(10, int(round(v * scale))) for s, v in n_ney.items()}
+    diff_ney = total_points_budget - sum(n_ney.values())
+    if diff_ney != 0 and strata:
+        top_s = max(strata, key=lambda s: n_ney[s])
+        n_ney[top_s] = max(10, n_ney[top_s] + diff_ney)
     w_ney_by_s = {s: A_h[s] / float(n_ney[s]) for s in strata}
 
-    def _expected_ess(n_alloc: dict[str, int], w_map: dict[str, float]) -> dict[str, float]:
-        # Expected positive count E[m_h] = n_h * p_h, each with constant weight w_h
+    def _expected_ess(n_alloc: dict[str, int], w_map: dict[str, float]) -> dict[str, Any]:
         sum_w = sum(n_alloc[s] * stratum_pos_rates[s] * w_map[s] for s in strata)
         sum_w2 = sum(n_alloc[s] * stratum_pos_rates[s] * (w_map[s] ** 2) for s in strata)
         tot_pos = sum(n_alloc[s] * stratum_pos_rates[s] for s in strata)
         ws_pos = [w_map[s] for s in strata if stratum_pos_rates[s] > 0 and n_alloc[s] > 0]
+        ws_all = [w_map[s] for s in strata if n_alloc[s] > 0 and A_h[s] > 0]
         return {
+            "total_allocated_pts": int(sum(n_alloc.values())),
             "expected_pos_pts": round(tot_pos, 1),
             "expected_ess": round((sum_w ** 2) / max(sum_w2, 1e-12), 2),
             "w_max_over_min": round(max(ws_pos) / max(min(ws_pos), 1e-12), 2) if ws_pos else 0.0,
+            "w_max_over_min_all_strata": round(max(ws_all) / max(min(ws_all), 1e-12), 2) if ws_all else 0.0,
         }
-
-    # For R11.8 empirical expected ESS over per-image stratum weights
-    r118_sw = 0.0
-    r118_sw2 = 0.0
-    r118_pos = 0.0
-    r118_ws = []
-    for r in stratum_areas_by_src:
-        for s in strata:
-            a = r.get(s, 0.0)
-            q = r118_q.get(s, 1)
-            if a > 0 and q > 0 and stratum_pos_rates[s] > 0:
-                w = a / float(q)
-                ep = q * stratum_pos_rates[s]
-                r118_pos += ep
-                r118_sw += ep * w
-                r118_sw2 += ep * (w ** 2)
-                r118_ws.append(w)
 
     return {
         "n_sources": n_src,
         "budget_pts": total_points_budget,
-        "r11_8_fixed_per_image": {
-            "expected_pos_pts": round(r118_pos, 1),
-            "expected_ess": round((r118_sw ** 2) / max(r118_sw2, 1e-12), 2),
-            "w_max_over_min": round(max(r118_ws) / max(min(r118_ws), 1e-12), 2) if r118_ws else 0.0,
-        },
+        "r11_8_fixed_per_image": r118_exact,
+        "r11_8_legacy_no_redistribution": r118_no_redist,
         "pooled_pps": {**_expected_ess(n_pps, w_pps_by_s), "allocation": n_pps},
         "pooled_neyman": {**_expected_ess(n_ney, w_ney_by_s), "allocation": n_ney},
     }
+
+
+def check_stratified_allocation_feasibility(
+    stratum_total_areas: dict[str, float],
+    stratum_pos_rates: dict[str, float],
+    *,
+    total_points_budget: int = 1920,
+    min_quota: int = 40,
+    max_weight_ratio: float = 15.0,
+    min_expected_ess: float = 30.0,
+) -> dict[str, Any]:
+    """Mathematically verify whether (min_quota, max_weight_ratio, min_expected_ess, total_points_budget)
+    can be SIMULTANEOUSLY satisfied across the given strata.
+
+    For any allocation n_h >= min_quota with sum(n_h) == B and stratum weight w_h = A_h / n_h:
+      To minimize R = max_h (A_h / n_h) / min_h (A_h / n_h), set w_h = c for all strata where
+      A_h / c >= min_quota, and n_h = min_quota for small strata where A_h / c < min_quota.
+      Then max(w) = c = A_large / (B - k_clamped * min_quota) and min(w) = min(A_h) / min_quota.
+    """
+    strata = sorted(k for k, v in stratum_total_areas.items() if float(v) > 0.0)
+    k = len(strata)
+    if k == 0 or total_points_budget < k * min_quota:
+        return {
+            "feasible": False,
+            "reason": "budget_below_k_times_min_quota",
+            "min_achievable_weight_ratio": float("inf"),
+            "min_budget_for_target_ratio": float("inf"),
+        }
+
+    areas = {s: float(stratum_total_areas[s]) for s in strata}
+    # Exact water-filling solution that minimizes max(w) / min(w) subject to n_h >= min_quota, sum(n_h) == B
+    # Sort strata by ascending area; find number m of smallest strata clamped at min_quota
+    ordered = sorted(strata, key=lambda s: areas[s])
+    best_alloc: dict[str, float] = {}
+    for m in range(k):
+        clamped = ordered[:m]
+        free = ordered[m:]
+        rem_budget = float(total_points_budget - m * min_quota)
+        if rem_budget <= 0:
+            break
+        free_area = sum(areas[s] for s in free)
+        # Water level c = free_area / rem_budget; check if smallest free stratum gets >= min_quota
+        n_smallest_free = rem_budget * (areas[free[0]] / free_area)
+        if n_smallest_free >= float(min_quota) - 1e-9:
+            alloc = {s: float(min_quota) for s in clamped}
+            for s in free:
+                alloc[s] = rem_budget * (areas[s] / free_area)
+            best_alloc = alloc
+            break
+    if not best_alloc:
+        best_alloc = {s: float(total_points_budget) / float(k) for s in strata}
+
+    # Integerize while preserving >= min_quota and exact total_points_budget
+    int_alloc = {s: max(min_quota, int(round(best_alloc[s]))) for s in strata}
+    diff = total_points_budget - sum(int_alloc.values())
+    if diff != 0:
+        largest_s = ordered[-1]
+        int_alloc[largest_s] = max(min_quota, int_alloc[largest_s] + diff)
+
+    w_cont = {s: areas[s] / best_alloc[s] for s in strata}
+    w_int = {s: areas[s] / float(int_alloc[s]) for s in strata}
+    min_ratio_cont = max(w_cont.values()) / min(w_cont.values())
+    min_ratio_int = max(w_int.values()) / min(w_int.values())
+
+    # Exact minimum budget B* needed so that n_h >= min_quota AND max(w)/min(w) <= max_weight_ratio:
+    # We need c <= max_weight_ratio * (A_min / min_quota) = w_cap, so n_h >= max(min_quota, A_h / w_cap).
+    a_min = areas[ordered[0]]
+    w_cap = max_weight_ratio * (a_min / float(min_quota))
+    min_budget_exact = sum(max(float(min_quota), areas[s] / w_cap) for s in strata)
+
+    # Also compute actual Neyman allocation with floor=min_quota at this budget
+    ney_sc = {s: areas[s] * math.sqrt(max(float(stratum_pos_rates.get(s, 0.01)) * (1.0 - float(stratum_pos_rates.get(s, 0.01))), 1e-4)) for s in strata}
+    ney_sum = sum(ney_sc.values())
+    # Water-fill Neyman with floor=min_quota
+    n_ney = {s: max(min_quota, int(round(total_points_budget * ney_sc[s] / max(ney_sum, 1e-9)))) for s in strata}
+    rem = total_points_budget - sum(n_ney.values())
+    while rem != 0:
+        step = 1 if rem > 0 else -1
+        cands = [s for s in strata if (n_ney[s] + step) >= min_quota]
+        if not cands:
+            break
+        pick = max(cands, key=lambda s: ney_sc[s] / max(n_ney[s], 1)) if step > 0 else max(cands, key=lambda s: n_ney[s])
+        n_ney[pick] += step
+        rem -= step
+    w_ney = {s: areas[s] / float(n_ney[s]) for s in strata}
+    ney_ratio_all = max(w_ney.values()) / min(w_ney.values())
+    sum_w = sum(n_ney[s] * float(stratum_pos_rates.get(s, 0.0)) * w_ney[s] for s in strata)
+    sum_w2 = sum(n_ney[s] * float(stratum_pos_rates.get(s, 0.0)) * (w_ney[s] ** 2) for s in strata)
+    ney_ess = (sum_w ** 2) / max(sum_w2, 1e-12) if sum_w2 > 0 else 0.0
+
+    feasible_ratio = min_ratio_cont <= max_weight_ratio + 1e-9
+    feasible_ney_all = (ney_ratio_all <= max_weight_ratio + 1e-9) and (ney_ess >= min_expected_ess)
+    return {
+        "n_strata": k,
+        "smallest_stratum": ordered[0],
+        "largest_stratum": ordered[-1],
+        "area_ratio_max_over_min": round(areas[ordered[-1]] / a_min, 2),
+        "total_points_budget": int(total_points_budget),
+        "min_quota": int(min_quota),
+        "target_max_weight_ratio": float(max_weight_ratio),
+        "target_min_ess": float(min_expected_ess),
+        "min_achievable_weight_ratio_continuous": round(min_ratio_cont, 2),
+        "min_achievable_weight_ratio_integer": round(min_ratio_int, 2),
+        "feasible_any_allocation": bool(feasible_ratio),
+        "min_budget_required_for_target_ratio": int(math.ceil(min_budget_exact)),
+        "neyman_weight_ratio_all_strata": round(ney_ratio_all, 2),
+        "neyman_expected_ess": round(ney_ess, 2),
+        "feasible_neyman_all_constraints": bool(feasible_ney_all),
+        "min_ratio_allocation": int_alloc,
+        "neyman_allocation": n_ney,
+    }
+
+
+def compute_imperfect_detection_upper_bound(
+    n_sources: int,
+    k_detected: int,
+    failure_area_fractions: list[float],
+    samples_per_source: list[int | None],
+    *,
+    alpha: float = 0.05,
+) -> list[dict[str, Any]]:
+    """Quantify the gap between observed source-level failure detection and true source failure rate
+    when only `m` pixels per source are audited (instead of dense full-image inspection).
+
+    If a failing source has failure area fraction `f` inside the audited domain and `m` independent
+    pixels are drawn uniformly, per-source detection sensitivity is:
+        p_det = 1 - (1 - f)^m   (for finite m), or 1.0 for dense full-image inspection (m is None).
+    Observing `k_detected` failures in `n_sources` gives Clopper-Pearson upper bound U_obs on
+    (p_true * p_det), hence the implied upper bound on true failure prevalence is:
+        U_true = min(1.0, U_obs / p_det).
+    """
+    u_obs = clopper_pearson_upper_95(k_detected, n_sources) if abs(alpha - 0.05) < 1e-9 else float(
+        stats.beta.ppf(1.0 - alpha, k_detected + 1, n_sources - k_detected) if k_detected < n_sources else 1.0
+    )
+    rows: list[dict[str, Any]] = []
+    for m in samples_per_source:
+        for f in failure_area_fractions:
+            if m is None:
+                p_det = 1.0
+                mode_lbl = "dense_full_image"
+            else:
+                p_det = 1.0 - ((1.0 - float(f)) ** int(m))
+                mode_lbl = f"point_sample_m={int(m)}"
+            u_true = min(1.0, u_obs / p_det) if p_det > 1e-12 else 1.0
+            rows.append({
+                "n_sources": int(n_sources),
+                "k_detected": int(k_detected),
+                "audit_mode": mode_lbl,
+                "samples_per_source": "FULL_IMAGE" if m is None else int(m),
+                "failure_area_fraction_pct": round(float(f) * 100.0, 3),
+                "per_source_detection_prob_pct": round(p_det * 100.0, 2),
+                "observed_cp95_upper_pct": round(u_obs * 100.0, 2),
+                "implied_true_rate_upper_pct": round(u_true * 100.0, 2),
+                "inflation_factor": round(u_true / max(u_obs, 1e-12), 2),
+            })
+    return rows
 
 
 def simulate_power_and_sample_size(
@@ -388,19 +615,15 @@ def simulate_power_and_sample_size(
     n_mc: int = 4000,
     seed: int = R11_10_SEED,
 ) -> list[dict[str, Any]]:
-    """Monte Carlo power & precision simulator for targeted validation protocol design.
+    """Monte Carlo power & precision simulator with EXPLICIT separation of empirical vs assumed parameters.
 
     Each entry in `design_specs` specifies:
       - `name`: endpoint/design name
-      - `true_delta_pp`: assumed true effect (e.g., 0.0 pp for non-inferiority, +10.0 pp for thin)
-      - `threshold_pp`: pass threshold (e.g., -3.0 pp for NI lower CI bound, +5.0 pp for thin)
-      - `per_source_sd_pp`: empirical source-level SD of paired delta (pp)
-      - `design_effect`: Kish design effect (DEFF = n / ESS >= 1.0; 1.0 for dense mask annotation!)
-      - `prevalence`: fraction of sources containing >=1 positive feature of this class
-      - `mode`: 'non_inferiority' (CI_lo >= threshold) or 'superiority' (CI_lo >= threshold)
+      - `true_delta_pp`, `threshold_pp`, `per_source_sd_pp`, `design_effect`, `prevalence`, `mode`
+      - `parameter_provenance` (optional, default 'unspecified'): 'empirical_val160' | 'mixed_empirical_assumed' | 'assumed_hypothetical'
+      - `sd_source`, `deff_source`, `prevalence_source` (optional metadata strings)
     """
     rng = np.random.default_rng(seed)
-    z95 = 1.959963984540054
     rows: list[dict[str, Any]] = []
 
     for sp in design_specs:
@@ -409,24 +632,29 @@ def simulate_power_and_sample_size(
         sd_src = float(sp["per_source_sd_pp"])
         true_d = float(sp["true_delta_pp"])
         thr = float(sp["threshold_pp"])
+        prov = str(sp.get("parameter_provenance", "assumed_hypothetical"))
         for n in sample_sizes:
             n_pos_src = max(2.0, n * prev)
             eff_n = max(1.5, n_pos_src / deff)
             se = sd_src / math.sqrt(eff_n)
-            # Simulate sample means and empirical SEs (chi-square variance uncertainty for small eff_n!)
             df = max(1.0, eff_n - 1.0)
             est = rng.normal(loc=true_d, scale=se, size=n_mc)
             sim_se = se * np.sqrt(rng.chisquare(df, size=n_mc) / df)
             t_crit = float(stats.t.ppf(0.975, df=df))
             ci_lo = est - t_crit * sim_se
-            ci_hi = est + t_crit * sim_se
             power = float(np.mean(ci_lo >= thr))
             half_width_med = float(np.median(t_crit * sim_se))
             cp_zero_upper = clopper_pearson_upper_95(0, n)
             rows.append({
                 "endpoint_design": sp["name"],
+                "parameter_provenance": prov,
+                "sd_source": str(sp.get("sd_source", prov)),
+                "deff_source": str(sp.get("deff_source", prov)),
+                "prevalence_source": str(sp.get("prevalence_source", prov)),
                 "n_sources": n,
                 "expected_pos_sources": round(n_pos_src, 1),
+                "per_source_sd_pp": round(sd_src, 2),
+                "prevalence": round(prev, 3),
                 "design_effect_deff": round(deff, 2),
                 "expected_source_ess": round(eff_n, 2),
                 "true_delta_pp": true_d,
@@ -444,27 +672,126 @@ def simulate_power_and_sample_size(
 # ---------------------------------------------------------------------------
 
 
-def validate_human_annotation_export(records: list[dict[str, Any]], valid_labels: set[str] | frozenset[str]) -> dict[str, Any]:
-    """Validate exported human-ground-truth JSON/CSV records from the R11.10 gallery."""
+def parse_strict_bool(value: Any, *, allow_blank: bool = True) -> bool:
+    """Strictly parse boolean values from JSON or CSV strings without Python's `bool('false') == True` bug."""
+    if isinstance(value, bool):
+        return value
+    if value is None:
+        if allow_blank:
+            return False
+        raise ValueError("None is not a valid boolean")
+    if isinstance(value, (int, np.integer)) and int(value) in (0, 1):
+        return bool(int(value))
+    if isinstance(value, str):
+        s = value.strip().lower()
+        if s == "" and allow_blank:
+            return False
+        if s in ("true", "1", "yes"):
+            return True
+        if s in ("false", "0", "no"):
+            return False
+    raise ValueError(f"Invalid boolean value: {value!r}")
+
+
+def validate_human_annotation_export(
+    records: list[dict[str, Any]],
+    valid_labels: set[str] | frozenset[str],
+    *,
+    expected_keys: set[tuple[str, int]] | None = None,
+    expected_review_ids: set[str] | None = None,
+    require_all_labeled: bool = False,
+) -> dict[str, Any]:
+    """Strictly validate exported human-ground-truth JSON/CSV records from the R11.10 gallery.
+
+    Fixes all Round 11.10 bugs:
+    1. Strict CSV boolean parsing (`'false'` -> False, never True; rejects malformed booleans).
+    2. Never allows `annotation_provenance == 'HUMAN_GROUND_TRUTH'` on unlabeled (`human_label == ''`) rows;
+       unlabeled rows MUST carry `'PENDING_HUMAN_GROUND_TRUTH'`.
+    3. Enforces uniqueness of `(sample_id, point_index)` and `human_review_id`, plus completeness
+       against `expected_keys` / `expected_review_ids` when supplied.
+    """
     errors: list[str] = []
     n_labeled = 0
+    n_unlabeled = 0
     n_uncertain = 0
+    seen_keys: set[tuple[str, int]] = set()
+    seen_review_ids: set[str] = set()
+    dup_keys: list[tuple[str, int]] = []
+    dup_rids: list[str] = []
+
     for idx, r in enumerate(records):
-        if str(r.get("annotation_provenance", "")) != "HUMAN_GROUND_TRUTH":
-            errors.append(f"row {idx}: invalid provenance {r.get('annotation_provenance')}")
+        sid = str(r.get("sample_id", "")).strip()
+        try:
+            pti = int(str(r.get("point_index", "")).strip())
+        except Exception:
+            errors.append(f"row {idx}: invalid point_index {r.get('point_index')!r}")
+            pti = -1
+        if not sid or pti < 0:
+            errors.append(f"row {idx}: missing sample_id/point_index")
+        else:
+            key = (sid, pti)
+            if key in seen_keys:
+                dup_keys.append(key)
+                errors.append(f"row {idx}: duplicate (sample_id, point_index)={key}")
+            seen_keys.add(key)
+
+        rid = str(r.get("human_review_id", "")).strip()
+        if rid:
+            if rid in seen_review_ids:
+                dup_rids.append(rid)
+                errors.append(f"row {idx}: duplicate human_review_id={rid}")
+            seen_review_ids.add(rid)
+
         lbl = str(r.get("human_label", "")).strip()
-        unc = bool(r.get("human_uncertain", False))
+        prov = str(r.get("annotation_provenance", "")).strip()
+        try:
+            unc = parse_strict_bool(r.get("human_uncertain", False), allow_blank=True)
+        except ValueError as exc:
+            errors.append(f"row {idx}: {exc}")
+            unc = False
+
         if lbl:
+            if prov != "HUMAN_GROUND_TRUTH":
+                errors.append(f"row {idx}: labeled row must have provenance HUMAN_GROUND_TRUTH, got {prov!r}")
             if lbl not in valid_labels:
-                errors.append(f"row {idx}: invalid label {lbl}")
+                errors.append(f"row {idx}: invalid label {lbl!r}")
             else:
                 n_labeled += 1
+        else:
+            n_unlabeled += 1
+            if prov == "HUMAN_GROUND_TRUTH":
+                errors.append(f"row {idx}: unlabeled row must NOT claim HUMAN_GROUND_TRUTH")
+            elif prov != "PENDING_HUMAN_GROUND_TRUTH":
+                errors.append(f"row {idx}: unlabeled row must have provenance PENDING_HUMAN_GROUND_TRUTH, got {prov!r}")
+            if require_all_labeled:
+                errors.append(f"row {idx}: missing required human_label")
+
         if unc:
             n_uncertain += 1
+
+    missing_keys = sorted(expected_keys - seen_keys) if expected_keys is not None else []
+    extra_keys = sorted(seen_keys - expected_keys) if expected_keys is not None else []
+    for mk in missing_keys:
+        errors.append(f"missing expected key {mk}")
+    for ek in extra_keys:
+        errors.append(f"unexpected extra key {ek}")
+
+    missing_rids = sorted(expected_review_ids - seen_review_ids) if expected_review_ids is not None else []
+    extra_rids = sorted(seen_review_ids - expected_review_ids) if expected_review_ids is not None else []
+    for mr in missing_rids:
+        errors.append(f"missing expected human_review_id {mr}")
+    for er in extra_rids:
+        errors.append(f"unexpected extra human_review_id {er}")
+
     return {
         "valid": len(errors) == 0,
         "n_records": len(records),
         "n_labeled": n_labeled,
+        "n_unlabeled": n_unlabeled,
         "n_uncertain": n_uncertain,
+        "n_duplicate_keys": len(dup_keys),
+        "n_duplicate_review_ids": len(dup_rids),
+        "n_missing_keys": len(missing_keys),
+        "n_extra_keys": len(extra_keys),
         "errors": errors,
     }

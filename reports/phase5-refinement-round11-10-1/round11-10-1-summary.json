@@ -1,0 +1,15 @@
+{
+  "r11_10_historical_files_modified": 0,
+  "new_protocol_locked": false,
+  "r118_redistribution_total_pts_exact": 2400,
+  "r118_real_setA_total_pts": 2400,
+  "r118_redistribution_max_abs_stratum_diff": 0,
+  "r118_legacy_no_redistribution_pts": 2006,
+  "validator_rejects_old_buggy_export": true,
+  "validator_old_error_count": 54,
+  "validator_accepts_fixed_export": true,
+  "validator_fixed_n_uncertain_on_csv_false": 0,
+  "protocol_7strata_B1920_q40_R15_feasible": false,
+  "protocol_7strata_B1920_q40_min_achievable_ratio": 26.12,
+  "pool_untouched_total": 1123
+}
