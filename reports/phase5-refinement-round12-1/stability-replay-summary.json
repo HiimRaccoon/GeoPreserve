@@ -1,0 +1,12 @@
+{
+  "n_slots_replayed": 16,
+  "n_seeds": 5,
+  "total_streetclip_forwards": 34078,
+  "total_invalid_offsets": 0,
+  "mean_pairwise_pixel_disagree_pct": 7.366,
+  "n_flipped_regions_total": 46,
+  "n_flipped_tiled_regions": 29,
+  "n_flipped_sky_regions": 24,
+  "n_flipped_road_regions": 6,
+  "wall_s_gpu": 3604.62
+}
