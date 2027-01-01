@@ -1,0 +1,33 @@
+{
+  "round": "phase5-refinement-round11-11",
+  "selected_stage1_baseline": "I6_noWF",
+  "display_name": "I6_noWF = S4_cons (H1 + OneFormer Swin-L ADE20K 640ap + G3) + M4 + U_nav + Thin-B0 + S3 (WITHOUT Exp D Wide/Faded)",
+  "components_included": [
+    "Stage0_UI_locked",
+    "GroundingDINO_Base_SAM2.1_Hiera_Large",
+    "U_guard_R11.2",
+    "H1_compound_label_correction",
+    "OneFormer_SwinL_ADE20K_640ap_tau0.70_conservative_missing_evidence",
+    "G3_post_xai_road_paint_guard",
+    "ExpC_M4_Road_Marking_Refinement_R11.6",
+    "ExpE_U_nav_Navigation_UI_Guard_R11.7",
+    "ExpF_Thin_B0_Overhead_Wire_Guard_R11.7",
+    "ExpH_S3_Scene_Eligibility_RoutingOnly_R11.7"
+  ],
+  "components_explicitly_excluded": [
+    "ExpD_Wide_LowSat_Faded_Paint_R11.7 (REJECTED: 86.01-96.19% area-weighted FP; 1.83M px indirect Stage 2 churn on Val-160 incl. 260,872 px indirect K->R; 8,284 extra StreetCLIP fwds)",
+    "OCR_Text_Guard (OFF per confirmed direction)",
+    "Conditional_Nadir_Guard (deferred)",
+    "Supplemental_UI_Guard (deferred)"
+  ],
+  "r11_11_config_path": "configs/round11_11_experimental.json",
+  "r11_11_config_sha256": "81badf2e08744012cae21acfa0e105975629f0ebf9d08c5ff837f8ea001627a9",
+  "locked_for_rounds": [
+    "R12.1",
+    "R12.2",
+    "R12.3",
+    "R12.4"
+  ],
+  "production_core_modified": false,
+  "self_sha256": "bc0ef2f42d03e2f0e73de2c55e51be4b6d4e42819ca03f819be1155192e5908b"
+}

@@ -67,10 +67,12 @@ prep_lsd() {
 run_shard() {
   local cohort="${1:?Specify dev40|val160|all}"
   local shard_spec="${2:-}"
+  local midx="${R11_11_MODEL_INDEX:-$MODELS/shared-model-index.json}"
   HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
     "$CORE_PY" scripts/refinement_round11_11.py run_shard \
       --cohort "$cohort" \
       --slot-shard "$shard_spec" \
+      --model-index "$midx" \
       --dense-models-dir "$MODELS" \
       --cache-dir "$CACHE"
 }

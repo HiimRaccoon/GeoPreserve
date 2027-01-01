@@ -88,7 +88,7 @@ def compute_slot_r11_11_metrics(
     sk = compute_klr_domain_metrics(c, sky_ref & non_u0)
     rd = compute_klr_domain_metrics(c, road_ref & non_u0)
     rd_dom = np.asarray(road_ref, dtype=bool) & np.asarray(non_u0, dtype=bool)
-    frag = compute_r11_8_fragmentation(c, rd_dom, np.zeros_like(rd_dom), non_u0)
+    frag = compute_r11_8_fragmentation(rd_dom, c, np.zeros_like(rd_dom), ~np.asarray(non_u0, dtype=bool))
     is_edit_rd = (c != KEEP) & rd_dom
     rd_bnd_px = (
         int(np.count_nonzero((is_edit_rd[:, 1:] != is_edit_rd[:, :-1]) & rd_dom[:, 1:] & rd_dom[:, :-1]))
@@ -271,3 +271,28 @@ def compute_transition_matrix_for_group(
         cnt[f"{a}_to_{b}"] += 1
     keys = ("K_to_K", "K_to_L", "K_to_R", "L_to_K", "L_to_L", "L_to_R", "R_to_K", "R_to_L", "R_to_R")
     return {k: int(cnt[k]) for k in keys}
+
+
+def paired_cluster_bootstrap_delta(
+    deltas: np.ndarray | list[float],
+    cluster_ids: list[str],
+    *,
+    n_boot: int = 10_000,
+    seed: int = 118042,
+) -> dict[str, float]:
+    """Deterministic cluster-resampled bootstrap 95% CI for paired deltas."""
+    arr = np.asarray(deltas, dtype=np.float64)
+    if arr.size == 0:
+        return {"mean": float("nan"), "ci95_lo": float("nan"), "ci95_hi": float("nan")}
+    by_cl: dict[str, list[float]] = {}
+    for d, cid in zip(arr.tolist(), cluster_ids, strict=True):
+        by_cl.setdefault(str(cid), []).append(float(d))
+    cl_keys = sorted(by_cl.keys())
+    cl_sums = np.asarray([sum(by_cl[k]) for k in cl_keys], dtype=np.float64)
+    cl_cnts = np.asarray([len(by_cl[k]) for k in cl_keys], dtype=np.float64)
+    n_cl = len(cl_keys)
+    rng = np.random.default_rng(int(seed))
+    idx = rng.integers(0, n_cl, size=(int(n_boot), n_cl))
+    boot_means = cl_sums[idx].sum(axis=1) / np.maximum(cl_cnts[idx].sum(axis=1), 1.0)
+    lo, hi = np.percentile(boot_means, [2.5, 97.5])
+    return {"mean": float(arr.mean()), "ci95_lo": float(lo), "ci95_hi": float(hi)}

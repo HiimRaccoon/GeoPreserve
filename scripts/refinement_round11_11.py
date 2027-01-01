@@ -62,7 +62,6 @@ from geocera.experimental.round11_9 import (
     R11_9_SEED,
     SEMANTIC_AUDIT_GROUPS,
     compute_group_recall_and_uncertainty,
-    paired_cluster_bootstrap_delta,
 )
 from geocera.experimental.round11_11 import (
     R11_11_VARIANTS,
@@ -71,6 +70,7 @@ from geocera.experimental.round11_11 import (
     compute_marking_protection_and_leakage,
     compute_slot_r11_11_metrics,
     compute_transition_matrix_for_group,
+    paired_cluster_bootstrap_delta,
 )
 from refinement_round11_2 import BatchedP2StreetCLIP, _read_csv, _write_csv
 from refinement_round11_3 import _load_dense_agg, _run_dense_prep_all_slots
@@ -131,6 +131,11 @@ def _load_cohort_samples(args: argparse.Namespace) -> list[tuple[str, dict[str, 
 def _slice_shard(items: list[Any], shard_spec: str) -> list[Any]:
     if not shard_spec:
         return items
+    if ":" in shard_spec:
+        lo_s, hi_s = shard_spec.split(":", 1)
+        lo = int(lo_s) if lo_s else 0
+        hi = int(hi_s) if hi_s else len(items)
+        return items[lo:hi]
     idx_s, tot_s = shard_spec.split("/")
     idx, tot = int(idx_s), int(tot_s)
     assert 0 <= idx < tot
@@ -298,13 +303,44 @@ def cmd_run_shard(args: argparse.Namespace) -> None:
 
         # Save comprehensive reusable artifact for R11.11 AND R12.1–R12.4!
         h, w = b["rgb_x"].shape[:2]
-        wf_new_dil = res["d_res"]["wide_faded_new_dilated"]
-        wf_new_core = res["d_res"]["wide_faded_new_core"]
+        wf_new_core = res["d_res"]["combined_core_mask"] & (~res["m4_core"])
+        wf_new_dil = res["d_res"]["combined_dilated_mask"] & (~res["m4_dil"])
         fb_i1 = res["fused_bases"]["I1"]
         fb_i6 = res["fused_bases"]["I6_base"]
         fb_i0 = res["fused_bases"]["I0"]
         rv_i1 = res["res_by_base"]["I1"]
         rv_i6 = res["res_by_base"]["I6_base"]
+
+        def _compute_s2_flags(scored_rows_raw: list[dict[str, Any]]) -> dict[str, Any]:
+            ev_cfg = r42_science["evidence"]
+            base_cos = b["cached_cosines_h0"][0]
+            cid = int(b["class_id"])
+            other = int(b["confuser"]["confuser_id"])
+            top1 = int(np.argmax(base_cos))
+            margin = float(float(base_cos[cid]) - float(base_cos[other]))
+            caution_reasons = [
+                name
+                for cond_flag, name in (
+                    (top1 != cid, "top1_mismatch"),
+                    (margin <= 0.0, "nonpositive_margin"),
+                    (bool(b["confuser"].get("weak_flag", False)), "weak_confuser"),
+                )
+                if cond_flag
+            ]
+            caution_active = (margin <= 0.0) if ev_cfg.get("caution_policy") == "hierarchical" else bool(caution_reasons)
+            floor = float(ev_cfg["threshold_floor"])
+            uninformative = all(abs(float(r["B3"]["I"])) < floor for r in scored_rows_raw)
+            return {
+                "top1": top1,
+                "margin": margin,
+                "caution_reasons": caution_reasons,
+                "caution": bool(caution_active),
+                "all_scores_uninformative": bool(uninformative),
+                "uninformative_reason": ("no_candidate_regions" if not scored_rows_raw else "all_below_floor") if uninformative else None,
+            }
+
+        s2_i1_flags = _compute_s2_flags(rv_i1["scored_rows_raw"])
+        s2_i6_flags = _compute_s2_flags(rv_i6["scored_rows_raw"])
 
         meta = {
             "split": b["split"],
@@ -373,13 +409,13 @@ def cmd_run_shard(args: argparse.Namespace) -> None:
             s2_i1_masks=_pack_bool_3d(fb_i1["s2_masks"]),
             s2_i1_scored_cons=_pack_json(_strip_controls(rv_i1["scored_rows_cons"])),
             s2_i1_scored_raw=_pack_json(_strip_controls(rv_i1["scored_rows_raw"])),
-            s2_i1_flags=_pack_json(rv_i1["flags"]),
+            s2_i1_flags=_pack_json(s2_i1_flags),
             s2_i1_offs=_pack_json(offs_i1_ser),
             s2_i6_rows=_pack_json(fb_i6["s2_rows"]),
             s2_i6_masks=_pack_bool_3d(fb_i6["s2_masks"]),
             s2_i6_scored_cons=_pack_json(_strip_controls(rv_i6["scored_rows_cons"])),
             s2_i6_scored_raw=_pack_json(_strip_controls(rv_i6["scored_rows_raw"])),
-            s2_i6_flags=_pack_json(rv_i6["flags"]),
+            s2_i6_flags=_pack_json(s2_i6_flags),
             s2_i6_offs=_pack_json(offs_i6_ser),
             s2_bo_rows=_pack_json(b["bo_rows"]),
             s2_bo_masks=_pack_bool_3d(b["bo_masks"]),
@@ -667,30 +703,42 @@ def cmd_export_all(args: argparse.Namespace) -> None:
         c_ann = _read_csv(rdir / "component-audit-annotations.csv")
         if not c_meta or not c_ann:
             continue
-        id_col = "component_id" if "component_id" in c_meta[0] else ("blind_comp_id" if "blind_comp_id" in c_meta[0] else list(c_meta[0].keys())[0])
-        ann_map = {r[id_col]: r for r in c_ann if id_col in r}
-        wf_c = [m for m in c_meta if "wide" in str(m.get("source_type", m.get("guard_type", m.get("module", "")))).lower() or "faded" in str(m.get("source_type", m.get("guard_type", m.get("module", "")))).lower()]
-        n_tp = n_fp = n_amb = 0
-        area_tp = area_fp = area_amb = 0.0
+        id_col = "blind_comp_id" if "blind_comp_id" in c_meta[0] else list(c_meta[0].keys())[0]
+        lbl_col = "component_label" if "component_label" in c_ann[0] else ("comp_label" if "comp_label" in c_ann[0] else list(c_ann[0].keys())[1])
+        ann_map = {r[id_col]: str(r.get(lbl_col, "")).upper() for r in c_ann if id_col in r}
+        wf_c = [m for m in c_meta if "wide" in str(m.get("origin_kind", "")).lower() or "faded" in str(m.get("origin_kind", "")).lower()]
+        n_tp_strict = n_tp_broad = n_fp = n_amb = 0
+        area_tp_strict = area_tp_broad = area_fp = area_amb = 0.0
         for m in wf_c:
-            a = ann_map.get(m[id_col], {})
-            ver = str(a.get("verdict", a.get("label", a.get("fine_label", "")))).upper()
-            area = float(m.get("area_px", m.get("component_area_px", 0)) or 0)
-            if "TRUE" in ver or ver == "TP":
-                n_tp += 1; area_tp += area
-            elif "AMB" in ver or "UNCERT" in ver:
+            ver = ann_map.get(m[id_col], "")
+            area = float(m.get("area_px", 0) or 0)
+            if "AMB" in ver or "MIXED" in ver:
                 n_amb += 1; area_amb += area
+            elif "FALSE" in ver:
+                n_fp += 1; area_fp += area
+            elif any(tok in ver for tok in ("MARKING", "WIDE", "FADED", "PAINT")):
+                n_tp_strict += 1; area_tp_strict += area
+                n_tp_broad += 1; area_tp_broad += area
+            elif "TRUE" in ver:
+                n_tp_broad += 1; area_tp_broad += area
             else:
                 n_fp += 1; area_fp += area
-        tot_n = max(n_tp + n_fp, 1)
-        tot_a = max(area_tp + area_fp, 1.0)
+        tot_n = max(n_tp_broad + n_fp, 1)
+        tot_a = max(area_tp_broad + area_fp, 1.0)
         wf_comp_summary[lbl] = {
             "n_wf_components_audited": len(wf_c),
-            "n_tp": n_tp, "n_fp": n_fp, "n_amb": n_amb,
-            "component_precision_pct": round(100.0 * n_tp / tot_n, 2),
+            "n_tp_marking_strict": n_tp_strict,
+            "n_tp_any_geo_broad": n_tp_broad,
+            "n_fp": n_fp,
+            "n_amb": n_amb,
+            "strict_marking_precision_pct": round(100.0 * n_tp_strict / tot_n, 2),
+            "broad_geo_precision_pct": round(100.0 * n_tp_broad / tot_n, 2),
             "component_fp_rate_pct": round(100.0 * n_fp / tot_n, 2),
-            "area_tp_px": int(area_tp), "area_fp_px": int(area_fp),
+            "area_tp_strict_px": int(area_tp_strict),
+            "area_tp_broad_px": int(area_tp_broad),
+            "area_fp_px": int(area_fp),
             "area_weighted_fp_pct": round(100.0 * area_fp / tot_a, 2),
+            "area_weighted_non_marking_pct": round(100.0 * (tot_a - area_tp_strict) / tot_a, 2),
         }
 
     # Global Exp D aggregate summary

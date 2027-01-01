@@ -1,0 +1,74 @@
+{
+  "parity_checked": 960,
+  "parity_bit_exact": 844,
+  "parity_100pct": false,
+  "exp_d_impact_summary": {
+    "Dev-40": {
+      "n_slots": 40,
+      "n_slots_with_exp_d_mask": 34,
+      "n_slots_with_indirect_perm_change": 10,
+      "total_wf_new_dilated_px": 161325,
+      "total_direct_changed_px": 113616,
+      "total_indirect_changed_px": 540298,
+      "total_indirect_K_to_L_px": 385502,
+      "total_indirect_K_to_R_px": 0,
+      "total_indirect_L_to_R_px": 148225,
+      "total_indirect_L_to_K_px": 50,
+      "total_indirect_R_to_K_px": 1451,
+      "total_s2_regions_changed_union": 256,
+      "total_extra_s2_streetclip_fwd": 1914,
+      "mean_wf_cpu_s": 0.617,
+      "total_wf_cpu_s": 24.68
+    },
+    "Val-160": {
+      "n_slots": 160,
+      "n_slots_with_exp_d_mask": 120,
+      "n_slots_with_indirect_perm_change": 32,
+      "total_wf_new_dilated_px": 642363,
+      "total_direct_changed_px": 440760,
+      "total_indirect_changed_px": 1826205,
+      "total_indirect_K_to_L_px": 484501,
+      "total_indirect_K_to_R_px": 260872,
+      "total_indirect_L_to_R_px": 297390,
+      "total_indirect_L_to_K_px": 245393,
+      "total_indirect_R_to_K_px": 112282,
+      "total_s2_regions_changed_union": 807,
+      "total_extra_s2_streetclip_fwd": 6370,
+      "mean_wf_cpu_s": 0.6262,
+      "total_wf_cpu_s": 100.2
+    }
+  },
+  "wf_component_audit_summary": {
+    "Val-160_R11.8": {
+      "n_wf_components_audited": 92,
+      "n_tp_marking_strict": 8,
+      "n_tp_any_geo_broad": 23,
+      "n_fp": 68,
+      "n_amb": 1,
+      "strict_marking_precision_pct": 8.79,
+      "broad_geo_precision_pct": 25.27,
+      "component_fp_rate_pct": 74.73,
+      "area_tp_strict_px": 1481,
+      "area_tp_broad_px": 6253,
+      "area_fp_px": 38434,
+      "area_weighted_fp_pct": 86.01,
+      "area_weighted_non_marking_pct": 96.69
+    },
+    "Dev-40_R11.7": {
+      "n_wf_components_audited": 38,
+      "n_tp_marking_strict": 6,
+      "n_tp_any_geo_broad": 6,
+      "n_fp": 31,
+      "n_amb": 1,
+      "strict_marking_precision_pct": 16.22,
+      "broad_geo_precision_pct": 16.22,
+      "component_fp_rate_pct": 83.78,
+      "area_tp_strict_px": 1460,
+      "area_tp_broad_px": 1460,
+      "area_fp_px": 36811,
+      "area_weighted_fp_pct": 96.19,
+      "area_weighted_non_marking_pct": 96.19
+    }
+  },
+  "export_wall_s": 108.18
+}

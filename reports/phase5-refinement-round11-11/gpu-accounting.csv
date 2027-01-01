@@ -1,0 +1,12 @@
+job_id,job_name,partition,qos,gres,state,exit_code,elapsed_s,gpu_hours,notes
+541805,r1111-dev40,normal,mig1-18,1g.18gb:1,CANCELLED_PENDING,0:0,0,0.0,Cancelled while PD behind user m3v2 small jobs
+541806,r1111-v0,normal,mig1-18,1g.18gb:1,CANCELLED_PENDING,0:0,0,0.0,Cancelled while PD behind user m3v2 small jobs
+541807,r1111-v1,normal,mig1-18,1g.18gb:1,CANCELLED_PENDING,0:0,0,0.0,Cancelled while PD behind user m3v2 small jobs
+542596,r1111-dev40,normal,mig2-35,2g.35gb:1,FAILED,1:0,164,0.0456,Cached 40/40 OF_640ap & raw_mark_replay; failed on KeyError wide_faded_new_dilated
+542597,r1111-v0,normal,mig2-35,2g.35gb:1,FAILED,1:0,236,0.0656,Cached 80/80 OF_640ap & raw_mark_replay; failed on KeyError wide_faded_new_dilated
+542598,r1111-v1,normal,mig2-35,2g.35gb:1,FAILED,1:0,196,0.0544,Cached 80/80 OF_640ap & raw_mark_replay; failed on KeyError wide_faded_new_dilated
+555983,r1111-dev40,normal,mig1-18,1g.18gb:1,COMPLETED,0:0,3228,0.8967,Completed 40/40 Dev-40 unified artifacts
+555984,r1111-v0,normal,mig1-18,1g.18gb:1,TIMEOUT,0:0,5412,1.5033,Saved 66/80 Val-160 even artifacts before 1:30:00 limit
+555985,r1111-v1,normal,mig1-18,1g.18gb:1,TIMEOUT,0:0,5412,1.5033,Saved 67/80 Val-160 odd artifacts before 1:30:00 limit
+556559,r1111-vtail,normal,mig1-18,1g.18gb:1,COMPLETED,0:0,2175,0.6042,Completed 26/26 Val-160 tail artifacts (134:160)
+556932,r1111-vtail,normal,mig1-18,1g.18gb:1,COMPLETED,0:0,127,0.0353,Completed final 1/200 Val-160 artifact (0:134 cache-resume)
