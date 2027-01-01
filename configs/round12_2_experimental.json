@@ -1,0 +1,39 @@
+{
+  "experiment_id": "phase5-refinement-round12-2",
+  "status": "PRE_REGISTERED_BEFORE_EXECUTION",
+  "scope": "Sky Permission Consistency Controlled Ablation (S0, S1_whole, S1_cc, S2, S2_wmean, S3)",
+  "locked_stage1_baseline": "I6_noWF",
+  "locked_stage1_baseline_ref": "reports/phase5-refinement-round11-11/selected-r12-stage1-baseline.json",
+  "stage2_engine": {
+    "model": "StreetCLIP_P2_letterbox",
+    "controls_max": 32,
+    "controls_min": 4,
+    "crn_stream_prefix": "area-control-r12-2-sky",
+    "keep_boundary": 1.0,
+    "light_boundary": 0.5,
+    "threshold_floor": 1e-4,
+    "caution_policy": "hierarchical",
+    "conservative_missing_evidence": true,
+    "post_xai_guards_locked": ["G3", "U_nav", "Thin-B0"]
+  },
+  "hypotheses": {
+    "H1_S1_control_starvation": "Unified sky masks (S1_whole, S1_cc) remove 3x3 tiling before XAI, but full-width sky masks severely reduce valid non-UI control translations (dx=0), causing control starvation, high control overlap, or fallback to KEEP/LIGHT.",
+    "H2_S2_regional_aggregation": "Area-weighted median aggregation of existing 3x3 sky tile u-scores within each 8-connected sky component (S2, with localized strong-evidence preservation u_k > tau_strong=1.5) eliminates artificial 3x3 sky grid cuts at ZERO extra StreetCLIP cost while preserving localized strong sky cues.",
+    "H3_S3_spatial_consistency": "Component-level spatial voting/smoothing on sky tile caps (S3) reduces artificial sky grid cuts at zero GPU cost, with slightly coarser decision boundaries than continuous-evidence S2."
+  },
+  "variants": {
+    "S0": {"description": "Baseline I6_noWF + current 3x3 tiled Stage 2 XAI (32 controls)", "extra_streetclip_fwds": 0},
+    "S1_whole": {"description": "Unified whole sky/cloud mask without 3x3 split + legal controls only (NEVER forcing invalid controls)", "extra_streetclip_fwds": "dynamic_gpu"},
+    "S1_cc": {"description": "8-connected sky/cloud component masks without 3x3 split + legal controls only", "extra_streetclip_fwds": "dynamic_gpu"},
+    "S2": {"description": "Regional Sky Evidence Aggregation: area-weighted median u_reg(C) per 8-connected sky CC + strong-evidence veto (u_k > 1.5 retains u_k) + sliced-tile fallback inheritance", "tau_strong": 1.5, "extra_streetclip_fwds": 0},
+    "S2_wmean": {"description": "Diagnostic ablation of S2 using pure area-weighted mean without strong-evidence veto", "extra_streetclip_fwds": 0},
+    "S3": {"description": "Spatial Sky Permission Consistency: area-weighted mode vote across 8-connected sky CC with strong-evidence KEEP protection", "extra_streetclip_fwds": 0}
+  },
+  "hard_invariants": [
+    "non_sky_changed_px == 0 (road, sidewalk, buildings, vegetation, vehicles, text/signs unchanged)",
+    "wire_loss_px == 0 (Thin-B0 strictly KEEP)",
+    "immutable_loss_px == 0 (U0, U_nav, P_other_T1, P_immutable strictly KEEP)",
+    "no_forced_invalid_controls (0 wrap-around, 0 UI overlap)"
+  ],
+  "selection_criteria": "Select best Sky candidate for R12.4 holistically on Dev-40 & Val-160 (reduction in artificial_grid_sky_px & sky_disagreement_pct, preservation of localized strong sky evidence u>1.5, zero safety regressions, zero/low compute overhead). Keep S0 if no variant clearly improves consistency safely."
+}

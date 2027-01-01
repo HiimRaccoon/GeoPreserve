@@ -1,0 +1,38 @@
+{
+  "experiment_id": "phase5-refinement-round12-3",
+  "status": "PRE_REGISTERED_BEFORE_EXECUTION",
+  "scope": "Road Permission Consistency Controlled Ablation (R0, R1, R2, R3)",
+  "locked_stage1_baseline": "I6_noWF",
+  "locked_stage1_baseline_ref": "reports/phase5-refinement-round11-11/selected-r12-stage1-baseline.json",
+  "stage2_engine": {
+    "model": "StreetCLIP_P2_letterbox",
+    "controls_max": 32,
+    "controls_min": 4,
+    "crn_stream_prefix": "area-control-r12-3-road-conn",
+    "keep_boundary": 1.0,
+    "light_boundary": 0.5,
+    "threshold_floor": 1e-4,
+    "caution_policy": "hierarchical",
+    "conservative_missing_evidence": true,
+    "post_xai_guards_locked": ["G3", "U_nav", "Thin-B0"]
+  },
+  "hypotheses": {
+    "H1_R1_connected_road": "Scoring 8-connected road/sidewalk components directly without 3x3 tiling removes artificial road grid cuts, but large perspective-spanning road components risk control starvation or high overlap.",
+    "H2_R2_conservative_road_aggregation": "Conservative road evidence aggregation (75th percentile area-weighted u_q75 per 8-connected road CC, preserving strong-evidence road tiles u_k > 1.25 and strictly honoring C2 margin<=0 -> LIGHT cap) eliminates artificial road grid cuts at ZERO extra GPU cost without leaking road markings or distinctive gravel/cobblestone surfaces into INPAINT.",
+    "H3_R3_spatial_road_consistency": "Conservative spatial road permission voting (R3) removes road grid cuts at zero GPU cost while enforcing hard T1/marking/C2 ceilings."
+  },
+  "variants": {
+    "R0": {"description": "Baseline I6_noWF + current 3x3 tiled Stage 2 XAI (32 controls)", "extra_streetclip_fwds": 0},
+    "R1": {"description": "8-connected Road/Sidewalk Region XAI without 3x3 split + legal controls only", "extra_streetclip_fwds": "dynamic_gpu"},
+    "R2": {"description": "Conservative Road Evidence Aggregation: area-weighted 75th-percentile u_q75(C) per 8-connected road CC + localized strong-evidence veto (u_k > 1.25)", "q_agg": 0.75, "tau_strong": 1.25, "extra_streetclip_fwds": 0},
+    "R3": {"description": "Conservative Spatial Road Consistency voting per 8-connected road CC", "extra_streetclip_fwds": 0}
+  },
+  "hard_invariants": [
+    "non_road_changed_px == 0 (sky, buildings, vegetation, vehicles unchanged)",
+    "s1_mark_loss_px == 0 (all Stage 1 M4 road markings strictly KEEP)",
+    "immutable_loss_px == 0 (U0, U_nav, Thin-B0, G3, P_other_T1, P_immutable strictly KEEP)",
+    "c2_violation_px == 0 (when margin <= 0, road/sidewalk NEVER INPAINT)",
+    "no_forced_invalid_controls (0 wrap-around, 0 UI overlap)"
+  ],
+  "selection_criteria": "Select best Road candidate for R12.4 holistically on Dev-40 & Val-160 (reduction in artificial_grid_road_px & road_disagreement_pct, ZERO increase in marking/critical K->R inpaint leakage, preservation of distinctive gravel/cobblestone road evidence, C2 compliance). Keep R0 if no variant clearly improves consistency safely."
+}
