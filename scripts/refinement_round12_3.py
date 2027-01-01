@@ -158,7 +158,8 @@ def _score_r1_connected_road(
     rd_scored_by_id = {str(r["region_id"]): r for r in rd_sc_out["regions"]}
 
     # Recompute exact full-image uninformative + C2 caution across BOTH unified road + unchanged non-road rows!
-    from geocera.generation.policy import ORDER, permission_ceiling
+    from geocera.evidence.regions import permission_ceiling
+    from geocera.generation.policy import ORDER
     floor = float(ev_cfg["threshold_floor"])
     all_I = [abs(float(r["B3"]["I"])) for r in rd_sc_out["regions"]] + [abs(float(r["B3"]["I"])) for r in non_road_by_id.values()]
     full_uninf = all(v < floor for v in all_I)

@@ -1,0 +1,7 @@
+from_variant,to_variant,group,K_to_K,K_to_L,K_to_R,L_to_K,L_to_L,L_to_R,R_to_K,R_to_L,R_to_R
+R0,R1,marking,55,1,0,0,6,1,0,0,2
+R0,R1,all_critical,406,8,1,0,17,1,0,2,10
+R0,R2,marking,56,0,0,0,7,0,0,0,2
+R0,R2,all_critical,415,0,0,0,18,0,2,0,10
+R0,R3,marking,56,0,0,0,7,0,0,0,2
+R0,R3,all_critical,413,2,0,0,18,0,2,0,10
