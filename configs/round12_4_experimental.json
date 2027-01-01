@@ -1,0 +1,63 @@
+{
+  "experiment_id": "phase5-refinement-round12-4",
+  "status": "PRE_REGISTERED_BEFORE_EXECUTION",
+  "scope": "Actual Generation Impact Check (G0-G4) on Locked Dev-40 + Section 9 Image Metrics + Section 10 Global Illumination (S_L=0) Diagnostic + Offline 40-Source 3-Board Interactive Gallery",
+  "cohort": {
+    "name": "Dev-40",
+    "sample_jsonl": "reports/phase5-qualitative-b3/sample.jsonl",
+    "n_slots": 40,
+    "max_logical_evaluations": 200
+  },
+  "selected_stage1_baseline": "I6_noWF",
+  "selected_stage1_baseline_ref": "reports/phase5-refinement-round11-11/selected-r12-stage1-baseline.json",
+  "selected_sky_candidate": "S2",
+  "selected_sky_candidate_ref": "reports/phase5-refinement-round12-2/README.md",
+  "selected_road_candidate": "R2",
+  "selected_road_candidate_ref": "reports/phase5-refinement-round12-3/README.md",
+  "stage3_r42_locked": {
+    "config_ref": "configs/r42.json",
+    "inpainting_model": "stable-diffusion-v1-5/stable-diffusion-inpainting (locked SHA-256)",
+    "controlnet_model": "lllyasviel/control_v11f1p_sd15_depth (locked SHA-256)",
+    "prompts_and_negatives": "LOCKED R4.2 G1",
+    "cfg_depth_gain_strength_smoothing_compositing": "100% LOCKED R4.2",
+    "light_only_strength_SL": 0.0,
+    "native_resolution": "1536x662",
+    "noise_seeds": "LOCKED per-slot from sample.jsonl",
+    "no_stage3_changes": true
+  },
+  "variants": {
+    "G0": "Production R4.2 Baseline (Original Stage 1 + Original Stage 2 B3 8-ctrl + R4.2 Stage 3)",
+    "G1": "Selected Stage 1 (I6_noWF) + Current Stage 2 XAI (32-ctrl) + S3 routing-only + R4.2 Stage 3",
+    "G2": "G1 + Selected Sky Consistency (S2: wmed_guard, tau_strong=1.5) ONLY",
+    "G3": "G1 + Selected Road Consistency (R2: u_q75, tau_strong=1.25) ONLY",
+    "G4": "G1 + BOTH Selected Sky (S2) and Road (R2) Consistency"
+  },
+  "routing_policy": {
+    "G0": "core source_routes() feasibility",
+    "G1_G4": "core source_routes() AND S3 routing-only eligibility (never forcing diffusion on Exposure-Only slots)",
+    "reporting_cohorts": ["Full_Locked_40", "Paired_Common_Eligible"]
+  },
+  "evaluation_protocol": {
+    "section_9_metrics": [
+      "LPIPS (Orig-Syn, T-Syn, Prop-Syn, G0-Var)",
+      "DINOv3 cosine similarity",
+      "Depth Consistency",
+      "Keep Pixel Error (must be == 0.0)",
+      "UI exact byte match",
+      "Sky/Road masked LPIPS & L1 vs T",
+      "Boundary gradient step attribution (Orig, T, Proposal, Final, Compositing Delta)",
+      "Road Texture Ratio",
+      "Dev-40 800-point critical geographic protection check"
+    ],
+    "section_10_global_illumination_diagnostic": {
+      "diagnostic_only_no_stage3_edits": true,
+      "metrics": ["sky_mean_Y_delta_vs_T", "light_mae_vs_T_u8", "light_pct_unchanged_from_T", "sky_to_bld_lum_ratio_T_vs_Final", "sky_to_veg_lum_ratio_T_vs_Final", "sky_to_road_lum_ratio_T_vs_Final", "chroma_divergence_sky_vs_light"]
+    },
+    "visual_review": {
+      "mandatory_all_40_sources": true,
+      "criteria_count": 11,
+      "rating_tiers": ["STRONGLY_IMPROVED", "IMPROVED", "NEUTRAL", "REGRESSION", "CRITICAL_REGRESSION"],
+      "spatial_artifact_attribution": ["A_Stage1_Mask", "B_Stage2_Grid_XAI", "C_Strength_Smoothing", "D_Diffusion_Proposal", "E_Light_Aware_Compositing_or_SL0"]
+    }
+  }
+}
