@@ -1,0 +1,10 @@
+job_id,job_name,partition,gres,state,exit_code,elapsed,elapsed_sec,gpu_hours,notes
+558311,r12-4-s0of2,normal,gpu:mig1-18:1,FAILED,1:0,00:25:04,1504,0.4178,Cached all 20 shard-0 SD1.5+ControlNet proposals before failing on _save_jpg(path rgb) arg order
+558312,r12-4-s1of2,normal,gpu:mig1-18:1,FAILED,1:0,00:22:26,1346,0.3739,Cached all 20 shard-1 SD1.5+ControlNet proposals before failing on _save_jpg(path rgb) arg order
+558692,r12-4-s0of2,normal,gpu:mig1-18:1,COMPLETED,0:0,00:06:30,390,0.1083,Reused cached proposals and scored metrics; late-slot gallery writes hit /datastore NFS inode quota
+558693,r12-4-s1of2,normal,gpu:mig1-18:1,COMPLETED,0:0,00:06:24,384,0.1067,Reused cached proposals and scored metrics; late-slot gallery writes hit /datastore NFS inode quota
+558807,r12-4-finish,normal,gpu:mig1-18:1,FAILED,1:0,00:03:34,214,0.0594,Stopped on Errno 122 (/datastore NFS inode quota) while writing gallery asset files
+558878,r12-4-finish,normal,gpu:mig1-18:1,FAILED,1:0,00:05:32,332,0.0922,Stopped on Errno 122 (/datastore NFS inode quota) after partial temp cleanup
+558972,r12-4-pack,normal,gpu:mig1-18:1,FAILED,2:0,00:00:00,0,0.0000,Dash shell rejected set -o pipefail before Python started
+559033,r12-4-pack,normal,gpu:mig1-18:1,COMPLETED,0:0,00:02:39,159,0.0442,Wrote all 40/40 slots + metrics + gallery assets to node-local /tmp and packed single tarball r12_4_out.tar.gz
+TOTAL_R12_4,ALL_8_JOBS,normal,gpu:mig1-18:1,ALL_INCL_FAILURES,-,01:12:09,4329,1.2025,All R12.4 GPU runs including failed/retried attempts

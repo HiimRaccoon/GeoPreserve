@@ -1,0 +1,28 @@
+{
+  "n_slots_total": 40,
+  "n_paired_common_eligible": 37,
+  "ineligible_slots_by_variant": {
+    "G0": [],
+    "G1": [
+      "B03",
+      "B07"
+    ],
+    "G2": [
+      "A10",
+      "B03",
+      "B07"
+    ],
+    "G3": [
+      "B03",
+      "B07"
+    ],
+    "G4": [
+      "A10",
+      "B03",
+      "B07"
+    ]
+  },
+  "g0_r42_parity_matches": 40,
+  "max_keep_pixel_error": 0.0,
+  "all_ui_exact": true
+}

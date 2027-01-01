@@ -265,9 +265,29 @@ def cmd_run_gpu(args: argparse.Namespace) -> None:
     flg_key = "s2_i1_flags" if s1_base != "I6" else "s2_i6_flags"
     prot_key = "prot_union_i1" if s1_base != "I6" else "prot_union_i6"
 
-    # Load SD1.5 + ControlNet Depth once!
-    models_diff = LockedModels(r42_cfg_obj, args.model_index, args.model_lock, ["inpainting", "controlnet"])
-    pipe = load_inpainting(models_diff.assets.paths, r42_science["diffusion"]["scheduler"])
+    # Filter out slots whose result JSON AND gallery assets are already cleanly written (>100 bytes)!
+    pending_samples = []
+    for srow in samples:
+        sid = str(srow["sample_id"])
+        j_p = shard_out_dir / f"{sid}.json"
+        a_p = assets_dir / sid / "final_G4.jpg"
+        if j_p.is_file() and j_p.stat().st_size > 100 and a_p.is_file() and a_p.stat().st_size > 1000:
+            continue
+        pending_samples.append(srow)
+    samples = pending_samples
+    print(f"[r12.4 run_gpu] pending_slots={len(samples)} ({[s['sample_id'] for s in samples]})", flush=True)
+    if not samples:
+        return
+
+    # Lazy-load SD1.5 + ControlNet Depth ONLY if a proposal cache miss actually occurs!
+    pipe = None
+
+    def _ensure_pipe() -> Any:
+        nonlocal pipe
+        if pipe is None:
+            models_diff = LockedModels(r42_cfg_obj, args.model_index, args.model_lock, ["inpainting", "controlnet"])
+            pipe = load_inpainting(models_diff.assets.paths, r42_science["diffusion"]["scheduler"])
+        return pipe
 
     # Phase A: Generate all Diffusion Proposals + Composites for this shard (saving PNGs & proposals!)
     slot_gen_state: dict[str, dict[str, Any]] = {}
@@ -379,7 +399,7 @@ def cmd_run_gpu(args: argparse.Namespace) -> None:
                         obs = {"active_steps": 0, "differential": True, "s_top": 0.0}
                     else:
                         inputs, padded_s = prepare_differential_inputs(base_t, s_smooth, np.repeat(norm_depth[..., None], 3, axis=2))
-                        raw_p, obs = propose(pipe, inputs, diff_cfg, cond_cfg, noise_seed, padded_strength=padded_s)
+                        raw_p, obs = propose(_ensure_pipe(), inputs, diff_cfg, cond_cfg, noise_seed, padded_strength=padded_s)
                         proposal = raw_p[:h, :w].astype(np.float32)
                     tmp_p = p_path.with_suffix(f".tmp.{os.getpid()}.npz")
                     np.savez_compressed(tmp_p, image=proposal, observed=np.frombuffer(json.dumps(obs).encode("utf-8"), dtype=np.uint8))
@@ -423,7 +443,9 @@ def cmd_run_gpu(args: argparse.Namespace) -> None:
         print(f"[r12.4 gen] {s_idx}/{len(samples)} ({sid}) new={n_diff_new} hits={n_diff_hit} G0_R42_exact={slot_v_data['G0']['pixel_hash']==r42_par_by_sid.get(sid,{}).get('published_pixel_hash','')}", flush=True)
 
     diff_vram_gb = torch.cuda.max_memory_allocated() / (1024 ** 3) if torch.cuda.is_available() else 0.0
-    del pipe
+    if pipe is not None:
+        del pipe
+        pipe = None
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
@@ -487,12 +509,12 @@ def cmd_run_gpu(args: argparse.Namespace) -> None:
         # Save gallery images for this slot!
         sd_a = assets_dir / sid
         sd_a.mkdir(parents=True, exist_ok=True)
-        _save_jpg(rgb_x, sd_a / "orig.jpg", quality=92)
-        _save_jpg(base_t, sd_a / "T.jpg", quality=92)
-        _save_jpg(_render_semantic_seg_overlay(rgb_x, sky_ref, road_ref, st["sw_ref"], bld_ref, veg_ref, st["veh_ref"], st["s1_mark"], st["u_guard"]), sd_a / "sem_seg.jpg", quality=88)
-        _save_jpg(_render_grid_overlay(rgb_x, st["v"]["G1"]["caps"], st["v"]["G4"]["caps"], non_u0), sd_a / "grid_overlay.jpg", quality=88)
-        _save_jpg(_render_perm_diff(rgb_x, st["v"]["G1"]["caps"], st["v"]["G4"]["caps"], non_u0), sd_a / "perm_diff_G1_to_G4.jpg", quality=88)
-        _save_jpg(_render_perm_diff(rgb_x, st["v"]["G0"]["caps"], st["v"]["G4"]["caps"], non_u0), sd_a / "perm_diff_G0_to_G4.jpg", quality=88)
+        _save_jpg(sd_a / "orig.jpg", rgb_x, quality=92)
+        _save_jpg(sd_a / "T.jpg", base_t, quality=92)
+        _save_jpg(sd_a / "sem_seg.jpg", _render_semantic_seg_overlay(rgb_x, sky_ref, road_ref, st["sw_ref"], bld_ref, veg_ref, st["veh_ref"], st["s1_mark"], st["u_guard"]), quality=88)
+        _save_jpg(sd_a / "grid_overlay.jpg", _render_grid_overlay(rgb_x, st["v"]["G1"]["caps"], st["v"]["G4"]["caps"], non_u0), quality=88)
+        _save_jpg(sd_a / "perm_diff_G1_to_G4.jpg", _render_perm_diff(rgb_x, st["v"]["G1"]["caps"], st["v"]["G4"]["caps"], non_u0), quality=88)
+        _save_jpg(sd_a / "perm_diff_G0_to_G4.jpg", _render_perm_diff(rgb_x, st["v"]["G0"]["caps"], st["v"]["G4"]["caps"], non_u0), quality=88)
         Image.fromarray(_crop_native(rgb_x, sky_cx, sky_cy, 240)).save(sd_a / "crop_sky_orig.png")
         Image.fromarray(_crop_native(base_t, sky_cx, sky_cy, 240)).save(sd_a / "crop_sky_T.png")
         Image.fromarray(_crop_native(rgb_x, rd_cx, rd_cy, 240)).save(sd_a / "crop_road_orig.png")
@@ -507,9 +529,9 @@ def cmd_run_gpu(args: argparse.Namespace) -> None:
             prop = vd["prop_u8"]
             vcaps = vd["caps"]
 
-            _save_jpg(_render_klr_simple(rgb_x, vcaps, st["u_guard"]), sd_a / f"perm_{vk}.jpg", quality=88)
-            _save_jpg(prop, sd_a / f"prop_{vk}.jpg", quality=92)
-            _save_jpg(fin, sd_a / f"final_{vk}.jpg", quality=92)
+            _save_jpg(sd_a / f"perm_{vk}.jpg", _render_klr_simple(rgb_x, vcaps, st["u_guard"]), quality=88)
+            _save_jpg(sd_a / f"prop_{vk}.jpg", prop, quality=92)
+            _save_jpg(sd_a / f"final_{vk}.jpg", fin, quality=92)
             Image.fromarray(_crop_native(fin, sky_cx, sky_cy, 240)).save(sd_a / f"crop_sky_final_{vk}.png")
             Image.fromarray(_crop_native(prop, sky_cx, sky_cy, 240)).save(sd_a / f"crop_sky_prop_{vk}.png")
             Image.fromarray(_crop_native(fin, rd_cx, rd_cy, 240)).save(sd_a / f"crop_road_final_{vk}.png")
