@@ -1,0 +1,26 @@
+{
+  "stage1_baseline": "I6_noWF",
+  "cohort": "all",
+  "variants": [
+    "S0",
+    "S1_whole",
+    "S1_cc",
+    "S2",
+    "S2_wmean",
+    "S3"
+  ],
+  "streetclip_forwards_by_variant": {
+    "S1_whole": 5671,
+    "S1_cc": 8350
+  },
+  "wall_s_by_variant": {
+    "S0": 0.12,
+    "S1_whole": 658.51,
+    "S1_cc": 961.22,
+    "S2": 5.37,
+    "S2_wmean": 5.23,
+    "S3": 18.52
+  },
+  "invariants_all_pass": true,
+  "total_wall_s": 1799.31
+}

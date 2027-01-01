@@ -157,7 +157,8 @@ def _score_unified_sky_variant(
 
     # Recompute exact full-image uninformative flag across BOTH unified sky + unchanged non-sky rows
     # (prevents spurious uninformative=True when only sky has small |I| while buildings/roads have strong |I|!).
-    from geocera.generation.policy import ORDER, permission_ceiling
+    from geocera.evidence.regions import permission_ceiling
+    from geocera.generation.policy import ORDER
     floor = float(ev_cfg["threshold_floor"])
     all_I = [abs(float(r["B3"]["I"])) for r in sky_sc_out["regions"]] + [abs(float(r["B3"]["I"])) for r in non_sky_by_id.values()]
     full_uninf = all(v < floor for v in all_I)
